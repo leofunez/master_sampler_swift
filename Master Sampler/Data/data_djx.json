@@ -1,0 +1,410 @@
+[
+	{
+		"name": "djx_bell_hi",
+		"text": "Bell Hi",
+		"device": "djx",
+		"volume": 8
+	},
+	{
+		"name": "djx_bell_low",
+		"text": "Bell Low",
+		"device": "djx",
+		"volume": 8
+	},
+	{
+		"name": "djx_clap_0",
+		"text": "Hand Clap [1]",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "dd55_Clap_1",
+		"text": "Hand Clap [2]",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "djx_clap_1",
+		"text": "Hand Clap [3]",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "djx_clap_2",
+		"text": "Hand Clap [4]",
+		"device": "djx",
+		"volume": 7
+	},
+	{
+		"name": "djx_conga_hi",
+		"text": "Conga Hi",
+		"device": "djx",
+		"volume": 8
+	},
+	{
+		"name": "djx_conga_mid",
+		"text": "Conga Mid",
+		"device": "djx",
+		"volume": 9
+	},
+	{
+		"name": "djx_conga_low",
+		"text": "Conga Low",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "dd55_Cowbell_1",
+		"text": "Cowbell",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "djx_cuica_hi",
+		"text": "Cuica Hi",
+		"device": "djx",
+		"volume": 8
+	},
+	{
+		"name": "djx_cuica_low",
+		"text": "Cuica Low",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "djx_fx_1",
+		"text": "FX [1]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_2",
+		"text": "FX [2]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_3",
+		"text": "FX [3]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_4",
+		"text": "FX [4]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_5",
+		"text": "FX [5]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_6",
+		"text": "FX [6]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_7",
+		"text": "FX [7]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_8",
+		"text": "FX [8]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_fx_9",
+		"text": "FX [9]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_hit_1",
+		"text": "Impact [1]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_hit_2",
+		"text": "Impact [2]",
+		"device": "djx",
+		"volume": 3
+	},
+	{
+		"name": "djx_kick_1",
+		"text": "Kick [1]",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "djx_kick_2",
+		"text": "Kick [2]",
+		"device": "djx",
+		"volume": 7
+	},
+	{
+		"name": "djx_kick_3",
+		"text": "Kick [3]",
+		"device": "djx",
+		"volume": 7
+	},
+	{
+		"name": "djx_kick_4",
+		"text": "Kick [4]",
+		"device": "djx",
+		"volume": 7
+	},
+	{
+		"name": "djx_kick_5",
+		"text": "Kick [5]",
+		"device": "djx",
+		"volume": 7
+	},
+	{
+		"name": "djx_kick_6",
+		"text": "Kick [6]",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "djx_perc",
+		"text": "Perc",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_snare_1",
+		"text": "Snare [1]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_snare_2",
+		"text": "Snare [2]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_snare_3",
+		"text": "Snare [3]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_snare_4",
+		"text": "Snare [4]",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_snare_5",
+		"text": "Snare [5]",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_snare_6",
+		"text": "Snare [6]",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_snare_7",
+		"text": "Snare 7",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "dd55_Timbal_1",
+		"text": "Timbal Hi",
+		"device": "djx",
+		"volume": 7
+	},
+	{
+		"name": "djx_timbal_hi",
+		"text": "Timbal Mid",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_timbal_low",
+		"text": "Timbal Low",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_ahh",
+		"text": "¡Ahh!",
+		"device": "djx",
+		"volume": 3
+	},
+	{
+		"name": "djx_alright",
+		"text": "¡Alright!",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_deejay",
+		"text": "¡Deejay!",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_excellent",
+		"text": "¡Excellent!",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_come_on_1",
+		"text": "¡Come on! [1]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_come_on_2",
+		"text": "¡Come on! [2]",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_come_on_3",
+		"text": "¡Come On! [3]",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_get_up",
+		"text": "¡Get up!",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_go_1",
+		"text": "¡Go! [1]",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_go_2",
+		"text": "¡Go! [2]",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_strong_man",
+		"text": "¡Grunt!",
+		"device": "djx",
+		"volume": 3
+	},
+	{
+		"name": "djx_haha",
+		"text": "¡HaHa!",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_lets_go",
+		"text": "¡Lets Go!",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_one_more_time",
+		"text": "¡One More Time!",
+		"device": "djx",
+		"volume": 6
+	},
+	{
+		"name": "djx_waw",
+		"text": "¡Waw!",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_wow",
+		"text": "¡Wow!",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_wow_1",
+		"text": "¡Wow! [1]",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_wow_2",
+		"text": "¡Wow! [2]",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_wow_3",
+		"text": "¡Wow! [3]",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_wow_4",
+		"text": "¡Wow! [4]",
+		"device": "djx",
+		"volume": 2
+	},
+	{
+		"name": "djx_yeah_man",
+		"text": "¡Yeah!",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_yeah_woman",
+		"text": "¡Yeah! [W]",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_you",
+		"text": "¡You!",
+		"device": "djx",
+		"volume": 4
+	},
+	{
+		"name": "djx_whistle_hi",
+		"text": "Whistle Hi",
+		"device": "djx",
+		"volume": 3
+	},
+	{
+		"name": "djx_whistle_mid",
+		"text": "Whistle Mid",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_whistle_low",
+		"text": "Whistle Low",
+		"device": "djx",
+		"volume": 5
+	},
+	{
+		"name": "djx_whistle_hold_hi",
+		"text": "Whistle Hi_",
+		"device": "djx",
+		"volume": 9
+	},
+	{
+		"name": "djx_whistle_hold_low",
+		"text": "Whistle Low_",
+		"device": "djx",
+		"volume": 9
+	}
+]

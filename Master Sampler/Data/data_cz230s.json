@@ -1,0 +1,50 @@
+[
+	{
+		"name": "cz230s_tom_1_1",
+		"text": "Tom 1",
+		"device": "cz230s",
+		"volume": 5
+	},
+	{
+		"name": "cz230s_tom_1_2",
+		"text": "Tom 2",
+		"device": "cz230s",
+		"volume": 5
+	},
+	{
+		"name": "cz230s_tom_1_3",
+		"text": "Tom 3",
+		"device": "cz230s",
+		"volume": 5
+	},
+	{
+		"name": "cz230s_tom_1_4",
+		"text": "Tom 4",
+		"device": "cz230s",
+		"volume": 5
+	},
+	{
+		"name": "cz230s_tom_2_1",
+		"text": "Tom 1x2",
+		"device": "cz230s",
+		"volume": 5
+	},
+	{
+		"name": "cz230s_tom_2_2",
+		"text": "Tom 2x2",
+		"device": "cz230s",
+		"volume": 5
+	},
+	{
+		"name": "cz230s_tom_2_3",
+		"text": "Tom 3x2",
+		"device": "cz230s",
+		"volume": 5
+	},
+	{
+		"name": "cz230s_tom_2_4",
+		"text": "Tom 4x2",
+		"device": "cz230s",
+		"volume": 5
+	}
+]

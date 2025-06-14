@@ -1,0 +1,230 @@
+//
+//  Player.swift
+//  Master Sampler
+//
+//  Created by Leonardo Funez on 24/04/25.
+//
+
+import AVFoundation
+
+class Player__ {
+	// MARK: - Properties
+	private var player: AVAudioPlayer?
+	private let soundURL: URL
+	private let audioSession = AVAudioSession.sharedInstance()
+
+	// Configuration struct for better organization and performance
+	struct Configuration {
+		let sampleRate: Double
+		let ioBufferDuration: TimeInterval
+		let category: AVAudioSession.Category
+		let mode: AVAudioSession.Mode
+		let options: AVAudioSession.CategoryOptions
+
+		// Predefined configurations for different use cases
+		static let lowLatency = Configuration(
+			sampleRate: 48000,
+			ioBufferDuration: 0.002,
+			category: .playback,
+			mode: .default,
+			options: [.mixWithOthers]
+		)
+
+		static let highQuality = Configuration(
+			sampleRate: 96000,
+			ioBufferDuration: 0.004,
+			category: .playback,
+			mode: .default,
+			options: [.mixWithOthers, .allowBluetooth, .allowAirPlay]
+		)
+	}
+
+	// MARK: - Public Properties
+	var trackName: String
+	var volume: Float {
+		didSet {
+			player?.volume = volume
+		}
+	}
+
+	// MARK: - Initialization
+	init(trackName: String, volume: Float = 0.5, configuration: Configuration = .lowLatency) {
+		self.trackName = trackName
+		self.volume = volume
+
+		// Load sound
+		guard let url = Bundle.main.url(forResource: trackName, withExtension: "mp3") else {
+			fatalError("❌ Could not find audio file \(trackName).mp3 in bundle.")
+		}
+		self.soundURL = url
+
+		setupPlayer()
+		setupAudioSession(configuration: configuration)
+	}
+
+	// MARK: - Private Setup Methods
+	private func setupPlayer() {
+		do {
+			// Create player with optimized settings
+			player = try AVAudioPlayer(contentsOf: soundURL)
+			player?.volume = volume
+			player?.isMeteringEnabled = true
+			player?.prepareToPlay()
+
+			// Set number of loops to 0 for better performance
+			player?.numberOfLoops = 0
+
+			// Enable rate adjustment for better playback control
+			player?.enableRate = true
+			player?.rate = 1.0
+		} catch {
+			print("❌ Failed to initialize player for \(trackName): \(error)")
+		}
+	}
+
+	private func setupAudioSession(configuration: Configuration) {
+		do {
+			// Configure audio session with provided settings
+			try audioSession.setCategory(
+				configuration.category,
+				mode: configuration.mode,
+				options: configuration.options
+			)
+
+			// Set sample rate and buffer duration for optimal performance
+			try audioSession.setPreferredSampleRate(configuration.sampleRate)
+			try audioSession.setPreferredIOBufferDuration(configuration.ioBufferDuration)
+
+			// Activate session with optimized options
+			try audioSession.setActive(true, options: [.notifyOthersOnDeactivation])
+
+			print(
+				"✅ Audio session configured successfully with sample rate: \(configuration.sampleRate)Hz"
+			)
+		} catch {
+			print("❌ Failed to configure AVAudioSession: \(error)")
+		}
+	}
+
+	// MARK: - Public Methods
+	func play() {
+		guard let player = player else {
+			print("❌ Player not initialized.")
+			return
+		}
+
+		// Ensure audio session is active
+		do {
+			try audioSession.setActive(true)
+		} catch {
+			print("❌ Failed to activate audio session: \(error)")
+			return
+		}
+
+		// Optimize playback
+		if player.isPlaying {
+			player.currentTime = 0
+		}
+
+		// Start playback
+		player.play()
+	}
+
+	func stop() {
+		player?.stop()
+		player?.currentTime = 0
+	}
+
+	func pause() {
+		player?.pause()
+	}
+
+	func changeVolume(to vol: Float) {
+		volume = max(0, min(1, vol))  // Clamp volume between 0 and 1
+		player?.volume = volume
+	}
+
+	// MARK: - Cleanup
+	deinit {
+		stop()
+		do {
+			try audioSession.setActive(false)
+		} catch {
+			print("❌ Failed to deactivate audio session: \(error)")
+		}
+	}
+}
+
+class Player {
+	private var player: AVAudioPlayer?
+	private let soundURL: URL
+	
+	var trackName: String = "dd14_kick_1"
+	var volume: Float = 0.5
+	
+	init(trackName: String, volume: Float = 0.5) {
+		self.trackName = trackName
+		self.volume = volume
+		
+		// Load sound
+		guard let url = Bundle.main.url(forResource: trackName, withExtension: "mp3") else {
+			fatalError("❌ Could not find audio file \(trackName).mp3 in bundle.")
+		}
+		self.soundURL = url
+		
+		setupPlayer()
+		setupAudioSession()
+	}
+	
+	private func setupPlayer() {
+		do {
+			player = try AVAudioPlayer(contentsOf: soundURL)
+			player?.volume = volume
+			player?.isMeteringEnabled = true
+			player?.prepareToPlay()
+		} catch {
+			print("❌ Failed to initialize player for \(trackName): \(error)")
+		}
+	}
+	
+	private func setupAudioSession() {
+		let session = AVAudioSession.sharedInstance()
+		
+		do {
+			try session.setCategory(
+				.playback,
+				mode: .default,
+				//policy: .longFormAudio,
+				options: [.mixWithOthers]
+			)
+			
+			//try session.setPreferredSampleRate(44100)
+			try session.setPreferredIOBufferDuration(0.004)
+			
+			try session.setActive(true, options: [])
+		} catch {
+			print("❌ Failed to configure AVAudioSession: \(error)")
+		}
+	}
+	
+	func play() {
+		guard let player = player else {
+			print("❌ Player not initialized.")
+			return
+		}
+		
+		// If already playing, restart from beginning
+		if player.isPlaying {
+			player.stop()
+			player.currentTime = 0
+		}
+		
+		player.play()
+	}
+	
+	func changeVolume(to vol: Float) {
+		volume = vol
+		player?.volume = vol
+	}
+}
+

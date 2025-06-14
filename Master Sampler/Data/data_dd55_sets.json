@@ -1,0 +1,202 @@
+{
+	"set_1": [
+		{
+			"name": "dd55_Tom_10",
+			"text": "Tom [10]",
+			"device": "dd55",
+			"volume": 2
+		},
+		{
+			"name": "dd55_Tom_8",
+			"text": "Tom [8]",
+			"device": "dd55",
+			"volume": 2
+		},
+		{
+			"name": "dd55_Perc_2",
+			"text": "Perc [2]",
+			"device": "dd55",
+			"volume": 7
+		},
+		{
+			"name": "dd55_Clap_1",
+			"text": "Clap [1]",
+			"device": "dd55",
+			"volume": 7
+		},
+		{
+			"name": "dd55_Bell_3",
+			"text": "Bell [3]",
+			"device": "dd55",
+			"volume": 4
+		},
+		{
+			"name": "dd55_Timbal_6",
+			"text": "Timbal [6]",
+			"device": "dd55",
+			"volume": 3
+		},
+		{
+			"name": "dd55_Hiccup",
+			"text": "Hiccup",
+			"device": "dd55",
+			"volume": 4
+		},
+		{
+			"name": "dd55_Tom_1",
+			"text": "Tom [1]",
+			"device": "dd55",
+			"volume": 6
+		}
+	],
+	"set_2": [
+		{
+			"name": "dd55_Guiro_1",
+			"text": "Guiro [1]",
+			"device": "dd55",
+			"volume": 4
+		},
+		{
+			"name": "dd55_Cowbell_1",
+			"text": "Cowbell [1]",
+			"device": "dd55",
+			"volume": 6
+		},
+		{
+			"name": "dd55_Bell_1",
+			"text": "Bell [1]",
+			"device": "dd55",
+			"volume": 6
+		},
+		{
+			"name": "dd55_Laser_1",
+			"text": "Laser [1]",
+			"device": "dd55",
+			"volume": 10
+		},
+		{
+			"name": "dd55_Bell_2",
+			"text": "Bell [2]",
+			"device": "dd55",
+			"volume": 5
+		},
+		{
+			"name": "dd55_Conga_5",
+			"text": "Conga [5]",
+			"device": "dd55",
+			"volume": 2
+		},
+		{
+			"name": "dd55_Clap_3",
+			"text": "Clap [3]",
+			"device": "dd55",
+			"volume": 9
+		},
+		{
+			"name": "dd55_Tom_7",
+			"text": "Tom [7]",
+			"device": "dd55",
+			"volume": 4
+		}
+	],
+	"set_3": [
+		{
+			"name": "dd55_Hi_Hat_1",
+			"text": "HiHat [1]",
+			"device": "dd55",
+			"volume": 7
+		},
+		{
+			"name": "dd55_Hi_Hat_2",
+			"text": "HiHat [2]",
+			"device": "dd55",
+			"volume": 7
+		},
+		{
+			"name": "dd55_Cabasa_4",
+			"text": "Cabasa [4]",
+			"device": "dd55",
+			"volume": 3
+		},
+		{
+			"name": "dd55_Clap_4",
+			"text": "Clap [4]",
+			"device": "dd55",
+			"volume": 10
+		},
+		{
+			"name": "dd55_Perc_5",
+			"text": "Perc [5]",
+			"device": "dd55",
+			"volume": 7
+		},
+		{
+			"name": "dd55_Perc_3",
+			"text": "Perc [3]",
+			"device": "dd55",
+			"volume": 9
+		},
+		{
+			"name": "dd55_Tambourine_2",
+			"text": "Tambourine [2]",
+			"device": "dd55",
+			"volume": 5
+		},
+		{
+			"name": "dd55_Tom_3",
+			"text": "Tom [3]",
+			"device": "dd55",
+			"volume": 6
+		}
+	],
+	"set_4": [
+		{
+			"name": "dd55_Perc_1",
+			"text": "Perc [1]",
+			"device": "dd55",
+			"volume": 6
+		},
+		{
+			"name": "dd55_Cowbell_2",
+			"text": "Cowbell [2]",
+			"device": "dd55",
+			"volume": 7
+		},
+		{
+			"name": "dd55_Perc_9",
+			"text": "Perc [9]",
+			"device": "dd55",
+			"volume": 9
+		},
+		{
+			"name": "dd55_Clap_3",
+			"text": "Clap [3]",
+			"device": "dd55",
+			"volume": 10
+		},
+		{
+			"name": "dd55_Tambourine_1",
+			"text": "Tambourine [1]",
+			"device": "dd55",
+			"volume": 3
+		},
+		{
+			"name": "dd55_Clash_6",
+			"text": "Clash [6]",
+			"device": "dd55",
+			"volume": 4
+		},
+		{
+			"name": "dd55_Scratch_1",
+			"text": "Scratch [1]",
+			"device": "dd55",
+			"volume": 5
+		},
+		{
+			"name": "dd55_Laser_2",
+			"text": "Laser [2]",
+			"device": "dd55",
+			"volume": 8
+		}
+	]
+}

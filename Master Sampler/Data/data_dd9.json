@@ -1,0 +1,74 @@
+[
+	{
+		"name": "dd20_count_1",
+		"text": "¡One!",
+		"device": "dd9",
+		"volume": 3
+	},
+	{
+		"name": "dd20_count_2",
+		"text": "¡Two!",
+		"device": "dd9",
+		"volume": 3
+	},
+	{
+		"name": "dd20_count_3",
+		"text": "¡Three!",
+		"device": "dd9",
+		"volume": 3
+	},
+	{
+		"name": "dd20_count_4",
+		"text": "¡Four!",
+		"device": "dd9",
+		"volume": 3
+	},
+	{
+		"name": "dd20_cat",
+		"text": "Cat 2",
+		"device": "dd9",
+		"volume": 3
+	},
+	{
+		"name": "dd20_clap",
+		"text": "Hand Claps",
+		"device": "dd9",
+		"volume": 4
+	},
+	{
+		"name": "dd20_glass",
+		"text": "Glass Broken",
+		"device": "dd9",
+		"volume": 5
+	},
+	{
+		"name": "dd20_dog",
+		"text": "Dog",
+		"device": "dd9",
+		"volume": 3
+	},
+	{
+		"name": "dd20_clax",
+		"text": "Horn",
+		"device": "dd9",
+		"volume": 5
+	},
+	{
+		"name": "dd20_horse",
+		"text": "Horse",
+		"device": "dd9",
+		"volume": 4
+	},
+	{
+		"name": "dd20_laughing",
+		"text": "Laughing",
+		"device": "dd9",
+		"volume": 4
+	},
+	{
+		"name": "dd20_ring",
+		"text": "Ringing",
+		"device": "dd9",
+		"volume": 5
+	}
+]

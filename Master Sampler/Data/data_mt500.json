@@ -1,0 +1,74 @@
+[
+	{
+		"name": "mt500_bell",
+		"text": "Bell",
+		"device": "mt500",
+		"volume": 5
+	},
+	{
+		"name": "mt500_bongo_hi",
+		"text": "Bongo Hi",
+		"device": "mt500",
+		"volume": 5
+	},
+	{
+		"name": "mt500_bongo_low",
+		"text": "Bongo Low",
+		"device": "mt500",
+		"volume": 5
+	},
+	{
+		"name": "mt500_clap",
+		"text": "Clap",
+		"device": "mt500",
+		"volume": 5
+	},
+	{
+		"name": "mt500_hihat_open",
+		"text": "HiHat Open",
+		"device": "mt500",
+		"volume": 5
+	},
+	{
+		"name": "mt500_hihat_closed",
+		"text": "HiHat Closed",
+		"device": "mt500",
+		"volume": 5
+	},
+	{
+		"name": "mt500_kick",
+		"text": "Kick",
+		"device": "mt500",
+		"volume": 7
+	},
+	{
+		"name": "mt500_ride",
+		"text": "Ride",
+		"device": "mt500",
+		"volume": 6
+	},
+	{
+		"name": "mt500_rim",
+		"text": "Rim",
+		"device": "mt500",
+		"volume": 7
+	},
+	{
+		"name": "mt500_snare",
+		"text": "Snare",
+		"device": "mt500",
+		"volume": 8
+	},
+	{
+		"name": "mt500_tom_hi",
+		"text": "Tom Hi",
+		"device": "mt500",
+		"volume": 6
+	},
+	{
+		"name": "mt500_tom_low",
+		"text": "Tom Low",
+		"device": "mt500",
+		"volume": 6
+	}
+]
