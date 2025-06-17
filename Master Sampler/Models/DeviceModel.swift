@@ -16,5 +16,6 @@ enum DeviceModel: String, Codable, CaseIterable {
 	case dtx = "dtx"
 	case sa21 = "sa21"
 	case mt500 = "mt500"
+	case cz230s = "cz230s"
 	case maker = "maker"
 }
