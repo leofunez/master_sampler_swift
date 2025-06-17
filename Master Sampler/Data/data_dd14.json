@@ -3,31 +3,31 @@
 		"name": "dd14_count_1",
 		"text": "¡One!",
 		"device": "dd14",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "dd14_count_2",
 		"text": "¡Two!",
 		"device": "dd14",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "dd14_count_3",
 		"text": "!Three!",
 		"device": "dd14",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "dd14_count_4",
 		"text": "¡Four!",
 		"device": "dd14",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "dd14_counter",
 		"text": "Counter [1, 2, 3, 4]",
 		"device": "dd14",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "dd14_agogo_hi",
