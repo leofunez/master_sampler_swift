@@ -19,7 +19,7 @@ struct AppColors {
 	static let BLACK_DARKEST = Color(hex: "#090B0B")
 	
 	static let WHITE = Color(hex: "#D4D6D5")
-	static let WHITE_LIGHT = Color(hex: "#ECF0F1")
+	static let WHITE_LIGHT = Color(hex: "#FFFFFF")
 	static let WHITE_DARK = Color(hex: "#ECF0F1")
 	
 	static let GRAY = Color(hex: "#3B4446")
@@ -44,15 +44,15 @@ struct AppColors {
 	static let GREEN2_DARK = Color(hex: "#22B587")
 	
 	static let BLUE = Color(hex: "#09B5FF")
-	static let BLUE_LIGHT = Color(hex: "#5cceff")
+	static let BLUE_LIGHT = Color(hex: "#09E6FF")
 	static let BLUE_DARK = Color(hex: "#4590BF")
 	
-	static let YELLOW = Color(hex: "#A2A93B")
-	static let YELLOW_LIGHT = Color(hex: "#D2D521")
+	static let YELLOW = Color(hex: "#FFF200")
+	static let YELLOW_LIGHT = Color(hex: "#FDFF97")
 	static let YELLOW_DARK = Color(hex: "#D2D521")
 	
 	static let RED = Color(hex: "#FF005D")
-	static let RED_LIGHT = Color(hex: "#FF4488")
+	static let RED_LIGHT = Color(hex: "#FF6D6D")
 	static let RED_DARK = Color(hex: "#8E0F42")
 	
 	static let PURPLE = Color(hex: "#A556FF")
