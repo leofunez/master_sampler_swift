@@ -7,20 +7,29 @@
 
 import SwiftUI
 
+struct NoOpacityButtonStyle: ButtonStyle {
+	func makeBody(configuration: Configuration) -> some View {
+		configuration.label
+			.opacity(1.0) // Always full opacity
+			.scaleEffect(configuration.isPressed ? 0.98 : 1.0) // Optional effect
+			.animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
+	}
+}
+
 struct PadButton: View {
 	var padSize: CGFloat = 100
 	var padText: String
 	var showDeviceName: Bool = false
-	
+	var isPressed: Bool = false
+
 	@State var padDevice: DeviceModel
-	@State private var isPressed: Bool = false
 
 	// Colors
 	@State private var colorRegular: Color = AppColors.ORANGE
 	@State private var colorLight: Color = AppColors.ORANGE_LIGHT
 	@State private var colorDark: Color = AppColors.ORANGE_DARK
 	@State private var colorText: Color = AppColors.DARK
-	
+
 	func setColors(
 		device: DeviceModel,
 		style: PadStyleModel = .main
@@ -57,9 +66,9 @@ struct PadButton: View {
 			colorDark = AppColors.GREEN2_DARK
 			colorText = AppColors.DARK
 		case .mt500:
-			colorRegular = AppColors.ORANGE2
-			colorLight = AppColors.ORANGE2_LIGHT
-			colorDark = AppColors.ORANGE2_DARK
+			colorRegular = AppColors.YELLOW
+			colorLight = AppColors.YELLOW_LIGHT
+			colorDark = AppColors.YELLOW_DARK
 			colorText = AppColors.DARK
 		default:
 			colorRegular = AppColors.RED
@@ -68,33 +77,21 @@ struct PadButton: View {
 			colorText = AppColors.DARK
 		}
 	}
-	
+
 	var body: some View {
 		Button(action: {}, label: {
 			// VStack
-			VStack {
-				ZStack {
+			ZStack {
 					// Main BG Color
 					VStack {}
 						.frame(maxWidth: padSize, maxHeight: padSize)
 						.background(
-							/*
-							RadialGradient(
-								colors: [
-									colorLight,
-									colorRegular
-								],
-								center: .center,
-								startRadius: 10,
-								endRadius: 60
-							)
-							*/
-							colorRegular
+							isPressed ? colorLight : colorRegular
 						)
 						.cornerRadius(6)
 						.padding(2)
 					// .Main BG Color
-					
+
 					// Pad Text
 					VStack(alignment: .leading) {
 						if showDeviceName {
@@ -107,9 +104,9 @@ struct PadButton: View {
 							.frame(maxWidth: padSize, alignment: .leading)
 							.foregroundColor(.black)
 						}
-						
+
 						Spacer()
-						
+
 						CText(
 							text: padText,
 							size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
@@ -123,12 +120,11 @@ struct PadButton: View {
 					.padding(.vertical, 15)
 					// .Pad Text
 				}
-			}
 			.cornerRadius(8)
 			.frame(maxWidth: padSize, maxHeight: padSize)
 			// .VStack
 		})
-		.buttonStyle(.plain)
+		.buttonStyle(NoOpacityButtonStyle())
 		.aspectRatio(1, contentMode: .fit)
 		.onAppear() {
 			setColors(device: padDevice)
@@ -144,14 +140,14 @@ struct Pad: View {
 	var padText: String
 	var padVolume: Int // Volume from .json file
 	var padSize: CGFloat = 100
-	
+
 	private var padPlayer: Player
-	
+
 	@Binding var padDevice: DeviceModel
-	
+
 	@State private var isPressed: Bool = false
 	@State private var volume: Float = 0.5
-	
+
 	init(
 		trackName: String,
 		padText: String,
@@ -164,7 +160,7 @@ struct Pad: View {
 		self._padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
-		
+
 		// Init Player
 		volume = Float(padVolume) / 10
 		self.padPlayer = Player(
@@ -172,31 +168,27 @@ struct Pad: View {
 			volume: Float(self.padVolume) / 10 // From 0.0 to 1.0
 		)
 	}
-	
+
 	var body: some View {
-		Group {
-			ZStack {
-				PadButton(
-					padSize: padSize,
-					padText: padText,
-					padDevice: padDevice
-				)
-				.id(padDevice)
-				.simultaneousGesture(
-					DragGesture(minimumDistance: 0)
-						.onChanged { _ in
-							if !isPressed {
-								padPlayer.play()
-								isPressed = true
-							}
-						}
-						.onEnded { _ in
-							isPressed = false
-						}
-				)
-			}
-		}
-		// .HStack
+		PadButton(
+			padSize: padSize,
+			padText: padText,
+			isPressed: isPressed,
+			padDevice: padDevice
+		)
+		.id(padDevice)
+		.simultaneousGesture(
+			DragGesture(minimumDistance: 0)
+				.onChanged { _ in
+					if !isPressed {
+						padPlayer.play()
+						isPressed = true
+					}
+				}
+				.onEnded { _ in
+					isPressed = false
+				}
+		)
 		.onChange(of: padDevice) { _ in
 			volume = Float(padVolume) / 10
 			
@@ -206,6 +198,7 @@ struct Pad: View {
 		.onAppear() {
 			padPlayer.volume = Float(padVolume) / 10
 		}
+		// .HStack
 	}
 }
 
@@ -256,88 +249,26 @@ struct PadMaker: View {
 	}
 	
 	var body: some View {
-		Group {
-			ZStack {
-				// Button
-				PadButton(
-					padSize: padSize,
-					padText: padText,
-					showDeviceName: true,
-					padDevice: padDevice
-				)
-				.id(padDevice)
-				.simultaneousGesture(
-					DragGesture(minimumDistance: 0)
-						.onChanged { _ in
-							if !isPressed {
-								padPlayer.play()
-								isPressed = true
-							}
-						}
-						.onEnded { _ in
-							isPressed = false
-						}
-				)
-				/*
-				.gesture(
-					DragGesture(minimumDistance: 0)
-						.onChanged { value in
-							let location = value.location
-							
-							// Check if finger is inside any pad
-							for (index, frame) in padFrames.enumerated() {
-								if frame.contains(location), currentPadIndex != index {
-									currentPadIndex = index
-									padPlayer.play()
-									isPressed = true
-									break
-								}
-							}
-						}
-						.onEnded { _ in
-							currentPadIndex = nil
-							isPressed = true
-						}
-				)
-				*/
-				/*
-				.simultaneousGesture(
-					DragGesture(minimumDistance: 0)
-						.onChanged { value in
-							let current = value.location
-							
-							if let last = lastPoint {
-								let dx = current.x - last.x
-								let dy = current.y - last.y
-								let distance = sqrt(dx * dx + dy * dy)
-								
-								accumulatedDistance += distance
-								
-								// Trigger sound every 10 points (~1cm on screen)
-								if accumulatedDistance >= 30 {
-									if !isPressed {
-										padPlayer.play()
-										isPressed = true
-									} else {
-										isPressed = false
-									}
-									accumulatedDistance = 0
-								}
-							}
-							
-							lastPoint = current
-						}
-						.onEnded { _ in
-							isPressed = false
-							lastPoint = nil
-							accumulatedDistance = 0
-						}
-				)
-				*/
-				// .Button
-			}
-		}
-		// .HStack
+		PadButton(
+			padSize: padSize,
+			padText: padText,
+			showDeviceName: true,
+			isPressed: isPressed,
+			padDevice: padDevice
+		)
+		.id(padDevice)
+		.simultaneousGesture(
+			DragGesture(minimumDistance: 0)
+				.onChanged { _ in
+					if !isPressed {
+						padPlayer.play()
+						isPressed = true
+					}
+				}
+				.onEnded { _ in
+					isPressed = false
+				}
+		)
 		.onChange(of: padDevice) { _ in
 			resetPad()
 		}
