@@ -230,14 +230,35 @@ struct MakerView: View {
 								let sound = setSounds?[index], !sound.name.isEmpty {
 									let device = DeviceModel(rawValue: sound.device.rawValue)
 									ZStack {
-										PadMaker(
-											trackName: sound.name,
-											padText: sound.text,
-											padDevice: device!,
-											padVolume: sound.volume,
-											padSize: padSize
-										)
-										.id(device)
+										if sound.name == "dd14_counter" {
+											CounterPad(
+												padSize: padSize
+											)
+											.id(device)
+										} else if sound.name == "dd9_counter" {
+											CounterPad(
+												padSize: padSize,
+												padDevice: .dd9,
+												padVolume: sound.volume
+											)
+											.id(device)
+										} else if sound.name == "dtx_counter" {
+											CounterPad(
+												padSize: padSize,
+												padDevice: .dtx,
+												padVolume: sound.volume
+											)
+											.id(device)
+										} else {
+											PadMaker(
+												trackName: sound.name,
+												padText: sound.text,
+												padDevice: device!,
+												padVolume: sound.volume,
+												padSize: padSize
+											)
+											.id(device)
+										}
 										
 										if isEditing {
 											DeletePadView()
