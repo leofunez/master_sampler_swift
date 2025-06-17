@@ -22,4 +22,5 @@ enum DEVICES_FILES_ENUM: String, CaseIterable {
 	case sk5_data = "data_sk5"
 	case sa21_data = "data_sa21"
 	case mt500_data = "data_mt500"
+	case cz230s_data = "data_cz230s"
 }
