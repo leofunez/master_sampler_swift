@@ -7,6 +7,7 @@
 
 import AVFoundation
 
+/*
 class Player__ {
 	// MARK: - Properties
 	private var player: AVAudioPlayer?
@@ -154,6 +155,7 @@ class Player__ {
 		}
 	}
 }
+*/
 
 class Player {
 	private var player: AVAudioPlayer?
@@ -163,14 +165,22 @@ class Player {
 	var volume: Float = 0.5
 	
 	init(trackName: String, volume: Float = 0.5) {
-		self.trackName = trackName
+		//self.trackName = trackName
 		self.volume = volume
 		
 		// Load sound
-		guard let url = Bundle.main.url(forResource: trackName, withExtension: "mp3") else {
-			fatalError("❌ Could not find audio file \(trackName).mp3 in bundle.")
+		if let url = Bundle.main.url(forResource: trackName, withExtension: "mp3") {
+			self.trackName = trackName
+			self.soundURL = url
+		} else {
+			// Fallback to default when the audio doesn't exit
+			print("⚠️ Could not find \(trackName).mp3, falling back to dd14_kick_1.mp3")
+			self.trackName = "dd14_kick_1"
+			guard let fallbackURL = Bundle.main.url(forResource: "dd14_kick_1", withExtension: "mp3") else {
+				fatalError("❌ Could not find default audio file dd14_kick_1.mp3 in bundle.")
+			}
+			self.soundURL = fallbackURL
 		}
-		self.soundURL = url
 		
 		setupPlayer()
 		setupAudioSession()
