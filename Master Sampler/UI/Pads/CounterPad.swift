@@ -11,7 +11,7 @@ import AVFoundation
 struct CounterPad: View {
 	var padSize: CGFloat
 	var padDevice: DeviceModel = .dd14
-	var padVolume: Int = 3
+	var padVolume: Int = 4
 
 	@State private var counter: Int = 1
 	@State private var audioPlayer: AVAudioPlayer?

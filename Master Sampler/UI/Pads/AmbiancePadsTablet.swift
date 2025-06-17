@@ -60,7 +60,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_dog_1",
 					padText: "Dog [1]",
 					padDevice: $selectedDevice,
-					padVolume: 6,
+					padVolume: 4,
 					padSize: padSize
 				)
 				
@@ -76,7 +76,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_beep_voice",
 					padText: "Beep-Tune Low",
 					padDevice: $selectedDevice,
-					padVolume: 5,
+					padVolume: 3,
 					padSize: padSize
 				)
 				
@@ -84,7 +84,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_snare",
 					padText: "Snare",
 					padDevice: $selectedDevice,
-					padVolume: 10,
+					padVolume: 3,
 					padSize: padSize
 				)
 			case .dd55:

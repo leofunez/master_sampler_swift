@@ -181,6 +181,28 @@ struct Pad: View {
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
 					if !isPressed {
+						//padPlayer.startNoteRepeat()
+						padPlayer.play()
+						isPressed = true
+					}
+				}
+				.onEnded { _ in
+					isPressed = false
+					padPlayer.stopNoteRepeat()
+				}
+		)
+		.onLongPressGesture(minimumDuration: 0.1) {
+			padPlayer.startNoteRepeat()
+		} onPressingChanged: { isPressing in
+			if !isPressing {
+				padPlayer.stopNoteRepeat()
+			}
+		}
+		/*
+		.simultaneousGesture(
+			DragGesture(minimumDistance: 0)
+				.onChanged { _ in
+					if !isPressed {
 						padPlayer.play()
 						isPressed = true
 					}
@@ -189,6 +211,7 @@ struct Pad: View {
 					isPressed = false
 				}
 		)
+		*/
 		.onChange(of: padDevice) { _ in
 			volume = Float(padVolume) / 10
 			

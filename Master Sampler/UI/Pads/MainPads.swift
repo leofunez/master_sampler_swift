@@ -88,7 +88,7 @@ struct MainPads: View {
 						trackName: "sk5_laser_gun",
 						padText: "Laser Gun",
 						padDevice: $selectedDevice,
-						padVolume: 5,
+						padVolume: 2,
 						padSize: padSize
 					)
 					
@@ -96,7 +96,7 @@ struct MainPads: View {
 						trackName: "sk5_lion",
 						padText: "Lion",
 						padDevice: $selectedDevice,
-						padVolume: 9,
+						padVolume: 3,
 						padSize: padSize
 					)
 				case .dd55:
