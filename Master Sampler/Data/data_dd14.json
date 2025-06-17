@@ -24,6 +24,12 @@
 		"volume": 3
 	},
 	{
+		"name": "dd14_counter",
+		"text": "Counter [1, 2, 3, 4]",
+		"device": "dd14",
+		"volume": 3
+	},
+	{
 		"name": "dd14_agogo_hi",
 		"text": "Agogo Hi",
 		"device": "dd14",

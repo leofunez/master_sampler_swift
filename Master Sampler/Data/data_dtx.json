@@ -540,26 +540,32 @@
 		"volume": 2
 	},
 	{
-		"name": "dtx_voice_count_1",
+		"name": "dtx_count_1",
 		"text": "¡One!",
 		"device": "dtx",
 		"volume": 2
 	},
 	{
-		"name": "dtx_voice_count_2",
+		"name": "dtx_count_2",
 		"text": "¡Two!",
 		"device": "dtx",
 		"volume": 2
 	},
 	{
-		"name": "dtx_voice_count_3",
+		"name": "dtx_count_3",
 		"text": "¡Three!",
 		"device": "dtx",
 		"volume": 2
 	},
 	{
-		"name": "dtx_voice_count_4",
+		"name": "dtx_count_4",
 		"text": "!Four!",
+		"device": "dtx",
+		"volume": 2
+	},
+	{
+		"name": "dtx_counter",
+		"text": "Counter [1, 2, 3, 4]",
 		"device": "dtx",
 		"volume": 2
 	},
