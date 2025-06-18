@@ -1,5 +1,11 @@
 [
 	{
+		"name": "dd14_hoo",
+		"text": "¡Hoo!",
+		"device": "dd14",
+		"volume": 4
+	},
+	{
 		"name": "dd14_count_1",
 		"text": "¡One!",
 		"device": "dd14",
@@ -57,13 +63,13 @@
 		"name": "dd14_bell",
 		"text": "Bell",
 		"device": "dd14",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dd14_bell_tree",
 		"text": "Bell Tree",
 		"device": "dd14",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dd14_buzzer_hi",
@@ -81,7 +87,7 @@
 		"name": "dd14_cabasa",
 		"text": "Cabasa",
 		"device": "dd14",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dd14_car_horn",
@@ -111,7 +117,7 @@
 		"name": "dd14_click",
 		"text": "Click",
 		"device": "dd14",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dd14_conga_hi",
@@ -268,12 +274,6 @@
 		"text": "Hi-Hat 4",
 		"device": "dd14",
 		"volume": 2
-	},
-	{
-		"name": "dd14_hoo",
-		"text": "Hoo",
-		"device": "dd14",
-		"volume": 4
 	},
 	{
 		"name": "dd14_ice_cubes",
@@ -441,7 +441,7 @@
 		"name": "dd14_snare_5",
 		"text": "Snare 5",
 		"device": "dd14",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "dd14_steel_drum_1",
@@ -495,7 +495,7 @@
 		"name": "dd14_synth_hit",
 		"text": "Synth Hit",
 		"device": "dd14",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dd14_tambourine",
@@ -519,7 +519,7 @@
 		"name": "dd14_timpani",
 		"text": "Timpani",
 		"device": "dd14",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dd14_tom_1",
@@ -567,18 +567,18 @@
 		"name": "dd14_vibes",
 		"text": "Vibes",
 		"device": "dd14",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dd14_water",
 		"text": "Water",
 		"device": "dd14",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dd14_xylophone",
 		"text": "Xylophone",
 		"device": "dd14",
-		"volume": 6
+		"volume": 8
 	}
 ]

@@ -16,31 +16,31 @@
 			"name": "djx_waw",
 			"text": "¡Waw!",
 			"device": "djx",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "dd55_Cowbell_1",
 			"text": "Cowbell",
 			"device": "djx",
-			"volume": 6
+			"volume": 7
 		},
 		{
 			"name": "djx_get_up",
 			"text": "¡Get up!",
 			"device": "djx",
-			"volume": 4
+			"volume": 5
 		},
 		{
 			"name": "djx_cuica_hi",
 			"text": "Cuica Hi",
 			"device": "djx",
-			"volume": 8
+			"volume": 9
 		},
 		{
 			"name": "djx_excellent",
 			"text": "¡Excellent!",
 			"device": "djx",
-			"volume": 2
+			"volume": 3
 		},
 		{
 			"name": "djx_cuica_low",
@@ -54,7 +54,7 @@
 			"name": "djx_ahh",
 			"text": "¡Ahh!",
 			"device": "djx",
-			"volume": 3
+			"volume": 4
 		},
 		{
 			"name": "djx_clap_0",
@@ -66,7 +66,7 @@
 			"name": "djx_come_on_1",
 			"text": "¡Come on!",
 			"device": "djx",
-			"volume": 4
+			"volume": 5
 		},
 		{
 			"name": "djx_perc",
@@ -78,7 +78,7 @@
 			"name": "djx_you",
 			"text": "¡You!",
 			"device": "djx",
-			"volume": 4
+			"volume": 5
 		},
 		{
 			"name": "djx_bell_hi",
@@ -90,7 +90,7 @@
 			"name": "djx_alright",
 			"text": "¡Alright!",
 			"device": "djx",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "djx_bell_low",
@@ -104,7 +104,7 @@
 			"name": "djx_strong_man",
 			"text": "¡Grunt!",
 			"device": "djx",
-			"volume": 3
+			"volume": 4
 		},
 		{
 			"name": "djx_timbal_hi",
@@ -116,7 +116,7 @@
 			"name": "djx_deejay",
 			"text": "¡Deejay!",
 			"device": "djx",
-			"volume": 2
+			"volume": 3
 		},
 		{
 			"name": "djx_timbal_low",
@@ -128,7 +128,7 @@
 			"name": "djx_lets_go",
 			"text": "¡Lets Go!",
 			"device": "djx",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "djx_whistle_hi",
@@ -140,7 +140,7 @@
 			"name": "djx_come_on_2",
 			"text": "¡Come on! [2]",
 			"device": "djx",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "djx_fx_5",
@@ -160,7 +160,7 @@
 			"name": "djx_fx_3",
 			"text": "FX [3]",
 			"device": "djx",
-			"volume": 4
+			"volume": 5
 		},
 		{
 			"name": "djx_wow_2",
@@ -196,7 +196,7 @@
 			"name": "djx_whistle_low",
 			"text": "Whistle Low",
 			"device": "djx",
-			"volume": 5
+			"volume": 3
 		}
 	]
 }

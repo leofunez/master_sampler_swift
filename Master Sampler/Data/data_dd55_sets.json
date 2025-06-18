@@ -16,19 +16,19 @@
 			"name": "dd55_Perc_2",
 			"text": "Perc [2]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 8
 		},
 		{
 			"name": "dd55_Clap_1",
 			"text": "Clap [1]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 6
 		},
 		{
 			"name": "dd55_Bell_3",
 			"text": "Bell [3]",
 			"device": "dd55",
-			"volume": 4
+			"volume": 5
 		},
 		{
 			"name": "dd55_Timbal_6",
@@ -60,7 +60,7 @@
 			"name": "dd55_Cowbell_1",
 			"text": "Cowbell [1]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 7
 		},
 		{
 			"name": "dd55_Bell_1",
@@ -78,7 +78,7 @@
 			"name": "dd55_Bell_2",
 			"text": "Bell [2]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "dd55_Conga_5",
@@ -104,7 +104,7 @@
 			"name": "dd55_Hi_Hat_1",
 			"text": "HiHat [1]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 6
 		},
 		{
 			"name": "dd55_Hi_Hat_2",
@@ -154,23 +154,23 @@
 			"name": "dd55_Perc_1",
 			"text": "Perc [1]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 8
 		},
 		{
 			"name": "dd55_Cowbell_2",
 			"text": "Cowbell [2]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 8
 		},
 		{
 			"name": "dd55_Perc_9",
 			"text": "Perc [9]",
 			"device": "dd55",
-			"volume": 9
+			"volume": 10
 		},
 		{
 			"name": "dd55_Clap_3",
-			"text": "Clap [3]",
+			"text": "Hand Clap [3]",
 			"device": "dd55",
 			"volume": 10
 		},
@@ -178,7 +178,7 @@
 			"name": "dd55_Tambourine_1",
 			"text": "Tambourine [1]",
 			"device": "dd55",
-			"volume": 3
+			"volume": 5
 		},
 		{
 			"name": "dd55_Clash_6",
@@ -190,7 +190,7 @@
 			"name": "dd55_Scratch_1",
 			"text": "Scratch [1]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 7
 		},
 		{
 			"name": "dd55_Laser_2",

@@ -51,7 +51,7 @@
 		"name": "djx_conga_low",
 		"text": "Conga Low",
 		"device": "djx",
-		"volume": 6
+		"volume": 4
 	},
 	{
 		"name": "dd55_Cowbell_1",
@@ -63,37 +63,37 @@
 		"name": "djx_cuica_hi",
 		"text": "Cuica Hi",
 		"device": "djx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "djx_cuica_low",
 		"text": "Cuica Low",
 		"device": "djx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "djx_fx_1",
 		"text": "FX [1]",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_fx_2",
 		"text": "FX [2]",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_fx_3",
 		"text": "FX [3]",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_fx_4",
 		"text": "FX [4]",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_fx_5",
@@ -117,13 +117,13 @@
 		"name": "djx_fx_8",
 		"text": "FX [8]",
 		"device": "djx",
-		"volume": 4
+		"volume": 6
 	},
 	{
 		"name": "djx_fx_9",
 		"text": "FX [9]",
 		"device": "djx",
-		"volume": 4
+		"volume": 6
 	},
 	{
 		"name": "djx_hit_1",
@@ -217,7 +217,7 @@
 	},
 	{
 		"name": "djx_snare_7",
-		"text": "Snare 7",
+		"text": "Snare [7]",
 		"device": "djx",
 		"volume": 5
 	},
@@ -243,19 +243,19 @@
 		"name": "djx_ahh",
 		"text": "¡Ahh!",
 		"device": "djx",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "djx_alright",
 		"text": "¡Alright!",
 		"device": "djx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "djx_deejay",
 		"text": "¡Deejay!",
 		"device": "djx",
-		"volume": 2
+		"volume": 3
 	},
 	{
 		"name": "djx_excellent",
@@ -267,67 +267,67 @@
 		"name": "djx_come_on_1",
 		"text": "¡Come on! [1]",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_come_on_2",
 		"text": "¡Come on! [2]",
 		"device": "djx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "djx_come_on_3",
 		"text": "¡Come On! [3]",
 		"device": "djx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "djx_get_up",
 		"text": "¡Get up!",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_go_1",
 		"text": "¡Go! [1]",
 		"device": "djx",
-		"volume": 5
+		"volume": 7
 	},
 	{
 		"name": "djx_go_2",
 		"text": "¡Go! [2]",
 		"device": "djx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "djx_strong_man",
 		"text": "¡Grunt!",
 		"device": "djx",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "djx_haha",
 		"text": "¡HaHa!",
 		"device": "djx",
-		"volume": 2
+		"volume": 3
 	},
 	{
 		"name": "djx_lets_go",
 		"text": "¡Lets Go!",
 		"device": "djx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "djx_one_more_time",
 		"text": "¡One More Time!",
 		"device": "djx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "djx_waw",
 		"text": "¡Waw!",
 		"device": "djx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "djx_wow",
@@ -363,19 +363,19 @@
 		"name": "djx_yeah_man",
 		"text": "¡Yeah!",
 		"device": "djx",
-		"volume": 5
+		"volume": 3
 	},
 	{
 		"name": "djx_yeah_woman",
 		"text": "¡Yeah! [W]",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_you",
 		"text": "¡You!",
 		"device": "djx",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "djx_whistle_hi",
@@ -387,24 +387,24 @@
 		"name": "djx_whistle_mid",
 		"text": "Whistle Mid",
 		"device": "djx",
-		"volume": 5
+		"volume": 3
 	},
 	{
 		"name": "djx_whistle_low",
 		"text": "Whistle Low",
 		"device": "djx",
-		"volume": 5
+		"volume": 3
 	},
 	{
 		"name": "djx_whistle_hold_hi",
 		"text": "Whistle Hi_",
 		"device": "djx",
-		"volume": 9
+		"volume": 5
 	},
 	{
 		"name": "djx_whistle_hold_low",
 		"text": "Whistle Low_",
 		"device": "djx",
-		"volume": 9
+		"volume": 5
 	}
 ]

@@ -5,13 +5,13 @@
 			"name": "djx_come_on_1",
 			"text": "¡Come on!",
 			"device": "djx",
-			"volume": 6
+			"volume": 5
 		},
 		{
-			"name": "djx_bell_hi",
+			"name": "djx_alright",
 			"text": "Bell Hi",
 			"device": "djx",
-			"volume": 8
+			"volume": 6
 		},
 		{
 			"name": "djx_clap_0",
@@ -49,7 +49,7 @@
 			"name": "djx_cuica_hi",
 			"text": "Cuica Hi",
 			"device": "djx",
-			"volume": 8
+			"volume": 9
 		},
 		{
 			"name": "dd55_Cowbell_1",
@@ -74,7 +74,7 @@
 			"name": "djx_perc",
 			"text": "Perc",
 			"device": "djx",
-			"volume": 5
+			"volume": 4
 		}
 	],
 	"set_2": [
@@ -94,20 +94,20 @@
 			"name": "djx_clap_0",
 			"text": "Hand Clap [1]",
 			"device": "djx",
-			"volume": 3
+			"volume": 2
 		},
 
 		{
 			"name": "djx_alright",
 			"text": "¡Alright!",
 			"device": "djx",
-			"volume": 7
+			"volume": 6
 		},
 		{
 			"name": "djx_whistle_hi",
 			"text": "Whistle Hi",
 			"device": "djx",
-			"volume": 5
+			"volume": 3
 		},
 		{
 			"name": "dd55_Clap_1",
@@ -120,7 +120,7 @@
 			"name": "djx_lets_go",
 			"text": "¡Lets Go!",
 			"device": "djx",
-			"volume": 7
+			"volume": 6
 		},
 		{
 			"name": "djx_whistle_mid",
@@ -139,19 +139,19 @@
 			"name": "djx_you",
 			"text": "¡You!",
 			"device": "djx",
-			"volume": 6
+			"volume": 5
 		},
 		{
 			"name": "djx_whistle_low",
 			"text": "Whistle Low",
 			"device": "djx",
-			"volume": 5
+			"volume": 3
 		},
 		{
 			"name": "djx_perc",
 			"text": "Perc",
 			"device": "djx",
-			"volume": 3
+			"volume": 4
 		}
 	],
 	"set_3": [
@@ -159,7 +159,7 @@
 			"name": "djx_strong_man",
 			"text": "¡Grunt!",
 			"device": "djx",
-			"volume": 6
+			"volume": 4
 		},
 		{
 			"name": "djx_hit_1",
@@ -178,7 +178,7 @@
 			"name": "djx_deejay",
 			"text": "¡Deejay!",
 			"device": "djx",
-			"volume": 4
+			"volume": 3
 		},
 		{
 			"name": "djx_timbal_hi",
@@ -197,7 +197,7 @@
 			"name": "djx_come_on_2",
 			"text": "¡Come on! [2]",
 			"device": "djx",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "djx_timbal_low",
@@ -236,7 +236,7 @@
 			"name": "djx_wow_1",
 			"text": "¡Wow! [1]",
 			"device": "djx",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "djx_hit_2",
@@ -255,13 +255,13 @@
 			"name": "djx_wow_2",
 			"text": "¡Wow! [2]",
 			"device": "djx",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "djx_fx_3",
 			"text": "FX [3]",
 			"device": "djx",
-			"volume": 4
+			"volume": 5
 		},
 		{
 			"name": "dd55_Clap_1",
@@ -274,7 +274,7 @@
 			"name": "djx_wow_3",
 			"text": "¡Wow! [3]",
 			"device": "djx",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "djx_fx_5",
@@ -293,7 +293,7 @@
 			"name": "djx_wow_4",
 			"text": "¡Wow! [4]",
 			"device": "djx",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "djx_fx_6",
@@ -305,7 +305,7 @@
 			"name": "djx_perc",
 			"text": "Perc",
 			"device": "djx",
-			"volume": 3
+			"volume": 4
 		}
 	]
 }

@@ -3,13 +3,13 @@
 		"name": "dd55_Bell_1",
 		"text": "Bell [1]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dd55_Bell_2",
 		"text": "Bell [2]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dd55_Bell_3",
@@ -87,37 +87,37 @@
 		"name": "dd55_Clash_1",
 		"text": "Clash [1]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 6
 	},
 	{
 		"name": "dd55_Clash_2",
 		"text": "Clash [2]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 6
 	},
 	{
 		"name": "dd55_Clash_3",
 		"text": "Clash [3]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 6
 	},
 	{
 		"name": "dd55_Clash_4",
 		"text": "Clash [4]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 6
 	},
 	{
 		"name": "dd55_Clash_5",
 		"text": "Clash [5]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 6
 	},
 	{
 		"name": "dd55_Clash_6",
 		"text": "Clash [6]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "dd55_Conga_1",
@@ -165,7 +165,7 @@
 		"name": "dd55_Cowbell_2",
 		"text": "Cowbell [2]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dd55_Cuica_Hi",
@@ -201,7 +201,7 @@
 		"name": "dd55_Gliss",
 		"text": "Gliss",
 		"device": "dd55",
-		"volume": 5
+		"volume": 7
 	},
 	{
 		"name": "dd55_Guiro_1",
@@ -237,7 +237,7 @@
 		"name": "dd55_Hi_Hat_2",
 		"text": "Hi-Hat [2]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dd55_Hiccup",
@@ -249,49 +249,49 @@
 		"name": "dd55_Kick_1",
 		"text": "Kick [1]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dd55_Kick_2",
 		"text": "Kick [2]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dd55_Kick_3",
 		"text": "Kick [3]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dd55_Kick_4",
 		"text": "Kick [4]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dd55_Kick_5",
 		"text": "Kick [5]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dd55_Kick_6",
 		"text": "Kick [6]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dd55_Kick_7",
 		"text": "Kick [7]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dd55_Laser_1",
 		"text": "Laser [1]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 10
 	},
 	{
 		"name": "dd55_Laser_2",
@@ -309,13 +309,13 @@
 		"name": "dd55_Perc_2",
 		"text": "Perc [2]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dd55_Perc_3",
 		"text": "Perc [3]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 9
 	},
 	{
 		"name": "dd55_Perc_4",
@@ -327,7 +327,7 @@
 		"name": "dd55_Perc_5",
 		"text": "Perc [5]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 7
 	},
 	{
 		"name": "dd55_Perc_6",
@@ -345,13 +345,13 @@
 		"name": "dd55_Perc_8",
 		"text": "Perc [8]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 10
 	},
 	{
 		"name": "dd55_Perc_9",
 		"text": "Perc [9]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 10
 	},
 	{
 		"name": "dd55_Perc_10",
@@ -363,7 +363,7 @@
 		"name": "dd55_Perc_11",
 		"text": "Perc [11]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 10
 	},
 	{
 		"name": "dd55_Scratch_1",
@@ -627,7 +627,7 @@
 		"name": "dd55_Tom_8",
 		"text": "Tom [8]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd55_Tom_9",
