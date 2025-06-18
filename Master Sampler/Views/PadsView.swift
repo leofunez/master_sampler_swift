@@ -25,6 +25,9 @@ struct PadsView: View {
 	@State private var makerEditMode: Bool = false
 	@State private var makerIsEditable: Bool = false
 	
+	// Note Repeat
+	@State private var isRepeating: Bool = false
+
 	init(
 		selectedDevice: Binding<DeviceModel>
 	) {
@@ -98,7 +101,8 @@ struct PadsView: View {
 			
 			SettingsButtons(
 				isEditDisabled: selectedDevice != .maker,
-				isEditing: $makerEditMode
+				isEditing: $makerEditMode,
+				isRepeating: $isRepeating
 			)
 		}
 		.padding(.horizontal, 10)
@@ -157,7 +161,8 @@ struct PadsView: View {
 												padText: trackText,
 												padDevice: $selectedDevice,
 												padVolume: trackVolume,
-												padSize: padSize
+												padSize: padSize,
+												isRepeating: isRepeating
 											)
 										}
 									}
@@ -170,6 +175,7 @@ struct PadsView: View {
 						// Base
 						MainPads(
 							padSize: padSize,
+							isRepeating: isRepeating,
 							selectedDevice: $selectedDevice
 						)
 						// .Base
@@ -179,6 +185,7 @@ struct PadsView: View {
 					// Ambiance
 					AmbiancePads(
 						padSize: padSize,
+						isRepeating: isRepeating,
 						selectedDevice: $selectedDevice
 					)
 					// .Ambiance
