@@ -8,15 +8,18 @@
 import SwiftUI
 
 struct MainPads: View {
-	var padSize: CGFloat = 100
+	var padSize: CGFloat
+	var isRepeating: Bool
 	
 	@Binding var selectedDevice: DeviceModel
 	
 	init(
-		padSize: CGFloat,
+		padSize: CGFloat = 100,
+		isRepeating: Bool = false,
 		selectedDevice: Binding<DeviceModel>
 	) {
 		self.padSize = padSize
+		self.isRepeating = isRepeating
 		self._selectedDevice = selectedDevice
 	}
 
@@ -41,7 +44,8 @@ struct MainPads: View {
 						padText: "Tom [1]",
 						padDevice: $selectedDevice,
 						padVolume: 8,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -49,7 +53,8 @@ struct MainPads: View {
 						padText: "Snare [2]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -57,15 +62,17 @@ struct MainPads: View {
 						padText: "Snare [2]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
 						trackName: "dd14_snare_5",
 						padText: "Snare [5]",
 						padDevice: $selectedDevice,
-						padVolume: 6,
-						padSize: padSize
+						padVolume: 5,
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				case .sk5:
 					Pad(
@@ -73,7 +80,8 @@ struct MainPads: View {
 						padText: "Hi Bongo",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -81,7 +89,8 @@ struct MainPads: View {
 						padText: "Low Bongo",
 						padDevice: $selectedDevice,
 						padVolume: 6,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -89,7 +98,8 @@ struct MainPads: View {
 						padText: "Laser Gun",
 						padDevice: $selectedDevice,
 						padVolume: 2,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -97,7 +107,8 @@ struct MainPads: View {
 						padText: "Lion",
 						padDevice: $selectedDevice,
 						padVolume: 3,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				case .dd55:
 					Pad(
@@ -105,7 +116,8 @@ struct MainPads: View {
 						padText: "Timbal Hi",
 						padDevice: $selectedDevice,
 						padVolume: 7,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -113,7 +125,8 @@ struct MainPads: View {
 						padText: "Snare [5]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -121,7 +134,8 @@ struct MainPads: View {
 						padText: "Snare [7]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -129,7 +143,8 @@ struct MainPads: View {
 						padText: "Snare [1]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				default:
 					Pad(
@@ -137,22 +152,25 @@ struct MainPads: View {
 						padText: "Timbal",
 						padDevice: $selectedDevice,
 						padVolume: 7,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					Pad(
 						trackName: "djx_snare_1",
 						padText: "Snare [1]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
 						trackName: "djx_snare_2",
 						padText: "Snare [2]",
 						padDevice: $selectedDevice,
-						padVolume: 5,
-						padSize: padSize
+						padVolume: 4,
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -160,7 +178,8 @@ struct MainPads: View {
 						padText: "Snare [3]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				}
 			}

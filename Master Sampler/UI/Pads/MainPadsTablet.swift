@@ -64,7 +64,7 @@ struct MainPadsTablet: View {
 						trackName: "dd14_snare_5",
 						padText: "Snare 5",
 						padDevice: $selectedDevice,
-						padVolume: 6,
+						padVolume: 5,
 						padSize: padSize
 					)
 				case .sk5:
@@ -151,7 +151,7 @@ struct MainPadsTablet: View {
 						trackName: "djx_snare_2",
 						padText: "Snare 2",
 						padDevice: $selectedDevice,
-						padVolume: 5,
+						padVolume: 4,
 						padSize: padSize
 					)
 					

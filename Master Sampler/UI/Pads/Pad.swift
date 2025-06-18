@@ -139,7 +139,8 @@ struct Pad: View {
 	var trackName: String
 	var padText: String
 	var padVolume: Int // Volume from .json file
-	var padSize: CGFloat = 100
+	var padSize: CGFloat
+	var isRepeating: Bool
 
 	private var padPlayer: Player
 
@@ -153,13 +154,15 @@ struct Pad: View {
 		padText: String,
 		padDevice: Binding<DeviceModel>,
 		padVolume: Int,
-		padSize: CGFloat
+		padSize: CGFloat = 100,
+		isRepeating: Bool = false
 	) {
 		self.trackName = trackName
 		self.padText = padText
 		self._padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
+		self.isRepeating = isRepeating
 
 		// Init Player
 		volume = Float(padVolume) / 10
@@ -181,8 +184,12 @@ struct Pad: View {
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
 					if !isPressed {
-						//padPlayer.startNoteRepeat()
-						padPlayer.play()
+						if isRepeating {
+							padPlayer.startNoteRepeat()
+						} else {
+							padPlayer.play()
+						}
+
 						isPressed = true
 					}
 				}
@@ -191,27 +198,15 @@ struct Pad: View {
 					padPlayer.stopNoteRepeat()
 				}
 		)
-		.onLongPressGesture(minimumDuration: 0.1) {
-			padPlayer.startNoteRepeat()
+		.onLongPressGesture(minimumDuration: 0) {
+			if isRepeating {
+				padPlayer.startNoteRepeat()
+			}
 		} onPressingChanged: { isPressing in
 			if !isPressing {
 				padPlayer.stopNoteRepeat()
 			}
 		}
-		/*
-		.simultaneousGesture(
-			DragGesture(minimumDistance: 0)
-				.onChanged { _ in
-					if !isPressed {
-						padPlayer.play()
-						isPressed = true
-					}
-				}
-				.onEnded { _ in
-					isPressed = false
-				}
-		)
-		*/
 		.onChange(of: padDevice) { _ in
 			volume = Float(padVolume) / 10
 			
