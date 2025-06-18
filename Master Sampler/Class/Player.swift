@@ -166,7 +166,7 @@ class Player {
 	var volume: Float = 0.5
 	
 	// Default to 1/64 note at 120 BPM = 0.03125s
-	var noteRepeatInterval: TimeInterval = 0.06
+	var noteRepeatInterval: TimeInterval = 0.062
 
 	init(trackName: String, volume: Float = 0.5) {
 		self.volume = volume
@@ -191,7 +191,6 @@ class Player {
 		do {
 			player = try AVAudioPlayer(contentsOf: soundURL)
 			player?.volume = volume
-			player?.isMeteringEnabled = true
 			player?.prepareToPlay()
 		} catch {
 			print("❌ Failed to initialize player for \(trackName): \(error)")
@@ -224,13 +223,7 @@ class Player {
 		player.play()
 	}
 
-	func changeVolume(to vol: Float) {
-		volume = vol
-		player?.volume = vol
-	}
-
 	// MARK: - Note Repeat
-
 	func startNoteRepeat(interval: TimeInterval? = nil) {
 		stopNoteRepeat() // prevent duplicate timers
 
