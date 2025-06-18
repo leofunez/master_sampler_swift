@@ -3,127 +3,127 @@
 		"name": "dtx_anim_canary",
 		"text": "Canary",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_anim_crow",
 		"text": "Crow",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_anim_dog",
 		"text": "Dog",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_anim_frog",
 		"text": "Frog 1",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_anim_frog_2",
 		"text": "Frog 2",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_anim_rooster",
 		"text": "Rooster",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_clap_1",
 		"text": "Hand Clap [1]",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_clap_2",
 		"text": "Hand Clap [2]",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_clap_3",
 		"text": "Hand Clap [3]",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_clap_4",
 		"text": "Hand Clap [4]",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_clap_5",
 		"text": "Hand Clap [5]",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_clap_6",
 		"text": "Hand Clap [6]",
 		"device": "dtx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dtx_clap_7",
 		"text": "Hand Clap [7]",
 		"device": "dtx",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dtx_clap_8",
 		"text": "Hand Clap [8]",
 		"device": "dtx",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dtx_clap_9",
 		"text": "Hand Clap [9]",
 		"device": "dtx",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dtx_clap_10",
 		"text": "Hand Clap [10]",
 		"device": "dtx",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dtx_clap_11",
 		"text": "Hand Clap [11]",
 		"device": "dtx",
-		"volume": 9
+		"volume": 10
 	},
 	{
 		"name": "dtx_conga_1",
 		"text": "Conga [1]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_conga_2",
 		"text": "Conga [2]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_conga_3",
 		"text": "Conga [3]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_conga_4",
 		"text": "Conga [4]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_fx_1",
@@ -207,25 +207,25 @@
 		"name": "dtx_kick_1",
 		"text": "Kick [1]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_kick_2",
 		"text": "Kick [2]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_kick_3",
 		"text": "Kick [3]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_kick_4",
 		"text": "Kick [4]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_perc_1",
@@ -255,19 +255,19 @@
 		"name": "dtx_perc_5",
 		"text": "Perc [5]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 7
 	},
 	{
 		"name": "dtx_perc_6",
 		"text": "Perc [6]",
 		"device": "dtx",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dtx_perc_7",
 		"text": "Perc [7]",
 		"device": "dtx",
-		"volume": 9
+		"volume": 10
 	},
 	{
 		"name": "dtx_perc_8",
@@ -279,19 +279,19 @@
 		"name": "dtx_perc_9",
 		"text": "Perc [9]",
 		"device": "dtx",
-		"volume": 7
+		"volume": 6
 	},
 	{
 		"name": "dtx_perc_10",
 		"text": "Perc [10]",
 		"device": "dtx",
-		"volume": 7
+		"volume": 8
 	},
 	{
 		"name": "dtx_perc_11",
 		"text": "Perc [11]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_perc_12",
@@ -303,19 +303,19 @@
 		"name": "dtx_perc_13",
 		"text": "Perc [13]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_perc_14",
 		"text": "Perc [14]",
 		"device": "dtx",
-		"volume": 9
+		"volume": 8
 	},
 	{
 		"name": "dtx_perc_15",
 		"text": "Perc [15]",
 		"device": "dtx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dtx_snare_1",
@@ -339,7 +339,7 @@
 		"name": "dtx_snare_4",
 		"text": "Snare [4]",
 		"device": "dtx",
-		"volume": 7
+		"volume": 6
 	},
 	{
 		"name": "dtx_snare_5",
