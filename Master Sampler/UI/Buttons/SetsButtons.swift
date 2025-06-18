@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SetButton: View {
 	var text: String = ""
-	var isSelected: Bool = false
+	var isActive: Bool = false
 	var isDisabled: Bool = false
 	var height: CGFloat = 30
 	var hPadding: CGFloat = 12
@@ -23,11 +23,11 @@ struct SetButton: View {
 				CText(
 					text: text,
 					size: 12,
-					color: isSelected ? .white : .white,
+					color: isActive ? .white : .white,
 					weight: .medium
 				)
-				.opacity(isSelected ? 1 : 0.3)
-				.glow(color: .white, radius: isSelected ? 16 : 0)
+				.opacity(isActive ? 1 : 0.3)
+				.glow(color: .white, radius: isActive ? 16 : 0)
 			})
 			.frame(height: height)
 			.buttonStyle(.plain)
@@ -52,8 +52,8 @@ struct SetButton: View {
 					.stroke(
 						LinearGradient(
 							colors: [
-								isSelected ? .white.opacity(0.7) : .white.opacity(0.2),
-								isSelected ? .white.opacity(0.7) : .white.opacity(0.2),
+								isActive ? .white.opacity(0.7) : .white.opacity(0.2),
+								isActive ? .white.opacity(0.7) : .white.opacity(0.2),
 							],
 							startPoint: .topLeading,
 							endPoint: .bottomTrailing
@@ -109,11 +109,11 @@ struct SetsButtons: View {
 			
 			HStack(spacing: 5) {
 				ForEach(options, id: \.self) { option in
-					let isSelected = selectedOption == option
+					let isActive = selectedOption == option
 					
 					SetButton(
 						text: getSetButtonText(option),
-						isSelected: isSelected,
+						isActive: isActive,
 						height: isTablet ? 48 : 30,
 						hPadding: isTablet ? 28 : 22
 					)

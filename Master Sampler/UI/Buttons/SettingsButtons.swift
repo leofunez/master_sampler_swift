@@ -11,14 +11,31 @@ struct SettingsButtons: View {
 	var isEditDisabled: Bool
 	
 	@Binding var isEditing: Bool
+	@Binding var isRepeating: Bool
 	@State var editButtonColor: Color = .green
 	
 	var body: some View {
 		VStack(alignment: .center, spacing: 0) {
-			BlockTitle(text: "Options")
+			BlockTitle(text: "Repeat / Edit")
 				.frame(width: 115)
 			
 			HStack(spacing: 5) {
+				SetButton(
+					text: "1/64",
+					isActive: isRepeating,
+					hPadding: 12,
+					color: isRepeating ? .green : .gray
+				)
+				.simultaneousGesture(
+					DragGesture(minimumDistance: 0)
+						.onChanged { _ in
+							isRepeating = true
+						}
+						.onEnded { _ in
+							isRepeating = false
+						}
+				)
+
 				CButton(
 					text: !isEditDisabled && isEditing ? "Save" : "Edit",
 					size: 12,
@@ -35,12 +52,6 @@ struct SettingsButtons: View {
 							}
 						}
 					)
-
-				SetButton(
-					text: "...",
-					isSelected: false,
-					hPadding: 12
-				)
 			}
 		}
 		.frame(width: 120)
