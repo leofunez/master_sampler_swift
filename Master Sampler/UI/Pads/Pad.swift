@@ -225,7 +225,8 @@ struct PadMaker: View {
 	var padText: String
 	var padDevice: DeviceModel = .dd14
 	var padVolume: Int // Volume from .json file
-	var padSize: CGFloat = 100
+	var padSize: CGFloat
+	var isRepeating: Bool
 	
 	private var padPlayer: Player
 	
@@ -243,13 +244,15 @@ struct PadMaker: View {
 		padText: String,
 		padDevice: DeviceModel,
 		padVolume: Int,
-		padSize: CGFloat
+		padSize: CGFloat = 100,
+		isRepeating: Bool = false
 	) {
 		self.trackName = trackName
 		self.padText = padText
 		self.padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
+		self.isRepeating = isRepeating
 		
 		// Init Player
 		volume = Float(padVolume) / 10
@@ -279,14 +282,29 @@ struct PadMaker: View {
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
 					if !isPressed {
-						padPlayer.play()
+						if isRepeating {
+							padPlayer.startNoteRepeat()
+						} else {
+							padPlayer.play()
+						}
+						
 						isPressed = true
 					}
 				}
 				.onEnded { _ in
 					isPressed = false
+					padPlayer.stopNoteRepeat()
 				}
 		)
+		.onLongPressGesture(minimumDuration: 0) {
+			if isRepeating {
+				padPlayer.startNoteRepeat()
+			}
+		} onPressingChanged: { isPressing in
+			if !isPressing {
+				padPlayer.stopNoteRepeat()
+			}
+		}
 		.onChange(of: padDevice) { _ in
 			resetPad()
 		}

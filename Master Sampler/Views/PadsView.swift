@@ -197,6 +197,7 @@ struct PadsView: View {
 			MakerView(
 				makerSelectedSet: selectedMakerSet,
 				isEditing: makerEditMode,
+				isRepeating: isRepeating,
 				isEditable: $makerIsEditable
 			)
 		}

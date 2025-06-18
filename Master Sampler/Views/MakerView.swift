@@ -63,6 +63,7 @@ struct DeletePadView: View {
 struct MakerView: View {
 	var makerSelectedSet: String = "Set 1"
 	var isEditing: Bool = false
+	var isRepeating: Bool = false
 	
 	@Binding var isEditable: Bool
 	
@@ -255,7 +256,8 @@ struct MakerView: View {
 												padText: sound.text,
 												padDevice: device!,
 												padVolume: sound.volume,
-												padSize: padSize
+												padSize: padSize,
+												isRepeating: isRepeating
 											)
 											.id(device)
 										}
