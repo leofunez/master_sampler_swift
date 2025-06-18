@@ -160,20 +160,21 @@ class Player__ {
 class Player {
 	private var player: AVAudioPlayer?
 	private let soundURL: URL
+	private var noteRepeatTimer: Timer?
 	
 	var trackName: String = "dd14_kick_1"
 	var volume: Float = 0.5
 	
+	// Default to 1/64 note at 120 BPM = 0.03125s
+	var noteRepeatInterval: TimeInterval = 0.06
+
 	init(trackName: String, volume: Float = 0.5) {
-		//self.trackName = trackName
 		self.volume = volume
 		
-		// Load sound
 		if let url = Bundle.main.url(forResource: trackName, withExtension: "mp3") {
 			self.trackName = trackName
 			self.soundURL = url
 		} else {
-			// Fallback to default when the audio doesn't exit
 			print("⚠️ Could not find \(trackName).mp3, falling back to dd14_kick_1.mp3")
 			self.trackName = "dd14_kick_1"
 			guard let fallbackURL = Bundle.main.url(forResource: "dd14_kick_1", withExtension: "mp3") else {
@@ -201,16 +202,8 @@ class Player {
 		let session = AVAudioSession.sharedInstance()
 		
 		do {
-			try session.setCategory(
-				.playback,
-				mode: .default,
-				//policy: .longFormAudio,
-				options: [.mixWithOthers]
-			)
-			
-			//try session.setPreferredSampleRate(44100)
+			try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
 			try session.setPreferredIOBufferDuration(0.004)
-			
 			try session.setActive(true, options: [])
 		} catch {
 			print("❌ Failed to configure AVAudioSession: \(error)")
@@ -223,7 +216,6 @@ class Player {
 			return
 		}
 		
-		// If already playing, restart from beginning
 		if player.isPlaying {
 			player.stop()
 			player.currentTime = 0
@@ -231,10 +223,29 @@ class Player {
 		
 		player.play()
 	}
-	
+
 	func changeVolume(to vol: Float) {
 		volume = vol
 		player?.volume = vol
 	}
+
+	// MARK: - Note Repeat
+
+	func startNoteRepeat(interval: TimeInterval? = nil) {
+		stopNoteRepeat() // prevent duplicate timers
+
+		let repeatInterval = interval ?? noteRepeatInterval
+
+		noteRepeatTimer = Timer.scheduledTimer(withTimeInterval: repeatInterval, repeats: true) { [weak self] _ in
+			self?.play()
+		}
+		RunLoop.current.add(noteRepeatTimer!, forMode: .common)
+	}
+
+	func stopNoteRepeat() {
+		noteRepeatTimer?.invalidate()
+		noteRepeatTimer = nil
+	}
 }
+
 
