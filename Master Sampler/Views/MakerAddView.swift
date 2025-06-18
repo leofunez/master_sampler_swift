@@ -187,12 +187,9 @@ struct MakerAddView: View {
 										// .Name
 									}
 									.padding(.trailing, 20)
-									.simultaneousGesture(
-										DragGesture(minimumDistance: 0)
-											.onChanged { _ in
-												playSound(sound: currentSound)
-											}
-									)
+									.onTapGesture {
+										playSound(sound: currentSound)
+									}
 
 									Spacer()
 									
