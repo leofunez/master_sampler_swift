@@ -15,6 +15,9 @@ struct SetButton: View {
 	var hPadding: CGFloat = 12
 	var color: Color = .gray
 	
+	// Tablet
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	
 	var body: some View {
 		// Button
 		VStack {
@@ -22,9 +25,9 @@ struct SetButton: View {
 			}, label: {
 				CText(
 					text: text,
-					size: 12,
+					size: isTablet ? 14 : 12,
 					color: isActive ? .white : .white,
-					weight: .medium
+					weight: .bold
 				)
 				.opacity(isActive ? 1 : 0.3)
 				.glow(color: .white, radius: isActive ? 16 : 0)
@@ -86,7 +89,7 @@ struct SetsButtons: View {
 	@Binding var selectedOption: String
 	
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
 	func getSetButtonText(_ option: String) -> String {
 		switch option {
 		case "Set 1":
