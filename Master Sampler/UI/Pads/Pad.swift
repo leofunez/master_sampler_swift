@@ -7,15 +7,6 @@
 
 import SwiftUI
 
-struct NoOpacityButtonStyle: ButtonStyle {
-	func makeBody(configuration: Configuration) -> some View {
-		configuration.label
-			.opacity(1.0) // Always full opacity
-			.scaleEffect(configuration.isPressed ? 0.98 : 1.0) // Optional effect
-			.animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
-	}
-}
-
 struct PadButton: View {
 	var padSize: CGFloat = 100
 	var padText: String
@@ -79,52 +70,48 @@ struct PadButton: View {
 	}
 
 	var body: some View {
-		Button(action: {}, label: {
-			// VStack
-			ZStack {
-					// Main BG Color
-					VStack {}
-						.frame(maxWidth: padSize, maxHeight: padSize)
-						.background(
-							isPressed ? colorLight : colorRegular
-						)
-						.cornerRadius(6)
-						.padding(2)
-					// .Main BG Color
+		ZStack {
+			// Main BG Color
+			VStack {}
+				.frame(maxWidth: padSize, maxHeight: padSize)
+				.background(
+					isPressed ? colorLight : colorRegular
+				)
+				.cornerRadius(6)
+				.padding(2)
+			// .Main BG Color
 
-					// Pad Text
-					VStack(alignment: .leading) {
-						if showDeviceName {
-							CText(
-								text: "_\(padDevice.rawValue)",
-								size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
-								color: colorText.opacity(0.2),
-								weight: .bold
-							)
-							.frame(maxWidth: padSize, alignment: .leading)
-							.foregroundColor(.black)
-						}
-
-						Spacer()
-
-						CText(
-							text: padText,
-							size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
-							color: colorText,
-							weight: .bold
-						)
-						.frame(maxWidth: padSize, alignment: .leading)
-						.foregroundColor(.black)
-					}
-					.padding(.horizontal, 15)
-					.padding(.vertical, 15)
-					// .Pad Text
+			// Pad Text
+			VStack(alignment: .leading) {
+				if showDeviceName {
+					CText(
+						text: "_\(padDevice.rawValue)",
+						size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
+						color: colorText.opacity(0.2),
+						weight: .bold
+					)
+					.frame(maxWidth: padSize, alignment: .leading)
+					.foregroundColor(.black)
 				}
-			.cornerRadius(8)
-			.frame(maxWidth: padSize, maxHeight: padSize)
-			// .VStack
-		})
-		.buttonStyle(NoOpacityButtonStyle())
+
+				Spacer()
+
+				CText(
+					text: padText,
+					size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+					color: colorText,
+					weight: .bold
+				)
+				.frame(maxWidth: padSize, alignment: .leading)
+				.foregroundColor(.black)
+			}
+			.padding(.horizontal, 15)
+			.padding(.vertical, 15)
+			// .Pad Text
+		}
+		.cornerRadius(8)
+		.frame(maxWidth: padSize, maxHeight: padSize)
+		.buttonStyle(.plain)
 		.aspectRatio(1, contentMode: .fit)
 		.onAppear() {
 			setColors(device: padDevice)
@@ -287,7 +274,7 @@ struct PadMaker: View {
 						} else {
 							padPlayer.play()
 						}
-						
+						//padPlayer.play()
 						isPressed = true
 					}
 				}
