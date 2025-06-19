@@ -41,10 +41,11 @@ struct DevicesViewTablet: View {
 						buttonDeviceHeight = buttonWidth / 1.7
 					}
 				}
-				.frame(maxWidth: .infinity, maxHeight: buttonDeviceHeight)
+				.frame(maxWidth: .infinity, maxHeight: isTablet ? 50 : buttonDeviceHeight)
 				// .Devices
 			}
 		}
+		.frame(maxWidth: 380)
 		.padding(.horizontal, 10)
 	}
 }
