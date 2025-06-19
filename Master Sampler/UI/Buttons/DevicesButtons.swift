@@ -16,6 +16,8 @@ struct DevicesButtons: View {
 	var buttonWidth: CGFloat = 0
 	var buttonHeight: CGFloat = 0
 	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+
 	// MARK: CORE DATA - Devices
 	// MARK: This view has access to MOC to Save, Update and Delete
 	@Environment(\.managedObjectContext) private var viewContext
@@ -54,7 +56,7 @@ struct DevicesButtons: View {
 				// Button
 				CButton(
 					text: device.rawValue,
-					size: 12,
+					size: isTablet ? 14 : 12,
 					//color: device.rawValue == "maker" ? .green : .orange,
 					color: $deviceButtonColor,
 					isOn: isSelected,
