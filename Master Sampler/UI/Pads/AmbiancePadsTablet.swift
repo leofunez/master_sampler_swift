@@ -84,7 +84,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_snare",
 					padText: "Snare",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 4,
 					padSize: padSize
 				)
 			case .dd55:
