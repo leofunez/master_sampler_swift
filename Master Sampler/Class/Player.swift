@@ -202,8 +202,13 @@ class Player {
 		
 		do {
 			try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
-			try session.setPreferredIOBufferDuration(0.004)
-			try session.setActive(true, options: [])
+			try session.setPreferredIOBufferDuration(0.002) // 0.004
+
+			// Set sample rate and buffer duration for optimal performance
+			try session.setPreferredSampleRate(48000) // 96000
+			// Activate session with optimized options
+			try session.setActive(true, options: [.notifyOthersOnDeactivation])
+			//try session.setActive(true, options: [])
 		} catch {
 			print("❌ Failed to configure AVAudioSession: \(error)")
 		}
