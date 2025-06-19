@@ -47,12 +47,6 @@
 			"text": "Dog [9]",
 			"device": "sk5",
 			"volume": 4
-		},
-		{
-			"name": "sk5_snare",
-			"text": "Snare",
-			"device": "sk5",
-			"volume": 3
 		}
 	],
 	"set_2": [
