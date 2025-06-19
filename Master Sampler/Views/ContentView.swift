@@ -40,7 +40,7 @@ struct ContentView: View {
 	}
 
 	var body: some View {
-		VStack(spacing: isTablet ? 20 : 3) {
+		VStack(spacing: isTablet ? 10 : 3) {
 			if isTablet {
 				HStack (alignment: .top) {
 					DevicesViewTablet(
@@ -54,11 +54,14 @@ struct ContentView: View {
 						selectedSet: $selectedSet
 					)
 				}
+				.frame(maxWidth: 900)
+				.padding(.top, 20)
 
 				PadsViewTablet(
 					selectedDevice: $selectedDevice,
 					selectedSet: $selectedSet
 				)
+				.frame(maxWidth: 900)
 			} else {
 				DevicesView(
 					selectedDevice: $selectedDevice
