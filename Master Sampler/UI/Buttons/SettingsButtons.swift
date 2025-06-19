@@ -14,16 +14,19 @@ struct SettingsButtons: View {
 	@Binding var isRepeating: Bool
 	@State var editButtonColor: Color = .green
 	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+
 	var body: some View {
 		VStack(alignment: .center, spacing: 0) {
 			BlockTitle(text: "Repeat / Edit")
-				.frame(width: 115)
+				.frame(width: isTablet ? 195 : 115)
 			
 			HStack(spacing: 5) {
 				SetButton(
 					text: "1/64",
 					isActive: isRepeating,
-					hPadding: 12,
+					height: isTablet ? 48 : 30,
+					hPadding: isTablet ? 28 : 12,
 					color: isRepeating ? .green : .gray
 				)
 				.simultaneousGesture(
@@ -38,10 +41,10 @@ struct SettingsButtons: View {
 
 				CButton(
 					text: !isEditDisabled && isEditing ? "Save" : "Edit",
-					size: 12,
+					size: isTablet ? 14 : 12,
 					color: $editButtonColor,
 					isOn: !isEditDisabled && isEditing,
-					height: 28,
+					height: isTablet ? 48 : 28,
 					isDisabled: isEditDisabled
 				)
 				.simultaneousGesture(
@@ -54,6 +57,6 @@ struct SettingsButtons: View {
 					)
 			}
 		}
-		.frame(width: 120)
+		.frame(width: isTablet ? 200 : 120)
 	}
 }
