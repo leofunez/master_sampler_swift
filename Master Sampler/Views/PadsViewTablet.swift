@@ -22,6 +22,9 @@ struct PadsViewTablet: View {
 	@State private var makerEditMode: Bool = false
 	@State private var makerIsEditable: Bool = false
 	
+	// Note Repeat
+	@State private var isRepeating: Bool = false
+
 	init(
 		selectedDevice: Binding<DeviceModel>,
 		selectedSet: Binding<String>
@@ -60,101 +63,115 @@ struct PadsViewTablet: View {
 	}
 	
 	var body: some View {
-		// Pads Grid
-		if selectedDevice != .maker {
-			GeometryReader { geometry in
-				let screenWidth = geometry.size.width
-				let padSize: CGFloat = screenWidth / 4
-				
-				let gridSpacing: CGFloat = 10
-				let dynamicCols: CGFloat = 3
-				
-				VStack(spacing: 5) {
-					HStack(spacing: gridSpacing) {
-						
-						// Dynamics
-						VStack(spacing: 5) {
-							BlockTitle(text: "Dynamics")
-							
-							LazyVGrid(
-								columns: Array(
-									repeating: GridItem(
-										.flexible(),
-										spacing: gridSpacing // Horizontal
+		VStack(spacing: 10) {
+			// Note Repeat / Maker Edit
+			HStack {
+				Spacer()
+
+				SettingsButtons(
+					isEditDisabled: selectedDevice != .maker,
+					isEditing: $makerEditMode,
+					isRepeating: $isRepeating
+				)
+			}
+			.padding(.trailing, 10)
+			// .Note Repeat / Maker Edit
+
+			// Pads Grid
+			if selectedDevice != .maker {
+				GeometryReader { geometry in
+					let screenWidth = geometry.size.width
+					let padSize: CGFloat = screenWidth / 4
+
+					let gridSpacing: CGFloat = 10
+					let dynamicCols: CGFloat = 3
+
+					VStack(spacing: 5) {
+						HStack(spacing: gridSpacing) {
+							// Dynamics
+							VStack(spacing: 5) {
+								BlockTitle(text: "Dynamics")
+
+								LazyVGrid(
+									columns: Array(
+										repeating: GridItem(
+											.flexible(),
+											spacing: gridSpacing // Horizontal
+										),
+										count: Int(dynamicCols)
 									),
-									count: Int(dynamicCols)
-								),
-								spacing: gridSpacing // Vertical
-							) {
-								if soundsByDevice.count > 0 {
-									ForEach(0..<20) { index in
-										if let soundFile = soundsByDevice[safe: index] {
-											let trackName = "\(soundFile.name)"
-											let trackText = "\(soundFile.text)"
-											let trackVolume = soundFile.volume
-											
-											Pad(
-												trackName: trackName,
-												padText: trackText,
-												padDevice: $selectedDevice,
-												padVolume: trackVolume,
-												padSize: padSize
-											)
+									spacing: gridSpacing // Vertical
+								) {
+									if soundsByDevice.count > 0 {
+										ForEach(0..<20) { index in
+											if let soundFile = soundsByDevice[safe: index] {
+												let trackName = "\(soundFile.name)"
+												let trackText = "\(soundFile.text)"
+												let trackVolume = soundFile.volume
+
+												Pad(
+													trackName: trackName,
+													padText: trackText,
+													padDevice: $selectedDevice,
+													padVolume: trackVolume,
+													padSize: padSize
+												)
+											}
 										}
 									}
 								}
 							}
+							.frame(maxWidth: (padSize * dynamicCols) - (gridSpacing - 6))
+							// .Dynamics
+
+							// Base
+							MainPadsTablet(
+								padSize: padSize,
+								selectedDevice: $selectedDevice
+							)
+							// .Base
 						}
-						.frame(maxWidth: (padSize * dynamicCols) - (gridSpacing - 6))
-						// .Dynamics
-						
-						// Base
-						MainPadsTablet(
+						.frame(maxWidth: .infinity)
+
+						// Ambiance
+						AmbiancePadsTablet(
 							padSize: padSize,
 							selectedDevice: $selectedDevice
 						)
-						// .Base
+						// .Ambiance
 					}
-					.frame(maxWidth: .infinity)
-					
-					// Ambiance
-					AmbiancePadsTablet(
-						padSize: padSize,
-						selectedDevice: $selectedDevice
-					)
-					// .Ambiance
+					// .VStack
 				}
-				// .VStack
-			}
-			// When device changes
-			.onChange(of: selectedDevice) { _ in
-				// print(selectedDevice.rawValue)
-				selectedSet = "Set 1"
-				setSetFileByDevice(device: selectedDevice)
-				loadSounds(newSet: "Set 1")
+				// When device changes
+				.onChange(of: selectedDevice) { _ in
+					// print(selectedDevice.rawValue)
+					selectedSet = "Set 1"
+					setSetFileByDevice(device: selectedDevice)
+					loadSounds(newSet: "Set 1")
 
-				makerEditMode = false
-				makerIsEditable = false
+					makerEditMode = false
+					makerIsEditable = false
+				}
+				// When set changes
+				.onChange(of: selectedSet) { _ in
+					loadSounds(newSet: selectedSet)
+				}
+				// Init
+				.onAppear() {
+					loadSounds()
+				}
+				.padding(.horizontal, 10)
+			} else {
+				MakerView(
+					makerSelectedSet: selectedSet,
+					isEditing: makerEditMode,
+					isEditable: $makerIsEditable
+				)
+				.onAppear() {
+					selectedDevice = .maker
+				}
 			}
-			// When set changes
-			.onChange(of: selectedSet) { _ in
-				loadSounds(newSet: selectedSet)
-			}
-			// Init
-			.onAppear() {
-				loadSounds()
-			}
-			.padding(.horizontal, 10)
-		} else {
-			MakerView(
-				makerSelectedSet: selectedSet,
-				isEditing: makerEditMode,
-				isEditable: $makerIsEditable
-			)
-			.onAppear() {
-				selectedDevice = .maker
-			}
+			// .Pads Grid
 		}
-		// .Pads Grid
 	}
 }
