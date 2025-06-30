@@ -1,18 +1,6 @@
 {
 	"set_1": [
 		{
-			"name": "dd14_hand_claps",
-			"text": "Hand Claps",
-			"device": "dd14",
-			"volume": 3
-		},
-		{
-			"name": "dd14_snare_4",
-			"text": "Snare [4]",
-			"device": "dd14",
-			"volume": 4
-		},
-		{
 			"name": "dd14_tom_3",
 			"text": "Tom [3]",
 			"device": "dd14",
@@ -23,6 +11,18 @@
 			"text": "Tom [2]",
 			"device": "dd14",
 			"volume": 7
+		},
+		{
+			"name": "dd14_hand_claps",
+			"text": "Hand Claps",
+			"device": "dd14",
+			"volume": 3
+		},
+		{
+			"name": "dd14_snare_4",
+			"text": "Snare [4]",
+			"device": "dd14",
+			"volume": 4
 		},
 		{
 			"name": "dd14_ice_cubes",
@@ -51,6 +51,18 @@
 	],
 	"set_2": [
 		{
+			"name": "dd14_tom_7",
+			"text": "Tom [7]",
+			"device": "dd14",
+			"volume": 4
+		},
+		{
+			"name": "dd14_tom_5",
+			"text": "Tom [5]",
+			"device": "dd14",
+			"volume": 4
+		},
+		{
 			"name": "dd14_finger_snap",
 			"text": "Finger Snap",
 			"device": "dd14",
@@ -61,18 +73,6 @@
 			"text": "Agogo Low",
 			"device": "dd14",
 			"volume": 6
-		},
-		{
-			"name": "dd14_conga_low",
-			"text": "Conga Low",
-			"device": "dd14",
-			"volume": 3
-		},
-		{
-			"name": "dd14_conga_hi",
-			"text": "Conga Hi",
-			"device": "dd14",
-			"volume": 3
 		},
 		{
 			"name": "dd14_dog",
@@ -101,18 +101,6 @@
 	],
 	"set_3": [
 		{
-			"name": "dd14_agogo_hi",
-			"text": "Agogo Hi",
-			"device": "dd14",
-			"volume": 3
-		},
-		{
-			"name": "dd14_tambourine",
-			"text": "Tambourine",
-			"device": "dd14",
-			"volume": 4
-		},
-		{
 			"name": "dd14_timbal_low",
 			"text": "Timbal Low",
 			"device": "dd14",
@@ -125,16 +113,28 @@
 			"volume": 5
 		},
 		{
-			"name": "dd14_tom_7",
-			"text": "Tom [7]",
+			"name": "dd14_agogo_hi",
+			"text": "Agogo Hi",
+			"device": "dd14",
+			"volume": 3
+		},
+		{
+			"name": "dd14_tambourine",
+			"text": "Tambourine",
 			"device": "dd14",
 			"volume": 4
 		},
 		{
-			"name": "dd14_tom_5",
-			"text": "Tom [5]",
+			"name": "dd14_conga_low",
+			"text": "Conga Low",
 			"device": "dd14",
-			"volume": 4
+			"volume": 3
+		},
+		{
+			"name": "dd14_conga_hi",
+			"text": "Conga Hi",
+			"device": "dd14",
+			"volume": 3
 		},
 		{
 			"name": "dd14_gong",
