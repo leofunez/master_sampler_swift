@@ -166,7 +166,7 @@ class Player {
 	var volume: Float = 0.5
 	
 	// Default to 1/64 note at 120 BPM = 0.03125s
-	var noteRepeatInterval: TimeInterval = 0.062
+	var noteRepeatInterval: TimeInterval = 0.056
 
 	init(trackName: String, volume: Float = 0.5) {
 		self.volume = volume
