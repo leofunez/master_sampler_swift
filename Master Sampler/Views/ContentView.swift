@@ -36,7 +36,6 @@ struct ContentView: View {
 
 	init() {
 		lastActivityTime = Date()
-		playSilentTrack()
 	}
 
 	var body: some View {
@@ -79,6 +78,9 @@ struct ContentView: View {
 		.background(
 			AppColors.DARKEST
 		)
+		.onAppear() {
+			playSilentTrack()
+		}
 		.onReceive(inactivityTimer) { _ in
 			playSilentTrack()
 		}
