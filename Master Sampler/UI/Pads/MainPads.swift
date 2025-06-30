@@ -50,7 +50,7 @@ struct MainPads: View {
 					
 					Pad(
 						trackName: "dd14_snare_1",
-						padText: "Snare [2]",
+						padText: "Snare [1]",
 						padDevice: $selectedDevice,
 						padVolume: 4,
 						padSize: padSize,
