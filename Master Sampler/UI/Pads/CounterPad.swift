@@ -22,6 +22,13 @@ struct CounterPad: View {
 	let colorDark = AppColors.GREEN_DARK
 	let colorText = AppColors.DARK
 	
+	let counterText:  [String: String] = [
+		"1": "One",
+		"2": "Two",
+		"3": "Three",
+		"4": "Four"
+	]
+	
 	// MARK: - Audio Playback
 	private func playCurrentTrack() {
 		let fileName = "\(padDevice.rawValue)_count_\(counter)"
@@ -52,7 +59,7 @@ struct CounterPad: View {
 	var body: some View {
 		PadButton(
 			padSize: padSize,
-			padText: "Count [\(counter)]",
+			padText: "¡\(counterText[String(counter)] ?? String(counter))!",
 			isPressed: isPressed,
 			padDevice: padDevice
 		)
