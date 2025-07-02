@@ -45,7 +45,7 @@
 		"name": "dd14_agogo_low",
 		"text": "Agogo Low",
 		"device": "dd14",
-		"volume": 6
+		"volume": 5
 	},
 	{
 		"name": "dd14_applause",
@@ -75,13 +75,13 @@
 		"name": "dd14_buzzer_hi",
 		"text": "Buzzer Hi",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_buzzer_low",
 		"text": "Buzzer Low",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_cabasa",
@@ -219,7 +219,7 @@
 		"name": "dd14_gong",
 		"text": "Gong",
 		"device": "dd14",
-		"volume": 4
+		"volume": 3
 	},
 	{
 		"name": "dd14_guiro_1",
@@ -253,21 +253,21 @@
 	},
 	{
 		"name": "dd14_hi_hat_1",
-		"text": "Hi-Hat 1",
+		"text": "Hi-Hat Open",
 		"device": "dd14",
 		"volume": 3
 	},
 	{
 		"name": "dd14_hi_hat_2",
-		"text": "Hi-Hat 2",
+		"text": "Hi-Hat Mid",
 		"device": "dd14",
 		"volume": 3
 	},
 	{
 		"name": "dd14_hi_hat_3",
-		"text": "Hi-Hat 3",
+		"text": "Hi-Hat Closed",
 		"device": "dd14",
-		"volume": 2
+		"volume": 3
 	},
 	{
 		"name": "dd14_hi_hat_4",
@@ -399,7 +399,7 @@
 		"name": "dd14_rim_shot",
 		"text": "Rim Shot",
 		"device": "dd14",
-		"volume": 6
+		"volume": 5
 	},
 	{
 		"name": "dd14_scratch_1",
