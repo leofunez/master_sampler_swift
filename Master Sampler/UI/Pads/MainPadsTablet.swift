@@ -40,7 +40,7 @@ struct MainPadsTablet: View {
 						trackName: "dd14_tom_1",
 						padText: "Tom 1",
 						padDevice: $selectedDevice,
-						padVolume: 8,
+						padVolume: 7,
 						padSize: padSize
 					)
 					

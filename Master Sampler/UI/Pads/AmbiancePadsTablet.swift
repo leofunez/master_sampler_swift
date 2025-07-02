@@ -108,7 +108,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd55_Kick_2",
 					padText: "Kick",
 					padDevice: $selectedDevice,
-					padVolume: 6,
+					padVolume: 7,
 					padSize: padSize
 				)
 				
@@ -140,7 +140,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "djx_kick_1",
 					padText: "Kick",
 					padDevice: $selectedDevice,
-					padVolume: 6,
+					padVolume: 7,
 					padSize: padSize
 				)
 				
