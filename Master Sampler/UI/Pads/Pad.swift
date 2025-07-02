@@ -18,7 +18,6 @@ struct PadButton: View {
 	// Colors
 	@State private var colorRegular: Color = AppColors.ORANGE
 	@State private var colorLight: Color = AppColors.ORANGE_LIGHT
-	@State private var colorDark: Color = AppColors.ORANGE_DARK
 	@State private var colorText: Color = AppColors.DARK
 
 	func setColors(
@@ -29,43 +28,33 @@ struct PadButton: View {
 		case .dd14:
 			colorRegular = AppColors.GREEN
 			colorLight = AppColors.GREEN_LIGHT
-			colorDark = AppColors.GREEN_DARK
-			colorText = AppColors.DARK
 		case .sk5:
 			colorRegular = AppColors.ORANGE
 			colorLight = AppColors.ORANGE_LIGHT
-			colorDark = AppColors.ORANGE_DARK
-			colorText = AppColors.DARK
 		case .djx:
 			colorRegular = AppColors.BLUE
 			colorLight = AppColors.BLUE_LIGHT
-			colorDark = AppColors.BLUE_DARK
-			colorText = AppColors.DARK
 		case .dd55:
 			colorRegular = AppColors.WHITE
 			colorLight = AppColors.WHITE_LIGHT
-			colorDark = AppColors.WHITE_DARK
-			colorText = AppColors.DARK
 		case .dd9:
 			colorRegular = AppColors.INDIGO
 			colorLight = AppColors.INDIGO_LIGHT
-			colorDark = AppColors.INDIGO_DARK
-			colorText = AppColors.DARK
 		case .sa21:
 			colorRegular = AppColors.GREEN2
 			colorLight = AppColors.GREEN2_LIGHT
-			colorDark = AppColors.GREEN2_DARK
-			colorText = AppColors.DARK
 		case .mt500:
 			colorRegular = AppColors.YELLOW
 			colorLight = AppColors.YELLOW_LIGHT
-			colorDark = AppColors.YELLOW_DARK
-			colorText = AppColors.DARK
+		case .cz230s:
+			colorRegular = AppColors.PURPLE
+			colorLight = AppColors.PURPLE_LIGHT
+		case .reggae:
+			colorRegular = AppColors.GREEN3
+			colorLight = AppColors.GREEN3_LIGHT
 		default:
 			colorRegular = AppColors.RED
 			colorLight = AppColors.RED_LIGHT
-			colorDark = AppColors.RED_DARK
-			colorText = AppColors.DARK
 		}
 	}
 
