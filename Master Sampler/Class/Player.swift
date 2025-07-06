@@ -69,9 +69,9 @@ class Player {
 		let session = AVAudioSession.sharedInstance()
 
 		do {
-			try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
-			try session.setPreferredIOBufferDuration(0.002)
-			try session.setPreferredSampleRate(48000)
+			try session.setCategory(.playback, mode: .default, options: [.mixWithOthers, .duckOthers])
+			try session.setPreferredSampleRate(48000) // or 44100 for compatibility
+			try session.setPreferredIOBufferDuration(0.00075) // smaller buffer = lower latency
 			try session.setActive(true, options: [.notifyOthersOnDeactivation])
 		} catch {
 			print("❌ Failed to configure AVAudioSession: \(error)")
