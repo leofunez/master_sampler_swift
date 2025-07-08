@@ -3,13 +3,13 @@
 		"name": "djx_bell_hi",
 		"text": "Bell Hi",
 		"device": "djx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "djx_bell_low",
 		"text": "Bell Low",
 		"device": "djx",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "djx_clap_0",
@@ -63,7 +63,7 @@
 		"name": "djx_cuica_hi",
 		"text": "Cuica Hi",
 		"device": "djx",
-		"volume": 9
+		"volume": 10
 	},
 	{
 		"name": "djx_cuica_low",
@@ -135,7 +135,7 @@
 		"name": "djx_hit_2",
 		"text": "Impact [2]",
 		"device": "djx",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "djx_kick_1",

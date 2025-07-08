@@ -4,49 +4,49 @@
 			"name": "sk5_dog_5",
 			"text": "Dog [5]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_6",
 			"text": "Dog [6]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_4",
 			"text": "Dog [4]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_7",
 			"text": "Dog [7]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_3",
 			"text": "Dog [3]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_8",
 			"text": "Dog [8]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_2",
 			"text": "Dog [2]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_9",
 			"text": "Dog [9]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		}
 	],
 	"set_2": [
@@ -54,31 +54,31 @@
 			"name": "sk5_canary_4",
 			"text": "¡Ay! Hi [4]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_canary_5",
 			"text": "¡Ay! Hi [5]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_canary_3",
 			"text": "¡Ay! Hi [3]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_canary_6",
 			"text": "¡Ay! Hi [6]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_canary_2",
 			"text": "¡Ay! Hi [2]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_canary_low",
@@ -90,7 +90,7 @@
 			"name": "sk5_canary_1",
 			"text": "¡Ay! Hi [1]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_canary_mid",
@@ -104,7 +104,7 @@
 			"name": "sk5_pawn_4",
 			"text": "¡Pawn! [4]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_fast_voice_2",
@@ -116,7 +116,7 @@
 			"name": "sk5_pawn_3",
 			"text": "¡Pawn! [3]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_fast_voice_1",
@@ -128,7 +128,7 @@
 			"name": "sk5_pawn_2",
 			"text": "¡Pawn! [2]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_fast_voice_3",
@@ -140,7 +140,7 @@
 			"name": "sk5_pawn_1",
 			"text": "¡Pawn! [1]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "sk5_fast_voice_4",

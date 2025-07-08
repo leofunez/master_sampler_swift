@@ -5,13 +5,13 @@
 			"name": "dd14_ice_cubes",
 			"text": "Ice Cubes",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "dd14_hand_claps",
 			"text": "Hand Clap",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "dd14_snare_4",
@@ -30,13 +30,13 @@
 			"name": "dd14_cuica_hi",
 			"text": "Cuica Hi",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "dd14_hoo",
 			"text": "¡Hoo!",
 			"device": "dd14",
-			"volume": 4
+			"volume": 3
 		},
 		
 		{
@@ -107,13 +107,13 @@
 			"name": "dd14_dog",
 			"text": "Dog",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "dd14_cuica_low",
 			"text": "Cuica Low",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		},
 		
 		{
@@ -139,19 +139,19 @@
 			"name": "dd14_tom_7",
 			"text": "Tom [7]",
 			"device": "dd14",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "dd14_tom_6",
 			"text": "Tom [6]",
 			"device": "dd14",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "dd14_tom_5",
 			"text": "Tom [5]",
 			"device": "dd14",
-			"volume": 4
+			"volume": 2
 		}
 	],
 	"set_3": [
@@ -236,51 +236,51 @@
 			"name": "dd14_steel_drum_1",
 			"text": "Steel Drum [1]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_steel_drum_2",
 			"text": "Steel Drum [2]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_steel_drum_3",
 			"text": "Steel Drum [3]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		
 		{
 			"name": "dd14_steel_drum_4",
 			"text": "Steel Drum [4]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_steel_drum_5",
 			"text": "Steel Drum [5]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_steel_drum_6",
 			"text": "Steel Drum [6]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		
 		{
 			"name": "dd14_steel_drum_7",
 			"text": "Steel Drum [7]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_steel_drum_8",
 			"text": "Steel Drum [8]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_gong",
@@ -293,19 +293,19 @@
 			"name": "dd14_orchestra_1",
 			"text": "Orchestra [1]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_orchestra_2",
 			"text": "Orchestra [2]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "dd14_orchestra_3",
 			"text": "Orchestra [3]",
 			"device": "dd14",
-			"volume": 1
+			"volume": 2
 		}
 	]
 }

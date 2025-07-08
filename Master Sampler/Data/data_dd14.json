@@ -3,7 +3,7 @@
 		"name": "dd14_hoo",
 		"text": "¡Hoo!",
 		"device": "dd14",
-		"volume": 4
+		"volume": 3
 	},
 	{
 		"name": "dd14_count_1",
@@ -51,7 +51,7 @@
 		"name": "dd14_applause",
 		"text": "Applause",
 		"device": "dd14",
-		"volume": 4
+		"volume": 5
 	},
 	{
 		"name": "dd14_auto_harp",
@@ -159,13 +159,13 @@
 		"name": "dd14_cuica_hi",
 		"text": "Cuica Hi",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_cuica_low",
 		"text": "Cuica Low",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_cymbal_1",
@@ -189,7 +189,7 @@
 		"name": "dd14_dog",
 		"text": "Dog",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_finger_snap",
@@ -199,13 +199,13 @@
 	},
 	{
 		"name": "dd14_gliss_1",
-		"text": "Gliss 1",
+		"text": "Gliss [1]",
 		"device": "dd14",
 		"volume": 3
 	},
 	{
 		"name": "dd14_gliss_2",
-		"text": "Gliss 2",
+		"text": "Gliss [2]",
 		"device": "dd14",
 		"volume": 3
 	},
@@ -249,7 +249,7 @@
 		"name": "dd14_hand_claps",
 		"text": "Hand Claps",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_hi_hat_1",
@@ -279,7 +279,7 @@
 		"name": "dd14_ice_cubes",
 		"text": "Ice Cubes",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_jungle",
@@ -313,19 +313,19 @@
 	},
 	{
 		"name": "dd14_laser_gun_1",
-		"text": "Laser Gun 1",
+		"text": "Laser Gun [1]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_laser_gun_2",
-		"text": "Laser Gun 2",
+		"text": "Laser Gun [2]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_laser_gun_3",
-		"text": "Laser Gun 3",
+		"text": "Laser Gun [3]",
 		"device": "dd14",
 		"volume": 5
 	},
@@ -345,49 +345,49 @@
 		"name": "dd14_orchestra_1",
 		"text": "Orchestra 1",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_2",
 		"text": "Orchestra 2",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_3",
 		"text": "Orchestra 3",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_4",
 		"text": "Orchestra 4",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_5",
 		"text": "Orchestra 5",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_6",
 		"text": "Orchestra 6",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_7",
 		"text": "Orchestra 7",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_8",
 		"text": "Orchestra 8",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_ride_cup",
@@ -447,55 +447,55 @@
 		"name": "dd14_steel_drum_1",
 		"text": "Steel Drum 1",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_2",
 		"text": "Steel Drum 2",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_3",
 		"text": "Steel Drum 3",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_4",
 		"text": "Steel Drum 4",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_5",
 		"text": "Steel Drum 5",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_6",
 		"text": "Steel Drum 6",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_7",
 		"text": "Steel Drum 7",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_8",
 		"text": "Steel Drum 8",
 		"device": "dd14",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "dd14_synth_hit",
 		"text": "Synth Hit",
 		"device": "dd14",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dd14_tambourine",
@@ -543,42 +543,42 @@
 		"name": "dd14_tom_4",
 		"text": "Tom 4",
 		"device": "dd14",
-		"volume": 6
+		"volume": 5
 	},
 	{
 		"name": "dd14_tom_5",
 		"text": "Tom 5",
 		"device": "dd14",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "dd14_tom_6",
 		"text": "Tom 6",
 		"device": "dd14",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "dd14_tom_7",
 		"text": "Tom 7",
 		"device": "dd14",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "dd14_vibes",
 		"text": "Vibes",
 		"device": "dd14",
-		"volume": 8
+		"volume": 9
 	},
 	{
 		"name": "dd14_water",
 		"text": "Water",
 		"device": "dd14",
-		"volume": 6
+		"volume": 7
 	},
 	{
 		"name": "dd14_xylophone",
 		"text": "Xylophone",
 		"device": "dd14",
-		"volume": 8
+		"volume": 9
 	}
 ]
