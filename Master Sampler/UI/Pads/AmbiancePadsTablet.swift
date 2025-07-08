@@ -60,7 +60,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_dog_1",
 					padText: "Dog [1]",
 					padDevice: $selectedDevice,
-					padVolume: 4,
+					padVolume: 2,
 					padSize: padSize
 				)
 				
@@ -68,7 +68,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_dog_10",
 					padText: "Dog [10]",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 2,
 					padSize: padSize
 				)
 				
