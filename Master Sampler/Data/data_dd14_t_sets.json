@@ -17,7 +17,7 @@
 			"name": "dd14_snare_4",
 			"text": "Snare [4]",
 			"device": "dd14",
-			"volume": 4
+			"volume": 3
 		},
 		
 		{
@@ -216,7 +216,7 @@
 			"name": "dd14_synth_hit",
 			"text": "Synth Hit",
 			"device": "dd14",
-			"volume": 4
+			"volume": 10
 		},
 		{
 			"name": "dd14_scratch_1",
@@ -286,7 +286,7 @@
 			"name": "dd14_gong",
 			"text": "Gong",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		},
 		
 		{

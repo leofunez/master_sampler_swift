@@ -3,7 +3,7 @@
 		"name": "sk5_beep",
 		"text": "Beep",
 		"device": "sk5",
-		"volume": 1
+		"volume": 2
 	},
 	{
 		"name": "sk5_beep_voice_2",
@@ -57,61 +57,61 @@
 		"name": "sk5_dog_1",
 		"text": "Dog [1]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_2",
 		"text": "Dog [2]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_3",
 		"text": "Dog [3]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_4",
 		"text": "Dog [4]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_5",
 		"text": "Dog [5]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_6",
 		"text": "Dog [6]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_7",
 		"text": "Dog [7]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_8",
 		"text": "Dog [8]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_9",
 		"text": "Dog [9]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_dog_10",
 		"text": "Dog [10]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_fast_voice_1",
@@ -153,7 +153,7 @@
 		"name": "sk5_gliss_3",
 		"text": "Gliss [3]",
 		"device": "sk5",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "sk5_gliss_4",
@@ -219,78 +219,78 @@
 		"name": "sk5_pawn_1",
 		"text": "¡Pawn! [1]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_pawn_2",
 		"text": "¡Pawn! [2]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_pawn_3",
 		"text": "¡Pawn! [3]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_pawn_4",
 		"text": "¡Pawn! [4]",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_ohu",
 		"text": "¡Ouh!",
 		"device": "sk5",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "sk5_oe",
 		"text": "¡Buah!",
 		"device": "sk5",
-		"volume": 4
+		"volume": 2
 	},
 	{
 		"name": "sk5_uhh_1",
 		"text": "Bubble [1]",
 		"device": "sk5",
-		"volume": 7
+		"volume": 10
 	},
 	{
 		"name": "sk5_uhh_2",
 		"text": "Bubble [2]",
 		"device": "sk5",
-		"volume": 7
+		"volume": 10
 	},
 	{
 		"name": "sk5_uhh_3",
 		"text": "Bubble [3]",
 		"device": "sk5",
-		"volume": 6
+		"volume": 10
 	},
 	{
 		"name": "sk5_uhh_4",
 		"text": "Bubble [4]",
 		"device": "sk5",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "sk5_uhh_5",
 		"text": "Bubble [5]",
 		"device": "sk5",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "sk5_uhh_6",
 		"text": "Bubble [6]",
 		"device": "sk5",
-		"volume": 3
+		"volume": 4
 	},
 	{
 		"name": "sk5_uhh_7",
 		"text": "Bubble [7]",
 		"device": "sk5",
-		"volume": 3
+		"volume": 4
 	}
 ]

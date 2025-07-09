@@ -54,31 +54,31 @@
 			"name": "sk5_canary_4",
 			"text": "¡Ay! Hi [4]",
 			"device": "sk5",
-			"volume": 9
+			"volume": 7
 		},
 		{
 			"name": "sk5_canary_5",
 			"text": "¡Ay! Hi [5]",
 			"device": "sk5",
-			"volume": 9
+			"volume": 7
 		},
 		{
 			"name": "sk5_canary_3",
 			"text": "¡Ay! Hi [3]",
 			"device": "sk5",
-			"volume": 9
+			"volume": 7
 		},
 		{
 			"name": "sk5_canary_6",
 			"text": "¡Ay! Hi [6]",
 			"device": "sk5",
-			"volume": 9
+			"volume": 7
 		},
 		{
 			"name": "sk5_canary_2",
 			"text": "¡Ay! Hi [2]",
 			"device": "sk5",
-			"volume": 9
+			"volume": 7
 		},
 		{
 			"name": "sk5_canary_low",
@@ -90,7 +90,7 @@
 			"name": "sk5_canary_1",
 			"text": "¡Ay! Hi [1]",
 			"device": "sk5",
-			"volume": 9
+			"volume": 7
 		},
 		{
 			"name": "sk5_canary_mid",
@@ -154,7 +154,7 @@
 			"name": "sk5_uhh_2",
 			"text": "Bubble [2]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 10
 		},
 		{
 			"name": "sk5_gliss_3",
@@ -166,7 +166,7 @@
 			"name": "sk5_uhh_1",
 			"text": "Bubble [1]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 10
 		},
 		{
 			"name": "sk5_snare",
@@ -178,19 +178,19 @@
 			"name": "sk5_oe",
 			"text": "¡Buah!",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_beep",
 			"text": "Beep",
 			"device": "sk5",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "sk5_ohu",
 			"text": "¡Ouh!",
 			"device": "sk5",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "sk5_beep_voice_2",

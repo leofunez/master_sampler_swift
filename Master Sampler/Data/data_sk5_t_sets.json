@@ -5,13 +5,13 @@
 			"name": "sk5_dog_5",
 			"text": "Dog [5]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_6",
 			"text": "Dog [6]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_gliss_1",
@@ -24,13 +24,13 @@
 			"name": "sk5_dog_4",
 			"text": "Dog [4]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_7",
 			"text": "Dog [7]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_gliss_2",
@@ -43,32 +43,32 @@
 			"name": "sk5_dog_3",
 			"text": "Dog [3]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_8",
 			"text": "Dog [8]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_gliss_3",
 			"text": "Gliss [3]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		
 		{
 			"name": "sk5_dog_2",
 			"text": "Dog [2]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_dog_9",
 			"text": "Dog [9]",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_gliss_4",
@@ -94,7 +94,7 @@
 			"name": "sk5_pawn_4",
 			"text": "¡Pawn! [4]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 
 		{
@@ -113,7 +113,7 @@
 			"name": "sk5_pawn_3",
 			"text": "¡Pawn! [3]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		
 		{
@@ -132,7 +132,7 @@
 			"name": "sk5_pawn_2",
 			"text": "¡Pawn! [2]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		},
 		
 		{
@@ -151,15 +151,15 @@
 			"name": "sk5_pawn_1",
 			"text": "¡Pawn! [1]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 2
 		}
 	],
 	"set_3": [
 		{
 			"name": "sk5_uhh_4",
-			"text": "Bubble 4",
+			"text": "Bubble [4]",
 			"device": "sk5",
-			"volume": 3
+			"volume": 4
 		},
 		{
 			"name": "sk5_ohu",
@@ -176,15 +176,15 @@
 
 		{
 			"name": "sk5_uhh_3",
-			"text": "Bubble 3",
+			"text": "Bubble [3]",
 			"device": "sk5",
-			"volume": 6
+			"volume": 9
 		},
 		{
 			"name": "sk5_oe",
 			"text": "¡Buah!",
 			"device": "sk5",
-			"volume": 4
+			"volume": 2
 		},
 		{
 			"name": "sk5_fast_voice_1",
@@ -195,9 +195,9 @@
 
 		{
 			"name": "sk5_uhh_2",
-			"text": "Bubble 2",
+			"text": "Bubble [2]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_beep_voice_2",
@@ -214,15 +214,15 @@
 
 		{
 			"name": "sk5_uhh_1",
-			"text": "Bubble 1",
+			"text": "Bubble [1]",
 			"device": "sk5",
-			"volume": 7
+			"volume": 9
 		},
 		{
 			"name": "sk5_beep",
 			"text": "Beep",
 			"device": "sk5",
-			"volume": 1
+			"volume": 2
 		},
 		{
 			"name": "sk5_fast_voice_4",
