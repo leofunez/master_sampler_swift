@@ -5,6 +5,7 @@
 //  Created by Leonardo Funez on 7/04/25.
 //
 
+import AudioKit
 import SwiftUI
 
 struct PadButton: View {
@@ -118,12 +119,12 @@ struct Pad: View {
 	var padSize: CGFloat
 	var isRepeating: Bool
 
-	private var padPlayer: Player
-
 	@Binding var padDevice: DeviceModel
 
 	@State private var isPressed: Bool = false
 	@State private var volume: Float = 0.5
+
+	private var padPlayer: AudioKitPlayer
 
 	init(
 		trackName: String,
@@ -140,11 +141,17 @@ struct Pad: View {
 		self.padSize = padSize
 		self.isRepeating = isRepeating
 
-		// Init Player
-		volume = Float(padVolume) / 10
-		self.padPlayer = Player(
+		let computedVolume = Float(padVolume) / 10
+		self._volume = State(initialValue: computedVolume)
+		/*
+		self.padPlayer = AudioKitPlayer(
 			trackName: trackName,
-			volume: Float(self.padVolume) / 10 // From 0.0 to 1.0
+			volume: computedVolume
+		)
+		*/
+		self.padPlayer = AudioKitPlayerPool.shared.player(
+			for: trackName,
+			volume: Float(padVolume) / 10
 		)
 	}
 
@@ -240,8 +247,8 @@ struct PadMaker: View {
 	
 	func resetPad() {
 		volume = Float(padVolume) / 10
-		
-		padPlayer.volume = Float(padVolume) / 10
+
+		padPlayer.volume = AUValue(volume) * 2.0
 		padPlayer.trackName = trackName
 	}
 	
@@ -285,7 +292,8 @@ struct PadMaker: View {
 			resetPad()
 		}
 		.onAppear() {
-			padPlayer.volume = Float(padVolume) / 10
+			volume = Float(padVolume) / 10
+			padPlayer.volume = AUValue(volume) * 2.0
 		}
 	}
 }
