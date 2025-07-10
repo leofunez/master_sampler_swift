@@ -46,7 +46,7 @@ struct AmbiancePads: View {
 					trackName: "dd14_jungle",
 					padText: "Jungle",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 2,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -82,7 +82,7 @@ struct AmbiancePads: View {
 					trackName: "sk5_dog_10",
 					padText: "Dog [10]",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 2,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)

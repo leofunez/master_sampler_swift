@@ -36,7 +36,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd14_jungle",
 					padText: "Jungle",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 2,
 					padSize: padSize
 				)
 				
