@@ -149,7 +149,7 @@ struct MakerAddView: View {
 				VStack (alignment: .leading) {
 					let currentSounds = allSounds[selectedOption.rawValue] ?? []
 					CText(
-						text: "\(currentSounds.count) sounds",
+						text: "_\(currentSounds.count) sounds",
 						size: isTablet ? 12 : 10,
 						color: .white,
 						weight: .regular
@@ -214,6 +214,7 @@ struct MakerAddView: View {
 										Image(systemName: "plus")
 											.foregroundColor(.white)
 											.font(.system(size: 10))
+											.fontWeight(.bold)
 									}
 									.frame(minHeight: 45)
 									.padding(.horizontal, 10)
