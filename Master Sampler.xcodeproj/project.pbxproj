@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A3943A372E1AF9E500A87186 /* AudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = A3943A362E1AF9E500A87186 /* AudioKit */; };
 		A3E4CC592DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E4CC572DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataProperties.swift */; };
 		A3E4CC5B2DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E4CC562DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataClass.swift */; };
 		A3E4CC662DF79C2D008EF2B3 /* DeviceEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E4CC642DF79C2D008EF2B3 /* DeviceEnt+CoreDataClass.swift */; };
@@ -34,6 +35,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A3943A372E1AF9E500A87186 /* AudioKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,6 +82,7 @@
 			);
 			name = "Master Sampler";
 			packageProductDependencies = (
+				A3943A362E1AF9E500A87186 /* AudioKit */,
 			);
 			productName = "Master Sampler";
 			productReference = A3E4C8082DF79879008EF2B3 /* Master Sampler.app */;
@@ -109,6 +112,9 @@
 			);
 			mainGroup = A3E4C7FF2DF79879008EF2B3;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A3943A352E1AF9E500A87186 /* XCRemoteSwiftPackageReference "AudioKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A3E4C8092DF79879008EF2B3 /* Products */;
 			projectDirPath = "";
@@ -347,6 +353,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A3943A352E1AF9E500A87186 /* XCRemoteSwiftPackageReference "AudioKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/AudioKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.6.5;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A3943A362E1AF9E500A87186 /* AudioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A3943A352E1AF9E500A87186 /* XCRemoteSwiftPackageReference "AudioKit" */;
+			productName = AudioKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A3E4C8002DF79879008EF2B3 /* Project object */;
 }
