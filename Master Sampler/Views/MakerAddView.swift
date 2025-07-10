@@ -5,19 +5,14 @@
 //  Created by Leonardo Funez on 4/05/25.
 //
 
+import AudioKit
 import SwiftUI
-import AVFoundation
-
-class MakerPlayer {
-	var audioPlayer: AVAudioPlayer?
-}
 
 struct MakerAddView: View {
 	@Binding var isPresented: Bool
 	@Binding var selectedSound: SoundModel
 	@StateObject private var loader = SoundsLoader()
 	
-	@State private var player = MakerPlayer()
 	@State var selectedOption: DeviceModel = .sk5
 	@State var allSounds: [String: [SoundModel]] = [:]
 	
@@ -33,18 +28,12 @@ struct MakerAddView: View {
 	}
 	
 	func playSound(sound: SoundModel) {
-		guard let url = Bundle.main.url(forResource: sound.name, withExtension: "mp3") else {
-			print("Sound file \(sound.name).mp3 not found.")
-			return
-		}
-		
-		do {
-			player.audioPlayer = try AVAudioPlayer(contentsOf: url)
-			player.audioPlayer?.volume = Float(sound.volume) / 10.0
-			player.audioPlayer?.play()
-		} catch {
-			print("Failed to play sound: \(error.localizedDescription)")
-		}
+		let player = AudioKitPlayerPool.shared.player(
+			for: sound.name,
+			volume: Float(sound.volume) / 10
+		)
+
+		player.play()
 	}
 	
 	var body: some View {
