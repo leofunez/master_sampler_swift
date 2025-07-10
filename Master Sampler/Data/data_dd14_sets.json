@@ -13,7 +13,7 @@
 			"volume": 6
 		},
 		{
-			"name": "dd14_hand_claps",
+			"name": "dd14_hand_clap",
 			"text": "Hand Clap",
 			"device": "dd14",
 			"volume": 2
@@ -122,7 +122,7 @@
 			"name": "dd14_laser_gun_1",
 			"text": "Laser Gun [1]",
 			"device": "dd14",
-			"volume": 5
+			"volume": 6
 		},
 		{
 			"name": "dd14_conga_low",
@@ -144,7 +144,7 @@
 		},
 		{
 			"name": "dd14_buzzer_hi",
-			"text": "Buzzer",
+			"text": "Buzzer Hi",
 			"device": "dd14",
 			"volume": 2
 		}
@@ -190,13 +190,13 @@
 			"name": "dd14_applause",
 			"text": "Applause",
 			"device": "dd14",
-			"volume": 5
+			"volume": 3
 		},
 		{
 			"name": "dd14_gliss_1",
 			"text": "Gliss [1]",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		}
 	]
 }

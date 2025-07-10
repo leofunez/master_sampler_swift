@@ -8,7 +8,7 @@
 			"volume": 2
 		},
 		{
-			"name": "dd14_hand_claps",
+			"name": "dd14_hand_clap",
 			"text": "Hand Clap",
 			"device": "dd14",
 			"volume": 2
@@ -43,7 +43,7 @@
 			"name": "dd14_tom_4",
 			"text": "Tom [4]",
 			"device": "dd14",
-			"volume": 6
+			"volume": 5
 		},
 		{
 			"name": "dd14_tom_3",
@@ -101,7 +101,7 @@
 			"name": "dd14_buzzer_low",
 			"text": "Buzzer Low",
 			"device": "dd14",
-			"volume": 3
+			"volume": 2
 		},
 		{
 			"name": "dd14_dog",
@@ -159,7 +159,7 @@
 			"name": "dd14_agogo_hi",
 			"text": "Agogo Hi",
 			"device": "dd14",
-			"volume": 3
+			"volume": 5
 		},
 		{
 			"name": "dd14_cowbell",
@@ -178,7 +178,7 @@
 			"name": "dd14_water",
 			"text": "Water",
 			"device": "dd14",
-			"volume": 6
+			"volume": 10
 		},
 		{
 			"name": "dd14_hi_hat_1",
@@ -222,13 +222,13 @@
 			"name": "dd14_scratch_1",
 			"text": "Scratch [1]",
 			"device": "dd14",
-			"volume": 5
+			"volume": 8
 		},
 		{
 			"name": "dd14_scratch_2",
 			"text": "Scratch [2]",
 			"device": "dd14",
-			"volume": 3
+			"volume": 5
 		}
 	],
 	"set_4": [

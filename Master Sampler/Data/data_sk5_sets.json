@@ -154,7 +154,7 @@
 			"name": "sk5_uhh_2",
 			"text": "Bubble [2]",
 			"device": "sk5",
-			"volume": 10
+			"volume": 2
 		},
 		{
 			"name": "sk5_gliss_3",
@@ -166,7 +166,7 @@
 			"name": "sk5_uhh_1",
 			"text": "Bubble [1]",
 			"device": "sk5",
-			"volume": 10
+			"volume": 2
 		},
 		{
 			"name": "sk5_snare",
@@ -175,10 +175,10 @@
 			"volume": 4
 		},
 		{
-			"name": "sk5_oe",
-			"text": "¡Buah!",
+			"name": "sk5_buah_3",
+			"text": "¡Buah! Low",
 			"device": "sk5",
-			"volume": 2
+			"volume": 3
 		},
 		{
 			"name": "sk5_beep",
@@ -187,10 +187,10 @@
 			"volume": 2
 		},
 		{
-			"name": "sk5_ohu",
-			"text": "¡Ouh!",
+			"name": "sk5_buah_1",
+			"text": "¡Buah! Hi",
 			"device": "sk5",
-			"volume": 6
+			"volume": 3
 		},
 		{
 			"name": "sk5_beep_voice_2",

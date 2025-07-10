@@ -246,28 +246,40 @@
 		"volume": 6
 	},
 	{
-		"name": "sk5_oe",
-		"text": "¡Buah!",
+		"name": "sk5_buah_1",
+		"text": "¡Buah! Hi",
 		"device": "sk5",
-		"volume": 2
+		"volume": 3
+	},
+	{
+		"name": "sk5_buah_2",
+		"text": "¡Buah! Mid",
+		"device": "sk5",
+		"volume": 3
+	},
+	{
+		"name": "sk5_buah_3",
+		"text": "¡Buah! Low",
+		"device": "sk5",
+		"volume": 3
 	},
 	{
 		"name": "sk5_uhh_1",
 		"text": "Bubble [1]",
 		"device": "sk5",
-		"volume": 10
+		"volume": 3
 	},
 	{
 		"name": "sk5_uhh_2",
 		"text": "Bubble [2]",
 		"device": "sk5",
-		"volume": 10
+		"volume": 3
 	},
 	{
 		"name": "sk5_uhh_3",
 		"text": "Bubble [3]",
 		"device": "sk5",
-		"volume": 10
+		"volume": 3
 	},
 	{
 		"name": "sk5_uhh_4",

@@ -51,7 +51,7 @@
 		"name": "dd14_applause",
 		"text": "Applause",
 		"device": "dd14",
-		"volume": 5
+		"volume": 3
 	},
 	{
 		"name": "dd14_auto_harp",
@@ -169,19 +169,19 @@
 	},
 	{
 		"name": "dd14_cymbal_1",
-		"text": "Cymbal 1",
+		"text": "Cymbal [1]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_cymbal_2",
-		"text": "Cymbal 2",
+		"text": "Cymbal [2]",
 		"device": "dd14",
 		"volume": 3
 	},
 	{
 		"name": "dd14_cymbal_3",
-		"text": "Cymbal 3",
+		"text": "Cymbal [3]",
 		"device": "dd14",
 		"volume": 3
 	},
@@ -201,13 +201,13 @@
 		"name": "dd14_gliss_1",
 		"text": "Gliss [1]",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_gliss_2",
 		"text": "Gliss [2]",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_glockenspiel",
@@ -223,31 +223,31 @@
 	},
 	{
 		"name": "dd14_guiro_1",
-		"text": "Guiro 1",
+		"text": "Guiro [1]",
 		"device": "dd14",
 		"volume": 8
 	},
 	{
 		"name": "dd14_guiro_2",
-		"text": "Guiro 2",
+		"text": "Guiro [2]",
 		"device": "dd14",
 		"volume": 6
 	},
 	{
 		"name": "dd14_guitar_1",
-		"text": "Guitar 1",
+		"text": "Guitar [1]",
 		"device": "dd14",
 		"volume": 4
 	},
 	{
 		"name": "dd14_guitar_2",
-		"text": "Guitar 2",
+		"text": "Guitar [2]",
 		"device": "dd14",
 		"volume": 4
 	},
 	{
-		"name": "dd14_hand_claps",
-		"text": "Hand Claps",
+		"name": "dd14_hand_clap",
+		"text": "Hand Clap",
 		"device": "dd14",
 		"volume": 2
 	},
@@ -258,20 +258,20 @@
 		"volume": 3
 	},
 	{
-		"name": "dd14_hi_hat_2",
-		"text": "Hi-Hat Mid",
-		"device": "dd14",
-		"volume": 3
-	},
-	{
 		"name": "dd14_hi_hat_3",
 		"text": "Hi-Hat Closed",
 		"device": "dd14",
 		"volume": 3
 	},
 	{
+		"name": "dd14_hi_hat_2",
+		"text": "Hi-Hat Short",
+		"device": "dd14",
+		"volume": 3
+	},
+	{
 		"name": "dd14_hi_hat_4",
-		"text": "Hi-Hat 4",
+		"text": "Hi-Hat Long",
 		"device": "dd14",
 		"volume": 2
 	},
@@ -285,29 +285,29 @@
 		"name": "dd14_jungle",
 		"text": "Jungle",
 		"device": "dd14",
-		"volume": 3
+		"volume": 2
 	},
 	{
 		"name": "dd14_kick_1",
-		"text": "Kick 1",
+		"text": "Kick [1]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_kick_2",
-		"text": "Kick 2",
+		"text": "Kick [2]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_kick_3",
-		"text": "Kick 3",
+		"text": "Kick [3]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_kick_4",
-		"text": "Kick 4",
+		"text": "Kick [4]",
 		"device": "dd14",
 		"volume": 5
 	},
@@ -315,7 +315,7 @@
 		"name": "dd14_laser_gun_1",
 		"text": "Laser Gun [1]",
 		"device": "dd14",
-		"volume": 5
+		"volume": 6
 	},
 	{
 		"name": "dd14_laser_gun_2",
@@ -343,49 +343,49 @@
 	},
 	{
 		"name": "dd14_orchestra_1",
-		"text": "Orchestra 1",
+		"text": "Orchestra [1]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_2",
-		"text": "Orchestra 2",
+		"text": "Orchestra [2]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_3",
-		"text": "Orchestra 3",
+		"text": "Orchestra [3]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_4",
-		"text": "Orchestra 4",
+		"text": "Orchestra [4]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_5",
-		"text": "Orchestra 5",
+		"text": "Orchestra [5]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_6",
-		"text": "Orchestra 6",
+		"text": "Orchestra [6]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_7",
-		"text": "Orchestra 7",
+		"text": "Orchestra [7]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_orchestra_8",
-		"text": "Orchestra 8",
+		"text": "Orchestra [8]",
 		"device": "dd14",
 		"volume": 2
 	},
@@ -403,91 +403,91 @@
 	},
 	{
 		"name": "dd14_scratch_1",
-		"text": "Scratch 1",
+		"text": "Scratch [1]",
 		"device": "dd14",
 		"volume": 8
 	},
 	{
 		"name": "dd14_scratch_2",
-		"text": "Scratch 2",
+		"text": "Scratch [2]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_snare_1",
-		"text": "Snare 1",
+		"text": "Snare [1]",
 		"device": "dd14",
 		"volume": 4
 	},
 	{
 		"name": "dd14_snare_2",
-		"text": "Snare 2",
+		"text": "Snare [2]",
 		"device": "dd14",
 		"volume": 4
 	},
 	{
 		"name": "dd14_snare_3",
-		"text": "Snare 3",
+		"text": "Snare [3]",
 		"device": "dd14",
 		"volume": 4
 	},
 	{
 		"name": "dd14_snare_4",
-		"text": "Snare 4",
+		"text": "Snare [4]",
 		"device": "dd14",
 		"volume": 3
 	},
 	{
 		"name": "dd14_snare_5",
-		"text": "Snare 5",
+		"text": "Snare [5]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_steel_drum_1",
-		"text": "Steel Drum 1",
+		"text": "Steel Drum [1]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_2",
-		"text": "Steel Drum 2",
+		"text": "Steel Drum [2]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_3",
-		"text": "Steel Drum 3",
+		"text": "Steel Drum [3]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_4",
-		"text": "Steel Drum 4",
+		"text": "Steel Drum [4]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_5",
-		"text": "Steel Drum 5",
+		"text": "Steel Drum [5]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_6",
-		"text": "Steel Drum 6",
+		"text": "Steel Drum [6]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_7",
-		"text": "Steel Drum 7",
+		"text": "Steel Drum [7]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_steel_drum_8",
-		"text": "Steel Drum 8",
+		"text": "Steel Drum [8]",
 		"device": "dd14",
 		"volume": 2
 	},
@@ -523,43 +523,43 @@
 	},
 	{
 		"name": "dd14_tom_1",
-		"text": "Tom 1",
+		"text": "Tom [1]",
 		"device": "dd14",
 		"volume": 7
 	},
 	{
 		"name": "dd14_tom_2",
-		"text": "Tom 2",
+		"text": "Tom [2]",
 		"device": "dd14",
 		"volume": 6
 	},
 	{
 		"name": "dd14_tom_3",
-		"text": "Tom 3",
+		"text": "Tom [3]",
 		"device": "dd14",
 		"volume": 6
 	},
 	{
 		"name": "dd14_tom_4",
-		"text": "Tom 4",
+		"text": "Tom [4]",
 		"device": "dd14",
 		"volume": 5
 	},
 	{
 		"name": "dd14_tom_5",
-		"text": "Tom 5",
+		"text": "Tom [5]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_tom_6",
-		"text": "Tom 6",
+		"text": "Tom [6]",
 		"device": "dd14",
 		"volume": 2
 	},
 	{
 		"name": "dd14_tom_7",
-		"text": "Tom 7",
+		"text": "Tom [7]",
 		"device": "dd14",
 		"volume": 2
 	},
