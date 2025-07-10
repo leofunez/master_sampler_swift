@@ -11,14 +11,25 @@ import SwiftUI
 struct MakerAddView: View {
 	@Binding var isPresented: Bool
 	@Binding var selectedSound: SoundModel
+	@Binding var selectedPad: Int
+
+	var selectedBank: String = ""
+
 	@StateObject private var loader = SoundsLoader()
-	
+
 	@State var selectedOption: DeviceModel = .sk5
 	@State var allSounds: [String: [SoundModel]] = [:]
 	
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	let options: [DeviceModel] = DeviceModel.allCases
 	
+	let selectedBankOptions: [String: String] = [
+		"Set 1": "A",
+		"Set 2": "B",
+		"Set 3": "C",
+		"Set 4": "D"
+	]
+
 	func loadAllSounds() {
 		allSounds = loader.loadAllSounds()
 	}
@@ -40,12 +51,21 @@ struct MakerAddView: View {
 		VStack (spacing: 20) {
 			// Header
 			HStack {
-				CText(
-					text: "Add New Sound",
-					size: isTablet ? 14 : 12,
-					color: .white,
-					weight: .bold
-				)
+				HStack (spacing: 5) {
+					CText(
+						text: "Add New Sound",
+						size: isTablet ? 14 : 12,
+						color: .white,
+						weight: .bold
+					)
+
+					CText(
+						text: "[Bank \(selectedBankOptions[selectedBank] ?? "A") - Pad \(selectedPad + 1)]",
+						size: isTablet ? 14 : 12,
+						color: .white.opacity(0.5),
+						weight: .regular
+					)
+				}
 				
 				Spacer()
 				

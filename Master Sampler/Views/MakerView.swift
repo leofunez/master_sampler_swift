@@ -305,7 +305,9 @@ struct MakerView: View {
 		.sheet(isPresented: $makerAddSound, content: {
 			MakerAddView(
 				isPresented: $makerAddSound,
-				selectedSound: $selectedSound
+				selectedSound: $selectedSound,
+				selectedPad: $selectedIndex,
+				selectedBank: makerSelectedSet
 			)
 			.presentationDetents([.large])
 		})
