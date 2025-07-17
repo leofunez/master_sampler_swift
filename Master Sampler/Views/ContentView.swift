@@ -16,27 +16,8 @@ extension Collection {
 struct ContentView: View {
 	@State private var selectedDevice: DeviceModel = .dd14
 	@State private var selectedSet: String = "Set 1"
-	@State private var lastActivityTime = Date()
-	@State private var silentPlayer: Player?
-	
-	// Timer to check for inactivity
-	let inactivityTimer = Timer.publish(every: 3, on: .main, in: .common).autoconnect()
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
-	// Function to play silent track
-	private func playSilentTrack() {
-		if Date().timeIntervalSince(lastActivityTime) >= 0 {
-			if silentPlayer == nil {
-				silentPlayer = Player(trackName: "dd14_kick_1", volume: 0)
-			}
-			silentPlayer?.play()
-		}
-	}
 
-	init() {
-		lastActivityTime = Date()
-	}
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	var body: some View {
 		VStack(spacing: isTablet ? 10 : 3) {
@@ -78,15 +59,6 @@ struct ContentView: View {
 		.background(
 			AppColors.DARKEST
 		)
-		.onAppear() {
-			playSilentTrack()
-		}
-		.onReceive(inactivityTimer) { _ in
-			playSilentTrack()
-		}
-		.onTapGesture {
-			lastActivityTime = Date()
-		}
 		// .edgesIgnoringSafeArea(.all)
 		// .ignoresSafeArea()
 	}
