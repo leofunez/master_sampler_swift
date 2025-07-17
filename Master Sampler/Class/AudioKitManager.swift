@@ -7,22 +7,27 @@
 
 import AudioKit
 
-class AudioEngineManager {
-	static let shared = AudioEngineManager()
-	let engine = AudioEngine()
-	let mixer = Mixer()
+final class AudioKitEngineManager {
+	static let shared = AudioKitEngineManager()
+	
+	private let engine = AudioEngine()
+	private let mainMixer = Mixer()
 	
 	private init() {
-		engine.output = mixer
+		engine.output = mainMixer
 		do {
 			try engine.start()
-			print("🎧 AudioKit engine started")
+			print("🎧 AudioKit engine started.")
 		} catch {
-			print("❌ Engine start failed: \(error)")
+			print("❌ Engine failed to start: \(error)")
 		}
 	}
 	
-	func add(node: Node) {
-		mixer.addInput(node)
+	func connect(node: Node) {
+		mainMixer.addInput(node)
+	}
+	
+	func disconnect(node: Node) {
+		mainMixer.removeInput(node)
 	}
 }
