@@ -1,81 +1,76 @@
-
 {
 	"set_1": [
 		{
 			"name": "dd55_Perc_1",
 			"text": "Perc [1]",
 			"device": "dd55",
-			"volume": 8
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Cowbell_1",
 			"text": "Cowbell [1]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 0.97
 		},
 		{
 			"name": "dd55_Bell_3",
 			"text": "Bell [3]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 0.94
 		},
-
-		
 		{
 			"name": "dd55_Perc_2",
 			"text": "Perc [2]",
 			"device": "dd55",
-			"volume": 8
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Bell_1",
 			"text": "Bell [1]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Clap_1",
 			"text": "Hand Clap [1]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 0.94
 		},
-
 		{
 			"name": "dd55_Bell_2",
 			"text": "Bell [2]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Perc_3",
 			"text": "Perc [3]",
 			"device": "dd55",
-			"volume": 9
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Timbal_6",
 			"text": "Timbal [6]",
 			"device": "dd55",
-			"volume": 2
+			"volume": 0.97
 		},
-
 		{
 			"name": "dd55_Clap_3",
 			"text": "Hand Clap [3]",
 			"device": "dd55",
-			"volume": 10
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Cowbell_2",
 			"text": "Cowbell [2]",
 			"device": "dd55",
-			"volume": 8
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Tom_1",
 			"text": "Tom [1]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 0.98
 		}
 	],
 	"set_2": [
@@ -83,76 +78,73 @@
 			"name": "dd55_Cabasa_2",
 			"text": "Cabasa [2]",
 			"device": "dd55",
-			"volume": 4
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Perc_11",
 			"text": "Perc [11]",
 			"device": "dd55",
-			"volume": 10
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Clap_4",
 			"text": "Hand Clap [4]",
 			"device": "dd55",
-			"volume": 10
+			"volume": 1.0
 		},
-		
 		{
 			"name": "dd55_Hi_Hat_1",
 			"text": "HiHat [1]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Hi_Hat_2",
 			"text": "HiHat [2]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Conga_5",
 			"text": "Conga [5]",
 			"device": "dd55",
-			"volume": 2
+			"volume": 0.94
 		},
-		
 		{
 			"name": "dd55_Clash_1",
 			"text": "Clash [1]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Tambourine_1",
 			"text": "Tambourine [1]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Tom_2",
 			"text": "Tom [2]",
 			"device": "dd55",
-			"volume": 6
+			"volume": 0.98
 		},
-
 		{
 			"name": "dd55_Perc_5",
 			"text": "Perc [5]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Conga_3",
 			"text": "Conga [3]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Laser_1",
 			"text": "Laser [1]",
 			"device": "dd55",
-			"volume": 10
+			"volume": 1.0
 		}
 	],
 	"set_3": [
@@ -160,76 +152,73 @@
 			"name": "dd55_Scratch_1",
 			"text": "Scratch [1]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 0.99
 		},
 		{
 			"name": "dd55_Tambourine_2",
 			"text": "Tambourine [2]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Clap_2",
 			"text": "Hand Clap [2]",
 			"device": "dd55",
-			"volume": 4
+			"volume": 0.98
 		},
-
 		{
 			"name": "dd55_Gliss",
 			"text": "Gliss",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Scratch_2",
 			"text": "Scratch [2]",
 			"device": "dd55",
-			"volume": 10
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Perc_9",
 			"text": "Perc [9]",
 			"device": "dd55",
-			"volume": 10
+			"volume": 1.0
 		},
-		
 		{
 			"name": "dd55_Bell_1",
 			"text": "Bell [1]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Guiro_1",
 			"text": "Guiro [1]",
 			"device": "dd55",
-			"volume": 4
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Perc_4",
 			"text": "Perc [4]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
-		
 		{
 			"name": "dd55_Cabasa_4",
 			"text": "Cabasa [4]",
 			"device": "dd55",
-			"volume": 3
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Drop_1",
 			"text": "Drop [1]",
 			"device": "dd55",
-			"volume": 3
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Tom_7",
 			"text": "Tom [7]",
 			"device": "dd55",
-			"volume": 4
+			"volume": 0.98
 		}
 	],
 	"set_4": [
@@ -237,76 +226,73 @@
 			"name": "dd55_Perc_7",
 			"text": "Perc [7]",
 			"device": "dd55",
-			"volume": 10
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Guiro_2",
 			"text": "Guiro [2]",
 			"device": "dd55",
-			"volume": 4
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Clap_5",
 			"text": "Hand Clap [5]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 1.0
 		},
-		
 		{
 			"name": "dd55_Perc_8",
 			"text": "Perc [8]",
 			"device": "dd55",
-			"volume": 9
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Tom_10",
 			"text": "Tom [10]",
 			"device": "dd55",
-			"volume": 2
+			"volume": 0.98
 		},
 		{
 			"name": "dd55_Tom_8",
 			"text": "Tom [8]",
 			"device": "dd55",
-			"volume": 2
+			"volume": 0.98
 		},
-		
 		{
 			"name": "dd55_Clash_6",
 			"text": "Clash [6]",
 			"device": "dd55",
-			"volume": 4
+			"volume": 0.96
 		},
 		{
 			"name": "dd55_Laser_2",
 			"text": "Laser [2]",
 			"device": "dd55",
-			"volume": 8
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Timbal_7",
 			"text": "Timbal [7]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
-		
 		{
 			"name": "dd55_Bell_5",
 			"text": "Bell [5]",
 			"device": "dd55",
-			"volume": 7
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Tambourine_4",
 			"text": "Tambourine [4]",
 			"device": "dd55",
-			"volume": 5
+			"volume": 1.0
 		},
 		{
 			"name": "dd55_Conga_6",
 			"text": "Conga [6]",
 			"device": "dd55",
-			"volume": 3
+			"volume": 1.0
 		}
 	]
 }

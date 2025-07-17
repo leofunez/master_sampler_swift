@@ -3,240 +3,240 @@
 		"name": "Reggae_chap_1",
 		"text": "!Chap! [1]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_chap_2",
 		"text": "!Chap! [2]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_chap_3",
 		"text": "!Chap! [3]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_chap_4",
 		"text": "!Chap! [4]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_dash_1",
 		"text": "!Dash! [1]",
 		"device": "reggae",
-		"volume": 6
+		"volume": 1.0
 	},
 	{
 		"name": "Reggae_dash_2",
 		"text": "!Dash! [2]",
 		"device": "reggae",
-		"volume": 6
+		"volume": 1.0
 	},
 	{
 		"name": "Reggae_dash_3",
 		"text": "!Dash! [3]",
 		"device": "reggae",
-		"volume": 6
+		"volume": 1.0
 	},
 	{
 		"name": "Reggae_dash_4",
 		"text": "!Dash! [4]",
 		"device": "reggae",
-		"volume": 6
+		"volume": 1.0
 	},
 	{
 		"name": "Reggae_digidigi_1",
 		"text": "!Digi-Digi! [1]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.94
 	},
 	{
 		"name": "Reggae_digidigi_2",
 		"text": "!Digi-Digi! [2]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.94
 	},
 	{
 		"name": "Reggae_don",
 		"text": "!Don!",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.92
 	},
 	{
 		"name": "Reggae_hehe_1",
 		"text": "!Hehe! [1]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_hehe_2",
 		"text": "!Hehe! [2]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_hoo_1",
 		"text": "!Hoo! [1]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.97
 	},
 	{
 		"name": "Reggae_hoo_2",
 		"text": "!Hoo! [2]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.97
 	},
 	{
 		"name": "Reggae_hoo_3",
 		"text": "!Hoo! [3]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.97
 	},
 	{
 		"name": "Reggae_hoo_4",
 		"text": "!Hoo! [4]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.97
 	},
 	{
 		"name": "Reggae_jey",
 		"text": "¡Jey!",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_lov_no_1",
 		"text": "!No! [1]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_lov_no_2",
 		"text": "!No! [2]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_nop",
 		"text": "¡Nop!",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_rowlit",
 		"text": "¡Rowlit!",
 		"device": "reggae",
-		"volume": 5
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_uhh_1",
 		"text": "¡Uhh! [1]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.95
 	},
 	{
 		"name": "Reggae_uhh_2",
 		"text": "¡Uhh! [2]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.95
 	},
 	{
 		"name": "Reggae_what_1",
 		"text": "¡What! [1]",
 		"device": "reggae",
-		"volume": 5
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_what_2",
 		"text": "¡What! [2]",
 		"device": "reggae",
-		"volume": 5
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_wow_1",
 		"text": "!Wow! [1]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.94
 	},
 	{
 		"name": "Reggae_wow_2",
 		"text": "!Wow! [2]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.94
 	},
 	{
 		"name": "Reggae_wow_3",
 		"text": "!Wow! [3]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.94
 	},
 	{
 		"name": "Reggae_lov_you",
 		"text": "!You!",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_dog_1",
 		"text": "Dog [1]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_dog_2",
 		"text": "Dog [2]",
 		"device": "reggae",
-		"volume": 3
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_dog_3",
 		"text": "Dog [3]",
 		"device": "reggae",
-		"volume": 2
+		"volume": 0.94
 	},
 	{
 		"name": "Reggae_laser_gun",
 		"text": "Laser Gun",
 		"device": "reggae",
-		"volume": 1
+		"volume": 0.92
 	},
 	{
 		"name": "Reggae_kick_1",
 		"text": "Kick",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.92
 	},
 	{
 		"name": "Reggae_snare_1",
 		"text": "Snare",
 		"device": "reggae",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "Reggae_piano_1",
 		"text": "Piano [1]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_piano_2",
 		"text": "Piano [2]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_piano_3",
 		"text": "Piano [3]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_piano_4",
 		"text": "Piano [4]",
 		"device": "reggae",
-		"volume": 4
+		"volume": 0.98
 	}
 ]

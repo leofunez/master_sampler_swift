@@ -3,78 +3,78 @@
 		"name": "dd9_count_1",
 		"text": "¡One!",
 		"device": "dd9",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_count_2",
 		"text": "¡Two!",
 		"device": "dd9",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_count_3",
 		"text": "¡Three!",
 		"device": "dd9",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_count_4",
 		"text": "¡Four!",
 		"device": "dd9",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_counter",
 		"text": "Counter [1, 2, 3, 4]",
 		"device": "dd9",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_cat",
 		"text": "Cat 2",
 		"device": "dd9",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_clap",
 		"text": "Hand Claps",
 		"device": "dd9",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_glass",
 		"text": "Glass Broken",
 		"device": "dd9",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_dog",
 		"text": "Dog",
 		"device": "dd9",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_clax",
 		"text": "Horn",
 		"device": "dd9",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_horse",
 		"text": "Horse",
 		"device": "dd9",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_laughing",
 		"text": "Laughing",
 		"device": "dd9",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd9_ring",
 		"text": "Ringing",
 		"device": "dd9",
-		"volume": 5
+		"volume": 1.0
 	}
 ]

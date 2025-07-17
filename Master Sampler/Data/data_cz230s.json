@@ -3,13 +3,13 @@
 		"name": "cz_230s_0",
 		"text": "Tom 1",
 		"device": "cz230s",
-		"volume": 2
+		"volume": 3
 	},
 	{
 		"name": "cz_230s_1",
 		"text": "Tom 2",
 		"device": "cz230s",
-		"volume": 2
+		"volume": 3
 	},
 	{
 		"name": "cz_230s_2",
@@ -21,7 +21,7 @@
 		"name": "cz_230s_3",
 		"text": "Tom 4",
 		"device": "cz230s",
-		"volume": 2
+		"volume": 3
 	},
 	{
 		"name": "cz_230s_4",

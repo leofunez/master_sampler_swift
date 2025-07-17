@@ -3,660 +3,660 @@
 		"name": "dd55_Bell_1",
 		"text": "Bell [1]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Bell_2",
 		"text": "Bell [2]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Bell_3",
 		"text": "Bell [3]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 0.94
 	},
 	{
 		"name": "dd55_Bell_4",
 		"text": "Bell [4]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Bell_5",
 		"text": "Bell [5]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Cabasa_1",
 		"text": "Cabasa [1]",
 		"device": "dd55",
-		"volume": 2
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Cabasa_2",
 		"text": "Cabasa [2]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Cabasa_3",
 		"text": "Cabasa [3]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Cabasa_4",
 		"text": "Cabasa [4]",
 		"device": "dd55",
-		"volume": 3
-	},
-	{
-		"name": "dd55_Clap_1",
-		"text": "Hand Clap [1]",
-		"device": "dd55",
-		"volume": 6
-	},
-	{
-		"name": "dd55_Clap_2",
-		"text": "Hand Clap [2]",
-		"device": "dd55",
-		"volume": 4
-	},
-	{
-		"name": "dd55_Clap_3",
-		"text": "Hand Clap [3]",
-		"device": "dd55",
-		"volume": 10
-	},
-	{
-		"name": "dd55_Clap_4",
-		"text": "Hand Clap [4]",
-		"device": "dd55",
-		"volume": 10
-	},
-	{
-		"name": "dd55_Clap_5",
-		"text": "Hand Clap [5]",
-		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Clash_1",
 		"text": "Clash [1]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.96
 	},
 	{
 		"name": "dd55_Clash_2",
 		"text": "Clash [2]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.96
 	},
 	{
 		"name": "dd55_Clash_3",
 		"text": "Clash [3]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.96
 	},
 	{
 		"name": "dd55_Clash_4",
 		"text": "Clash [4]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.96
 	},
 	{
 		"name": "dd55_Clash_5",
 		"text": "Clash [5]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.96
 	},
 	{
 		"name": "dd55_Clash_6",
 		"text": "Clash [6]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 0.96
 	},
 	{
 		"name": "dd55_Conga_1",
 		"text": "Conga [1]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Conga_2",
 		"text": "Conga [2]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Conga_3",
 		"text": "Conga [3]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Conga_4",
 		"text": "Conga [4]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Conga_5",
 		"text": "Conga [5]",
 		"device": "dd55",
-		"volume": 2
+		"volume": 0.94
 	},
 	{
 		"name": "dd55_Conga_6",
 		"text": "Conga [6]",
 		"device": "dd55",
-		"volume": 2
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Cowbell_1",
 		"text": "Cowbell [1]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Cowbell_2",
 		"text": "Cowbell [2]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Cuica_Hi",
 		"text": "Cuica Hi",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.93
 	},
 	{
 		"name": "dd55_Cuica_Low",
 		"text": "Cuica Low",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.96
 	},
 	{
 		"name": "dd55_Drop_1",
 		"text": "Drop [1]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Drop_2",
 		"text": "Drop [2]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Drop_3",
 		"text": "Drop [3]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Gliss",
 		"text": "Gliss",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Guiro_1",
 		"text": "Guiro [1]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Guiro_2",
 		"text": "Guiro [2]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Guiro_3",
 		"text": "Guiro [3]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Guiro_4",
 		"text": "Guiro [4]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 1.0
+	},
+	{
+		"name": "dd55_Clap_1",
+		"text": "Hand Clap [1]",
+		"device": "dd55",
+		"volume": 0.94
+	},
+	{
+		"name": "dd55_Clap_2",
+		"text": "Hand Clap [2]",
+		"device": "dd55",
+		"volume": 0.98
+	},
+	{
+		"name": "dd55_Clap_3",
+		"text": "Hand Clap [3]",
+		"device": "dd55",
+		"volume": 1.0
+	},
+	{
+		"name": "dd55_Clap_4",
+		"text": "Hand Clap [4]",
+		"device": "dd55",
+		"volume": 1.0
+	},
+	{
+		"name": "dd55_Clap_5",
+		"text": "Hand Clap [5]",
+		"device": "dd55",
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Hi_Hat_1",
 		"text": "Hi-Hat [1]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Hi_Hat_2",
 		"text": "Hi-Hat [2]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Hiccup",
 		"text": "Hiccup",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Kick_1",
 		"text": "Kick [1]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Kick_2",
 		"text": "Kick [2]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 0.94
 	},
 	{
 		"name": "dd55_Kick_3",
 		"text": "Kick [3]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Kick_4",
 		"text": "Kick [4]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Kick_5",
 		"text": "Kick [5]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Kick_6",
 		"text": "Kick [6]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Kick_7",
 		"text": "Kick [7]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Laser_1",
 		"text": "Laser [1]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Laser_2",
 		"text": "Laser [2]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_1",
 		"text": "Perc [1]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_2",
 		"text": "Perc [2]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_3",
 		"text": "Perc [3]",
 		"device": "dd55",
-		"volume": 9
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_4",
 		"text": "Perc [4]",
 		"device": "dd55",
-		"volume": 8
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_5",
 		"text": "Perc [5]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_6",
 		"text": "Perc [6]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_7",
 		"text": "Perc [7]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_8",
 		"text": "Perc [8]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_9",
 		"text": "Perc [9]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_10",
 		"text": "Perc [10]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Perc_11",
 		"text": "Perc [11]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Scratch_1",
 		"text": "Scratch [1]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 0.99
 	},
 	{
 		"name": "dd55_Scratch_2",
 		"text": "Scratch [2]",
 		"device": "dd55",
-		"volume": 10
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_1",
 		"text": "Snare [1]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_2",
 		"text": "Snare [2]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_3",
 		"text": "Snare [3]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_4",
 		"text": "Snare [4]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_5",
 		"text": "Snare [5]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_6",
 		"text": "Snare [6]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_7",
 		"text": "Snare [7]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_8",
 		"text": "Snare [8]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_9",
 		"text": "Snare [9]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_10",
 		"text": "Snare [10]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_11",
 		"text": "Snare [11]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_12",
 		"text": "Snare [12]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_13",
 		"text": "Snare [13]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_14",
 		"text": "Snare [14]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_15",
 		"text": "Snare [15]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_16",
 		"text": "Snare [16]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_17",
 		"text": "Snare [17]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_18",
 		"text": "Snare [18]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_19",
 		"text": "Snare [19]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_20",
 		"text": "Snare [20]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_21",
 		"text": "Snare [21]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_22",
 		"text": "Snare [22]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Snare_23",
 		"text": "Snare [23]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Tambourine_1",
 		"text": "Tambourine [1]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Tambourine_2",
 		"text": "Tambourine [2]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Tambourine_3",
 		"text": "Tambourine [3]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Tambourine_4",
 		"text": "Tambourine [4]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Timbal_1",
 		"text": "Timbal [1]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Timbal_2",
 		"text": "Timbal [2]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Timbal_3",
 		"text": "Timbal [3]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Timbal_4",
 		"text": "Timbal [4]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Timbal_5",
 		"text": "Timbal [5]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Timbal_6",
 		"text": "Timbal [6]",
 		"device": "dd55",
-		"volume": 2
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Timbal_7",
 		"text": "Timbal [7]",
 		"device": "dd55",
-		"volume": 5
+		"volume": 0.97
 	},
 	{
 		"name": "dd55_Tom_1",
 		"text": "Tom [1]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_2",
 		"text": "Tom [2]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_3",
 		"text": "Tom [3]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_4",
 		"text": "Tom [4]",
 		"device": "dd55",
-		"volume": 6
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_5",
 		"text": "Tom [5]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_6",
 		"text": "Tom [6]",
 		"device": "dd55",
-		"volume": 7
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_7",
 		"text": "Tom [7]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_8",
 		"text": "Tom [8]",
 		"device": "dd55",
-		"volume": 2
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_9",
 		"text": "Tom [9]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_10",
 		"text": "Tom [10]",
 		"device": "dd55",
-		"volume": 2
+		"volume": 0.98
 	},
 	{
 		"name": "dd55_Tom_11",
 		"text": "Tom [11]",
 		"device": "dd55",
-		"volume": 2
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Tom_12",
 		"text": "Tom [12]",
 		"device": "dd55",
-		"volume": 3
+		"volume": 1.0
 	},
 	{
 		"name": "dd55_Tom_13",
 		"text": "Tom [13]",
 		"device": "dd55",
-		"volume": 4
+		"volume": 1.0
 	}
 ]
