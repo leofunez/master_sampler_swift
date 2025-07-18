@@ -154,7 +154,7 @@ struct PadsView: View {
 										if let soundFile = soundsByDevice[safe: index] {
 											let trackName = "\(soundFile.name)"
 											let trackText = "\(soundFile.text)"
-											let trackVolume = soundFile.volume
+											let trackVolume = Float(soundFile.volume)
 											
 											Pad(
 												trackName: trackName,
