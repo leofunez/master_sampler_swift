@@ -40,7 +40,7 @@ struct MainPadsTablet: View {
 						trackName: "dd14_tom_1",
 						padText: "Tom 1",
 						padDevice: $selectedDevice,
-						padVolume: 7,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					
@@ -48,7 +48,7 @@ struct MainPadsTablet: View {
 						trackName: "dd14_snare_1",
 						padText: "Snare 1",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					
@@ -56,7 +56,7 @@ struct MainPadsTablet: View {
 						trackName: "dd14_snare_2",
 						padText: "Snare 2",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					
@@ -64,7 +64,7 @@ struct MainPadsTablet: View {
 						trackName: "dd14_snare_5",
 						padText: "Snare 5",
 						padDevice: $selectedDevice,
-						padVolume: 5,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 				case .sk5:
@@ -72,7 +72,7 @@ struct MainPadsTablet: View {
 						trackName: "sk5_bongo_hi",
 						padText: "Hi Bongo",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 0.98,
 						padSize: padSize
 					)
 					
@@ -80,7 +80,7 @@ struct MainPadsTablet: View {
 						trackName: "sk5_bongo_low",
 						padText: "Low Bongo",
 						padDevice: $selectedDevice,
-						padVolume: 6,
+						padVolume: 0.98,
 						padSize: padSize
 					)
 					
@@ -88,7 +88,7 @@ struct MainPadsTablet: View {
 						trackName: "sk5_laser_gun",
 						padText: "Laser Gun",
 						padDevice: $selectedDevice,
-						padVolume: 2,
+						padVolume: 0.962,
 						padSize: padSize
 					)
 					
@@ -96,15 +96,15 @@ struct MainPadsTablet: View {
 						trackName: "sk5_lion",
 						padText: "Lion",
 						padDevice: $selectedDevice,
-						padVolume: 3,
+						padVolume: 0.98,
 						padSize: padSize
 					)
 				case .dd55:
 					Pad(
 						trackName: "dd55_Timbal_1",
-						padText: "Timbal Hi",
+						padText: "Timbal [1]",
 						padDevice: $selectedDevice,
-						padVolume: 7,
+						padVolume: 0.97,
 						padSize: padSize
 					)
 					
@@ -112,7 +112,7 @@ struct MainPadsTablet: View {
 						trackName: "dd55_Snare_5",
 						padText: "Snare 5",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					
@@ -120,7 +120,7 @@ struct MainPadsTablet: View {
 						trackName: "dd55_Snare_7",
 						padText: "Snare 7",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					
@@ -128,7 +128,7 @@ struct MainPadsTablet: View {
 						trackName: "dd55_Snare_1",
 						padText: "Snare 1",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 				default:
@@ -136,14 +136,14 @@ struct MainPadsTablet: View {
 						trackName: "dd55_Timbal_1",
 						padText: "Timbal",
 						padDevice: $selectedDevice,
-						padVolume: 7,
+						padVolume: 0.97,
 						padSize: padSize
 					)
 					Pad(
 						trackName: "djx_snare_1",
 						padText: "Snare 1",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					
@@ -151,7 +151,7 @@ struct MainPadsTablet: View {
 						trackName: "djx_snare_2",
 						padText: "Snare 2",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					
@@ -159,7 +159,7 @@ struct MainPadsTablet: View {
 						trackName: "djx_snare_3",
 						padText: "Snare 3",
 						padDevice: $selectedDevice,
-						padVolume: 4,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 				}

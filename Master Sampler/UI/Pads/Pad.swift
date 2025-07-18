@@ -115,14 +115,14 @@ struct PadButton: View {
 struct Pad: View {
 	var trackName: String
 	var padText: String
-	var padVolume: Int // Volume from .json file
+	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 	var isRepeating: Bool
 
 	@Binding var padDevice: DeviceModel
 
 	@State private var isPressed: Bool = false
-	@State private var volume: Float = 0.5
+	@State private var volume: Float = 5.0
 
 	private var padPlayer: AudioKitPlayer
 
@@ -130,7 +130,7 @@ struct Pad: View {
 		trackName: String,
 		padText: String,
 		padDevice: Binding<DeviceModel>,
-		padVolume: Int,
+		padVolume: Float,
 		padSize: CGFloat = 100,
 		isRepeating: Bool = false
 	) {
@@ -141,17 +141,11 @@ struct Pad: View {
 		self.padSize = padSize
 		self.isRepeating = isRepeating
 
-		let computedVolume = Float(padVolume) / 10
+		let computedVolume = Float(padVolume)
 		self._volume = State(initialValue: computedVolume)
-		/*
-		self.padPlayer = AudioKitPlayer(
-			trackName: trackName,
-			volume: computedVolume
-		)
-		*/
 		self.padPlayer = AudioKitPlayerPool.shared.player(
 			for: trackName,
-			volume: Float(padVolume) / 10
+			volume: computedVolume
 		)
 	}
 
@@ -191,13 +185,11 @@ struct Pad: View {
 			}
 		}
 		.onChange(of: padDevice) { _ in
-			volume = Float(padVolume) / 10
-			
-			padPlayer.volume = Float(padVolume) / 10
+			padPlayer.volume = Float(padVolume)
 			padPlayer.trackName = trackName
 		}
 		.onAppear() {
-			padPlayer.volume = Float(padVolume) / 10
+			padPlayer.volume = Float(padVolume)
 		}
 		// .HStack
 	}
@@ -207,15 +199,15 @@ struct PadMaker: View {
 	var trackName: String
 	var padText: String
 	var padDevice: DeviceModel = .dd14
-	var padVolume: Int // Volume from .json file
+	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 	var isRepeating: Bool
 	
-	private var padPlayer: Player
+	private var padPlayer: AudioKitPlayer
 	
 	@State private var isPressed: Bool = false
 	@State private var volumeChanged: Bool = false
-	@State private var volume: Float = 0.5
+	@State private var volume: Float = 1.0
 	
 	@State private var lastPoint: CGPoint? = nil
 	@State private var accumulatedDistance: CGFloat = 0.0
@@ -226,7 +218,7 @@ struct PadMaker: View {
 		trackName: String,
 		padText: String,
 		padDevice: DeviceModel,
-		padVolume: Int,
+		padVolume: Float,
 		padSize: CGFloat = 100,
 		isRepeating: Bool = false
 	) {
@@ -238,17 +230,19 @@ struct PadMaker: View {
 		self.isRepeating = isRepeating
 		
 		// Init Player
-		volume = Float(padVolume) / 10
-		self.padPlayer = Player(
-			trackName: trackName,
-			volume: Float(self.padVolume) / 10 // From 0.0 to 1.0
+		//volume = Float(padVolume)
+		let computedVolume = Float(padVolume)
+		self._volume = State(initialValue: computedVolume)
+		self.padPlayer = AudioKitPlayerPool.shared.player(
+			for: trackName,
+			volume: computedVolume
 		)
 	}
 	
 	func resetPad() {
-		volume = Float(padVolume) / 10
+		volume = padVolume
 
-		padPlayer.volume = AUValue(volume) * 2.0
+		padPlayer.volume = padVolume
 		padPlayer.trackName = trackName
 	}
 	
@@ -292,8 +286,8 @@ struct PadMaker: View {
 			resetPad()
 		}
 		.onAppear() {
-			volume = Float(padVolume) / 10
-			padPlayer.volume = AUValue(volume) * 2.0
+			volume = Float(padVolume)
+			padPlayer.volume = Float(padVolume)
 		}
 	}
 }

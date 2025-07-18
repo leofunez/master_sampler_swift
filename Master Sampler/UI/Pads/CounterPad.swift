@@ -11,7 +11,7 @@ import SwiftUI
 struct CounterPad: View {
 	var padSize: CGFloat
 	var padDevice: DeviceModel = .dd14
-	var padVolume: Int = 5
+	var padVolume: Float = 1.0
 
 	@State private var counter: Int = 1
 	@State private var isPressed: Bool = false
@@ -34,7 +34,7 @@ struct CounterPad: View {
 
 		let player = AudioKitPlayerPool.shared.player(
 			for: fileName,
-			volume: Float(5) / 10
+			volume: 1.0
 		)
 
 		player.play()

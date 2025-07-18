@@ -46,7 +46,7 @@ struct AmbiancePads: View {
 					trackName: "dd14_jungle",
 					padText: "Jungle",
 					padDevice: $selectedDevice,
-					padVolume: 2,
+					padVolume: 0.98,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -55,7 +55,7 @@ struct AmbiancePads: View {
 					trackName: "dd14_conga_reverb",
 					padText: "Conga Reverb",
 					padDevice: $selectedDevice,
-					padVolume: 5,
+					padVolume: 1.0,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -64,7 +64,7 @@ struct AmbiancePads: View {
 					trackName: "sk5_dog_1",
 					padText: "Dog [1]",
 					padDevice: $selectedDevice,
-					padVolume: 2,
+					padVolume: 0.95,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -73,7 +73,7 @@ struct AmbiancePads: View {
 					trackName: "sk5_beep_voice",
 					padText: "Beep-Tune Low",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 0.98,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -82,25 +82,25 @@ struct AmbiancePads: View {
 					trackName: "sk5_dog_10",
 					padText: "Dog [10]",
 					padDevice: $selectedDevice,
-					padVolume: 2,
+					padVolume: 0.94,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
 			case .dd55:
 				Pad(
-					trackName: "dd55_Cuica_Hi",
-					padText: "Cuica Hi",
+					trackName: "dd55_Hiccup",
+					padText: "Hiccup",
 					padDevice: $selectedDevice,
-					padVolume: 6,
+					padVolume: 1.0,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
-				
+
 				Pad(
-					trackName: "dd55_Kick_2",
-					padText: "Kick [2]",
+					trackName: "dd55_Cuica_Hi",
+					padText: "Cuica Hi",
 					padDevice: $selectedDevice,
-					padVolume: 7,
+					padVolume: 0.93,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -109,7 +109,7 @@ struct AmbiancePads: View {
 					trackName: "dd55_Cuica_Low",
 					padText: "Cuica Low",
 					padDevice: $selectedDevice,
-					padVolume: 6,
+					padVolume: 0.96,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -118,25 +118,25 @@ struct AmbiancePads: View {
 					trackName: "djx_yeah_man",
 					padText: "¡Yeah!",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 0.95,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
 				
 				Pad(
-					trackName: "djx_kick_1",
-					padText: "Kick [1]",
+					trackName: "djx_ahh",
+					padText: "¡Ahh! [1]",
 					padDevice: $selectedDevice,
-					padVolume: 7,
+					padVolume: 0.95,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
 				
 				Pad(
 					trackName: "djx_go_1",
-					padText: "¡Go!",
+					padText: "¡Go! [1]",
 					padDevice: $selectedDevice,
-					padVolume: 7,
+					padVolume: 0.95,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)

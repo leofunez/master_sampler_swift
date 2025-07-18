@@ -36,7 +36,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd14_jungle",
 					padText: "Jungle",
 					padDevice: $selectedDevice,
-					padVolume: 2,
+					padVolume: 0.98,
 					padSize: padSize
 				)
 				
@@ -44,7 +44,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd14_applause",
 					padText: "Applause",
 					padDevice: $selectedDevice,
-					padVolume: 5,
+					padVolume: 0.97,
 					padSize: padSize
 				)
 				
@@ -52,7 +52,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd14_conga_reverb",
 					padText: "Conga Reverb",
 					padDevice: $selectedDevice,
-					padVolume: 5,
+					padVolume: 1.0,
 					padSize: padSize
 				)
 			case .sk5:
@@ -60,7 +60,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_dog_1",
 					padText: "Dog [1]",
 					padDevice: $selectedDevice,
-					padVolume: 2,
+					padVolume: 0.95,
 					padSize: padSize
 				)
 				
@@ -68,7 +68,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_dog_10",
 					padText: "Dog [10]",
 					padDevice: $selectedDevice,
-					padVolume: 2,
+					padVolume: 0.94,
 					padSize: padSize
 				)
 				
@@ -76,7 +76,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_beep_voice",
 					padText: "Beep-Tune Low",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 0.98,
 					padSize: padSize
 				)
 				
@@ -84,7 +84,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "sk5_snare",
 					padText: "Snare",
 					padDevice: $selectedDevice,
-					padVolume: 4,
+					padVolume: 0.98,
 					padSize: padSize
 				)
 			case .dd55:
@@ -92,7 +92,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd55_Hiccup",
 					padText: "Hiccup",
 					padDevice: $selectedDevice,
-					padVolume: 4,
+					padVolume: 1.0,
 					padSize: padSize
 				)
 
@@ -100,7 +100,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd55_Cuica_Hi",
 					padText: "Cuica Hi",
 					padDevice: $selectedDevice,
-					padVolume: 6,
+					padVolume: 0.93,
 					padSize: padSize
 				)
 				
@@ -108,7 +108,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd55_Kick_2",
 					padText: "Kick",
 					padDevice: $selectedDevice,
-					padVolume: 7,
+					padVolume: 0.96,
 					padSize: padSize
 				)
 				
@@ -116,7 +116,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "dd55_Cuica_Low",
 					padText: "Cuica Low",
 					padDevice: $selectedDevice,
-					padVolume: 6,
+					padVolume: 0.96,
 					padSize: padSize
 				)
 			case .djx:
@@ -124,7 +124,7 @@ struct AmbiancePadsTablet: View {
 					trackName: "djx_wow",
 					padText: "¡Wow!",
 					padDevice: $selectedDevice,
-					padVolume: 2,
+					padVolume: 0.91,
 					padSize: padSize
 				)
 
@@ -132,23 +132,23 @@ struct AmbiancePadsTablet: View {
 					trackName: "djx_yeah_man",
 					padText: "¡Yeah!",
 					padDevice: $selectedDevice,
-					padVolume: 3,
+					padVolume: 0.95,
 					padSize: padSize
 				)
 				
 				Pad(
-					trackName: "djx_kick_1",
-					padText: "Kick",
+					trackName: "djx_ahh",
+					padText: "¡Ahh! [1]",
 					padDevice: $selectedDevice,
-					padVolume: 7,
+					padVolume: 0.95,
 					padSize: padSize
 				)
 				
 				Pad(
 					trackName: "djx_go_1",
-					padText: "¡Go!",
+					padText: "¡Go! [1]",
 					padDevice: $selectedDevice,
-					padVolume: 7,
+					padVolume: 0.95,
 					padSize: padSize
 				)
 			default:
