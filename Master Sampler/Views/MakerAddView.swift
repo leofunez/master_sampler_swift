@@ -41,7 +41,7 @@ struct MakerAddView: View {
 	func playSound(sound: SoundModel) {
 		let player = AudioKitPlayerPool.shared.player(
 			for: sound.name,
-			volume: Float(sound.volume) / 10
+			volume: sound.volume
 		)
 
 		player.play()

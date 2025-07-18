@@ -68,15 +68,15 @@ struct MakerView: View {
 	@Binding var isEditable: Bool
 	
 	@State private var selectedSound: SoundModel = SoundModel(
-		name: "", text: "", device: .dd14, volume: 1
+		name: "", text: "", device: .dd14, volume: 1.0
 	)
 	@State private var selectedIndex: Int = 0
 	@State private var makerAddSound: Bool = false
 	@State private var makerSounds: [String: [SoundModel]] = {
-		let emptySound = SoundModel(name: "", text: "", device: .dd14, volume: 0)
+		let emptySound = SoundModel(name: "", text: "", device: .dd14, volume: 0.0)
 		let totalPads: Int = UIDevice.current.userInterfaceIdiom == .pad ? 20 : 15
 		let emptyArray = (0..<totalPads).map { _ in
-			SoundModel(name: "", text: "", device: .dd14, volume: 0)
+			SoundModel(name: "", text: "", device: .dd14, volume: 0.0)
 		}
 		return [
 			"Set 1": emptyArray,
@@ -169,7 +169,7 @@ struct MakerView: View {
 						name: "",
 						text: "",
 						device: .dd14,
-						volume: 0
+						volume: 0.0
 					),
 					into: setName,
 					at: index
@@ -240,14 +240,14 @@ struct MakerView: View {
 											CounterPad(
 												padSize: padSize,
 												padDevice: .dd9,
-												padVolume: sound.volume
+												padVolume: Float(sound.volume)
 											)
 											.id(device)
 										} else if sound.name == "dtx_counter" {
 											CounterPad(
 												padSize: padSize,
 												padDevice: .dtx,
-												padVolume: sound.volume
+												padVolume: Float(sound.volume)
 											)
 											.id(device)
 										} else {
@@ -255,7 +255,7 @@ struct MakerView: View {
 												trackName: sound.name,
 												padText: sound.text,
 												padDevice: device!,
-												padVolume: sound.volume,
+												padVolume: Float(sound.volume),
 												padSize: padSize,
 												isRepeating: isRepeating
 											)
