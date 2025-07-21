@@ -19,9 +19,9 @@
 	},
 	{
 		"name": "mt500_clap",
-		"text": "Clap",
+		"text": "Hand Clap",
 		"device": "mt500",
-		"volume": 1.0
+		"volume": 0.97
 	},
 	{
 		"name": "mt500_hihat_open",
@@ -63,12 +63,12 @@
 		"name": "mt500_tom_hi",
 		"text": "Tom Hi",
 		"device": "mt500",
-		"volume": 1.0
+		"volume": 0.97
 	},
 	{
 		"name": "mt500_tom_low",
 		"text": "Tom Low",
 		"device": "mt500",
-		"volume": 1.0
+		"volume": 0.97
 	}
 ]
