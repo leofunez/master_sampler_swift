@@ -180,20 +180,26 @@
 		"volume": 0.95
 	},
 	{
-		"name": "dtx_anim_dog_1",
+		"name": "dtx_anim_dog",
 		"text": "Dog [1]",
 		"device": "dtx",
 		"volume": 0.98
 	},
 	{
-		"name": "dtx_anim_dog_2",
+		"name": "dtx_anim_dog_1",
 		"text": "Dog [2]",
 		"device": "dtx",
 		"volume": 0.98
 	},
 	{
-		"name": "dtx_anim_dog_3",
+		"name": "dtx_anim_dog_2",
 		"text": "Dog [3]",
+		"device": "dtx",
+		"volume": 0.98
+	},
+	{
+		"name": "dtx_anim_dog_3",
+		"text": "Dog [4]",
 		"device": "dtx",
 		"volume": 0.98
 	},
@@ -210,10 +216,22 @@
 		"volume": 0.94
 	},
 	{
+		"name": "dtx_anim_horse",
+		"text": "Horse",
+		"device": "dtx",
+		"volume": 1.0
+	},
+	{
 		"name": "dtx_anim_rooster",
 		"text": "Rooster",
 		"device": "dtx",
 		"volume": 0.95
+	},
+	{
+		"name": "dtx_anim_pig",
+		"text": "Pig",
+		"device": "dtx",
+		"volume": 1.0
 	},
 	{
 		"name": "dtx_clap_1",
