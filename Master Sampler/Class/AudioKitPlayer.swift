@@ -16,7 +16,7 @@ class AudioKitPlayer {
 	var volume: Float = 0.5 {
 		didSet {
 			//sampler.volume = AUValue(volume)
-			sampler.volume = volume
+			sampler.volume = AUValue(volume * 0.999)
 		}
 	}
 	
@@ -33,8 +33,8 @@ class AudioKitPlayer {
 	private func setup() {
 		do {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
-			//sampler.volume = AUValue(volume)
-			sampler.volume = volume
+			//sampler.volume = volume
+			sampler.volume = AUValue(volume * 0.999)
 			AudioKitEngineManager.shared.connect(node: sampler)
 		} catch {
 			print("❌ Failed to load \(trackName): \(error)")
