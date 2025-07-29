@@ -243,10 +243,24 @@ struct MakerView: View {
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
+										} else if sound.name == "djx_counter" {
+											CounterPad(
+												padSize: padSize,
+												padDevice: .djx,
+												padVolume: Float(sound.volume)
+											)
+											.id(device)
 										} else if sound.name == "dtx_counter" {
 											CounterPad(
 												padSize: padSize,
 												padDevice: .dtx,
+												padVolume: Float(sound.volume)
+											)
+											.id(device)
+										} else if sound.name == "reggae_counter" {
+											CounterPad(
+												padSize: padSize,
+												padDevice: .reggae,
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
