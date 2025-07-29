@@ -11,8 +11,8 @@ struct BanksView: View {
 	@Binding var selectedDevice: DeviceModel
 	@Binding var selectedSet: String
 
-	@State private var setListButtons: [String] = ["Set 1", "Set 2", "Set 3", "Set 4"]
-	
+	@State private var setListButtons: [String] = []
+
 	func setSetListButtons(device: DeviceModel = .dd14) {
 		// Reset to Set 1
 		selectedSet = "Set 1"
@@ -40,8 +40,10 @@ struct BanksView: View {
 			)
 		}
 		.padding(.horizontal, 10)
-		// Init
 		.onAppear() {
+			setSetListButtons()
+		}
+		.onChange(of: selectedDevice) { _ in
 			setSetListButtons()
 		}
 	}
