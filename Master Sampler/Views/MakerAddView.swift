@@ -106,10 +106,11 @@ struct MakerAddView: View {
 					HStack (spacing: 0) {
 						ForEach(options, id: \.self) { device in
 							if device.rawValue != "maker" {
+								let deviceName = device.rawValue == "reggae" ? "classic urban" : device.rawValue
 								// Text instead of Button to be able to scroll when item is tapped
 								VStack {
 									CText(
-										text: "\(device)",
+										text: "\(deviceName)",
 										size: isTablet ? 14 : 12,
 										color: .white.opacity(
 											selectedOption == device
