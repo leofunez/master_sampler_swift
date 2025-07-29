@@ -22,7 +22,7 @@ struct DevicesView: View {
 	
 	var body: some View {
 		HStack {
-			VStack(alignment: .trailing, spacing: 5) {
+			VStack(alignment: .trailing, spacing: 0) {
 				// Devices
 				BlockTitle(text: "Device Presets / Maker")
 				
