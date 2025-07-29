@@ -23,8 +23,8 @@ struct AppColors {
 	static let GRAY_DARK = Color(hex: "#272B2C")
 	
 	// SK-5
-	static let ORANGE = Color(hex: "#FFB134") //Color(hex: "#f2b85c")
-	static let ORANGE_LIGHT = Color(hex: "#FFC534")
+	static let ORANGE = Color(hex: "#FA9E0C") //Color(hex: "#f2b85c")
+	static let ORANGE_LIGHT = Color(hex: "#FFBB53")
 	static let ORANGE_DARK = Color(hex: "#d17303")
 	
 	// DD-9
@@ -53,8 +53,8 @@ struct AppColors {
 	static let RED_DARK = Color(hex: "#8E0F42")
 
 	// SA-21
-	static let GREEN2 = Color(hex: "#00a380")
-	static let GREEN2_LIGHT = Color(hex: "#08DCAE")
+	static let GREEN2 = Color(hex: "#00c99f")
+	static let GREEN2_LIGHT = Color(hex: "#00ffca")
 	static let GREEN2_DARK = Color(hex: "#22B587")
 	
 	// MT-500
@@ -69,5 +69,5 @@ struct AppColors {
 	
 	// REGGAE
 	static let GREEN3 = Color(hex: "#3FF751")
-	static let GREEN3_LIGHT = Color(hex: "#7FFF8B")
+	static let GREEN3_LIGHT = Color(hex: "#8EFF98")
 }
