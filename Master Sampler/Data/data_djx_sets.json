@@ -7,10 +7,10 @@
 			"volume": 0.91
 		},
 		{
-			"name": "dd55_Clap_1",
-			"text": "Hand Clap [2]",
+			"name": "djx_fx_5",
+			"text": "FX [5]",
 			"device": "djx",
-			"volume": 0.94
+			"volume": 1.0
 		},
 		{
 			"name": "djx_waw",
@@ -19,10 +19,10 @@
 			"volume": 0.96
 		},
 		{
-			"name": "djx_fx_5",
-			"text": "FX [5]",
+			"name": "dd55_Clap_1",
+			"text": "Hand Clap [2]",
 			"device": "djx",
-			"volume": 1.0
+			"volume": 0.94
 		},
 		{
 			"name": "djx_get_up",
@@ -57,10 +57,10 @@
 			"volume": 0.98
 		},
 		{
-			"name": "djx_clap_0",
-			"text": "Hand Clap [1]",
+			"name": "djx_perc",
+			"text": "Perc",
 			"device": "djx",
-			"volume": 0.94
+			"volume": 1.0
 		},
 		{
 			"name": "djx_come_on_1",
@@ -69,10 +69,10 @@
 			"volume": 0.96
 		},
 		{
-			"name": "djx_perc",
-			"text": "Perc",
+			"name": "djx_clap_0",
+			"text": "Hand Clap [1]",
 			"device": "djx",
-			"volume": 1.0
+			"volume": 0.94
 		},
 		{
 			"name": "djx_you",
@@ -84,7 +84,7 @@
 			"name": "djx_bell_hi",
 			"text": "Bell Hi",
 			"device": "djx",
-			"volume": 1.0
+			"volume": 0.96
 		},
 		{
 			"name": "djx_alright",
@@ -96,7 +96,7 @@
 			"name": "djx_bell_low",
 			"text": "Bell Low",
 			"device": "djx",
-			"volume": 1.0
+			"volume": 0.96
 		}
 	],
 	"set_3": [

@@ -16,7 +16,7 @@
 			"name": "djx_clap_0",
 			"text": "Hand Clap [1]",
 			"device": "djx",
-			"volume": 1.0
+			"volume": 0.94
 		},
 		{
 			"name": "djx_waw",
@@ -34,7 +34,7 @@
 			"name": "dd55_Clap_1",
 			"text": "Hand Clap [2]",
 			"device": "djx",
-			"volume": 1.0
+			"volume": 0.94
 		},
 		{
 			"name": "djx_get_up",
@@ -84,7 +84,7 @@
 			"name": "djx_bell_low",
 			"text": "Bell Low",
 			"device": "djx",
-			"volume": 1.0
+			"volume": 0.96
 		},
 		{
 			"name": "djx_clap_0",

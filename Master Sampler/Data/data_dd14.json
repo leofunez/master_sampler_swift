@@ -1,11 +1,5 @@
 [
 	{
-		"name": "dd14_hoo",
-		"text": "¡Hoo!",
-		"device": "dd14",
-		"volume": 0.98
-	},
-	{
 		"name": "dd14_count_1",
 		"text": "¡One!",
 		"device": "dd14",
@@ -34,6 +28,12 @@
 		"text": "Counter [1, 2, 3, 4]",
 		"device": "dd14",
 		"volume": 1.0
+	},
+	{
+		"name": "dd14_hoo",
+		"text": "¡Hoo!",
+		"device": "dd14",
+		"volume": 0.98
 	},
 	{
 		"name": "dd14_agogo_hi",

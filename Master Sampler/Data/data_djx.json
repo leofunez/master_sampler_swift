@@ -3,13 +3,13 @@
 		"name": "djx_bell_hi",
 		"text": "Bell Hi",
 		"device": "djx",
-		"volume": 1.0
+		"volume": 0.96
 	},
 	{
 		"name": "djx_bell_low",
 		"text": "Bell Low",
 		"device": "djx",
-		"volume": 1.0
+		"volume": 0.96
 	},
 	{
 		"name": "djx_clap_0",
@@ -243,7 +243,7 @@
 		"name": "djx_ahh",
 		"text": "¡Ahh!",
 		"device": "djx",
-		"volume": 0.95
+		"volume": 0.94
 	},
 	{
 		"name": "djx_alright",
@@ -369,7 +369,7 @@
 		"name": "djx_yeah_man",
 		"text": "¡Yeah!",
 		"device": "djx",
-		"volume": 0.95
+		"volume": 0.94
 	},
 	{
 		"name": "djx_yeah_woman",
