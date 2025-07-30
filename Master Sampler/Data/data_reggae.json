@@ -60,6 +60,12 @@
 		"volume": 0.93
 	},
 	{
+		"name": "Reggae_break_it_down",
+		"text": "¡Break it down!",
+		"device": "reggae",
+		"volume": 0.97
+	},
+	{
 		"name": "Reggae_chap_1",
 		"text": "¡Chap! [1]",
 		"device": "reggae",
@@ -102,6 +108,12 @@
 		"volume": 0.96
 	},
 	{
+		"name": "Reggae_come_on_4",
+		"text": "¡Come on! [4]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
 		"name": "Reggae_dash_1",
 		"text": "¡Dash! [1]",
 		"device": "reggae",
@@ -124,6 +136,12 @@
 		"text": "¡Dash! [4]",
 		"device": "reggae",
 		"volume": 1.0
+	},
+	{
+		"name": "Reggae_dembow",
+		"text": "¡Dembow!",
+		"device": "reggae",
+		"volume": 0.97
 	},
 	{
 		"name": "Reggae_digidigi_1",
@@ -189,13 +207,13 @@
 		"name": "Reggae_hi_hi",
 		"text": "¡Hi! hi",
 		"device": "reggae",
-		"volume": 0.98
+		"volume": 0.985
 	},
 	{
 		"name": "Reggae_hi_low",
 		"text": "¡Hi! low",
 		"device": "reggae",
-		"volume": 0.95
+		"volume": 0.955
 	},
 	{
 		"name": "Reggae_hoo_long",
@@ -246,34 +264,52 @@
 		"volume": 0.975
 	},
 	{
-		"name": "Reggae_rowlit",
-		"text": "¡Rowlit!",
+		"name": "Reggae_oh_oh_1",
+		"text": "¡Oh-Oh! [1]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_oh_oh_2",
+		"text": "¡Oh-Oh! [2]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_oh_yeah",
+		"text": "¡Oh Yeah!",
 		"device": "reggae",
 		"volume": 0.98
 	},
 	{
-		"name": "Reggae_uhh_reverb_1",
-		"text": "¡Uhh! Reverb [1]",
+		"name": "Reggae_pump_it_up_1",
+		"text": "¡Pump it up! [1]",
 		"device": "reggae",
-		"volume": 0.95
+		"volume": 0.98
 	},
 	{
-		"name": "Reggae_uhh_reverb_2",
-		"text": "¡Uhh! Reverb [2]",
+		"name": "Reggae_pump_it_up_2",
+		"text": "¡Pump it up! [2]",
 		"device": "reggae",
-		"volume": 0.95
+		"volume": 0.98
 	},
 	{
-		"name": "Reggae_uhh_reverb_3",
-		"text": "¡Uhh! Reverb [3]",
+		"name": "Reggae_rowlit",
+		"text": "¡Row lit!",
 		"device": "reggae",
-		"volume": 0.95
+		"volume": 0.98
 	},
 	{
-		"name": "Reggae_uhh_reverb_4",
-		"text": "¡Uhh! Reverb [4]",
+		"name": "Reggae_shake_the_body_1",
+		"text": "¡Shake t'body! [1]",
 		"device": "reggae",
-		"volume": 0.95
+		"volume": 0.965
+	},
+	{
+		"name": "Reggae_shake_the_body_2",
+		"text": "¡Shake t'body! [2]",
+		"device": "reggae",
+		"volume": 0.965
 	},
 	{
 		"name": "Reggae_uhh_1",
@@ -292,6 +328,30 @@
 		"text": "¡Uhh! [3]",
 		"device": "reggae",
 		"volume": 0.98
+	},
+	{
+		"name": "Reggae_uhh_reverb_1",
+		"text": "¡Uhh! Reverb [1]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_uhh_reverb_2",
+		"text": "¡Uhh! Reverb [2]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_uhh_reverb_3",
+		"text": "Uhh! Reverb [3]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_uhh_reverb_4",
+		"text": "Uhh! Reverb [4]",
+		"device": "reggae",
+		"volume": 0.95
 	},
 	{
 		"name": "Reggae_what_1",
@@ -337,9 +397,15 @@
 	},
 	{
 		"name": "Reggae_lov_you",
-		"text": "¡You!",
+		"text": "¡You! [1]",
 		"device": "reggae",
 		"volume": 0.97
+	},
+	{
+		"name": "Reggae_you",
+		"text": "¡You! [2]",
+		"device": "reggae",
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_cuica",

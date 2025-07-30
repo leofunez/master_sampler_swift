@@ -3,31 +3,31 @@
 		"name": "djx_count_1",
 		"text": "¡One!",
 		"device": "djx",
-		"volume": 0.96
+		"volume": 0.955
 	},
 	{
 		"name": "djx_count_2",
 		"text": "¡Two!",
 		"device": "djx",
-		"volume": 0.96
+		"volume": 0.955
 	},
 	{
 		"name": "djx_count_3",
 		"text": "¡Three!",
 		"device": "djx",
-		"volume": 0.96
+		"volume": 0.955
 	},
 	{
 		"name": "djx_count_4",
 		"text": "¡Quattro!",
 		"device": "djx",
-		"volume": 0.96
+		"volume": 0.955
 	},
 	{
 		"name": "djx_counter",
 		"text": "Counter [1,2,3,4]",
 		"device": "djx",
-		"volume": 0.96
+		"volume": 0.955
 	},
 	{
 		"name": "djx_ahh",
