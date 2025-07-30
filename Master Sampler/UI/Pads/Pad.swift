@@ -61,11 +61,28 @@ struct PadButton: View {
 
 	var body: some View {
 		ZStack {
+			// Border
+			VStack {}
+				.frame(maxWidth: padSize, maxHeight: padSize)
+				.border(
+					colorLight.opacity(0.9),
+					width: 5
+				)
+			// .Border
+
 			// Main BG Color
 			VStack {}
 				.frame(maxWidth: padSize, maxHeight: padSize)
 				.background(
-					isPressed ? colorLight : colorRegular
+					//isPressed ? colorLight : colorRegular
+					RadialGradient(
+						gradient: Gradient(colors: [
+							colorLight, isPressed ? colorLight : colorRegular
+						]),
+						center: .center,
+						startRadius: 10,
+						endRadius: 70
+					)
 				)
 				.cornerRadius(6)
 				.padding(2)
@@ -74,8 +91,12 @@ struct PadButton: View {
 			// Pad Text
 			VStack(alignment: .leading) {
 				if showDeviceName {
+					let deviceName = padDevice.rawValue == "reggae"
+					? "classic_urban"
+					: padDevice.rawValue
+
 					CText(
-						text: "_\(padDevice.rawValue)",
+						text: "_\(deviceName)",
 						size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
 						color: colorText.opacity(0.2),
 						weight: .bold
@@ -89,7 +110,7 @@ struct PadButton: View {
 				CText(
 					text: padText,
 					size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
-					color: colorText,
+					color: colorText.opacity(isPressed ? 0.6 : 1),
 					weight: .bold
 				)
 				.frame(maxWidth: padSize, alignment: .leading)
