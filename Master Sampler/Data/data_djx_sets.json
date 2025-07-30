@@ -75,10 +75,10 @@
 			"volume": 0.94
 		},
 		{
-			"name": "djx_you",
-			"text": "¡You!",
+			"name": "djx_yeah_man",
+			"text": "¡Yeah!",
 			"device": "djx",
-			"volume": 0.97
+			"volume": 0.94
 		},
 		{
 			"name": "djx_bell_hi",
