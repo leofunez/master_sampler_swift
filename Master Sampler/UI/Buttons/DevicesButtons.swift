@@ -48,6 +48,10 @@ struct DevicesButtons: View {
 	}
 	// .CORE DATA
 	
+	func setBGColor() {
+		deviceButtonColor = selectedDevice == .maker ? .green : .orange
+	}
+	
 	var body: some View {
 		HStack(spacing: 5) {
 			ForEach(Array(devices.enumerated()), id: \.element) { index, device in
@@ -72,6 +76,8 @@ struct DevicesButtons: View {
 							)
 							
 							selectedDevice = device
+							
+							setBGColor()
 						}
 				)
 				// .Button
@@ -82,6 +88,8 @@ struct DevicesButtons: View {
 			selectedDevice = DeviceModel(
 				rawValue: currentDeviceDB.first?.name ?? "dd14"
 			) ?? .dd14
+			
+			setBGColor()
 		}
 	}
 }
