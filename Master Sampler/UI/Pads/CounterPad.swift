@@ -12,6 +12,7 @@ struct CounterPad: View {
 	var padSize: CGFloat
 	var padDevice: DeviceModel = .dd14
 	var padVolume: Float = 1.0
+	var showDeviceName: Bool = true
 
 	@State private var counter: Int = 1
 	@State private var isPressed: Bool = false
@@ -34,7 +35,7 @@ struct CounterPad: View {
 
 		let player = AudioKitPlayerPool.shared.player(
 			for: fileName,
-			volume: 1.0
+			volume: padVolume
 		)
 
 		player.play()
@@ -44,6 +45,7 @@ struct CounterPad: View {
 		PadButton(
 			padSize: padSize,
 			padText: "¡\(counterText[String(counter)] ?? String(counter))!",
+			showDeviceName: showDeviceName,
 			isPressed: isPressed,
 			padDevice: padDevice
 		)
