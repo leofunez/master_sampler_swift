@@ -11,7 +11,7 @@
 			"name": "dd14_hand_clap",
 			"text": "Hand Clap",
 			"device": "dd14",
-			"volume": 0.97
+			"volume": 0.96
 		},
 		{
 			"name": "dd14_snare_4",
@@ -49,13 +49,13 @@
 			"name": "dd14_tom_3",
 			"text": "Tom [3]",
 			"device": "dd14",
-			"volume": 1.0
+			"volume": 0.98
 		},
 		{
 			"name": "dd14_tom_2",
 			"text": "Tom [2]",
 			"device": "dd14",
-			"volume": 1.0
+			"volume": 0.98
 		},
 		
 		{
@@ -88,7 +88,7 @@
 			"name": "dd14_finger_snap",
 			"text": "Finger Snap",
 			"device": "dd14",
-			"volume": 0.98
+			"volume": 0.973
 		},
 		{
 			"name": "dd14_agogo_low",
@@ -139,13 +139,13 @@
 			"name": "dd14_tom_7",
 			"text": "Tom [7]",
 			"device": "dd14",
-			"volume": 1.0
+			"volume": 0.98
 		},
 		{
 			"name": "dd14_tom_6",
 			"text": "Tom [6]",
 			"device": "dd14",
-			"volume": 1.0
+			"volume": 0.98
 		},
 		{
 			"name": "dd14_tom_5",
@@ -286,7 +286,7 @@
 			"name": "dd14_gong",
 			"text": "Gong",
 			"device": "dd14",
-			"volume": 0.96
+			"volume": 0.935
 		},
 		
 		{
