@@ -39,7 +39,8 @@ struct AmbiancePads: View {
 			switch selectedDevice {
 			case .dd14:
 				CounterPad(
-					padSize: padSize
+					padSize: padSize,
+					showDeviceName: false
 				)
 				
 				Pad(
@@ -64,7 +65,7 @@ struct AmbiancePads: View {
 					trackName: "sk5_dog_1",
 					padText: "Dog [1]",
 					padDevice: $selectedDevice,
-					padVolume: 0.95,
+					padVolume: 0.96,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -114,20 +115,17 @@ struct AmbiancePads: View {
 					isRepeating: isRepeating
 				)
 			case .djx:
-				Pad(
-					trackName: "djx_yeah_man",
-					padText: "¡Yeah!",
-					padDevice: $selectedDevice,
-					padVolume: 0.95,
+				CounterPad(
 					padSize: padSize,
-					isRepeating: isRepeating
+					padDevice: .djx,
+					padVolume: 0.96,
+					showDeviceName: false
 				)
-				
 				Pad(
 					trackName: "djx_ahh",
-					padText: "¡Ahh! [1]",
+					padText: "¡Ahh!",
 					padDevice: $selectedDevice,
-					padVolume: 0.95,
+					padVolume: 0.94,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
