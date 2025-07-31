@@ -282,6 +282,30 @@
 		"volume": 0.98
 	},
 	{
+		"name": "Reggae_ouch_1",
+		"text": "¡Ouch! [1]",
+		"device": "sk5",
+		"volume": 1.0
+	},
+	{
+		"name": "Reggae_ouch_2",
+		"text": "¡Ouch! [2]",
+		"device": "sk5",
+		"volume": 1.0
+	},
+	{
+		"name": "Reggae_ouch_3",
+		"text": "¡Ouch! [3]",
+		"device": "sk5",
+		"volume": 1.0
+	},
+	{
+		"name": "Reggae_ouch_4",
+		"text": "¡Ouch! [4]",
+		"device": "sk5",
+		"volume": 0.98
+	},
+	{
 		"name": "Reggae_pump_it_up_1",
 		"text": "¡Pump it up! [1]",
 		"device": "reggae",
@@ -430,6 +454,66 @@
 		"text": "Dog [3]",
 		"device": "reggae",
 		"volume": 0.94
+	},
+	{
+		"name": "Reggae_drop_1",
+		"text": "Drop [1]",
+		"device": "sk5",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_drop_2",
+		"text": "Drop [2]",
+		"device": "sk5",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_drop_3",
+		"text": "Drop [3]",
+		"device": "sk5",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_drop_4",
+		"text": "Drop [4]",
+		"device": "sk5",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_drop_5",
+		"text": "Drop [5]",
+		"device": "sk5",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_drop_6",
+		"text": "Drop [6]",
+		"device": "sk5",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_drop_7",
+		"text": "Drop [7]",
+		"device": "sk5",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_guitar_1",
+		"text": "Guitar [1]",
+		"device": "reggae",
+		"volume": 0.98
+	},
+	{
+		"name": "Reggae_guitar_2",
+		"text": "Guitar [2]",
+		"device": "reggae",
+		"volume": 0.98
+	},
+	{
+		"name": "Reggae_guitar_3",
+		"text": "Guitar [3]",
+		"device": "reggae",
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_laser_gun",
