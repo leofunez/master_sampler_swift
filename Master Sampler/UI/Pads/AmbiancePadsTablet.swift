@@ -10,8 +10,19 @@ import SwiftUI
 
 struct AmbiancePadsTablet: View {
 	var padSize: CGFloat = 100
+	var isRepeating: Bool
 	
 	@Binding var selectedDevice: DeviceModel
+	
+	init(
+		padSize: CGFloat = 100,
+		isRepeating: Bool = false,
+		selectedDevice: Binding<DeviceModel>
+	) {
+		self.padSize = padSize
+		self.isRepeating = isRepeating
+		self._selectedDevice = selectedDevice
+	}
 	
 	var body: some View {
 		BlockTitle()
@@ -38,7 +49,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Jungle",
 					padDevice: $selectedDevice,
 					padVolume: 0.98,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
@@ -46,7 +58,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Applause",
 					padDevice: $selectedDevice,
 					padVolume: 0.97,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
@@ -54,7 +67,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Conga Reverb",
 					padDevice: $selectedDevice,
 					padVolume: 1.0,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 			case .sk5:
 				Pad(
@@ -62,7 +76,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Dog [1]",
 					padDevice: $selectedDevice,
 					padVolume: 0.96,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
@@ -70,15 +85,17 @@ struct AmbiancePadsTablet: View {
 					padText: "Dog [10]",
 					padDevice: $selectedDevice,
 					padVolume: 0.94,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
-					trackName: "sk5_beep_voice",
-					padText: "Beep-Tune Low",
+					trackName: "sk5_ahuh_4",
+					padText: "¡Ah-Uh! [4]",
 					padDevice: $selectedDevice,
-					padVolume: 0.98,
-					padSize: padSize
+					padVolume: 0.968,
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
@@ -86,7 +103,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Snare",
 					padDevice: $selectedDevice,
 					padVolume: 0.98,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 			case .dd55:
 				Pad(
@@ -94,7 +112,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Hiccup",
 					padDevice: $selectedDevice,
 					padVolume: 1.0,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 
 				Pad(
@@ -102,7 +121,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Cuica Hi",
 					padDevice: $selectedDevice,
 					padVolume: 0.93,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
@@ -110,7 +130,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Kick",
 					padDevice: $selectedDevice,
 					padVolume: 0.96,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
@@ -118,7 +139,8 @@ struct AmbiancePadsTablet: View {
 					padText: "Cuica Low",
 					padDevice: $selectedDevice,
 					padVolume: 0.96,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 			case .djx:
 				CounterPad(
@@ -132,7 +154,8 @@ struct AmbiancePadsTablet: View {
 					padText: "¡Wow!",
 					padDevice: $selectedDevice,
 					padVolume: 0.91,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 
 				Pad(
@@ -140,7 +163,8 @@ struct AmbiancePadsTablet: View {
 					padText: "¡Ahh! [1]",
 					padDevice: $selectedDevice,
 					padVolume: 0.94,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 				
 				Pad(
@@ -148,7 +172,8 @@ struct AmbiancePadsTablet: View {
 					padText: "¡Go! [1]",
 					padDevice: $selectedDevice,
 					padVolume: 0.95,
-					padSize: padSize
+					padSize: padSize,
+					isRepeating: isRepeating
 				)
 			default:
 				HStack {

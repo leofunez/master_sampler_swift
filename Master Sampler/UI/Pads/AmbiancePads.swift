@@ -71,10 +71,10 @@ struct AmbiancePads: View {
 				)
 
 				Pad(
-					trackName: "sk5_beep_voice",
-					padText: "Beep-Tune Low",
+					trackName: "sk5_ahuh_4",
+					padText: "¡Ah-Uh! [4]",
 					padDevice: $selectedDevice,
-					padVolume: 0.98,
+					padVolume: 0.968,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)

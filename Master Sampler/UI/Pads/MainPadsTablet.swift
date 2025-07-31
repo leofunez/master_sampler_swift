@@ -9,14 +9,17 @@ import SwiftUI
 
 struct MainPadsTablet: View {
 	var padSize: CGFloat = 100
-	
+	var isRepeating: Bool
+
 	@Binding var selectedDevice: DeviceModel
 	
 	init(
-		padSize: CGFloat,
+		padSize: CGFloat = 100,
+		isRepeating: Bool = false,
 		selectedDevice: Binding<DeviceModel>
 	) {
 		self.padSize = padSize
+		self.isRepeating = isRepeating
 		self._selectedDevice = selectedDevice
 	}
 	
@@ -41,7 +44,8 @@ struct MainPadsTablet: View {
 						padText: "Tom 1",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -49,7 +53,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 1",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -57,7 +62,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 2",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -65,7 +71,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 5",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				case .sk5:
 					Pad(
@@ -73,7 +80,8 @@ struct MainPadsTablet: View {
 						padText: "Hi Bongo",
 						padDevice: $selectedDevice,
 						padVolume: 0.97,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -81,7 +89,8 @@ struct MainPadsTablet: View {
 						padText: "Low Bongo",
 						padDevice: $selectedDevice,
 						padVolume: 0.97,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -89,7 +98,8 @@ struct MainPadsTablet: View {
 						padText: "Laser Gun",
 						padDevice: $selectedDevice,
 						padVolume: 0.962,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -97,7 +107,8 @@ struct MainPadsTablet: View {
 						padText: "Lion",
 						padDevice: $selectedDevice,
 						padVolume: 0.98,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				case .dd55:
 					Pad(
@@ -105,7 +116,8 @@ struct MainPadsTablet: View {
 						padText: "Timbal [1]",
 						padDevice: $selectedDevice,
 						padVolume: 0.97,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -113,7 +125,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 5",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -121,7 +134,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 7",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -129,7 +143,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 1",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				default:
 					Pad(
@@ -137,14 +152,16 @@ struct MainPadsTablet: View {
 						padText: "Timbal",
 						padDevice: $selectedDevice,
 						padVolume: 0.97,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					Pad(
 						trackName: "djx_snare_1",
 						padText: "Snare 1",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -152,7 +169,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 2",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 					
 					Pad(
@@ -160,7 +178,8 @@ struct MainPadsTablet: View {
 						padText: "Snare 3",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize
+						padSize: padSize,
+						isRepeating: isRepeating
 					)
 				}
 			}
