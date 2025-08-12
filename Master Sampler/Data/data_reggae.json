@@ -54,6 +54,12 @@
 		"volume": 0.985
 	},
 	{
+		"name": "Reggae_ahh_5",
+		"text": "¡Ahh! [5]",
+		"device": "reggae",
+		"volume": 0.97
+	},
+	{
 		"name": "Reggae_bomb",
 		"text": "¡Bomb!",
 		"device": "reggae",
@@ -162,6 +168,12 @@
 		"volume": 0.945
 	},
 	{
+		"name": "Reggae_enorepa",
+		"text": "¡Enorepa!",
+		"device": "reggae",
+		"volume": 0.974
+	},
+	{
 		"name": "Reggae_gimme_1",
 		"text": "¡Gimme!",
 		"device": "reggae",
@@ -189,7 +201,7 @@
 		"name": "Reggae_hee_4",
 		"text": "¡Hee! [1]",
 		"device": "reggae",
-		"volume": 0.97
+		"volume": 0.974
 	},
 	{
 		"name": "Reggae_hee_3",
@@ -208,6 +220,12 @@
 		"text": "¡Hee! [4]",
 		"device": "reggae",
 		"volume": 0.97
+	},
+	{
+		"name": "Reggae_hee_5",
+		"text": "¡Hee! [5]",
+		"device": "reggae",
+		"volume": 0.95
 	},
 	{
 		"name": "Reggae_hehe_1",
@@ -282,6 +300,18 @@
 		"volume": 0.975
 	},
 	{
+		"name": "Reggae_ohh_1",
+		"text": "¡Ohh! [1]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_ohh_2",
+		"text": "¡Ohh! [2]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
 		"name": "Reggae_oh_oh_1",
 		"text": "¡Oh-Oh! [1]",
 		"device": "reggae",
@@ -334,6 +364,12 @@
 		"text": "¡Pump it up! [2]",
 		"device": "reggae",
 		"volume": 0.98
+	},
+	{
+		"name": "Reggae_pop",
+		"text": "¡Pop!",
+		"device": "reggae",
+		"volume": 0.93
 	},
 	{
 		"name": "Reggae_rowlit",
@@ -394,6 +430,12 @@
 		"text": "Uhh! Reverb [4]",
 		"device": "reggae",
 		"volume": 0.95
+	},
+	{
+		"name": "Reggae_upalepa",
+		"text": "¡Upalepa!",
+		"device": "reggae",
+		"volume": 0.974
 	},
 	{
 		"name": "Reggae_what_1",

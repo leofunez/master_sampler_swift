@@ -3,31 +3,31 @@
 		"name": "dtx_count_1",
 		"text": "¡One!",
 		"device": "dtx",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dtx_count_2",
 		"text": "¡Two!",
 		"device": "dtx",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dtx_count_3",
 		"text": "¡Three!",
 		"device": "dtx",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dtx_count_4",
 		"text": "!Four!",
 		"device": "dtx",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dtx_counter",
 		"text": "Counter [1, 2, 3, 4]",
 		"device": "dtx",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dtx_voice_aha_1",

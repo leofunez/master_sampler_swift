@@ -1,5 +1,35 @@
 [
 	{
+		"name": "dd55_count_1",
+		"text": "¡One!",
+		"device": "dd55",
+		"volume": 0.94
+	},
+	{
+		"name": "dd55_count_2",
+		"text": "¡Two!",
+		"device": "dd55",
+		"volume": 0.94
+	},
+	{
+		"name": "dd55_count_3",
+		"text": "¡Thee!",
+		"device": "dd55",
+		"volume": 0.94
+	},
+	{
+		"name": "dd55_count_4",
+		"text": "¡Four!",
+		"device": "dd55",
+		"volume": 0.94
+	},
+	{
+		"name": "dd55_counter",
+		"text": "Counter [1, 2, 3, 4]",
+		"device": "dd55",
+		"volume": 0.94
+	},
+	{
 		"name": "dd55_Bell_1",
 		"text": "Bell [1]",
 		"device": "dd55",
