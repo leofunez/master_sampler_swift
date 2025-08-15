@@ -30,6 +30,12 @@
 		"volume": 0.95
 	},
 	{
+		"name": "Reggae_ack",
+		"text": "¡Ack!",
+		"device": "reggae",
+		"volume": 0.955
+	},
+	{
 		"name": "Reggae_ahh_1",
 		"text": "¡Ahh! [1]",
 		"device": "reggae",
@@ -120,6 +126,12 @@
 		"volume": 0.95
 	},
 	{
+		"name": "Reggae_damn",
+		"text": "¡Damn!",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
 		"name": "Reggae_dash_1",
 		"text": "¡Dash! [1]",
 		"device": "reggae",
@@ -142,6 +154,12 @@
 		"text": "¡Dash! [4]",
 		"device": "reggae",
 		"volume": 1.0
+	},
+	{
+		"name": "Reggae_dead",
+		"text": "¡Dead!",
+		"device": "reggae",
+		"volume": 0.953
 	},
 	{
 		"name": "Reggae_dembow",
@@ -277,9 +295,15 @@
 	},
 	{
 		"name": "Reggae_lets_go",
-		"text": "¡Let's go!",
+		"text": "¡Let's go! [1]",
 		"device": "reggae",
 		"volume": 0.99
+	},
+	{
+		"name": "Reggae_lets_go_2",
+		"text": "¡Let's go! [2]",
+		"device": "reggae",
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_lov_no_1",
@@ -370,6 +394,12 @@
 		"text": "¡Pop!",
 		"device": "reggae",
 		"volume": 0.93
+	},
+	{
+		"name": "Reggae_put",
+		"text": "¡Put!",
+		"device": "reggae",
+		"volume": 0.953
 	},
 	{
 		"name": "Reggae_rowlit",
