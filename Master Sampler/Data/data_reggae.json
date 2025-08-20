@@ -63,6 +63,12 @@
 		"name": "Reggae_ahh_5",
 		"text": "¡Ahh! [5]",
 		"device": "reggae",
+		"volume": 0.94
+	},
+	{
+		"name": "Reggae_ahh_6",
+		"text": "¡Ahh! [6]",
+		"device": "reggae",
 		"volume": 0.97
 	},
 	{
@@ -270,16 +276,28 @@
 		"volume": 0.955
 	},
 	{
-		"name": "Reggae_hoo_long",
-		"text": "¡Hoo! hi",
+		"name": "Reggae_hoo_1",
+		"text": "¡Hoo! [1]",
 		"device": "reggae",
 		"volume": 0.945
 	},
 	{
-		"name": "Reggae_hoo_short",
-		"text": "¡Hoo! low",
+		"name": "Reggae_hoo_2",
+		"text": "¡Hoo! [2]",
 		"device": "reggae",
 		"volume": 0.945
+	},
+	{
+		"name": "Reggae_hoo_3",
+		"text": "¡Hoo! [3]",
+		"device": "reggae",
+		"volume": 0.98
+	},
+	{
+		"name": "Reggae_hoo_4",
+		"text": "¡Hoo! [4]",
+		"device": "reggae",
+		"volume": 0.96
 	},
 	{
 		"name": "Reggae_jey",
@@ -522,6 +540,18 @@
 		"volume": 0.96
 	},
 	{
+		"name": "Reggae_bongo_hi",
+		"text": "Bongo Hi",
+		"device": "reggae",
+		"volume": 0.99
+	},
+	{
+		"name": "Reggae_bongo_low",
+		"text": "Bongo Low",
+		"device": "reggae",
+		"volume": 0.99
+	},
+	{
 		"name": "Reggae_cuica",
 		"text": "Cuica",
 		"device": "reggae",
@@ -604,6 +634,12 @@
 		"text": "Guitar [3]",
 		"device": "reggae",
 		"volume": 0.98
+	},
+	{
+		"name": "Reggae_humming",
+		"text": "Humming",
+		"device": "reggae",
+		"volume": 0.99
 	},
 	{
 		"name": "Reggae_impact_1",
