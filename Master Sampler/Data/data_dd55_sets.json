@@ -1,16 +1,16 @@
 {
 	"set_1": [
 		{
-			"name": "dd55_Tom_10",
-			"text": "Tom [10]",
+			"name": "dd55_Guiro_1",
+			"text": "Guiro [1]",
 			"device": "dd55",
-			"volume": 0.98
+			"volume": 1.0
 		},
 		{
-			"name": "dd55_Tom_8",
-			"text": "Tom [8]",
+			"name": "dd55_Cowbell_1",
+			"text": "Cowbell [1]",
 			"device": "dd55",
-			"volume": 0.98
+			"volume": 0.97
 		},
 		{
 			"name": "dd55_Perc_2",
@@ -51,16 +51,16 @@
 	],
 	"set_2": [
 		{
-			"name": "dd55_Guiro_1",
-			"text": "Guiro [1]",
+			"name": "dd55_Tom_10",
+			"text": "Tom [10]",
 			"device": "dd55",
-			"volume": 1.0
+			"volume": 0.98
 		},
 		{
-			"name": "dd55_Cowbell_1",
-			"text": "Cowbell [1]",
+			"name": "dd55_Tom_8",
+			"text": "Tom [8]",
 			"device": "dd55",
-			"volume": 0.97
+			"volume": 0.98
 		},
 		{
 			"name": "dd55_Bell_1",

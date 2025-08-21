@@ -116,7 +116,7 @@
 			"name": "dd14_cuica_mid",
 			"text": "Cuica Mid",
 			"device": "dd14",
-			"volume": 0.98
+			"volume": 0.95
 		},
 		{
 			"name": "dd14_cowbell",
@@ -166,7 +166,7 @@
 			"name": "dd14_marimba",
 			"text": "Marimba",
 			"device": "dd14",
-			"volume": 1.0
+			"volume": 0.97
 		},
 		{
 			"name": "dd14_rim_shot",

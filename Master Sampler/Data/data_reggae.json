@@ -33,7 +33,7 @@
 		"name": "Reggae_ack",
 		"text": "¡Ack!",
 		"device": "reggae",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "Reggae_ahh_1",
@@ -82,6 +82,36 @@
 		"text": "¡Break it down!",
 		"device": "reggae",
 		"volume": 0.97
+	},
+	{
+		"name": "Reggae_puss_1",
+		"text": "¡Buzz! [1]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_puss_2",
+		"text": "¡Buzz! [2]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_puss_3",
+		"text": "¡Buzz! [3]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_puss_4",
+		"text": "¡Buzz! [4]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_puss_5",
+		"text": "¡Buzz! [5]",
+		"device": "reggae",
+		"volume": 0.93
 	},
 	{
 		"name": "Reggae_chap_1",
@@ -207,13 +237,13 @@
 		"name": "Reggae_gimme_short",
 		"text": "¡Gimme! Short",
 		"device": "reggae",
-		"volume": 0.99
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_gimme_repeat",
 		"text": "¡Gimme! Repeat",
 		"device": "reggae",
-		"volume": 0.99
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_haa",
@@ -291,7 +321,7 @@
 		"name": "Reggae_hoo_3",
 		"text": "¡Hoo! [3]",
 		"device": "reggae",
-		"volume": 0.98
+		"volume": 0.99
 	},
 	{
 		"name": "Reggae_hoo_4",
@@ -543,19 +573,19 @@
 		"name": "Reggae_bongo_hi",
 		"text": "Bongo Hi",
 		"device": "reggae",
-		"volume": 0.99
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_bongo_low",
 		"text": "Bongo Low",
 		"device": "reggae",
-		"volume": 0.99
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_cuica",
 		"text": "Cuica",
 		"device": "reggae",
-		"volume": 1.0
+		"volume": 0.98
 	},
 	{
 		"name": "Reggae_dog_1",
@@ -784,5 +814,35 @@
 		"text": "Tom [2]",
 		"device": "reggae",
 		"volume": 0.97
+	},
+	{
+		"name": "Reggae_trumpet_1",
+		"text": "Trumpet [1]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_trumpet_2",
+		"text": "Trumpet [2]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_trumpet_3",
+		"text": "Trumpet [3]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_trumpet_4",
+		"text": "Trumpet [4]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_trumpet_5",
+		"text": "Trumpet [5]",
+		"device": "reggae",
+		"volume": 0.93
 	},
 ]
