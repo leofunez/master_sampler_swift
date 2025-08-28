@@ -87,31 +87,31 @@
 		"name": "Reggae_puss_1",
 		"text": "¡Buzz! [1]",
 		"device": "reggae",
-		"volume": 0.93
+		"volume": 0.915
 	},
 	{
 		"name": "Reggae_puss_2",
 		"text": "¡Buzz! [2]",
 		"device": "reggae",
-		"volume": 0.93
+		"volume": 0.915
 	},
 	{
 		"name": "Reggae_puss_3",
 		"text": "¡Buzz! [3]",
 		"device": "reggae",
-		"volume": 0.93
+		"volume": 0.915
 	},
 	{
 		"name": "Reggae_puss_4",
 		"text": "¡Buzz! [4]",
 		"device": "reggae",
-		"volume": 0.93
+		"volume": 0.915
 	},
 	{
 		"name": "Reggae_puss_5",
 		"text": "¡Buzz! [5]",
 		"device": "reggae",
-		"volume": 0.93
+		"volume": 0.915
 	},
 	{
 		"name": "Reggae_chap_1",
@@ -204,14 +204,14 @@
 		"volume": 0.97
 	},
 	{
-		"name": "Reggae_digidigi_1",
-		"text": "¡Digi-Digi! [1]",
+		"name": "Reggae_digi_1",
+		"text": "¡Digi! [1]",
 		"device": "reggae",
 		"volume": 0.94
 	},
 	{
-		"name": "Reggae_digidigi_2",
-		"text": "¡Digi-Digi! [2]",
+		"name": "Reggae_digi_2",
+		"text": "¡Digi! [2]",
 		"device": "reggae",
 		"volume": 0.94
 	},
@@ -426,18 +426,6 @@
 		"volume": 0.99
 	},
 	{
-		"name": "Reggae_pump_it_up_1",
-		"text": "¡Pump it up! [1]",
-		"device": "reggae",
-		"volume": 0.98
-	},
-	{
-		"name": "Reggae_pump_it_up_2",
-		"text": "¡Pump it up! [2]",
-		"device": "reggae",
-		"volume": 0.98
-	},
-	{
 		"name": "Reggae_pop",
 		"text": "¡Pop!",
 		"device": "reggae",
@@ -454,18 +442,6 @@
 		"text": "¡Row lit!",
 		"device": "reggae",
 		"volume": 0.98
-	},
-	{
-		"name": "Reggae_shake_the_body_1",
-		"text": "¡Shake t'body! [1]",
-		"device": "reggae",
-		"volume": 0.965
-	},
-	{
-		"name": "Reggae_shake_the_body_2",
-		"text": "¡Shake t'body! [2]",
-		"device": "reggae",
-		"volume": 0.965
 	},
 	{
 		"name": "Reggae_uhh_1",
@@ -573,7 +549,7 @@
 		"name": "Reggae_bongo_hi",
 		"text": "Bongo Hi",
 		"device": "reggae",
-		"volume": 0.98
+		"volume": 0.97
 	},
 	{
 		"name": "Reggae_bongo_low",
@@ -766,6 +742,12 @@
 		"text": "Synth [3]",
 		"device": "reggae",
 		"volume": 1.0
+	},
+	{
+		"name": "Reggae_synth_4",
+		"text": "Synth [4]",
+		"device": "reggae",
+		"volume": 0.93
 	},
 	{
 		"name": "Reggae_scratch_1",
