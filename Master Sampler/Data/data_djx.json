@@ -81,7 +81,7 @@
 		"name": "djx_go_1",
 		"text": "¡Go! [1]",
 		"device": "djx",
-		"volume": 0.95
+		"volume": 0.97
 	},
 	{
 		"name": "djx_go_2",
@@ -195,7 +195,7 @@
 		"name": "dd55_Clap_1",
 		"text": "Hand Clap [2]",
 		"device": "djx",
-		"volume": 0.94
+		"volume": 0.96
 	},
 	{
 		"name": "djx_clap_1",

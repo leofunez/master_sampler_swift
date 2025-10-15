@@ -114,6 +114,24 @@
 		"volume": 0.915
 	},
 	{
+		"name": "Reggae_bye_1",
+		"text": "¡Bye! [1]",
+		"device": "reggae",
+		"volume": 0.955
+	},
+	{
+		"name": "Reggae_bye_2",
+		"text": "¡Bye! [2]",
+		"device": "reggae",
+		"volume": 0.955
+	},
+	{
+		"name": "Reggae_bye_3",
+		"text": "¡Bye! [3]",
+		"device": "reggae",
+		"volume": 0.955
+	},
+	{
 		"name": "Reggae_chap_1",
 		"text": "¡Chap! [1]",
 		"device": "reggae",
@@ -240,16 +258,16 @@
 		"volume": 0.98
 	},
 	{
-		"name": "Reggae_gimme_repeat",
-		"text": "¡Gimme! Repeat",
-		"device": "reggae",
-		"volume": 0.98
-	},
-	{
 		"name": "Reggae_haa",
-		"text": "¡Haa!",
+		"text": "¡Haa! [1]",
 		"device": "reggae",
 		"volume": 0.93
+	},
+	{
+		"name": "Reggae_haa_2",
+		"text": "¡Haa! [2]",
+		"device": "reggae",
+		"volume": 0.952
 	},
 	{
 		"name": "Reggae_hee_4",
@@ -280,18 +298,6 @@
 		"text": "¡Hee! [5]",
 		"device": "reggae",
 		"volume": 0.95
-	},
-	{
-		"name": "Reggae_hehe_1",
-		"text": "¡Hehe! [1]",
-		"device": "reggae",
-		"volume": 0.97
-	},
-	{
-		"name": "Reggae_hehe_2",
-		"text": "¡Hehe! [2]",
-		"device": "reggae",
-		"volume": 0.97
 	},
 	{
 		"name": "Reggae_hi_hi",
@@ -384,18 +390,6 @@
 		"volume": 0.95
 	},
 	{
-		"name": "Reggae_oh_oh_1",
-		"text": "¡Oh-Oh! [1]",
-		"device": "reggae",
-		"volume": 0.95
-	},
-	{
-		"name": "Reggae_oh_oh_2",
-		"text": "¡Oh-Oh! [2]",
-		"device": "reggae",
-		"volume": 0.95
-	},
-	{
 		"name": "Reggae_oh_yeah",
 		"text": "¡Oh Yeah!",
 		"device": "reggae",
@@ -427,7 +421,13 @@
 	},
 	{
 		"name": "Reggae_pop",
-		"text": "¡Pop!",
+		"text": "¡Pop! [1]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_pop_2",
+		"text": "¡Pop! [2]",
 		"device": "reggae",
 		"volume": 0.93
 	},
@@ -558,6 +558,30 @@
 		"volume": 0.98
 	},
 	{
+		"name": "Reggae_buzz_1",
+		"text": "Buzz [1]",
+		"device": "reggae",
+		"volume": 0.97
+	},
+	{
+		"name": "Reggae_buzz_2",
+		"text": "Buzz [2]",
+		"device": "reggae",
+		"volume": 0.97
+	},
+	{
+		"name": "Reggae_buzz_3",
+		"text": "Buzz [3]",
+		"device": "reggae",
+		"volume": 0.97
+	},
+	{
+		"name": "Reggae_buzz_4",
+		"text": "Buzz [4]",
+		"device": "reggae",
+		"volume": 0.97
+	},
+	{
 		"name": "Reggae_cuica",
 		"text": "Cuica",
 		"device": "reggae",
@@ -642,6 +666,12 @@
 		"volume": 0.98
 	},
 	{
+		"name": "Reggae_hihat",
+		"text": "Hi-Hat",
+		"device": "reggae",
+		"volume": 0.94
+	},
+	{
 		"name": "Reggae_humming",
 		"text": "Humming",
 		"device": "reggae",
@@ -684,12 +714,6 @@
 		"volume": 0.92
 	},
 	{
-		"name": "Reggae_snare_1",
-		"text": "Snare",
-		"device": "reggae",
-		"volume": 1.0
-	},
-	{
 		"name": "Reggae_piano_1",
 		"text": "Piano [1]",
 		"device": "reggae",
@@ -724,6 +748,18 @@
 		"text": "Saxo [2]",
 		"device": "reggae",
 		"volume": 0.97
+	},
+	{
+		"name": "Reggae_snare_1",
+		"text": "Snare [1]",
+		"device": "reggae",
+		"volume": 1.0
+	},
+	{
+		"name": "Reggae_snare_2",
+		"text": "Snare [2]",
+		"device": "reggae",
+		"volume": 0.99
 	},
 	{
 		"name": "Reggae_synth_1",

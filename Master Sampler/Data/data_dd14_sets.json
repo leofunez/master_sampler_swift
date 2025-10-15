@@ -22,7 +22,7 @@
 			"name": "dd14_snare_4",
 			"text": "Snare [4]",
 			"device": "dd14",
-			"volume": 0.98
+			"volume": 0.983
 		},
 		{
 			"name": "dd14_ice_cubes",
@@ -34,7 +34,7 @@
 			"name": "dd14_hoo",
 			"text": "¡Hoo!",
 			"device": "dd14",
-			"volume": 0.98
+			"volume": 0.985
 		},
 		{
 			"name": "dd14_cuica_hi",
@@ -54,13 +54,13 @@
 			"name": "dd14_tom_7",
 			"text": "Tom [7]",
 			"device": "dd14",
-			"volume": 0.98
+			"volume": 0.97
 		},
 		{
 			"name": "dd14_tom_5",
 			"text": "Tom [5]",
 			"device": "dd14",
-			"volume": 0.98
+			"volume": 0.97
 		},
 		{
 			"name": "dd14_finger_snap",
@@ -163,10 +163,10 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dd14_marimba",
-			"text": "Marimba",
+			"name": "dd14_agogo_hi",
+			"text": "Agogo Hi",
 			"device": "dd14",
-			"volume": 0.97
+			"volume": 0.99
 		},
 		{
 			"name": "dd14_rim_shot",

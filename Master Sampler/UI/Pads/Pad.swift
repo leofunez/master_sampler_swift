@@ -12,8 +12,11 @@ struct PadButton: View {
 	var padSize: CGFloat = 100
 	var padText: String
 	var showDeviceName: Bool = false
-	var isPressed: Bool = false
-
+	
+	// 1. Change isPressed to a @Binding
+	// This allows the PadButton to change the value in the parent view.
+	@Binding var isPressed: Bool
+	
 	@State var padDevice: DeviceModel
 
 	// Colors
