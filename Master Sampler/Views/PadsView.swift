@@ -87,7 +87,7 @@ struct PadsView: View {
 	var body: some View {
 		// Pad Bank
 		HStack {
-			SetsButtons(
+			BanksButtons(
 				options: selectedDevice != .maker
 				? setListButtonsByDevice
 				: setListMaker,
@@ -99,7 +99,7 @@ struct PadsView: View {
 			
 			Spacer()
 			
-			SettingsButtons(
+			RepeatEditButtons(
 				isEditDisabled: selectedDevice != .maker,
 				isEditing: $makerEditMode,
 				isRepeating: $isRepeating

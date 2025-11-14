@@ -34,7 +34,7 @@ struct BanksView: View {
 
 	var body: some View {
 		HStack {
-			SetsButtons(
+			BanksButtons(
 				options: setListButtons,
 				selectedOption: $selectedSet
 			)

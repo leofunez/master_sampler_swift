@@ -68,7 +68,7 @@ struct PadsViewTablet: View {
 			HStack {
 				Spacer()
 
-				SettingsButtons(
+				RepeatEditButtons(
 					isEditDisabled: selectedDevice != .maker,
 					isEditing: $makerEditMode,
 					isRepeating: $isRepeating
