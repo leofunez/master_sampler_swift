@@ -16,6 +16,9 @@ struct PadButton: View {
 	// 1. Change isPressed to a @Binding
 	// This allows the PadButton to change the value in the parent view.
 	@Binding var isPressed: Bool
+
+	// State variable to hold our cancellable timer task
+	@State private var inactivityWorkItem: DispatchWorkItem?
 	
 	@State var padDevice: DeviceModel
 
@@ -61,7 +64,7 @@ struct PadButton: View {
 			colorLight = AppColors.RED_LIGHT
 		}
 	}
-
+	
 	var body: some View {
 		ZStack {
 			// Border
@@ -133,6 +136,22 @@ struct PadButton: View {
 		.onChange(of: padDevice) { _ in
 			setColors(device: padDevice)
 		}
+		// 2. Add the .onChange modifier to track the isPressed state
+		.onChange(of: isPressed) { pressed in
+			// Always cancel the previous work item
+			inactivityWorkItem?.cancel()
+			
+			// If the button is pressed, schedule a new work item to turn it off
+			if pressed {
+				let workItem = DispatchWorkItem {
+					isPressed = false
+				}
+				
+				// Store the new work item and schedule it to run after 5 seconds
+				inactivityWorkItem = workItem
+				DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: workItem)
+			}
+		}
 	}
 }
 
@@ -177,7 +196,7 @@ struct Pad: View {
 		PadButton(
 			padSize: padSize,
 			padText: padText,
-			isPressed: isPressed,
+			isPressed: $isPressed,
 			padDevice: padDevice
 		)
 		.id(padDevice)
@@ -200,9 +219,11 @@ struct Pad: View {
 				}
 		)
 		.onLongPressGesture(minimumDuration: 0) {
+			/*
 			if isRepeating {
 				padPlayer.startNoteRepeat()
 			}
+			*/
 		} onPressingChanged: { isPressing in
 			if !isPressing {
 				padPlayer.stopNoteRepeat()
@@ -275,7 +296,7 @@ struct PadMaker: View {
 			padSize: padSize,
 			padText: padText,
 			showDeviceName: true,
-			isPressed: isPressed,
+			isPressed: $isPressed,
 			padDevice: padDevice
 		)
 		.id(padDevice)

@@ -79,7 +79,7 @@ struct MainPadsTablet: View {
 						trackName: "sk5_bongo_hi",
 						padText: "Hi Bongo",
 						padDevice: $selectedDevice,
-						padVolume: 0.97,
+						padVolume: 0.96,
 						padSize: padSize,
 						isRepeating: isRepeating
 					)
@@ -88,7 +88,7 @@ struct MainPadsTablet: View {
 						trackName: "sk5_bongo_low",
 						padText: "Low Bongo",
 						padDevice: $selectedDevice,
-						padVolume: 0.97,
+						padVolume: 0.962,
 						padSize: padSize,
 						isRepeating: isRepeating
 					)

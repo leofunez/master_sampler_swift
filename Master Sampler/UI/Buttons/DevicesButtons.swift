@@ -58,7 +58,7 @@ struct DevicesButtons: View {
 				let isSelected = selectedDevice.rawValue == device.rawValue
 				
 				// Button
-				CButton(
+				DeviceButton(
 					text: device.rawValue,
 					size: isTablet ? 14 : 12,
 					//color: device.rawValue == "maker" ? .green : .orange,

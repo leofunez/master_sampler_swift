@@ -46,7 +46,7 @@ struct CounterPad: View {
 			padSize: padSize,
 			padText: "¡\(counterText[String(counter)] ?? String(counter))!",
 			showDeviceName: showDeviceName,
-			isPressed: isPressed,
+			isPressed: $isPressed,
 			padDevice: padDevice
 		)
 		//.id(padDevice)
