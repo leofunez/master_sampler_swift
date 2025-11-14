@@ -206,10 +206,10 @@
 			"volume": 0.975
 		},
 		{
-			"name": "sk5_beep_voice_2",
-			"text": "Beep-Tune Hi",
+			"name": "sk5_bark_1",
+			"text": "¡Woof! [1]",
 			"device": "sk5",
-			"volume": 0.93
+			"volume": 0.94
 		},
 
 		{

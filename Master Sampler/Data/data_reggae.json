@@ -300,6 +300,18 @@
 		"volume": 0.95
 	},
 	{
+		"name": "Reggae_hee_6",
+		"text": "¡Hee! [6]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
+		"name": "Reggae_hee_7",
+		"text": "¡Hee! [7]",
+		"device": "reggae",
+		"volume": 0.95
+	},
+	{
 		"name": "Reggae_hi_hi",
 		"text": "¡Hi! hi",
 		"device": "reggae",
@@ -648,6 +660,18 @@
 		"volume": 0.95
 	},
 	{
+		"name": "Reggae_filter_1",
+		"text": "Filter [1]",
+		"device": "reggae",
+		"volume": 0.97
+	},
+	{
+		"name": "Reggae_filter_2",
+		"text": "Filter [2]",
+		"device": "reggae",
+		"volume": 0.98
+	},
+	{
 		"name": "Reggae_guitar_1",
 		"text": "Guitar [1]",
 		"device": "reggae",
@@ -666,8 +690,32 @@
 		"volume": 0.98
 	},
 	{
+		"name": "Reggae_handclap_1",
+		"text": "Handclap [1]",
+		"device": "reggae",
+		"volume": 0.98
+	},
+	{
+		"name": "Reggae_handclap_2",
+		"text": "Handclap [2]",
+		"device": "reggae",
+		"volume": 0.98
+	},
+	{
+		"name": "Reggae_handclap_3",
+		"text": "Handclap [3]",
+		"device": "reggae",
+		"volume": 0.98
+	},
+	{
 		"name": "Reggae_hihat",
-		"text": "Hi-Hat",
+		"text": "Hi-Hat [1]",
+		"device": "reggae",
+		"volume": 0.94
+	},
+	{
+		"name": "Reggae_hihat_2",
+		"text": "Hi-Hat [2]",
 		"device": "reggae",
 		"volume": 0.94
 	},
@@ -709,9 +757,15 @@
 	},
 	{
 		"name": "Reggae_kick_1",
-		"text": "Kick",
+		"text": "Kick [1]",
 		"device": "reggae",
 		"volume": 0.92
+	},
+	{
+		"name": "Reggae_kick_2",
+		"text": "Kick [2]",
+		"device": "reggae",
+		"volume": 0.94
 	},
 	{
 		"name": "Reggae_piano_1",
@@ -762,6 +816,12 @@
 		"volume": 0.99
 	},
 	{
+		"name": "Reggae_snare_3",
+		"text": "Snare [3]",
+		"device": "reggae",
+		"volume": 0.99
+	},
+	{
 		"name": "Reggae_synth_1",
 		"text": "Synth [1]",
 		"device": "reggae",
@@ -782,6 +842,24 @@
 	{
 		"name": "Reggae_synth_4",
 		"text": "Synth [4]",
+		"device": "reggae",
+		"volume": 0.93
+	},
+	{
+		"name": "Reggae_synth_5",
+		"text": "Synth [5]",
+		"device": "reggae",
+		"volume": 0.955
+	},
+	{
+		"name": "Reggae_synth_6",
+		"text": "Synth [6]",
+		"device": "reggae",
+		"volume": 0.96
+	},
+	{
+		"name": "Reggae_synth_7",
+		"text": "Synth [7]",
 		"device": "reggae",
 		"volume": 0.93
 	},
@@ -862,5 +940,5 @@
 		"text": "Trumpet [5]",
 		"device": "reggae",
 		"volume": 0.93
-	},
+	}
 ]

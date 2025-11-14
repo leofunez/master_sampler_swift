@@ -3,25 +3,25 @@
 		"name": "sk5_ahuh_1",
 		"text": "¡Ah-Uh! [1]",
 		"device": "sk5",
-		"volume": 0.968
+		"volume": 0.95
 	},
 	{
 		"name": "sk5_ahuh_2",
 		"text": "¡Ah-Uh! [2]",
 		"device": "sk5",
-		"volume": 0.968
+		"volume": 0.95
 	},
 	{
 		"name": "sk5_ahuh_3",
 		"text": "¡Ah-Uh! [3]",
 		"device": "sk5",
-		"volume": 0.968
+		"volume": 0.95
 	},
 	{
 		"name": "sk5_ahuh_4",
 		"text": "¡Ah-Uh! [4]",
 		"device": "sk5",
-		"volume": 0.968
+		"volume": 0.95
 	},
 	{
 		"name": "sk5_ahuh_5",
@@ -142,6 +142,42 @@
 		"text": "¡Buah! Low",
 		"device": "sk5",
 		"volume": 0.93
+	},
+	{
+		"name": "sk5_bark_1",
+		"text": "¡Woof! [1]",
+		"device": "sk5",
+		"volume": 0.94
+	},
+	{
+		"name": "sk5_bark_2",
+		"text": "¡Woof! [2]",
+		"device": "sk5",
+		"volume": 0.94
+	},
+	{
+		"name": "sk5_bark_3",
+		"text": "¡Woof! [3]",
+		"device": "sk5",
+		"volume": 0.94
+	},
+	{
+		"name": "sk5_bark_4",
+		"text": "¡Woof! [4]",
+		"device": "sk5",
+		"volume": 0.94
+	},
+	{
+		"name": "sk5_agogo_hi",
+		"text": "Agogo Hi",
+		"device": "sk5",
+		"volume": 0.99
+	},
+	{
+		"name": "sk5_agogo_low",
+		"text": "Agogo Low",
+		"device": "sk5",
+		"volume": 0.99
 	},
 	{
 		"name": "sk5_beep",
@@ -328,5 +364,23 @@
 		"text": "Gliss [4]",
 		"device": "sk5",
 		"volume": 0.925
-	}
+	},
+	{
+		"name": "sk5_parrot_1",
+		"text": "Parrot [1]",
+		"device": "sk5",
+		"volume": 0.995
+	},
+	{
+		"name": "sk5_parrot_2",
+		"text": "Parrot [2]",
+		"device": "sk5",
+		"volume": 0.995
+	},
+	{
+		"name": "sk5_parrot_3",
+		"text": "Parrot [3]",
+		"device": "sk5",
+		"volume": 0.995
+	},
 ]
