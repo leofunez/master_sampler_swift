@@ -1,0 +1,596 @@
+[
+	{
+		"name": "dv5_vocal_ahh_1",
+		"text": "¡Ahh! [1]",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_vocal_ahh_2",
+		"text": "¡Ahh! [2]",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_vocal_ahh_3",
+		"text": "¡Ahh! [3]",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_vocal_ahh_4",
+		"text": "¡Ahh! [4]",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_vocal_ahh_5",
+		"text": "¡Ahh! [5]",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_vocal_ahh_6",
+		"text": "¡Ahh! [6]",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_vocal_bumb_1",
+		"text": "¡Ping! [1]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_bumb_2",
+		"text": "¡Ping! [2]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_bumb_3",
+		"text": "¡Ping! [3]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_bumb_4",
+		"text": "¡Ping! [4]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_bumb_5",
+		"text": "¡Ping! [5]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_bumb_6",
+		"text": "¡Ping! [6]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_canary_1",
+		"text": "¡Canary! [1]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_canary_2",
+		"text": "¡Canary! [2]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_canary_3",
+		"text": "¡Canary! [3]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_canary_4",
+		"text": "¡Canary! [4]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_canary_5",
+		"text": "¡Canary! [5]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_canary_6",
+		"text": "¡Canary! [6]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_chick_1",
+		"text": "¡Chick! [1]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_chick_2",
+		"text": "¡Chick! [2]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_chick_3",
+		"text": "¡Chick! [3]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_chick_4",
+		"text": "¡Chick! [4]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_chick_5",
+		"text": "¡Chick! [5]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_chick_6",
+		"text": "¡Chick! [1]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_deep_1",
+		"text": "¡Deep! [1]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_deep_2",
+		"text": "¡Deep! [2]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_deep_3",
+		"text": "¡Deep! [3]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_deep_4",
+		"text": "¡Deep! [4]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_deep_5",
+		"text": "¡Deep! [5]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_deep_6",
+		"text": "¡Deep! [6]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_hey_1",
+		"text": "¡Hey! [1]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_hey_2",
+		"text": "¡Hey! [2]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_hey_3",
+		"text": "¡Hey! [3]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_hey_4",
+		"text": "¡Hey! [4]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_hey_5",
+		"text": "¡Hey! [5]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_hey_6",
+		"text": "¡Hey! [6]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_pawn_1",
+		"text": "¡Pawn! [1]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_pawn_2",
+		"text": "¡Pawn! [2]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_pawn_3",
+		"text": "¡Pawn! [3]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_pawn_4",
+		"text": "¡Pawn! [4]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_pawn_5",
+		"text": "¡Pawn! [5]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_pawn_6",
+		"text": "¡Pawn! [6]",
+		"device": "dv5",
+		"volume": 0.965
+	},
+	{
+		"name": "dv5_vocal_woof_1",
+		"text": "¡Woof! [1]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_vocal_woof_2",
+		"text": "¡Woof! [2]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_vocal_woof_3",
+		"text": "¡Woof! [3]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_vocal_woof_4",
+		"text": "¡Woof! [4]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_vocal_woof_5",
+		"text": "¡Woof! [5]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_vocal_woof_6",
+		"text": "¡Woof! [6]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_beep_1",
+		"text": "Beep [1]",
+		"device": "dv5",
+		"volume": 0.93
+	},
+	{
+		"name": "dv5_beep_2",
+		"text": "Beep [2]",
+		"device": "dv5",
+		"volume": 0.93
+	},
+	{
+		"name": "dv5_beep_3",
+		"text": "Beep [3]",
+		"device": "dv5",
+		"volume": 0.93
+	},
+	{
+		"name": "dv5_beep_voice_1",
+		"text": "Beep-Tune Hi",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_beep_voice_2",
+		"text": "Beep-Tune Low",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_bongo_hi",
+		"text": "Bongo Hi",
+		"device": "dv5",
+		"volume": 0.99
+	},
+	{
+		"name": "dv5_bongo_low",
+		"text": "Bongo Low",
+		"device": "dv5",
+		"volume": 0.995
+	},
+	{
+		"name": "dv5_hihat",
+		"text": "HiHat",
+		"device": "dv5",
+		"volume": 0.995
+	},
+	{
+		"name": "dv5_kick_1",
+		"text": "Kick [1]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_kick_2",
+		"text": "Kick [2]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_kick_3",
+		"text": "Kick [3]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_kick_4",
+		"text": "Kick [4]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_kick_5",
+		"text": "Kick [5]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_laser_gun",
+		"text": "Laser Gun",
+		"device": "dv5",
+		"volume": 0.945
+	},
+	{
+		"name": "dv5_lion",
+		"text": "Lion",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_snare_1",
+		"text": "Snare [1]",
+		"device": "dv5",
+		"volume": 0.99
+	},
+	{
+		"name": "dv5_snare_2",
+		"text": "Snare [2]",
+		"device": "dv5",
+		"volume": 0.99
+	},
+	{
+		"name": "dv5_snare_3",
+		"text": "Snare [3]",
+		"device": "dv5",
+		"volume": 0.99
+	},
+	{
+		"name": "dv5_snare_4",
+		"text": "Snare [4]",
+		"device": "dv5",
+		"volume": 0.99
+	},
+	{
+		"name": "dv5_dog_1",
+		"text": "Dog [1]",
+		"device": "dv5",
+		"volume": 0.975
+	},
+	{
+		"name": "dv5_dog_2",
+		"text": "Dog [2]",
+		"device": "dv5",
+		"volume": 0.97
+	},
+	{
+		"name": "dv5_dog_3",
+		"text": "Dog [3]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_dog_4",
+		"text": "Dog [4]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_dog_5",
+		"text": "Dog [5]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_dog_6",
+		"text": "Dog [6]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_dog_7",
+		"text": "Dog [7]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_dog_8",
+		"text": "Dog [8]",
+		"device": "dv5",
+		"volume": 0.94
+	},
+	{
+		"name": "dv5_dog_9",
+		"text": "Dog [9]",
+		"device": "dv5",
+		"volume": 0.94
+	},
+	{
+		"name": "dv5_dog_10",
+		"text": "Dog [10]",
+		"device": "dv5",
+		"volume": 0.94
+	},
+	{
+		"name": "dv5_dog_1_x2",
+		"text": "Dog_x2 [1]",
+		"device": "dv5",
+		"volume": 0.945
+	},
+	{
+		"name": "dv5_dog_2_x2",
+		"text": "Dog_x2 [2]",
+		"device": "dv5",
+		"volume": 0.945
+	},
+	{
+		"name": "dv5_dog_3_x2",
+		"text": "Dog_x2 [3]",
+		"device": "dv5",
+		"volume": 0.945
+	},
+	{
+		"name": "dv5_dog_4_x2",
+		"text": "Dog_x2 [4]",
+		"device": "dv5",
+		"volume": 0.945
+	},
+	{
+		"name": "dv5_dog_roll_1",
+		"text": "Dog Roll [1]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv5_dog_roll_2",
+		"text": "Dog Roll [2]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv5_dog_roll_3",
+		"text": "Dog Roll [3]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv5_vocal_fast_1",
+		"text": "Fast Voice [1]",
+		"device": "dv5",
+		"volume": 0.921
+	},
+	{
+		"name": "dv5_vocal_fast_2",
+		"text": "Fast Voice [2]",
+		"device": "dv5",
+		"volume": 0.921
+	},
+	{
+		"name": "dv5_vocal_fast_3",
+		"text": "Fast Voice [3]",
+		"device": "dv5",
+		"volume": 0.975
+	},
+	{
+		"name": "dv5_vocal_fast_4",
+		"text": "Fast Voice [4]",
+		"device": "dv5",
+		"volume": 0.975
+	},
+	{
+		"name": "dv5_vocal_fast_5",
+		"text": "Fast Voice [5]",
+		"device": "dv5",
+		"volume": 0.975
+	},
+	{
+		"name": "dv5_vocal_fast_6",
+		"text": "Fast Voice [6]",
+		"device": "dv5",
+		"volume": 0.975
+	},
+	{
+		"name": "dv5_vocal_fast_7",
+		"text": "Fast Voice [7]",
+		"device": "dv5",
+		"volume": 0.975
+	},
+	{
+		"name": "dv5_gliss_1",
+		"text": "Gliss [1]",
+		"device": "dv5",
+		"volume": 0.94
+	},
+	{
+		"name": "dv5_gliss_2",
+		"text": "Gliss [2]",
+		"device": "dv5",
+		"volume": 0.94
+	},
+	{
+		"name": "dv5_gliss_3",
+		"text": "Gliss [3]",
+		"device": "dv5",
+		"volume": 0.94
+	},
+	{
+		"name": "dv5_gliss_4",
+		"text": "Gliss [4]",
+		"device": "dv5",
+		"volume": 0.94
+	},
+	{
+		"name": "dv5_gliss_5",
+		"text": "Gliss [5]",
+		"device": "dv5",
+		"volume": 0.98
+	},
+	{
+		"name": "dv5_gliss_6",
+		"text": "Gliss [6]",
+		"device": "dv5",
+		"volume": 0.96
+	},
+	{
+		"name": "dv5_gliss_7",
+		"text": "Gliss [7]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+	{
+		"name": "dv5_gliss_8",
+		"text": "Gliss [8]",
+		"device": "dv5",
+		"volume": 0.95
+	},
+]

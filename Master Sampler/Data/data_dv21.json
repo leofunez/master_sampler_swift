@@ -1,0 +1,158 @@
+[
+	{
+		"name": "dv21_agogo_hi",
+		"text": "Agogo Hi",
+		"device": "dv21",
+		"volume": 0.96
+	},
+	{
+		"name": "dv21_agogo_low",
+		"text": "Agogo Low",
+		"device": "dv21",
+		"volume": 0.96
+	},
+	{
+		"name": "dv21_boost",
+		"text": "Boost",
+		"device": "dv21",
+		"volume": 0.99
+	},
+	{
+		"name": "dv21_canary",
+		"text": "Canary",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_clave_hi",
+		"text": "Clave Hi",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_clave_low",
+		"text": "Clave Low",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_conga_hi",
+		"text": "Conga Hi",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_conga_low",
+		"text": "Conga Low",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_cowbell_hi",
+		"text": "Cowbell Hi",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_crash",
+		"text": "Crash",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_drop0",
+		"text": "Drop 1",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_drop1",
+		"text": "Drop 2",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_drop2",
+		"text": "Drop 3",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_drop3",
+		"text": "Drop 4",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_hihat",
+		"text": "Hi-Hat",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_laser_beam_1",
+		"text": "Laser Beam [1]",
+		"device": "dv21",
+		"volume": 0.96
+	},
+	{
+		"name": "dv21_laser_beam_2",
+		"text": "Laser Beam [2x]",
+		"device": "dv21",
+		"volume": 0.96
+	},
+	{
+		"name": "dv21_laser_beam_full",
+		"text": "Laser Beam Full",
+		"device": "dv21",
+		"volume": 0.96
+	},
+	{
+		"name": "dv21_laser_beam_mod",
+		"text": "Laser Beam Mod",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_select",
+		"text": "Select",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_snare",
+		"text": "Snare",
+		"device": "dv21",
+		"volume": 0.99
+	},
+	{
+		"name": "dv21_tom_hi",
+		"text": "Tom Hi",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_tom_low",
+		"text": "Tom Low",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_tom_mid",
+		"text": "Tom Mid",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_tom_mid_low",
+		"text": "Tom Mid_",
+		"device": "dv21",
+		"volume": 0.98
+	},
+	{
+		"name": "dv21_warning",
+		"text": "Warning",
+		"device": "dv21",
+		"volume": 0.98
+	}
+]

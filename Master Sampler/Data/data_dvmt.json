@@ -1,0 +1,128 @@
+[
+	{
+		"name": "dvmt_bell",
+		"text": "Bell",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_bongo_1",
+		"text": "Bongo [1]",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_bongo_2",
+		"text": "Bongo [2]",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_bongo_3",
+		"text": "Bongo [3]",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_bongo_4",
+		"text": "Bongo [4]",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_clap",
+		"text": "Handclap",
+		"device": "dvmt",
+		"volume": 0.97
+	},
+	{
+		"name": "dvmt_hihat_open",
+		"text": "HiHat Open",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_hihat_closed",
+		"text": "HiHat Closed",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_kick",
+		"text": "Kick",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_ride",
+		"text": "Ride",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_rim",
+		"text": "Rim",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_snare",
+		"text": "Snare",
+		"device": "dvmt",
+		"volume": 1.0
+	},
+	{
+		"name": "dvmt_tom_hi",
+		"text": "Tom Hi",
+		"device": "dvmt",
+		"volume": 0.97
+	},
+	{
+		"name": "dvmt_tom_low",
+		"text": "Tom Low",
+		"device": "dvmt",
+		"volume": 0.97
+	},
+	{
+		"name": "dvmt_dog_1",
+		"text": "Dog [1]",
+		"device": "dvmt",
+		"volume": 0.93
+	},
+	{
+		"name": "dvmt_dog_2",
+		"text": "Dog [2]",
+		"device": "dvmt",
+		"volume": 0.93
+	},
+	{
+		"name": "dvmt_dog_3",
+		"text": "Dog [3]",
+		"device": "dvmt",
+		"volume": 0.93
+	},
+	{
+		"name": "dvmt_dog_4",
+		"text": "Dog [4]",
+		"device": "dvmt",
+		"volume": 0.93
+	},
+	{
+		"name": "dvmt_dog_5",
+		"text": "Dog [5]",
+		"device": "dvmt",
+		"volume": 0.93
+	},
+	{
+		"name": "dvmt_dog_6",
+		"text": "Dog [6]",
+		"device": "dvmt",
+		"volume": 0.93
+	},
+	{
+		"name": "dvmt_dog_7",
+		"text": "Dog [7]",
+		"device": "dvmt",
+		"volume": 0.93
+	},
+]

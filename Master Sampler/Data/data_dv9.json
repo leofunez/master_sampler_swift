@@ -1,0 +1,81 @@
+[
+	{
+		"name": "dv9_count_1",
+		"text": "¡One!",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_count_2",
+		"text": "¡Two!",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_count_3",
+		"text": "¡Three!",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_count_4",
+		"text": "¡Four!",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_counter",
+		"text": "Counter [1, 2, 3, 4]",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_cat",
+		"text": "Cat 2",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_clap",
+		"text": "Hand Claps",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_glass",
+		"text": "Glass Broken",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_dog",
+		"text": "Dog",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_clax",
+		"text": "Horn",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_horse",
+		"text": "Horse",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_laughing",
+		"text": "Laughing",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv9_ring",
+		"text": "Ringing",
+		"device": "dv14",
+		"volume": 1.0
+	}
+]
+

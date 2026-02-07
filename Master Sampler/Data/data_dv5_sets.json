@@ -1,0 +1,202 @@
+{
+	"set_1": [
+		{
+			"name": "dv5_dog_5",
+			"text": "Dog [5]",
+			"device": "dv5",
+			"volume": 0.95
+		},
+		{
+			"name": "dv5_vocal_pawn_6",
+			"text": "¡Pawn! [6]",
+			"device": "dv5",
+			"volume": 0.965
+		},
+		{
+			"name": "dv5_dog_4",
+			"text": "Dog [4]",
+			"device": "dv5",
+			"volume": 0.95
+		},
+		{
+			"name": "dv5_vocal_pawn_5",
+			"text": "¡Pawn! [5]",
+			"device": "dv5",
+			"volume": 0.965
+		},
+		{
+			"name": "dv5_dog_3",
+			"text": "Dog [3]",
+			"device": "dv5",
+			"volume": 0.95
+		},
+		{
+			"name": "dv5_vocal_pawn_4",
+			"text": "¡Pawn! [4]",
+			"device": "dv5",
+			"volume": 0.965
+		},
+		{
+			"name": "dv5_dog_2",
+			"text": "Dog [2]",
+			"device": "dv5",
+			"volume": 0.97
+		},
+		{
+			"name": "dv5_vocal_pawn_3",
+			"text": "¡Pawn! [3]",
+			"device": "dv5",
+			"volume": 0.965
+		},
+	],
+	"set_2": [
+		{
+			"name": "dv5_vocal_canary_6",
+			"text": "¡Canary! [6]",
+			"device": "dv5",
+			"volume": 0.975
+		},
+		{
+			"name": "dv5_vocal_hey_4",
+			"text": "¡Hey! [4]",
+			"device": "dv5",
+			"volume": 0.955
+		},
+		{
+			"name": "dv5_vocal_canary_5",
+			"text": "¡Canary! [5]",
+			"device": "dv5",
+			"volume": 0.975
+		},
+		{
+			"name": "dv5_vocal_hey_2",
+			"text": "¡Hey! [2]",
+			"device": "dv5",
+			"volume": 0.955
+		},
+		{
+			"name": "dv5_vocal_canary_2",
+			"text": "¡Canary! [2]",
+			"device": "dv5",
+			"volume": 0.97
+		},
+		{
+			"name": "dv5_vocal_deep_3",
+			"text": "¡Deep! [3]",
+			"device": "dv5",
+			"volume": 0.965
+		},
+		{
+			"name": "dv5_vocal_canary_1",
+			"text": "¡Canary! [1]",
+			"device": "dv5",
+			"volume": 0.97
+		},
+		{
+			"name": "dv5_vocal_deep_1",
+			"text": "¡Deep! [1]",
+			"device": "dv5",
+			"volume": 0.965
+		},
+	],
+	"set_3": [
+		{
+			"name": "dv5_vocal_bumb_5",
+			"text": "¡Ping! [5]",
+			"device": "dv5",
+			"volume": 0.955
+		},
+		{
+			"name": "dv5_beep_3",
+			"text": "Beep [3]",
+			"device": "dv5",
+			"volume": 0.92
+		},
+		{
+			"name": "dv5_vocal_bumb_3",
+			"text": "¡Ping! [3]",
+			"device": "dv5",
+			"volume": 0.955
+		},
+		{
+			"name": "dv5_beep_voice_2",
+			"text": "Beep Voice [2]",
+			"device": "dv5",
+			"volume": 0.985
+		},
+		{
+			"name": "dv5_vocal_ahh_4",
+			"text": "¡Ahh! [4]",
+			"device": "dv5",
+			"volume": 0.97
+		},
+		{
+			"name": "dv5_vocal_woof_1",
+			"text": "¡Woof! [1]",
+			"device": "dv5",
+			"volume": 0.95
+		},
+		{
+			"name": "dv5_vocal_ahh_2",
+			"text": "¡Ahh! [2]",
+			"device": "dv5",
+			"volume": 0.97
+		},
+		{
+			"name": "dv5_vocal_fast_3",
+			"text": "Fast Voice [3]",
+			"device": "dv5",
+			"volume": 0.988
+		}
+	],
+	"set_4": [
+		{
+			"name": "dv5_dog_4_x2",
+			"text": "Dog_x2 [4]",
+			"device": "dv5",
+			"volume": 0.945
+		},
+		{
+			"name": "dv5_snare_1",
+			"text": "Snare [1]",
+			"device": "dv5",
+			"volume": 0.99
+		},
+		{
+			"name": "dv5_dog_3_x2",
+			"text": "Dog_x2 [3]",
+			"device": "dv5",
+			"volume": 0.945
+		},
+		{
+			"name": "dv5_dog_roll_1",
+			"text": "Dog Roll [1]",
+			"device": "dv5",
+			"volume": 0.985
+		},
+		{
+			"name": "dv5_dog_2_x2",
+			"text": "Dog_x2 [2]",
+			"device": "dv5",
+			"volume": 0.945
+		},
+		{
+			"name": "dv5_gliss_1",
+			"text": "Gliss [1]",
+			"device": "dv5",
+			"volume": 0.94
+		},
+		{
+			"name": "dv5_dog_1_x2",
+			"text": "Dog_x2 [1]",
+			"device": "dv5",
+			"volume": 0.945
+		},
+		{
+			"name": "dv5_gliss_3",
+			"text": "Gliss [3]",
+			"device": "dv5",
+			"volume": 0.94
+		}
+	]
+}

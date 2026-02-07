@@ -1,0 +1,298 @@
+{
+	"set_1": [
+		{
+			"name": "dvj_come_on_1",
+			"text": "¡Come on!",
+			"device": "dvj",
+			"volume": 0.96
+		},
+		{
+			"name": "dvj_alright",
+			"text": "Bell Hi",
+			"device": "dvj",
+			"volume": 0.97
+		},
+		{
+			"name": "dvj_clap_0",
+			"text": "Hand Clap [1]",
+			"device": "dvj",
+			"volume": 0.94
+		},
+		{
+			"name": "dvj_waw",
+			"text": "¡Waw!",
+			"device": "dvj",
+			"volume": 0.96
+		},
+		{
+			"name": "dvj_conga_mid",
+			"text": "Conga Mid",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_Clap_1",
+			"text": "Hand Clap [2]",
+			"device": "dvj",
+			"volume": 0.94
+		},
+		{
+			"name": "dvj_get_up",
+			"text": "¡Get up!",
+			"device": "dvj",
+			"volume": 0.94
+		},
+		{
+			"name": "dvj_cuica_hi",
+			"text": "Cuica Hi",
+			"device": "dvj",
+			"volume": 0.92
+		},
+		{
+			"name": "dv55_Cowbell_1",
+			"text": "Cowbell",
+			"device": "dvj",
+			"volume": 0.97
+		},
+		{
+			"name": "dvj_excellent",
+			"text": "¡Excellent!",
+			"device": "dvj",
+			"volume": 0.95
+		},
+		{
+			"name": "dvj_cuica_low",
+			"text": "Cuica Low",
+			"device": "dvj",
+			"volume": 0.92
+		},
+		{
+			"name": "dvj_perc",
+			"text": "Perc",
+			"device": "dvj",
+			"volume": 1.0
+		}
+	],
+	"set_2": [
+		{
+			"name": "dvj_ahh",
+			"text": "¡Ahh!",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_bell_low",
+			"text": "Bell Low",
+			"device": "dvj",
+			"volume": 0.96
+		},
+		{
+			"name": "dvj_clap_0",
+			"text": "Hand Clap [1]",
+			"device": "dvj",
+			"volume": 0.98
+		},
+		{
+			"name": "dvj_alright",
+			"text": "¡Alright!",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_whistle_hi",
+			"text": "Whistle Hi",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_Clap_1",
+			"text": "Hand Clap [2]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_lets_go",
+			"text": "¡Lets Go!",
+			"device": "dvj",
+			"volume": 0.98
+		},
+		{
+			"name": "dvj_whistle_mid",
+			"text": "Whistle Mid",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_Cowbell_1",
+			"text": "Cowbell",
+			"device": "dvj",
+			"volume": 0.97
+		},
+		{
+			"name": "dvj_yeah_man",
+			"text": "¡Yeah!",
+			"device": "dvj",
+			"volume": 0.94
+		},
+		{
+			"name": "dvj_whistle_low",
+			"text": "Whistle Low",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_perc",
+			"text": "Perc",
+			"device": "dvj",
+			"volume": 1.0
+		}
+	],
+	"set_3": [
+		{
+			"name": "dvj_strong_man",
+			"text": "¡Grunt!",
+			"device": "dvj",
+			"volume": 0.94
+		},
+		{
+			"name": "dvj_hit_1",
+			"text": "Impact [1]",
+			"device": "dvj",
+			"volume": 0.96
+		},
+		{
+			"name": "dvj_clap_0",
+			"text": "Hand Clap [1]",
+			"device": "dvj",
+			"volume": 0.94
+		},
+		{
+			"name": "dvj_deejay",
+			"text": "¡Deejay!",
+			"device": "dvj",
+			"volume": 0.97
+		},
+		{
+			"name": "dvj_timbal_hi",
+			"text": "Timbal Mid",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_Clap_1",
+			"text": "Hand Clap [2]",
+			"device": "dvj",
+			"volume": 0.96
+		},
+		{
+			"name": "dvj_come_on_2",
+			"text": "¡Come on! [2]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_timbal_low",
+			"text": "Timbal Low",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_Cowbell_1",
+			"text": "Cowbell",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_yeah_woman",
+			"text": "¡Yeah! [W]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_fx_9",
+			"text": "FX [9]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_perc",
+			"text": "Perc",
+			"device": "dvj",
+			"volume": 1.0
+		}
+	],
+	"set_4": [
+		{
+			"name": "dvj_wow_1",
+			"text": "¡Wow! [1]",
+			"device": "dvj",
+			"volume": 0.95
+		},
+		{
+			"name": "dvj_hit_2",
+			"text": "Impact [2]",
+			"device": "dvj",
+			"volume": 0.99
+		},
+		{
+			"name": "dvj_clap_0",
+			"text": "Hand Clap [1]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_wow_2",
+			"text": "¡Wow! [2]",
+			"device": "dvj",
+			"volume": 0.95
+		},
+		{
+			"name": "dvj_fx_3",
+			"text": "FX [3]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_Clap_1",
+			"text": "Hand Clap [2]",
+			"device": "dvj",
+			"volume": 0.94
+		},
+		{
+			"name": "dvj_wow_3",
+			"text": "¡Wow! [3]",
+			"device": "dvj",
+			"volume": 0.95
+		},
+		{
+			"name": "dvj_fx_5",
+			"text": "FX [5]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_Cowbell_1",
+			"text": "Cowbell",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_wow_4",
+			"text": "¡Wow! [4]",
+			"device": "dvj",
+			"volume": 0.95
+		},
+		{
+			"name": "dvj_fx_6",
+			"text": "FX [6]",
+			"device": "dvj",
+			"volume": 1.0
+		},
+		{
+			"name": "dvj_perc",
+			"text": "Perc",
+			"device": "dvj",
+			"volume": 1.0
+		}
+	]
+}
