@@ -6,6 +6,13 @@
 //
 
 import SwiftUI
+import UIKit
+
+// Keep the screen ON during inactivity
+func keepScreenOn(_ enabled: Bool) {
+	print("Screen on: \(enabled)")
+	UIApplication.shared.isIdleTimerDisabled = enabled
+}
 
 extension Collection {
 	subscript(safe index: Index) -> Element? {
@@ -14,7 +21,7 @@ extension Collection {
 }
 
 struct ContentView: View {
-	@State private var selectedDevice: DeviceModel = .dd14
+	@State private var selectedDevice: DeviceModel = .dv14
 	@State private var selectedSet: String = "Set 1"
 
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
@@ -59,6 +66,12 @@ struct ContentView: View {
 		.background(
 			AppColors.DARKEST
 		)
+		.onAppear {
+			keepScreenOn(true)
+		}
+		.onDisappear {
+			keepScreenOn(false)
+		}
 		// .edgesIgnoringSafeArea(.all)
 		// .ignoresSafeArea()
 	}
