@@ -13,15 +13,15 @@ enum SETS_ENUM: String, CaseIterable {
 }
 
 enum DEVICE_SETS_FILES_ENUM: String, CaseIterable {
-	case dd14_data_sets = "data_dd14_sets"
-	case dd14_t_data_sets = "data_dd14_t_sets"
+	case dv14_data_sets   = "data_dv14_sets"
+	case dv14_t_data_sets = "data_dv14_t_sets"
 	
-	case dd55_data_sets = "data_dd55_sets"
-	case dd55_t_data_sets = "data_dd55_t_sets"
+	case dv55_data_sets   = "data_dv55_sets"
+	case dv55_t_data_sets = "data_dv55_t_sets"
 	
-	case djx_data_sets = "data_djx_sets"
-	case djx_t_data_sets = "data_djx_t_sets"
+	case dvj_data_sets    = "data_dvj_sets"
+	case dvj_t_data_sets  = "data_dvj_t_sets"
 	
-	case sk5_data_sets = "data_sk5_sets"
-	case sk5_t_data_sets = "data_sk5_t_sets"
+	case dv5_data_sets    = "data_dv5_sets"
+	case dv5_t_data_sets  = "data_dv5_t_sets"
 }
