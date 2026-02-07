@@ -14,14 +14,14 @@ enum DEVICES_ENUMS: String {
 }
 
 enum DEVICES_FILES_ENUM: String, CaseIterable {
-	case dd14_data = "data_dd14"
-	case dd55_data = "data_dd55"
-	case dd9_data = "data_dd9"
-	case djx_data = "data_djx"
-	case dtx_data = "data_dtx"
-	case sk5_data = "data_sk5"
-	case sa21_data = "data_sa21"
-	case mt500_data = "data_mt500"
-	case cz230s_data = "data_cz230s"
-	case reggae_data = "data_reggae"
+	case dv14_data = "data_dv14"
+	case dv55_data = "data_dv55"
+	case dvj_data  = "data_dvj"
+	case dv5_data  = "data_dv5"
+	case dv21_data = "data_dv21"
+	case dvmt_data = "data_dvmt"
+	case dvcz_data = "data_dvcz"
+	case dvcl_data = "data_dvcl"
+	// case dv9_data  = "data_dv9"
+	// case dvx_data  = "data_dvx"
 }
