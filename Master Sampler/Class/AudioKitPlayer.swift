@@ -33,7 +33,6 @@ class AudioKitPlayer {
 	private func setup() {
 		do {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
-			//sampler.volume = volume
 			sampler.volume = AUValue(volume * 0.999)
 			AudioKitEngineManager.shared.connect(node: sampler)
 		} catch {
@@ -45,8 +44,8 @@ class AudioKitPlayer {
 		if let url = Bundle.main.url(forResource: name, withExtension: "mp3") {
 			return try AVAudioFile(forReading: url)
 		} else {
-			print("⚠️ Missing file: \(name).mp3 — fallback to dd14_kick_1")
-			guard let fallback = Bundle.main.url(forResource: "dd14_kick_1", withExtension: "mp3") else {
+			print("⚠️ Missing file: \(name).mp3 — fallback to dv14_kick_1")
+			guard let fallback = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "mp3") else {
 				fatalError("❌ Fallback file missing!")
 			}
 			return try AVAudioFile(forReading: fallback)
