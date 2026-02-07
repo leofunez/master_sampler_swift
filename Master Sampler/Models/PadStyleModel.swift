@@ -8,5 +8,5 @@
 enum PadStyleModel: String, CaseIterable {
 	case main = "main"
 	case base = "base"
-	case ambiance = "ambiance"
+	case auxiliaries = "auxiliaries"
 }
