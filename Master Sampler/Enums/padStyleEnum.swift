@@ -7,6 +7,6 @@
 
 enum PAD_STYLE_ENUM: String, CaseIterable {
 	case main = "main"
-	case secondary = "secondary"
-	case ambiance = "ambiance"
+	case base = "base"
+	case auxiliaries = "auxiliaries"
 }
