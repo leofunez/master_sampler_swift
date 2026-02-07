@@ -18,8 +18,8 @@ class SoundsLoader: ObservableObject {
 	private let device: DeviceModel
 
 	init(
-		fileNameBySet: DEVICE_SETS_FILES_ENUM = .dd14_t_data_sets,
-		device: DeviceModel = .dd14
+		fileNameBySet: DEVICE_SETS_FILES_ENUM = .dv14_t_data_sets,
+		device: DeviceModel = .dv14
 	) {
 		self.fileNameBySet = fileNameBySet
 		self.device = device
@@ -58,40 +58,9 @@ class SoundsLoader: ObservableObject {
 		}
 		
 		return allSounds
-		
-		/*
-		// 1. File location check
-		guard let url = Bundle.main.url(
-			forResource: self.fileNameByDevice.rawValue,
-			withExtension: "json"
-		) else {
-			print("File \(self.fileNameByDevice.rawValue).json not found in bundle")
-			return []
-		}
-		
-		// 2. Data loading check
-		guard let data = try? Data(contentsOf: url) else {
-			print("Failed to load data from \(url)")
-			return []
-		}
-		
-		// 3. Debug Print Raw Data
-		// print("✅ Raw JSON Data:\n\(String(data: data, encoding: .utf8) ?? "INVALID DATA")")
-		
-		do {
-			let decodedSounds = try JSONDecoder().decode([SoundModel].self, from: data)
-			self.soundsByDevice = decodedSounds
-			return []
-			//print("✅ Successfully decoded \(decodedSounds.count) sounds")
-		} catch {
-			print("⛔ Decoding failed: \(error)")
-			print("Underlying error: \(String(describing: error as? DecodingError))")
-			return []
-		}
-		*/
 	}
 	
-	func loadSets(filename: DEVICE_SETS_FILES_ENUM = .dd14_data_sets) -> [String: [SoundModel]] {
+	func loadSets(filename: DEVICE_SETS_FILES_ENUM = .dv14_data_sets) -> [String: [SoundModel]] {
 		guard let url = Bundle.main.url(
 			forResource: filename.rawValue,
 			withExtension: "json"
