@@ -49,7 +49,7 @@
 	},
 	{
 		"name": "dv21_cowbell_hi",
-		"text": "Cowbell Hi",
+		"text": "Cowbell",
 		"device": "dv21",
 		"volume": 1.0
 	},

@@ -351,7 +351,7 @@
 		"name": "dvcl_nop",
 		"text": "¡Nop!",
 		"device": "dvcl",
-		"volume": 0.975
+		"volume": 0.95
 	},
 	{
 		"name": "dvcl_ohh_1",
@@ -453,7 +453,7 @@
 		"name": "dvcl_why",
 		"text": "¡Why!",
 		"device": "dvcl",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dvcl_wow_1",
@@ -472,12 +472,6 @@
 		"text": "¡Wow! [3]",
 		"device": "dvcl",
 		"volume": 0.945
-	},
-	{
-		"name": "dvcl_wow_4",
-		"text": "¡Wow! [4]",
-		"device": "dvcl",
-		"volume": 1.0
 	},
 	{
 		"name": "dvcl_you_1",
@@ -540,52 +534,34 @@
 		"volume": 0.94
 	},
 	{
-		"name": "dvcl_guitar_1",
-		"text": "Guitar [1]",
-		"device": "dvcl",
-		"volume": 0.98
-	},
-	{
-		"name": "dvcl_guitar_2",
-		"text": "Guitar [2]",
-		"device": "dvcl",
-		"volume": 0.98
-	},
-	{
-		"name": "dvcl_guitar_3",
-		"text": "Guitar [3]",
-		"device": "dvcl",
-		"volume": 0.98
-	},
-	{
 		"name": "dvcl_humming",
 		"text": "Humming",
 		"device": "dvcl",
-		"volume": 0.99
+		"volume": 0.97
 	},
 	{
 		"name": "dvcl_impact_1",
 		"text": "Impact [1]",
 		"device": "dvcl",
-		"volume": 1.0
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_impact_2",
 		"text": "Impact [2]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 0.97
 	},
 	{
 		"name": "dvcl_impact_3",
 		"text": "Impact [3]",
 		"device": "dvcl",
-		"volume": 1.0
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_impact_4",
 		"text": "Impact [4]",
 		"device": "dvcl",
-		"volume": 0.99
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_laser_gun_1",
@@ -597,7 +573,7 @@
 		"name": "dvcl_laser_gun_2",
 		"text": "Laser Gun [2]",
 		"device": "dvcl",
-		"volume": 0.91
+		"volume": 0.92
 	},
 	{
 		"name": "dvcl_piano_1",
@@ -639,25 +615,25 @@
 		"name": "dvcl_scratch_1",
 		"text": "Scratch [1]",
 		"device": "dvcl",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dvcl_scratch_2",
 		"text": "Scratch [2]",
 		"device": "dvcl",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dvcl_scratch_3",
 		"text": "Scratch [3]",
 		"device": "dvcl",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dvcl_scratch_4",
 		"text": "Scratch [4]",
 		"device": "dvcl",
-		"volume": 0.982
+		"volume": 0.972
 	},
 	{
 		"name": "dvcl_scratch_5",
@@ -712,23 +688,5 @@
 		"text": "Synth [7]",
 		"device": "dvcl",
 		"volume": 0.94
-	},
-	{
-		"name": "dvcl_trumpet_1",
-		"text": "Trumpet [1]",
-		"device": "dvcl",
-		"volume": 0.93
-	},
-	{
-		"name": "dvcl_trumpet_2",
-		"text": "Trumpet [2]",
-		"device": "dvcl",
-		"volume": 0.93
-	},
-	{
-		"name": "dvcl_trumpet_3",
-		"text": "Trumpet [3]",
-		"device": "dvcl",
-		"volume": 0.93
 	}
 ]

@@ -26,7 +26,7 @@
 		},
 		{
 			"name": "dv14_ice_cubes_1",
-			"text": "Ice Cubes",
+			"text": "Ice Cubes [1]",
 			"device": "dv14",
 			"volume": 0.95
 		},
@@ -63,10 +63,10 @@
 			"volume": 0.98
 		},
 		{
-			"name": "dv14_finger_snap_2",
-			"text": "Finger Snap [2]",
+			"name": "dv14_wood_1",
+			"text": "Wood [1]",
 			"device": "dv14",
-			"volume": 0.98
+			"volume": 0.985
 		},
 		{
 			"name": "dv14_agogo_1",
@@ -87,30 +87,42 @@
 			"volume": 0.965
 		},
 		{
-			"name": "dv14_dog_2",
-			"text": "Dog [2]",
+			"name": "dv14_dog_1",
+			"text": "Dog [1]",
 			"device": "dv14",
-			"volume": 0.963
+			"volume": 0.975
 		},
 		{
-			"name": "dv14_laser_4",
-			"text": "Laser Gun [4]",
+			"name": "dv14_laser_1",
+			"text": "Laser Gun [1]",
 			"device": "dv14",
-			"volume": 0.965
-		}
+			"volume": 0.93
+		},
 	],
 	"set_3": [
 		{
-			"name": "dv14_buzzer_1",
-			"text": "Buzzer [1]",
+			"name": "dv14_tom_elect_7",
+			"text": "Tom Elect.[7]",
 			"device": "dv14",
-			"volume": 0.965
+			"volume": 0.985
 		},
 		{
-			"name": "dv14_timbal_1",
-			"text": "Timbal [1]",
+			"name": "dv14_tom_elect_5",
+			"text": "Tom Elect.[5]",
 			"device": "dv14",
-			"volume": 1.0
+			"volume": 0.985
+		},
+		{
+			"name": "dv14_handclap_6",
+			"text": "Hand Clap [6]",
+			"device": "dv14",
+			"volume": 0.975
+		},
+		{
+			"name": "dv14_snare_whip_2",
+			"text": "Snare Whip [2]",
+			"device": "dv14",
+			"volume": 0.975
 		},
 		{
 			"name": "dv14_cuica_2",
@@ -123,18 +135,6 @@
 			"text": "¡Yeah! [2]",
 			"device": "dv14",
 			"volume": 1.0
-		},
-		{
-			"name": "dv14_conga_3",
-			"text": "Conga [3]",
-			"device": "dv14",
-			"volume": 0.98
-		},
-		{
-			"name": "dv14_conga_1",
-			"text": "Conga [1]",
-			"device": "dv14",
-			"volume": 0.98
 		},
 		{
 			"name": "dv14_dog_6",
@@ -151,40 +151,90 @@
 	],
 	"set_4": [
 		{
-			"name": "dv14_tom_elect_6",
-			"text": "Tom Elect.[6]",
+			"name": "dv14_buzzer_1",
+			"text": "Buzzer [1]",
+			"device": "dv14",
+			"volume": 0.97
+		},
+		{
+			"name": "dv14_car_horn_3",
+			"text": "Car Horn [3]",
+			"device": "dv14",
+			"volume": 0.95
+		},
+		{
+			"name": "dv14_handclap_2",
+			"text": "Hand Clap [2]",
+			"device": "dv14",
+			"volume": 0.97
+		},
+		{
+			"name": "dv14_vocal_hoo_8",
+			"text": "¡Hoo! [8]",
+			"device": "dv14",
+			"volume": 0.98
+		},
+		{
+			"name": "dv14_conga_3",
+			"text": "Conga [3]",
+			"device": "dv14",
+			"volume": 0.98
+		},
+		{
+			"name": "dv14_conga_1",
+			"text": "Conga [1]",
+			"device": "dv14",
+			"volume": 0.98
+		},
+		{
+			"name": "dv14_cat_2",
+			"text": "Cat [2]",
+			"device": "dv14",
+			"volume": 0.955
+		},
+		{
+			"name": "dv14_agogo_4",
+			"text": "Agogo [4]",
+			"device": "dv14",
+			"volume": 0.98
+		},
+	],
+	"set_5": [
+		{
+			"name": "dv14_timbal_2",
+			"text": "Timbale [2]",
 			"device": "dv14",
 			"volume": 1.0
 		},
 		{
-			"name": "dv14_tom_elect_4",
-			"text": "Tom Elect.[4]",
+			"name": "dv14_timbal_1",
+			"text": "Timbale [1]",
 			"device": "dv14",
 			"volume": 1.0
 		},
 		{
-			"name": "dv14_handclap_6",
-			"text": "Hand Clap [6]",
+			"name": "dv14_vibras_2",
+			"text": "Vibras [2]",
 			"device": "dv14",
-			"volume": 0.975
-		},
-		{
-			"name": "dv14_snare_whip_2",
-			"text": "Snare Whip [2]",
-			"device": "dv14",
-			"volume": 0.975
-		},
-		{
-			"name": "dv14_vibras_3",
-			"text": "Vibras [3]",
-			"device": "dv14",
-			"volume": 0.99
+			"volume": 0.97
 		},
 		{
 			"name": "dv14_cowbell_3",
 			"text": "Cowbell [3]",
 			"device": "dv14",
-			"volume": 0.995
+			"volume": 1.0
+		},
+		{
+			"name": "dv14_perc_3",
+			"text": "Perc. [3]",
+			"device": "dv14",
+			"volume": 0.98
+		},
+		{
+			"name": "dv14_whistle_1",
+			"text": "Whistle [1]",
+			"device": "dv14",
+			"volume": 0.975
 		},
 		{
 			"name": "dv14_kick_1",
@@ -193,10 +243,10 @@
 			"volume": 0.98
 		},
 		{
-			"name": "dv14_vocal_hoo_8",
-			"text": "¡Hoo! [8]",
+			"name": "dv14_vocal_ahh_3",
+			"text": "¡Ahh! [3]",
 			"device": "dv14",
-			"volume": 0.985
-		}
+			"volume": 0.97
+		},
 	]
 }

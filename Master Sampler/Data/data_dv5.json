@@ -318,22 +318,76 @@
 		"volume": 0.95
 	},
 	{
-		"name": "dv5_bongo_hi",
-		"text": "Bongo Hi",
+		"name": "dv5_bell",
+		"text": "Bell",
+		"device": "dv5",
+		"volume": 0.975
+	},
+	{
+		"name": "dv5_bongo_1",
+		"text": "Bongo [1]",
 		"device": "dv5",
 		"volume": 0.99
 	},
 	{
-		"name": "dv5_bongo_low",
-		"text": "Bongo Low",
+		"name": "dv5_bongo_2",
+		"text": "Bongo [2]",
 		"device": "dv5",
 		"volume": 0.995
 	},
 	{
-		"name": "dv5_hihat",
-		"text": "HiHat",
+		"name": "dv5_bongo_3",
+		"text": "Bongo [3]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv5_bongo_4",
+		"text": "Bongo [4]",
+		"device": "dv5",
+		"volume": 0.988
+	},
+	{
+		"name": "dv5_bongo_5",
+		"text": "Bongo [5]",
+		"device": "dv5",
+		"volume": 0.988
+	},
+	{
+		"name": "dv5_clap_1",
+		"text": "Clap [1]",
+		"device": "dv5",
+		"volume": 0.98
+	},
+	{
+		"name": "dv5_clap_2",
+		"text": "Clap [2]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_clave",
+		"text": "Clave",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_hihat_1",
+		"text": "HiHat [1]",
 		"device": "dv5",
 		"volume": 0.995
+	},
+	{
+		"name": "dv5_hihat_2",
+		"text": "HiHat [2]",
+		"device": "dv5",
+		"volume": 0.995
+	},
+	{
+		"name": "dv5_hihat_3",
+		"text": "HiHat [3]",
+		"device": "dv5",
+		"volume": 0.985
 	},
 	{
 		"name": "dv5_kick_1",
@@ -381,13 +435,13 @@
 		"name": "dv5_snare_1",
 		"text": "Snare [1]",
 		"device": "dv5",
-		"volume": 0.99
+		"volume": 1.0
 	},
 	{
 		"name": "dv5_snare_2",
 		"text": "Snare [2]",
 		"device": "dv5",
-		"volume": 0.99
+		"volume": 1.0
 	},
 	{
 		"name": "dv5_snare_3",
@@ -398,6 +452,36 @@
 	{
 		"name": "dv5_snare_4",
 		"text": "Snare [4]",
+		"device": "dv5",
+		"volume": 0.99
+	},
+	{
+		"name": "dv5_snare_5",
+		"text": "Snare [5]",
+		"device": "dv5",
+		"volume": 0.99
+	},
+	{
+		"name": "dv5_snare_6",
+		"text": "Snare [6]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_tom_1",
+		"text": "Tom [1]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv5_tom_2",
+		"text": "Tom [2]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv5_vibras",
+		"text": "Vibras",
 		"device": "dv5",
 		"volume": 0.99
 	},
@@ -585,12 +669,12 @@
 		"name": "dv5_gliss_7",
 		"text": "Gliss [7]",
 		"device": "dv5",
-		"volume": 0.95
+		"volume": 0.94
 	},
 	{
 		"name": "dv5_gliss_8",
 		"text": "Gliss [8]",
 		"device": "dv5",
 		"volume": 0.95
-	},
+	}
 ]
