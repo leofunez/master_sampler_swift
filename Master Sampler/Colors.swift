@@ -54,7 +54,7 @@ struct AppColors {
 	
 	// CZ-230S
 	static let RED = Color(hex: "#ff0000")
-	static let RED_LIGHT = Color(hex: "#ff6363")
+	static let RED_LIGHT = Color(hex: "#ff4a4a")
 	static let RED_DARK = Color(hex: "#b00000")
 	
 	static let INDIGO = Color(hex: "#7273DA")
