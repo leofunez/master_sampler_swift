@@ -26,7 +26,7 @@ struct BankButton: View {
 				CText(
 					text: text,
 					size: isTablet ? 14 : 12,
-					color: isActive ? .white : .white,
+					color: .white,
 					weight: .bold
 				)
 				.opacity(isActive ? 1 : 0.3)
