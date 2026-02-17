@@ -9,8 +9,9 @@ import AudioKit
 import SwiftUI
 
 struct CounterPad: View {
+	var trackName: String = ""
 	var padSize: CGFloat
-	var padDevice: DeviceModel = .dd14
+	var padDevice: DeviceModel = .dv14
 	var padVolume: Float = 1.0
 	var showDeviceName: Bool = true
 
@@ -32,6 +33,7 @@ struct CounterPad: View {
 	// MARK: - Audio Playback
 	private func playCurrentTrack() {
 		let fileName = "\(padDevice.rawValue)_count_\(counter)"
+		// let fileName = (trackName == "dv9_counter") ? "dv9_count_\(counter)" : "\(padDevice.rawValue)_count_\(counter)"
 
 		let player = AudioKitPlayerPool.shared.player(
 			for: fileName,
@@ -44,6 +46,11 @@ struct CounterPad: View {
 	var body: some View {
 		PadButton(
 			padSize: padSize,
+			// 『』
+			// «»
+			// ¡!
+			// padText: "🎤 \(counterText[String(counter)] ?? String(counter))!",
+			// padText: "«\(counterText[String(counter)] ?? String(counter))»",
 			padText: "¡\(counterText[String(counter)] ?? String(counter))!",
 			showDeviceName: showDeviceName,
 			isPressed: $isPressed,
