@@ -25,6 +25,16 @@ struct DeviceButton: View {
 	
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
+	let deviceAlias: [String: String] = [
+		"dv14": "Dev1",
+		"dv5" : "Dev2",
+		"dv55": "Dev3",
+		"dvj" : "Dev4",
+		"dv21": "Dev5",
+		"dvcl": "Dev6",
+		"dvcz": "Dev7",
+	]
+
 	init(
 		text: String,
 		size: CGFloat = 10,
@@ -42,7 +52,7 @@ struct DeviceButton: View {
 		self.height = height
 		self.isDisabled =  isDisabled
 	}
-	
+
 	func getBgColors(_ color: Color = .gray) {
 		switch color {
 		case .orange:
@@ -90,7 +100,7 @@ struct DeviceButton: View {
 				action:{},
 				label: {
 					CText(
-						text: text,
+						text: deviceAlias[text] ?? text,
 						size: size,
 						color: colorText,
 						weight: .bold
