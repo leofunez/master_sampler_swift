@@ -9,18 +9,35 @@ import SwiftUI
 
 struct RepeatEditButtons: View {
 	var isEditDisabled: Bool
-	
+
 	@Binding var isEditing: Bool
 	@Binding var isRepeating: Bool
+	@Binding var selectedDevice: DeviceModel
+
 	@State var editButtonColor: Color = .green
-	
+	@State var textLabel: String = "Repeat"
+	@State var widthLabel: CGFloat = 0
+	@State var widthView: CGFloat = 0
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
+	func setWidth() {
+		if (selectedDevice == .maker) {
+			widthView  = isTablet ? 200 : 120
+			widthLabel = isTablet ? 195 : 115
+			textLabel = "Repeat / Edit"
+		} else {
+			widthView  = 60
+			widthLabel = 50
+			textLabel = "Repeat"
+		}
+	}
+
 	var body: some View {
 		VStack(alignment: .center, spacing: 0) {
-			BlockTitle(text: "Repeat / Edit")
-				.frame(width: isTablet ? 195 : 115)
-			
+			BlockTitle(text: textLabel)
+				.frame(width: widthLabel)
+
 			HStack(spacing: 5) {
 				BankButton(
 					text: "1/64",
@@ -38,25 +55,40 @@ struct RepeatEditButtons: View {
 							isRepeating = false
 						}
 				)
-				
-				DeviceButton(
-					text: !isEditDisabled && isEditing ? "Save" : "Edit",
-					size: isTablet ? 14 : 12,
-					color: $editButtonColor,
-					isOn: !isEditDisabled && isEditing,
-					height: isTablet ? 48 : 28,
-					isDisabled: isEditDisabled
+				.onLongPressGesture(
+					minimumDuration: 0,
+					perform: {
+						print("🆓 Repeat was unlocked!")
+						isRepeating = false
+					}
 				)
-				.simultaneousGesture(
-					TapGesture()
-						.onEnded { _ in
-							if !isEditDisabled {
-								isEditing.toggle()
+
+				if (selectedDevice == .maker) {
+					DeviceButton(
+						text: !isEditDisabled && isEditing ? "Save" : "Edit",
+						size: isTablet ? 14 : 12,
+						color: $editButtonColor,
+						isOn: !isEditDisabled && isEditing,
+						height: isTablet ? 48 : 28,
+						isDisabled: isEditDisabled
+					)
+					.simultaneousGesture(
+						TapGesture()
+							.onEnded { _ in
+								if !isEditDisabled {
+									isEditing.toggle()
+								}
 							}
-						}
-				)
+					)
+				}
 			}
 		}
-		.frame(width: isTablet ? 200 : 120)
+		.frame(width: widthView)
+		.onChange(of: selectedDevice) { _ in
+			setWidth()
+		}
+		.onAppear(){
+			setWidth()
+		}
 	}
 }
