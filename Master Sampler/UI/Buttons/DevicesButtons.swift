@@ -8,7 +8,7 @@ import SwiftUI
 import CoreData
 
 struct DevicesButtons: View {
-	let devices: [DeviceModel] = [.dd14, .sk5, .dd55, .djx, .maker]
+	let devices: [DeviceModel] = [.dv14, .dv5, .dv55, .dvj, .maker]
 	
 	@Binding var selectedDevice: DeviceModel
 	@State var deviceButtonColor: Color = .orange
@@ -86,8 +86,8 @@ struct DevicesButtons: View {
 		.frame(maxWidth: .infinity, maxHeight: buttonHeight)
 		.onAppear() {
 			selectedDevice = DeviceModel(
-				rawValue: currentDeviceDB.first?.name ?? "dd14"
-			) ?? .dd14
+				rawValue: currentDeviceDB.first?.name ?? "dv14"
+			) ?? .dv14
 			
 			setBGColor()
 		}
