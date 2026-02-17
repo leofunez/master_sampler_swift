@@ -18,7 +18,7 @@ struct PadButton: View {
 	@Binding var isPressed: Bool
 
 	// State variable to hold our cancellable timer task
-	@State private var inactivityWorkItem: DispatchWorkItem?
+	// @State private var inactivityWorkItem: DispatchWorkItem?
 	
 	@State var padDevice: DeviceModel
 
@@ -32,33 +32,27 @@ struct PadButton: View {
 		style: PadStyleModel = .main
 	) {
 		switch device {
-		case .dd14:
+		case .dv14:
 			colorRegular = AppColors.GREEN
 			colorLight = AppColors.GREEN_LIGHT
-		case .sk5:
+		case .dv5:
 			colorRegular = AppColors.ORANGE
 			colorLight = AppColors.ORANGE_LIGHT
-		case .djx:
-			colorRegular = AppColors.BLUE
-			colorLight = AppColors.BLUE_LIGHT
-		case .dd55:
+		case .dv55:
 			colorRegular = AppColors.WHITE
 			colorLight = AppColors.WHITE_LIGHT
-		case .dd9:
-			colorRegular = AppColors.INDIGO
-			colorLight = AppColors.INDIGO_LIGHT
-		case .sa21:
-			colorRegular = AppColors.GREEN2
-			colorLight = AppColors.GREEN2_LIGHT
-		case .mt500:
+		case .dvj:
+			colorRegular = AppColors.BLUE
+			colorLight = AppColors.BLUE_LIGHT
+		case .dv21:
 			colorRegular = AppColors.YELLOW
 			colorLight = AppColors.YELLOW_LIGHT
-		case .cz230s:
+		case .dvcz:
+			colorRegular = AppColors.RED
+			colorLight = AppColors.RED_LIGHT
+		case .dvcl:
 			colorRegular = AppColors.PURPLE
 			colorLight = AppColors.PURPLE_LIGHT
-		case .reggae:
-			colorRegular = AppColors.GREEN3
-			colorLight = AppColors.GREEN3_LIGHT
 		default:
 			colorRegular = AppColors.RED
 			colorLight = AppColors.RED_LIGHT
@@ -139,7 +133,7 @@ struct PadButton: View {
 		// 2. Add the .onChange modifier to track the isPressed state
 		.onChange(of: isPressed) { pressed in
 			// Always cancel the previous work item
-			inactivityWorkItem?.cancel()
+			// inactivityWorkItem?.cancel()
 			
 			// If the button is pressed, schedule a new work item to turn it off
 			if pressed {
@@ -148,8 +142,9 @@ struct PadButton: View {
 				}
 				
 				// Store the new work item and schedule it to run after 5 seconds
-				inactivityWorkItem = workItem
-				DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: workItem)
+				// inactivityWorkItem = workItem
+				// DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: workItem)
+				// isPressed = false
 			}
 		}
 	}
@@ -200,6 +195,7 @@ struct Pad: View {
 			padDevice: padDevice
 		)
 		.id(padDevice)
+		/*
 		.simultaneousGesture(
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
@@ -229,6 +225,37 @@ struct Pad: View {
 				padPlayer.stopNoteRepeat()
 			}
 		}
+		*/
+		.gesture(
+			DragGesture(minimumDistance: 0)
+				.onChanged { _ in
+					if !isPressed {
+						print("👇 Finger down!")
+
+						if isRepeating {
+							padPlayer.startNoteRepeat()
+						} else {
+							padPlayer.play()
+						}
+
+						isPressed = true
+					}
+				}
+				.onEnded { _ in
+					print("👆 Finger up!")
+
+					isPressed = false
+					padPlayer.stopNoteRepeat()
+				}
+		)
+		.onLongPressGesture(
+			minimumDuration: 0,
+			perform: {
+				print("🆓 \(padText) was unlocked!")
+				isPressed = false
+				padPlayer.stopNoteRepeat()
+			}
+		)
 		.onChange(of: padDevice) { _ in
 			padPlayer.volume = Float(padVolume)
 			padPlayer.trackName = trackName
@@ -243,7 +270,7 @@ struct Pad: View {
 struct PadMaker: View {
 	var trackName: String
 	var padText: String
-	var padDevice: DeviceModel = .dd14
+	var padDevice: DeviceModel = .dv14
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 	var isRepeating: Bool
@@ -300,6 +327,7 @@ struct PadMaker: View {
 			padDevice: padDevice
 		)
 		.id(padDevice)
+		/*
 		.simultaneousGesture(
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
@@ -327,6 +355,37 @@ struct PadMaker: View {
 				padPlayer.stopNoteRepeat()
 			}
 		}
+		*/
+		.gesture(
+			DragGesture(minimumDistance: 0)
+				.onChanged { _ in
+					if !isPressed {
+						print("👇 Finger down!")
+
+						if isRepeating {
+							padPlayer.startNoteRepeat()
+						} else {
+							padPlayer.play()
+						}
+
+						isPressed = true
+					}
+				}
+				.onEnded { _ in
+					print("👆 Finger up!")
+
+					isPressed = false
+					padPlayer.stopNoteRepeat()
+				}
+		)
+		.onLongPressGesture(
+			minimumDuration: 0,
+			perform: {
+				print("🆓 \(padText) was unlocked!")
+				isPressed = false
+				padPlayer.stopNoteRepeat()
+			}
+		)
 		.onChange(of: padDevice) { _ in
 			resetPad()
 		}
