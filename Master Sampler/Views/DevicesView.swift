@@ -24,7 +24,7 @@ struct DevicesView: View {
 		HStack {
 			VStack(alignment: .trailing, spacing: 0) {
 				// Devices
-				BlockTitle(text: "Device Presets / Maker")
+				BlockTitle(text: "Preset Devices / Maker")
 				
 				GeometryReader { geometry in
 					let width = geometry.size.width
