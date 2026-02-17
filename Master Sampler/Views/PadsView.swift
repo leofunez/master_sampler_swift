@@ -11,10 +11,19 @@ struct PadsView: View {
 	@Binding var selectedDevice: DeviceModel
 	
 	// Pad Bank
-	@State private var dataSetsFile: DEVICE_SETS_FILES_ENUM = .dd14_data_sets
+	@State private var dataSetsFile: DEVICE_SETS_FILES_ENUM = .dv14_data_sets
 	@State private var setListButtonsByDevice: [String] = ["Set 1", "Set 2", "Set 3", "Set 4"]
 	@State private var selectedSet: String = "Set 1"
-	@State private var setListMaker: [String] = ["Set 1", "Set 2", "Set 3", "Set 4"]
+	@State private var setListMaker: [String] = [
+		"Set 1",
+		"Set 2",
+		"Set 3",
+		"Set 4",
+		"Set 5",
+		"Set 6",
+		"Set 7",
+		"Set 8"
+	]
 	@State private var selectedMakerSet: String = "Set 1"
 	
 	// Sounds
@@ -34,22 +43,22 @@ struct PadsView: View {
 		_selectedDevice = selectedDevice
 	}
 	
-	func setSetFileByDevice(device: DeviceModel = .dd14) {
+	func setSetFileByDevice(device: DeviceModel = .dv14) {
 		switch device {
-		case .dd14:
-			dataSetsFile = .dd14_data_sets
-		case .dd55:
-			dataSetsFile = .dd55_data_sets
-		case .djx:
-			dataSetsFile = .djx_data_sets
-		case .sk5:
-			dataSetsFile = .sk5_data_sets
+		case .dv14:
+			dataSetsFile = .dv14_data_sets
+		case .dv55:
+			dataSetsFile = .dv55_data_sets
+		case .dvj:
+			dataSetsFile = .dvj_data_sets
+		case .dv5:
+			dataSetsFile = .dv5_data_sets
 		default:
-			dataSetsFile = .dd14_data_sets
+			dataSetsFile = .dv14_data_sets
 		}
 	}
 	
-	func setSetListButtons(device: DeviceModel = .dd14) {
+	func setSetListButtons(device: DeviceModel = .dv14) {
 		// Reset to Set 1
 		selectedSet = "Set 1"
 		// Load sounds
@@ -57,14 +66,14 @@ struct PadsView: View {
 		
 		// Update SET button list and the sounds filename by selected device
 		switch device {
-		case .dd14:
-			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4"]
-		case .dd55:
-			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4"]
-		case .djx:
-			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4"]
-		case .sk5:
-			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4"]
+		case .dv14:
+			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4", "Set 5"]
+		case .dv5:
+			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4", "Set 5"]
+		case .dv55:
+			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4", "Set 5"]
+		case .dvj:
+			setListButtonsByDevice = ["Set 1", "Set 2", "Set 3", "Set 4", "Set 5"]
 		default:
 			setListButtonsByDevice = []
 		}
@@ -91,7 +100,9 @@ struct PadsView: View {
 				options: selectedDevice != .maker
 				? setListButtonsByDevice
 				: setListMaker,
-				
+
+				selectedDevice: $selectedDevice,
+
 				selectedOption: selectedDevice != .maker
 				? $selectedSet
 				: $selectedMakerSet
@@ -102,7 +113,8 @@ struct PadsView: View {
 			RepeatEditButtons(
 				isEditDisabled: selectedDevice != .maker,
 				isEditing: $makerEditMode,
-				isRepeating: $isRepeating
+				isRepeating: $isRepeating,
+				selectedDevice: $selectedDevice
 			)
 		}
 		.padding(.horizontal, 10)
@@ -173,7 +185,7 @@ struct PadsView: View {
 						// .Dynamics
 						
 						// Base
-						MainPads(
+						BasePads(
 							padSize: padSize,
 							isRepeating: isRepeating,
 							selectedDevice: $selectedDevice
@@ -182,13 +194,13 @@ struct PadsView: View {
 					}
 					.frame(maxWidth: .infinity)
 					
-					// Ambiance
-					AmbiancePads(
+					// Auxiliaries
+					AuxiliariesPads(
 						padSize: padSize,
 						isRepeating: isRepeating,
 						selectedDevice: $selectedDevice
 					)
-					// .Ambiance
+					// .Auxiliaries
 				}
 				// .VStack
 			}
