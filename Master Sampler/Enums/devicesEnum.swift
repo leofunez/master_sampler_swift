@@ -18,10 +18,7 @@ enum DEVICES_FILES_ENUM: String, CaseIterable {
 	case dv55_data = "data_dv55"
 	case dvj_data  = "data_dvj"
 	case dv5_data  = "data_dv5"
-	case dv21_data = "data_dv21"
-	case dvmt_data = "data_dvmt"
-	case dvcz_data = "data_dvcz"
 	case dvcl_data = "data_dvcl"
-	// case dv9_data  = "data_dv9"
-	// case dvx_data  = "data_dvx"
+	case dv21_data = "data_dv21"
+	case dvcz_data = "data_dvcz"
 }
