@@ -17,7 +17,7 @@ struct MakerAddView: View {
 
 	@StateObject private var loader = SoundsLoader()
 
-	@State var selectedOption: DeviceModel = .sk5
+	@State var selectedOption: DeviceModel = .dv5
 	@State var allSounds: [String: [SoundModel]] = [:]
 	
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
@@ -27,7 +27,11 @@ struct MakerAddView: View {
 		"Set 1": "A",
 		"Set 2": "B",
 		"Set 3": "C",
-		"Set 4": "D"
+		"Set 4": "D",
+		"Set 5": "E",
+		"Set 6": "F",
+		"Set 7": "G",
+		"Set 8": "H"
 	]
 
 	func loadAllSounds() {
@@ -106,7 +110,8 @@ struct MakerAddView: View {
 					HStack (spacing: 0) {
 						ForEach(options, id: \.self) { device in
 							if device.rawValue != "maker" {
-								let deviceName = device.rawValue == "reggae" ? "classic urban" : device.rawValue
+								// let deviceName = device.rawValue == "reggae" ? "classic urban" : device.rawValue
+								let deviceName = device.rawValue
 								// Text instead of Button to be able to scroll when item is tapped
 								VStack {
 									CText(
@@ -168,6 +173,7 @@ struct MakerAddView: View {
 								: "\(index + 1)."
 								
 								let currentSound = currentSounds[index]
+								var isPressed: Bool = false
 								
 								// Sound Row
 								HStack (spacing: 15) {
@@ -196,10 +202,20 @@ struct MakerAddView: View {
 										)
 										// .Name
 									}
+									.opacity(isPressed ? 0.7 : 1)
 									.padding(.trailing, 20)
-									.onTapGesture {
-										playSound(sound: currentSound)
-									}
+									.simultaneousGesture(
+										DragGesture(minimumDistance: 0)
+											.onChanged { _ in
+												if (!isPressed) {
+													playSound(sound: currentSound)
+													isPressed = true
+												}
+											}
+											.onEnded { _ in
+												isPressed = false
+											}
+									)
 
 									Spacer()
 									
