@@ -27,7 +27,7 @@ struct ContentView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	var body: some View {
-		VStack(spacing: isTablet ? 10 : 3) {
+		VStack(spacing: isTablet ? 10 : 0) {
 			if isTablet {
 				HStack (alignment: .top) {
 					DevicesViewTablet(
@@ -63,6 +63,7 @@ struct ContentView: View {
 		}
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
 		.padding(.horizontal, isTablet ? 20 : 0)
+		.defersSystemGestures(on: .bottom)
 		.background(
 			AppColors.DARKEST
 		)
@@ -72,7 +73,5 @@ struct ContentView: View {
 		.onDisappear {
 			keepScreenOn(false)
 		}
-		// .edgesIgnoringSafeArea(.all)
-		// .ignoresSafeArea()
 	}
 }
