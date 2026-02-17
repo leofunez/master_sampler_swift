@@ -68,21 +68,32 @@ struct MakerView: View {
 	@Binding var isEditable: Bool
 	
 	@State private var selectedSound: SoundModel = SoundModel(
-		name: "", text: "", device: .dd14, volume: 1.0
+		name: "", text: "", device: .dv14, volume: 1.0
 	)
 	@State private var selectedIndex: Int = 0
 	@State private var makerAddSound: Bool = false
 	@State private var makerSounds: [String: [SoundModel]] = {
-		let emptySound = SoundModel(name: "", text: "", device: .dd14, volume: 0.0)
+		let emptySound = SoundModel(name: "", text: "", device: .dv14, volume: 0.0)
+
+		// Set 15 pads for iPhone and 20 for iPad
 		let totalPads: Int = UIDevice.current.userInterfaceIdiom == .pad ? 20 : 15
+
+		// Creates an empty grid with sound model
 		let emptyArray = (0..<totalPads).map { _ in
-			SoundModel(name: "", text: "", device: .dd14, volume: 0.0)
+			SoundModel(name: "", text: "", device: .dv14, volume: 0.0)
 		}
+
+		// All Banks availables in Maker. No more to add is needed!
+		// When another Set or Bank is added, we need to clear the entity to see the changes.
 		return [
 			"Set 1": emptyArray,
 			"Set 2": emptyArray,
 			"Set 3": emptyArray,
 			"Set 4": emptyArray,
+			"Set 5": emptyArray,
+			"Set 6": emptyArray,
+			"Set 7": emptyArray,
+			"Set 8": emptyArray,
 		]
 	}()
 	
@@ -103,16 +114,16 @@ struct MakerView: View {
 	// MARK: CORE DATA - Maker
 	@Environment(\.managedObjectContext) private var viewContext
 	@FetchRequest(entity: MakerBanksEnt.entity(), sortDescriptors: [])
-	private var Bank1DB: FetchedResults<MakerBanksEnt>
+	private var MakerBanksDB: FetchedResults<MakerBanksEnt>
 	
-	func printBank1DB() {
-		for bank in Bank1DB {
+	func printMakerBanksDB() {
+		for bank in MakerBanksDB {
 			if let data = bank.sounds,
 			   let decoded = try? JSONDecoder().decode([String: [SoundModel]].self, from: data) {
 				do {
 					let jsonData = try JSONEncoder().encode(decoded)
 					if let jsonString = String(data: jsonData, encoding: .utf8) {
-						print("======== Bank1DB ========")
+						print("======== MakerBanksDB ========")
 						print(jsonString)
 					}
 				} catch {
@@ -168,7 +179,7 @@ struct MakerView: View {
 					SoundModel(
 						name: "",
 						text: "",
-						device: .dd14,
+						device: .dv14,
 						volume: 0.0
 					),
 					into: setName,
@@ -231,43 +242,37 @@ struct MakerView: View {
 								let sound = setSounds?[index], !sound.name.isEmpty {
 									let device = DeviceModel(rawValue: sound.device.rawValue)
 									ZStack {
-										if sound.name == "dd14_counter" {
+										if sound.name == "dv14_counter" {
 											CounterPad(
 												padSize: padSize
 											)
 											.id(device)
-										} else if sound.name == "dd9_counter" {
+										} else if sound.name == "dv9_counter" {
 											CounterPad(
+												trackName: "dv9_counter",
 												padSize: padSize,
-												padDevice: .dd9,
+												padDevice: .dv14,
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
-										} else if sound.name == "dd55_counter" {
+										} else if sound.name == "dv55_counter" {
 											CounterPad(
 												padSize: padSize,
-												padDevice: .dd55,
+												padDevice: .dv55,
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
-										} else if sound.name == "djx_counter" {
+										} else if sound.name == "dvj_counter" {
 											CounterPad(
 												padSize: padSize,
-												padDevice: .djx,
+												padDevice: .dvj,
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
-										} else if sound.name == "dtx_counter" {
+										} else if sound.name == "dvcl_counter" {
 											CounterPad(
 												padSize: padSize,
-												padDevice: .dtx,
-												padVolume: Float(sound.volume)
-											)
-											.id(device)
-										} else if sound.name == "reggae_counter" {
-											CounterPad(
-												padSize: padSize,
-												padDevice: .reggae,
+												padDevice: .dvcl,
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
@@ -334,7 +339,7 @@ struct MakerView: View {
 		})
 		.onAppear() {
 			loadMakerSounds()
-			//printBank1DB()
+			//printMakerBanksDB()
 			//cleanEntity("MakerBanksEnt", context: viewContext)
 		}
 		.onChange(of: selectedSound) { _ in
