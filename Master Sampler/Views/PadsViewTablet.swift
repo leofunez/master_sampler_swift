@@ -12,7 +12,7 @@ struct PadsViewTablet: View {
 	@Binding var selectedSet: String
 	
 	// JSON File
-	@State private var dataSetsFile: DEVICE_SETS_FILES_ENUM = .dd14_t_data_sets
+	@State private var dataSetsFile: DEVICE_SETS_FILES_ENUM = .dv14_t_data_sets
 	
 	// Sounds
 	@StateObject private var loader = SoundsLoader()
@@ -33,18 +33,18 @@ struct PadsViewTablet: View {
 		_selectedSet = selectedSet
 	}
 	
-	func setSetFileByDevice(device: DeviceModel = .dd14) {
+	func setSetFileByDevice(device: DeviceModel = .dv14) {
 		switch device {
-		case .dd14:
-			dataSetsFile = .dd14_t_data_sets
-		case .dd55:
-			dataSetsFile = .dd55_t_data_sets
-		case .djx:
-			dataSetsFile = .djx_t_data_sets
-		case .sk5:
-			dataSetsFile = .sk5_t_data_sets
+		case .dv14:
+			dataSetsFile = .dv14_t_data_sets
+		case .dv55:
+			dataSetsFile = .dv55_t_data_sets
+		case .dvj:
+			dataSetsFile = .dvj_t_data_sets
+		case .dv5:
+			dataSetsFile = .dv5_t_data_sets
 		default:
-			dataSetsFile = .dd14_t_data_sets
+			dataSetsFile = .dv14_t_data_sets
 		}
 	}
 	
@@ -71,7 +71,8 @@ struct PadsViewTablet: View {
 				RepeatEditButtons(
 					isEditDisabled: selectedDevice != .maker,
 					isEditing: $makerEditMode,
-					isRepeating: $isRepeating
+					isRepeating: $isRepeating,
+					selectedDevice: $selectedDevice
 				)
 			}
 			.padding(.trailing, 10)
@@ -125,7 +126,7 @@ struct PadsViewTablet: View {
 							// .Dynamics
 
 							// Base
-							MainPadsTablet(
+							BasePadsTablet(
 								padSize: padSize,
 								selectedDevice: $selectedDevice
 							)
@@ -133,12 +134,12 @@ struct PadsViewTablet: View {
 						}
 						.frame(maxWidth: .infinity)
 
-						// Ambiance
-						AmbiancePadsTablet(
+						// Auxiliaries
+						AuxiliariesPadsTablet(
 							padSize: padSize,
 							selectedDevice: $selectedDevice
 						)
-						// .Ambiance
+						// .Auxiliaries
 					}
 					// .VStack
 				}
