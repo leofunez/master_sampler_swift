@@ -109,6 +109,7 @@ struct DeviceButton: View {
 				}
 			)
 			.disabled(isDisabled)
+			.frame(width: width)
 			.frame(maxWidth: width, maxHeight: isTablet ? height : 30)
 			.buttonStyle(.plain)
 			.background(
@@ -124,7 +125,7 @@ struct DeviceButton: View {
 						),
 						center: .center,
 						startRadius: 10,
-						endRadius: 60
+						endRadius: isTablet ? 85 : 60
 					))
 			)
 			.overlay(
