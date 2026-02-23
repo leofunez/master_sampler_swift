@@ -23,7 +23,7 @@ struct BlockTitle: View {
 			
 			CText(
 				text: text,
-				size: isTablet ? 12 : 10,
+				size: isTablet ? 14 : 10,
 				color: AppColors.DARK_TEXT,
 				weight: .bold
 			)
