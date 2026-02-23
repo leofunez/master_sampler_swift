@@ -36,6 +36,8 @@ struct PadsView: View {
 	
 	// Note Repeat
 	@State private var isRepeating: Bool = false
+	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	init(
 		selectedDevice: Binding<DeviceModel>
@@ -46,15 +48,15 @@ struct PadsView: View {
 	func setSetFileByDevice(device: DeviceModel = .dv14) {
 		switch device {
 		case .dv14:
-			dataSetsFile = .dv14_data_sets
+			dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
 		case .dv55:
-			dataSetsFile = .dv55_data_sets
+			dataSetsFile = isTablet ? .dv55_t_data_sets : .dv55_data_sets
 		case .dvj:
-			dataSetsFile = .dvj_data_sets
+			dataSetsFile = isTablet ? .dvj_t_data_sets  : .dvj_data_sets
 		case .dv5:
-			dataSetsFile = .dv5_data_sets
+			dataSetsFile = isTablet ? .dv5_t_data_sets  : .dv5_data_sets
 		default:
-			dataSetsFile = .dv14_data_sets
+			dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
 		}
 	}
 	
@@ -87,124 +89,83 @@ struct PadsView: View {
 	}
 	
 	func loadSounds(newSet: String = "Set 1") {
-		// Optimize this to load sounds once
 		let allSounds = loader.loadSets(filename: dataSetsFile)
 		soundsByDevice = []
 		soundsByDevice = allSounds[formatSet(setName: newSet)] ?? []
 	}
 
 	var body: some View {
-		// Pad Bank
-		HStack {
-			BanksButtons(
-				options: selectedDevice != .maker
-				? setListButtonsByDevice
-				: setListMaker,
+		GeometryReader { geometry in
+			let screenWidth = geometry.size.width
+			let buttonWidth = screenWidth / (isTablet ? 7 : 6)
 
-				selectedDevice: $selectedDevice,
-
-				selectedOption: selectedDevice != .maker
-				? $selectedSet
-				: $selectedMakerSet
-			)
+			// Pad Bank
+			HStack(alignment: .top) {
+				BanksButtons(
+					options: selectedDevice != .maker
+					? setListButtonsByDevice
+					: setListMaker,
+					
+					buttonWidth: buttonWidth,
+					
+					selectedDevice: $selectedDevice,
+					
+					selectedOption: selectedDevice != .maker
+					? $selectedSet
+					: $selectedMakerSet
+				)
+				
+				Spacer()
+				
+				RepeatEditButtons(
+					isEditDisabled: selectedDevice != .maker,
+					buttonWidth: buttonWidth,
+					isEditing: $makerEditMode,
+					isRepeating: $isRepeating,
+					selectedDevice: $selectedDevice
+				)
+			}
+			.padding(.horizontal, isTablet ? 0 : 10)
+			.frame(maxWidth: .infinity)
+			// When device changed
+			.onChange(of: selectedDevice) { _ in
+				setSetListButtons(device: selectedDevice)
+				setSetFileByDevice(device: selectedDevice)
+				loadSounds(newSet: "Set 1")
+				makerEditMode = false
+				makerIsEditable = false
+			}
+			// When set changed
+			.onChange(of: selectedSet) { _ in
+				loadSounds(newSet: selectedSet)
+			}
+			// Init
+			.onAppear() {
+				dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
+				setSetListButtons()
+			}
+			// .Pad Bank
+		}
+		.frame(maxHeight: 50)
 			
-			Spacer()
-			
-			RepeatEditButtons(
-				isEditDisabled: selectedDevice != .maker,
-				isEditing: $makerEditMode,
-				isRepeating: $isRepeating,
-				selectedDevice: $selectedDevice
-			)
-		}
-		.padding(.horizontal, 10)
-		// When device changed
-		.onChange(of: selectedDevice) { _ in
-			setSetListButtons(device: selectedDevice)
-			setSetFileByDevice(device: selectedDevice)
-			loadSounds(newSet: "Set 1")
-			makerEditMode = false
-			makerIsEditable = false
-		}
-		// When set changed
-		.onChange(of: selectedSet) { _ in
-			loadSounds(newSet: selectedSet)
-		}
-		// Init
-		.onAppear() {
-			setSetListButtons()
-		}
-		// .Pad Bank
-
 		// Pads Grid
 		if selectedDevice != .maker {
-			GeometryReader { geometry in
-				let screenWidth = geometry.size.width
-				let padSize: CGFloat = screenWidth / 3
-				
-				let gridSpacing: CGFloat = 10
-				
-				VStack(spacing: 5) {
-					HStack(spacing: gridSpacing) {
-			
-						// Dynamics
-						VStack(spacing: 5) {
-							BlockTitle(text: "Dynamics")
-							
-							LazyVGrid(
-								columns: Array(
-									repeating: GridItem(
-										.flexible(),
-										spacing: gridSpacing // Horizontal
-									),
-									count: 2
-								),
-								spacing: gridSpacing // Vertical
-							) {
-								if soundsByDevice.count > 0 {
-									ForEach(0..<8) { index in
-										if let soundFile = soundsByDevice[safe: index] {
-											let trackName = "\(soundFile.name)"
-											let trackText = "\(soundFile.text)"
-											let trackVolume = Float(soundFile.volume)
-											
-											Pad(
-												trackName: trackName,
-												padText: trackText,
-												padDevice: $selectedDevice,
-												padVolume: trackVolume,
-												padSize: padSize,
-												isRepeating: isRepeating
-											)
-										}
-									}
-								}
-							}
-						}
-						.frame(maxWidth: (padSize * 2) - (gridSpacing - 4))
-						// .Dynamics
-						
-						// Base
-						BasePads(
-							padSize: padSize,
-							isRepeating: isRepeating,
-							selectedDevice: $selectedDevice
-						)
-						// .Base
-					}
-					.frame(maxWidth: .infinity)
-					
-					// Auxiliaries
-					AuxiliariesPads(
-						padSize: padSize,
-						isRepeating: isRepeating,
-						selectedDevice: $selectedDevice
-					)
-					// .Auxiliaries
-				}
-				// .VStack
+			if (!isTablet) {
+				PadGrid(
+					selectedDevice: $selectedDevice,
+					selectedSet: $selectedSet,
+					sounds: $soundsByDevice,
+					isRepeating: isRepeating,
+				)
+			} else {
+				PadGridTablet(
+					selectedDevice: $selectedDevice,
+					selectedSet: $selectedSet,
+					sounds: $soundsByDevice,
+					isRepeating: isRepeating,
+				)
+				.padding(.top, isTablet ? 10 : 0)
 			}
-			.padding(.horizontal, 10)
 		} else {
 			MakerView(
 				makerSelectedSet: selectedMakerSet,
@@ -212,6 +173,7 @@ struct PadsView: View {
 				isRepeating: isRepeating,
 				isEditable: $makerIsEditable
 			)
+			.padding(.top, isTablet ? 10 : 0)
 		}
 		// .Pads Grid
 	}
