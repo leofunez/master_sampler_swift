@@ -9,6 +9,7 @@ import SwiftUI
 
 struct RepeatEditButtons: View {
 	var isEditDisabled: Bool
+	var buttonWidth: CGFloat
 
 	@Binding var isEditing: Bool
 	@Binding var isRepeating: Bool
@@ -18,32 +19,27 @@ struct RepeatEditButtons: View {
 	@State var textLabel: String = "Repeat"
 	@State var widthLabel: CGFloat = 0
 	@State var widthView: CGFloat = 0
+	@State var heightView: CGFloat = 0
 
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	func setWidth() {
-		if (selectedDevice == .maker) {
-			widthView  = isTablet ? 200 : 120
-			widthLabel = isTablet ? 195 : 115
-			textLabel = "Repeat / Edit"
-		} else {
-			widthView  = 60
-			widthLabel = 50
-			textLabel = "Repeat"
-		}
+		textLabel = selectedDevice == .maker ? "Repeat / Edit" : "Repeat"
+		widthView = (selectedDevice == .maker ? (buttonWidth * 2) : buttonWidth) - 5
+		heightView = isTablet ? 40 : 30
 	}
 
 	var body: some View {
-		VStack(alignment: .center, spacing: 0) {
+		VStack(alignment: .center, spacing: isTablet ? 5 : 2) {
 			BlockTitle(text: textLabel)
-				.frame(width: widthLabel)
+				.frame(width: widthView)
 
-			HStack(spacing: 5) {
+			HStack(spacing: isTablet ? 12 : 5) {
 				BankButton(
 					text: "1/64",
 					isActive: isRepeating,
-					height: isTablet ? 48 : 30,
-					hPadding: isTablet ? 28 : 12,
+					width: buttonWidth,
+					height: heightView,
 					color: isRepeating ? .green : .gray
 				)
 				.simultaneousGesture(
@@ -64,13 +60,12 @@ struct RepeatEditButtons: View {
 				)
 
 				if (selectedDevice == .maker) {
-					DeviceButton(
+					BankButton(
 						text: !isEditDisabled && isEditing ? "Save" : "Edit",
-						size: isTablet ? 14 : 12,
-						color: $editButtonColor,
-						isOn: !isEditDisabled && isEditing,
-						height: isTablet ? 48 : 28,
-						isDisabled: isEditDisabled
+						isActive: isEditDisabled,
+						width: buttonWidth,
+						height: heightView,
+						color: isEditing ? .green : .gray
 					)
 					.simultaneousGesture(
 						TapGesture()
@@ -82,6 +77,7 @@ struct RepeatEditButtons: View {
 					)
 				}
 			}
+			.frame(height: heightView)
 		}
 		.frame(width: widthView)
 		.onChange(of: selectedDevice) { _ in
