@@ -53,7 +53,7 @@ struct DevicesButtons: View {
 	}
 	
 	var body: some View {
-		HStack(spacing: 5) {
+		HStack(spacing: isTablet ? 12 : 5) {
 			ForEach(Array(devices.enumerated()), id: \.element) { index, device in
 				let isSelected = selectedDevice.rawValue == device.rawValue
 				
