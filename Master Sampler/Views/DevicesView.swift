@@ -21,30 +21,30 @@ struct DevicesView: View {
 	}
 	
 	var body: some View {
-		HStack {
-			VStack(alignment: .trailing, spacing: 0) {
-				// Devices
-				BlockTitle(text: "Preset Devices / Maker")
+		VStack(alignment: .center, spacing: isTablet ? 10 : 0) {
+			// Devices
+			BlockTitle(text: "Preset Devices / Maker")
+			
+			GeometryReader { geometry in
+				let width = geometry.size.width
+				let buttonMobileWidth: CGFloat = (width - 40) / 5
 				
-				GeometryReader { geometry in
-					let width = geometry.size.width
-					let buttonWidth: CGFloat = (width - 40) / 5
-					
-					HStack(spacing: 5) {
-						DevicesButtons(
-							selectedDevice: $selectedDevice,
-							buttonWidth: isTablet ? 70 : buttonWidth,
-							buttonHeight: isTablet ? 50 : buttonDeviceHeight
-						)
-					}
-					.onAppear() {
-						buttonDeviceHeight = buttonWidth / 1.7
-					}
+				HStack(spacing: 5) {
+					DevicesButtons(
+						selectedDevice: $selectedDevice,
+						buttonWidth: isTablet ? 110 : buttonMobileWidth,
+						buttonHeight: buttonDeviceHeight
+					)
 				}
-				.frame(maxWidth: .infinity, maxHeight: buttonDeviceHeight)
-				// .Devices
+				.onAppear() {
+					buttonDeviceHeight = isTablet ? 70 : 50
+				}
 			}
+			.frame(maxWidth: .infinity, maxHeight: buttonDeviceHeight)
+			// .Devices
 		}
+		.frame(height: buttonDeviceHeight)
 		.padding(.horizontal, 10)
+		//.background(.red)
 	}
 }

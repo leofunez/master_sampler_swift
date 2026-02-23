@@ -25,20 +25,21 @@ struct DevicesViewTablet: View {
 			VStack(alignment: .trailing, spacing: 5) {
 				// Devices
 				BlockTitle(text: "Device Presets / Maker")
+					.frame(width: 380)
 				
 				GeometryReader { geometry in
 					let width = geometry.size.width
-					let buttonWidth: CGFloat = (width - 40) / 5
+					let mobileButtonWidth: CGFloat = (width - 40) / 5
 					
 					HStack(spacing: 5) {
 						DevicesButtons(
 							selectedDevice: $selectedDevice,
-							buttonWidth: isTablet ? 70 : buttonWidth,
+							buttonWidth: isTablet ? 70 : mobileButtonWidth,
 							buttonHeight: isTablet ? 50 : buttonDeviceHeight
 						)
 					}
 					.onAppear() {
-						buttonDeviceHeight = buttonWidth / 1.7
+						buttonDeviceHeight = mobileButtonWidth / 1.7
 					}
 				}
 				.frame(maxWidth: .infinity, maxHeight: isTablet ? 50 : buttonDeviceHeight)
