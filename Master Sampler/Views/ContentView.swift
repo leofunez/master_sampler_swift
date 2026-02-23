@@ -27,39 +27,16 @@ struct ContentView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	var body: some View {
-		VStack(spacing: isTablet ? 10 : 0) {
-			if isTablet {
-				HStack (alignment: .top) {
-					DevicesViewTablet(
-						selectedDevice: $selectedDevice
-					)
+		VStack(spacing: isTablet ? 10 : 5) {
+			DevicesView(
+				selectedDevice: $selectedDevice
+			)
+			.frame(maxWidth: isTablet ? (180 * 4) : .infinity)
 
-					Spacer()
-
-					BanksView(
-						selectedDevice: $selectedDevice,
-						selectedSet: $selectedSet
-					)
-				}
-				.frame(maxWidth: 900)
-				.padding(.top, 20)
-
-				PadsViewTablet(
-					selectedDevice: $selectedDevice,
-					selectedSet: $selectedSet
-				)
-				.frame(maxWidth: 900)
-			} else {
-				DevicesView(
-					selectedDevice: $selectedDevice
-				)
-
-				PadsView(
-					selectedDevice: $selectedDevice
-				)
-			}
-
-			Spacer()
+			PadsView(
+				selectedDevice: $selectedDevice
+			)
+			.frame(maxWidth: isTablet ? (180 * 4) : .infinity)
 		}
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
 		.padding(.horizontal, isTablet ? 20 : 0)
