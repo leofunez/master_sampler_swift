@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 final class AudioKitPlayerPool {
 	static let shared = AudioKitPlayerPool()
@@ -16,6 +17,8 @@ final class AudioKitPlayerPool {
 	
 	private init() {}
 	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	
 	func player(for trackName: String, volume: Float) -> AudioKitPlayer {
 		if let player = players[trackName] {
 			//player.volume = volume
@@ -24,7 +27,7 @@ final class AudioKitPlayerPool {
 		}
 		
 		// Auto-evict least recently used if exceeding cap
-		if players.count >= maxPlayers {
+		if players.count >= (isTablet ? 120 : maxPlayers) {
 			evictLeastRecentlyUsed()
 		}
 		
