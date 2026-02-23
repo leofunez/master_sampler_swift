@@ -17,7 +17,10 @@ struct BankDoubleButton: View {
 	@State var isDisabled: Bool = false
 
 	@Binding var selectedBankOption: String
-
+	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	
+	var width: CGFloat = 50
 	var height: CGFloat = 30
 	var hPadding: CGFloat = 12
 	var color: Color = .gray
@@ -33,21 +36,8 @@ struct BankDoubleButton: View {
 		"H": "Set 8"
 	]
 
-	// Tablet
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-
 	func toggleActive() {
 		selectedBankOption = mapBanks[isActiveA ? textB : textA] ?? ""
-
-		/*
-		if (isActiveA) {
-			isActiveA = false
-			isActiveB = true
-		} else {
-			isActiveA = true
-			isActiveB = false
-		}
-		*/
 
 		isActiveA = !isActiveA
 		isActiveB = !isActiveB
@@ -79,8 +69,8 @@ struct BankDoubleButton: View {
 					.glow(color: .white, radius: (isActive && isActiveA) ? 16 : 0)
 
 					CText(
-						text: "﹒",
-						size: isTablet ? 14 : 12,
+						text: "-",
+						size: isTablet ? 12 : 10,
 						color: .white,
 						weight: .bold
 					)
@@ -97,8 +87,8 @@ struct BankDoubleButton: View {
 				}
 			})
 			.frame(height: height)
+			.frame(maxWidth: width)
 			.buttonStyle(.plain)
-			.padding(.horizontal, 10)
 			.background(
 				RoundedRectangle(cornerRadius: 6)
 					.fill(

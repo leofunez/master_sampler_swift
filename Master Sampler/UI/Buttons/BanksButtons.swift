@@ -9,17 +9,15 @@ import SwiftUI
 
 struct BanksButtons: View {
 	var options: [String] = []
+	var buttonWidth: CGFloat
 
 	@Binding var selectedDevice: DeviceModel
 	@Binding var selectedOption: String
 	
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-
-	@State var widthBlockTitle: CGFloat = 0
-	@State var widthBlockTitleIphone: CGFloat = 0
-	@State var widthBlockTitleIpad: CGFloat = 0
+	
+	@State var widthView: CGFloat = 0
 	@State var heightButton: CGFloat = 0
-	@State var paddingButton: CGFloat = 0
 	
 	func getBankButtonText(_ option: String) -> String {
 		switch option {
@@ -39,32 +37,27 @@ struct BanksButtons: View {
 	}
 	
 	func setWith() {
-		if (selectedDevice != .maker) {
-			widthBlockTitle = isTablet ? 295 : 295
-		} else {
-			widthBlockTitle = 230
-		}
-
-		heightButton = isTablet ? 48 : 30
-		paddingButton = isTablet ? 28 : 22
+		heightButton = isTablet ? 40 : 30
+		
+		let totalSpacing: CGFloat = 5 * (selectedDevice == .maker ? 4 : 5)
+		widthView = buttonWidth * (selectedDevice == .maker ? 4 : 5) - totalSpacing
 	}
 
 	var body: some View {
-		VStack(alignment: .center, spacing: 0) {
+		VStack(spacing: isTablet ? 5 : 2) {
 			BlockTitle(text: "Pad Bank")
-				.frame(width: widthBlockTitle)
 			
 			// Preset Banks
 			if (selectedDevice != .maker) {
-				HStack(spacing: 5) {
+				HStack(spacing: isTablet ? 12 : 5) {
 					ForEach(options, id: \.self) { option in
 						let isActive = selectedOption == option
 
 						BankButton(
 							text: getBankButtonText(option),
 							isActive: isActive,
-							height: heightButton,
-							hPadding: paddingButton
+							width: buttonWidth,
+							height: heightButton
 						)
 						.simultaneousGesture(
 							DragGesture(minimumDistance: 0)
@@ -74,18 +67,18 @@ struct BanksButtons: View {
 						)
 					}
 				}
-				.frame(width: isTablet ? 295 : 300)
+				.frame(width: widthView, height: heightButton)
 			// .Preset Banks
 			} else {
 			// Maker Banks
-				HStack(spacing: 5) {
+				HStack(spacing: isTablet ? 12 : 5) {
 					BankDoubleButton(
 						textA: "A",
 						textB: "E",
 						isActive: (selectedOption == "Set 1" || selectedOption == "Set 5"),
 						selectedBankOption: $selectedOption,
-						height: heightButton,
-						hPadding: paddingButton
+						width: buttonWidth,
+						height: heightButton
 					)
 
 					BankDoubleButton(
@@ -93,8 +86,8 @@ struct BanksButtons: View {
 						textB: "F",
 						isActive: (selectedOption == "Set 2" || selectedOption == "Set 6"),
 						selectedBankOption: $selectedOption,
-						height: heightButton,
-						hPadding: paddingButton
+						width: buttonWidth,
+						height: heightButton
 					)
 
 					BankDoubleButton(
@@ -102,8 +95,8 @@ struct BanksButtons: View {
 						textB: "G",
 						isActive: (selectedOption == "Set 3" || selectedOption == "Set 7"),
 						selectedBankOption: $selectedOption,
-						height: heightButton,
-						hPadding: paddingButton
+						width: buttonWidth,
+						height: heightButton
 					)
 
 					BankDoubleButton(
@@ -111,14 +104,15 @@ struct BanksButtons: View {
 						textB: "H",
 						isActive: (selectedOption == "Set 4" || selectedOption == "Set 8"),
 						selectedBankOption: $selectedOption,
-						height: heightButton,
-						hPadding: paddingButton
+						width: buttonWidth,
+						height: heightButton
 					)
 				}
-				.frame(width: isTablet ? 295 : 235)
+				.frame(width: widthView, height: heightButton)
 			// Maker Banks
 			}
 		}
+		.frame(width: widthView)
 		.padding(.bottom, 3)
 		.onChange(of: selectedDevice) { _ in
 			setWith()

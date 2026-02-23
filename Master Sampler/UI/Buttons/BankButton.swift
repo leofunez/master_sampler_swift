@@ -11,8 +11,8 @@ struct BankButton: View {
 	var text: String = ""
 	var isActive: Bool = false
 	var isDisabled: Bool = false
+	var width: CGFloat = 50
 	var height: CGFloat = 30
-	var hPadding: CGFloat = 12
 	var color: Color = .gray
 	
 	// Tablet
@@ -33,8 +33,8 @@ struct BankButton: View {
 				.glow(color: .white, radius: isActive ? 16 : 0)
 			})
 			.frame(height: height)
+			.frame(maxWidth: width)
 			.buttonStyle(.plain)
-			.padding(.horizontal, hPadding)
 			.background(
 				RoundedRectangle(cornerRadius: 6)
 					.fill(
