@@ -5,3 +5,105 @@
 //  Created by Leonardo Funez on 17/02/26.
 //
 
+import SwiftUI
+
+struct PadGridTablet: View {
+	@Binding var selectedDevice: DeviceModel
+	@Binding var selectedSet: String
+	@Binding var sounds: [SoundModel]
+	
+	var isRepeating: Bool = false
+	
+	init(
+		selectedDevice: Binding<DeviceModel>,
+		selectedSet: Binding<String>,
+		sounds: Binding<[SoundModel]>,
+		isRepeating: Bool = false
+	) {
+		_selectedDevice = selectedDevice
+		_selectedSet = selectedSet
+		_sounds = sounds
+		self.isRepeating = isRepeating
+	}
+	
+	var body: some View {
+		VStack(spacing: 0) {
+			// GeometryReader
+			GeometryReader { geometry in
+				let screenWidth = geometry.size.width
+
+				let gridSpacing: CGFloat = 20
+				let dynamicCols: CGFloat = 3
+
+				let padSize: CGFloat = (screenWidth - 60) / 4
+				
+				let baseWidth = padSize
+				let dynamicsWidth = (screenWidth - baseWidth) - gridSpacing
+				let auxiliariesWidth = dynamicsWidth + baseWidth + gridSpacing
+
+				VStack(spacing: 5) {
+					HStack(spacing: gridSpacing) {
+						// Dynamics
+						VStack(spacing: 5) {
+							BlockTitle(text: "Dynamics")
+							
+							LazyVGrid(
+								columns: Array(
+									repeating: GridItem(
+										.flexible(),
+										spacing: gridSpacing // Horizontal
+									),
+									count: Int(dynamicCols)
+								),
+								spacing: gridSpacing // Vertical
+							) {
+								if sounds.count > 0 {
+									ForEach(0..<20) { index in
+										if let soundFile = sounds[safe: index] {
+											let trackName = "\(soundFile.name)"
+											let trackText = "\(soundFile.text)"
+											let trackVolume = Float(soundFile.volume)
+											
+											Pad(
+												trackName: trackName,
+												padText: trackText,
+												padDevice: $selectedDevice,
+												padVolume: trackVolume,
+												padSize: padSize,
+												isRepeating: isRepeating,
+											)
+										}
+									}
+								}
+							}
+						}
+						.frame(width: dynamicsWidth)
+						// .Dynamics
+						
+						// Base
+						BasePadsTablet(
+							padSize: padSize,
+							isRepeating: isRepeating,
+							selectedDevice: $selectedDevice
+						)
+						.frame(width: baseWidth)
+						// .Base
+					}
+					.frame(width: screenWidth)
+					
+					// Auxiliaries
+					AuxiliariesPadsTablet(
+						padSize: padSize,
+						isRepeating: isRepeating,
+						selectedDevice: $selectedDevice
+					)
+					.frame(width: auxiliariesWidth)
+					// .Auxiliaries
+				}
+				.frame(maxWidth: .infinity)
+				// .VStack
+			}
+			// .GeometryReader
+		}
+	}
+}
