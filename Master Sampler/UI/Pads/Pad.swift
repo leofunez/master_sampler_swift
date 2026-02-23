@@ -194,7 +194,8 @@ struct Pad: View {
 			isPressed: $isPressed,
 			padDevice: padDevice
 		)
-		.id(padDevice)
+		.id("\(padDevice)-\(trackName)")
+		.frame(width: padSize, height: padSize)
 		/*
 		.simultaneousGesture(
 			DragGesture(minimumDistance: 0)
@@ -230,7 +231,7 @@ struct Pad: View {
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
 					if !isPressed {
-						print("👇 Finger down!")
+						//print("👇 Finger down!")
 
 						if isRepeating {
 							padPlayer.startNoteRepeat()
@@ -242,7 +243,7 @@ struct Pad: View {
 					}
 				}
 				.onEnded { _ in
-					print("👆 Finger up!")
+					//print("👆 Finger up!")
 
 					isPressed = false
 					padPlayer.stopNoteRepeat()
@@ -278,14 +279,8 @@ struct PadMaker: View {
 	private var padPlayer: AudioKitPlayer
 	
 	@State private var isPressed: Bool = false
-	@State private var volumeChanged: Bool = false
 	@State private var volume: Float = 1.0
-	
-	@State private var lastPoint: CGPoint? = nil
-	@State private var accumulatedDistance: CGFloat = 0.0
-	@State private var padFrames: [CGRect] = Array(repeating: .zero, count: 15)
-	@State private var currentPadIndex: Int? = nil
-	
+
 	init(
 		trackName: String,
 		padText: String,
@@ -326,7 +321,7 @@ struct PadMaker: View {
 			isPressed: $isPressed,
 			padDevice: padDevice
 		)
-		.id(padDevice)
+		.id("\(padDevice)-\(trackName)")
 		/*
 		.simultaneousGesture(
 			DragGesture(minimumDistance: 0)
@@ -360,7 +355,7 @@ struct PadMaker: View {
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
 					if !isPressed {
-						print("👇 Finger down!")
+						//print("👇 Finger down!")
 
 						if isRepeating {
 							padPlayer.startNoteRepeat()
@@ -372,7 +367,7 @@ struct PadMaker: View {
 					}
 				}
 				.onEnded { _ in
-					print("👆 Finger up!")
+					//print("👆 Finger up!")
 
 					isPressed = false
 					padPlayer.stopNoteRepeat()
