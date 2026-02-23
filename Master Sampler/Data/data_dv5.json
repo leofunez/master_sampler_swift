@@ -147,73 +147,73 @@
 		"name": "dv5_vocal_deep_1",
 		"text": "¡Deep! [1]",
 		"device": "dv5",
-		"volume": 0.965
+		"volume": 0.98
 	},
 	{
 		"name": "dv5_vocal_deep_2",
 		"text": "¡Deep! [2]",
 		"device": "dv5",
-		"volume": 0.965
+		"volume": 0.98
 	},
 	{
 		"name": "dv5_vocal_deep_3",
 		"text": "¡Deep! [3]",
 		"device": "dv5",
-		"volume": 0.965
+		"volume": 0.98
 	},
 	{
 		"name": "dv5_vocal_deep_4",
 		"text": "¡Deep! [4]",
 		"device": "dv5",
-		"volume": 0.965
+		"volume": 0.98
 	},
 	{
 		"name": "dv5_vocal_deep_5",
 		"text": "¡Deep! [5]",
 		"device": "dv5",
-		"volume": 0.965
+		"volume": 0.98
 	},
 	{
 		"name": "dv5_vocal_deep_6",
 		"text": "¡Deep! [6]",
 		"device": "dv5",
-		"volume": 0.965
+		"volume": 0.98
 	},
 	{
 		"name": "dv5_vocal_hey_1",
 		"text": "¡Hey! [1]",
 		"device": "dv5",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "dv5_vocal_hey_2",
 		"text": "¡Hey! [2]",
 		"device": "dv5",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "dv5_vocal_hey_3",
 		"text": "¡Hey! [3]",
 		"device": "dv5",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "dv5_vocal_hey_4",
 		"text": "¡Hey! [4]",
 		"device": "dv5",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "dv5_vocal_hey_5",
 		"text": "¡Hey! [5]",
 		"device": "dv5",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "dv5_vocal_hey_6",
 		"text": "¡Hey! [6]",
 		"device": "dv5",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "dv5_vocal_pawn_1",

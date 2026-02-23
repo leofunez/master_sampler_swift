@@ -31,8 +31,8 @@
 			"volume": 0.965
 		},
 		{
-			"name": "dvj_reverb_1",
-			"text": "Perc Reverb [1]",
+			"name": "dvj_blip_8",
+			"text": "Blip [8]",
 			"device": "dvj",
 			"volume": 0.98
 		},
@@ -143,8 +143,8 @@
 			"volume": 0.945
 		},
 		{
-			"name": "dvj_reverb_3",
-			"text": "Perc Reverb [3]",
+			"name": "dvj_reverb_2",
+			"text": "Perc Reverb [2]",
 			"device": "dvj",
 			"volume": 0.98
 		},

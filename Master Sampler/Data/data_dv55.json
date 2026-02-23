@@ -270,6 +270,30 @@
 		"volume": 0.96
 	},
 	{
+		"name": "dv55_cymbal_1",
+		"text": "Cymbal [1]",
+		"device": "dv55",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_cymbal_2",
+		"text": "Cymbal [2]",
+		"device": "dv55",
+		"volume": 0.98
+	},
+	{
+		"name": "dv55_cymbal_3",
+		"text": "Cymbal [3]",
+		"device": "dv55",
+		"volume": 0.965
+	},
+	{
+		"name": "dv55_cymbal_4",
+		"text": "Cymbal [4]",
+		"device": "dv55",
+		"volume": 0.975
+	},
+	{
 		"name": "dv55_dog_1",
 		"text": "Dog [1]",
 		"device": "dv55",
@@ -405,7 +429,7 @@
 		"name": "dv55_hihat_open_1",
 		"text": "Hi-Hat Op.[1]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.995
 	},
 	{
 		"name": "dv55_hihat_open_2",
@@ -783,17 +807,41 @@
 		"name": "dv55_timbal_6",
 		"text": "Timbal [6]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_timbal_7",
 		"text": "Timbal [7]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_timbal_8",
 		"text": "Timbal [8]",
+		"device": "dv55",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_timbal_9",
+		"text": "Timbal [9]",
+		"device": "dv55",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_timbal_10",
+		"text": "Timbal [10]",
+		"device": "dv55",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_timbal_11",
+		"text": "Timbal [11]",
+		"device": "dv55",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_timbal_12",
+		"text": "Timbal [12]",
 		"device": "dv55",
 		"volume": 0.96
 	},

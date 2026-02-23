@@ -438,6 +438,12 @@
 		"volume": 0.94
 	},
 	{
+		"name": "dvj_agogo_3",
+		"text": "Agogo [3]",
+		"device": "dvj",
+		"volume": 0.94
+	},
+	{
 		"name": "dvj_alarm_1",
 		"text": "Alarm",
 		"device": "dvj",
@@ -453,7 +459,7 @@
 		"name": "dvj_bark_1",
 		"text": "Bark [1]",
 		"device": "dvj",
-		"volume": 0.975
+		"volume": 0.955
 	},
 	{
 		"name": "dvj_bark_2",
@@ -490,6 +496,18 @@
 		"text": "Bark [7]",
 		"device": "dvj",
 		"volume": 0.99
+	},
+	{
+		"name": "dvj_bass_1",
+		"text": "Bass [1]",
+		"device": "dvj",
+		"volume": 0.98
+	},
+	{
+		"name": "dvj_bass_2",
+		"text": "Bass [2]",
+		"device": "dvj",
+		"volume": 0.98
 	},
 	{
 		"name": "dvj_big_band_1",
@@ -543,13 +561,19 @@
 		"name": "dvj_blip_6",
 		"text": "Blip [6]",
 		"device": "dvj",
-		"volume": 0.975
+		"volume": 0.97
 	},
 	{
 		"name": "dvj_blip_7",
 		"text": "Blip [7]",
 		"device": "dvj",
 		"volume": 0.975
+	},
+	{
+		"name": "dvj_blip_8",
+		"text": "Blip [8]",
+		"device": "dvj",
+		"volume": 0.98
 	},
 	{
 		"name": "dvj_buzzer_1",
@@ -568,6 +592,18 @@
 		"text": "Buzzer [3]",
 		"device": "dvj",
 		"volume": 0.975
+	},
+	{
+		"name": "dvj_clave_1",
+		"text": "Clave [1]",
+		"device": "dvj",
+		"volume": 0.98
+	},
+	{
+		"name": "dvj_clave_2",
+		"text": "Clave [2]",
+		"device": "dvj",
+		"volume": 0.98
 	},
 	{
 		"name": "dvj_cowbell_1",
@@ -658,6 +694,42 @@
 		"text": "Cuica [4]",
 		"device": "dvj",
 		"volume": 0.97
+	},
+	{
+		"name": "dvj_cymbal_1",
+		"text": "Cymbal [1]",
+		"device": "dv55",
+		"volume": 0.995
+	},
+	{
+		"name": "dvj_cymbal_2",
+		"text": "Cymbal [2]",
+		"device": "dv55",
+		"volume": 0.965
+	},
+	{
+		"name": "dvj_cymbal_3",
+		"text": "Cymbal [3]",
+		"device": "dv55",
+		"volume": 0.965
+	},
+	{
+		"name": "dvj_dog_1",
+		"text": "Dog [1]",
+		"device": "dvj",
+		"volume": 1.0
+	},
+	{
+		"name": "dvj_dog_2",
+		"text": "Dog [2]",
+		"device": "dvj",
+		"volume": 1.0
+	},
+	{
+		"name": "dvj_dog_3",
+		"text": "Dog [3]",
+		"device": "dvj",
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_eagle_1",
@@ -894,6 +966,12 @@
 		"volume": 0.96
 	},
 	{
+		"name": "dvj_perc_11",
+		"text": "Perc [11]",
+		"device": "dvj",
+		"volume": 0.96
+	},
+	{
 		"name": "dvj_reverb_1",
 		"text": "Perc Reverb [1]",
 		"device": "dvj",
@@ -902,12 +980,6 @@
 	{
 		"name": "dvj_reverb_2",
 		"text": "Perc Reverb [2]",
-		"device": "dvj",
-		"volume": 0.98
-	},
-	{
-		"name": "dvj_reverb_3",
-		"text": "Perc Reverb [3]",
 		"device": "dvj",
 		"volume": 0.98
 	},
@@ -1029,7 +1101,7 @@
 		"name": "dvj_synth_2",
 		"text": "Synth [2]",
 		"device": "dvj",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_synth_3",
