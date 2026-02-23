@@ -23,7 +23,7 @@ struct EmptyPadView: View {
 				weight: .bold
 			)
 		}
-		.frame(maxWidth: padSize, minHeight: padSize - 6)
+		.frame(minWidth: padSize, minHeight: padSize)
 		.background(
 			RoundedRectangle(cornerRadius: 6)
 				.fill(AppColors.DARK)
@@ -115,6 +115,8 @@ struct MakerView: View {
 	@Environment(\.managedObjectContext) private var viewContext
 	@FetchRequest(entity: MakerBanksEnt.entity(), sortDescriptors: [])
 	private var MakerBanksDB: FetchedResults<MakerBanksEnt>
+	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
 	func printMakerBanksDB() {
 		for bank in MakerBanksDB {
@@ -213,10 +215,9 @@ struct MakerView: View {
 
 			GeometryReader { geometry in
 				let screenWidth = geometry.size.width
-				let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 				let cols = isTablet ? 4 : 3
 				let padSize: CGFloat = screenWidth / CGFloat(cols)
-				let gridSpacing: CGFloat = 10
+				let gridSpacing: CGFloat = isTablet ? 20 : 10
 				let totalPads: Int = isTablet ? 20 : 15
 
 				LazyVGrid(
@@ -303,9 +304,9 @@ struct MakerView: View {
 									}
 								// If pad hasn't a sound
 								} else {
-									HStack {
+									ZStack {
 										EmptyPadView(
-											padSize: padSize,
+											padSize: padSize - (isTablet ? 15 : 10),
 											index: index + 1
 										)
 									}
@@ -327,7 +328,7 @@ struct MakerView: View {
 			)
 			// .Geometry
 		}
-		.padding(.horizontal, 10)
+		.padding(.horizontal, isTablet ? 0 : 10)
 		.sheet(isPresented: $makerAddSound, content: {
 			MakerAddView(
 				isPresented: $makerAddSound,
