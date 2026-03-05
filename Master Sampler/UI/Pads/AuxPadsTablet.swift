@@ -114,10 +114,10 @@ struct AuxiliariesPadsTablet: View {
 					isRepeating: isRepeating
 				)
 				Pad(
-					trackName: "dv55_vocal_1",
-					padText: "Vocal [1]",
+					trackName: "dv55_siren_stab_2",
+					padText: "Siren Stab [2]",
 					padDevice: $selectedDevice,
-					padVolume: 0.93,
+					padVolume: 0.97,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
