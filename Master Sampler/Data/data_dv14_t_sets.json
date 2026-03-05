@@ -35,7 +35,7 @@
 			"name": "dv14_snare_whip_1",
 			"text": "Snare Whip [1]",
 			"device": "dv14",
-			"volume": 0.965
+			"volume": 0.969
 		},
 
 		{
@@ -189,7 +189,7 @@
 			"name": "dv14_snare_whip_2",
 			"text": "Snare Whip [2]",
 			"device": "dv14",
-			"volume": 0.98
+			"volume": 0.984
 		},
 
 		{
@@ -273,7 +273,7 @@
 			"name": "dv14_whistle_1",
 			"text": "Whistle [1]",
 			"device": "dv14",
-			"volume": 0.975
+			"volume": 0.955
 		},
 		{
 			"name": "dv14_conga_3",
