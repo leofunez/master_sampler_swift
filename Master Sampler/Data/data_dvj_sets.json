@@ -202,7 +202,7 @@
 	"set_5": [
 		{
 			"name": "dvj_alarm_1",
-			"text": "Alarm",
+			"text": "Alarm [1]",
 			"device": "dvj",
 			"volume": 0.985
 		},
