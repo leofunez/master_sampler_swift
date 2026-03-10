@@ -35,7 +35,7 @@
 			"name": "dv5_snare_1",
 			"text": "Snare [1]",
 			"device": "dv5",
-			"volume": 1.0
+			"volume": 0.985
 		},
 		
 		{
@@ -315,10 +315,10 @@
 			"volume": 0.995
 		},
 		{
-			"name": "dv5_tom_1",
-			"text": "Tom [1]",
+			"name": "dv5_laser_gun_2",
+			"text": "Laser Gun [2]",
 			"device": "dv5",
-			"volume": 0.985
+			"volume": 1.0
 		},
 		{
 			"name": "dv5_bongo_3",
@@ -328,16 +328,16 @@
 		},
 		
 		{
-			"name": "dv5_clave",
-			"text": "Clave",
-			"device": "dv5",
-			"volume": 1.0
-		},
-		{
 			"name": "dv5_clap_1",
 			"text": "Clap [1]",
 			"device": "dv5",
 			"volume": 0.98
+		},
+		{
+			"name": "dv5_tom_1",
+			"text": "Tom [1]",
+			"device": "dv5",
+			"volume": 0.985
 		},
 		{
 			"name": "dv5_snare_6",

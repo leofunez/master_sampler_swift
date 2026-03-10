@@ -162,6 +162,24 @@
 		"volume": 0.95
 	},
 	{
+		"name": "dvcl_cough_1",
+		"text": "¡Cough! [1]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_cough_2",
+		"text": "¡Cough! [2]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_cough_3",
+		"text": "¡Cough! [3]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
 		"name": "dvcl_damn",
 		"text": "¡Damn!",
 		"device": "dvcl",
@@ -405,6 +423,24 @@
 		"name": "dvcl_uhh_3",
 		"text": "¡Uhh! [3]",
 		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_uhh_4",
+		"text": "¡Uhh! [4]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_uhh_5",
+		"text": "¡Uhh! [5]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_uhh_6",
+		"text": "¡Uhh! [6]",
+		"device": "dvcl",
 		"volume": 0.98
 	},
 	{
@@ -534,6 +570,66 @@
 		"volume": 0.94
 	},
 	{
+		"name": "dvcl_excecutor_1",
+		"text": "Executor [1]",
+		"device": "dvcl",
+		"volume": 0.96
+	},
+	{
+		"name": "dvcl_excecutor_2",
+		"text": "Executor [2]",
+		"device": "dvcl",
+		"volume": 0.96
+	},
+	{
+		"name": "dvcl_excecutor_3",
+		"text": "Executor [3]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
+		"name": "dvcl_excecutor_4",
+		"text": "Executor [4]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
+		"name": "dvcl_excecutor_5",
+		"text": "Executor [5]",
+		"device": "dvcl",
+		"volume": 0.94
+	},
+	{
+		"name": "dvcl_excecutor_6",
+		"text": "Executor [6]",
+		"device": "dvcl",
+		"volume": 0.94
+	},
+	{
+		"name": "dvcl_excecutor_7",
+		"text": "Executor [7]",
+		"device": "dvcl",
+		"volume": 0.94
+	},
+	{
+		"name": "dvcl_grunt_1",
+		"text": "Grunt [1]",
+		"device": "dvcl",
+		"volume": 0.97
+	},
+	{
+		"name": "dvcl_grunt_2",
+		"text": "Grunt [2]",
+		"device": "dvcl",
+		"volume": 0.97
+	},
+	{
+		"name": "dvcl_grunt_3",
+		"text": "Grunt [3]",
+		"device": "dvcl",
+		"volume": 0.97
+	},
+	{
 		"name": "dvcl_humming",
 		"text": "Humming",
 		"device": "dvcl",
@@ -644,6 +740,42 @@
 	{
 		"name": "dvcl_scratch_6",
 		"text": "Scratch [6]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
+		"name": "dvcl_stab_1",
+		"text": "Stab [1]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
+		"name": "dvcl_stab_2",
+		"text": "Stab [2]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
+		"name": "dvcl_stab_3",
+		"text": "Stab [3]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
+		"name": "dvcl_stab_4",
+		"text": "Stab [4]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
+		"name": "dvcl_stab_5",
+		"text": "Stab [5]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
+		"name": "dvcl_stab_6",
+		"text": "Stab [6]",
 		"device": "dvcl",
 		"volume": 0.985
 	},

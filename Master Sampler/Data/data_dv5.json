@@ -327,13 +327,13 @@
 		"name": "dv5_bongo_1",
 		"text": "Bongo [1]",
 		"device": "dv5",
-		"volume": 0.99
+		"volume": 1.0
 	},
 	{
 		"name": "dv5_bongo_2",
 		"text": "Bongo [2]",
 		"device": "dv5",
-		"volume": 0.995
+		"volume": 1.0
 	},
 	{
 		"name": "dv5_bongo_3",
@@ -421,9 +421,15 @@
 	},
 	{
 		"name": "dv5_laser_gun",
-		"text": "Laser Gun",
+		"text": "Laser Gun [1]",
 		"device": "dv5",
 		"volume": 0.945
+	},
+	{
+		"name": "dv5_laser_gun_2",
+		"text": "Laser Gun [2]",
+		"device": "dv5",
+		"volume": 1.0
 	},
 	{
 		"name": "dv5_lion",
@@ -435,7 +441,7 @@
 		"name": "dv5_snare_1",
 		"text": "Snare [1]",
 		"device": "dv5",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv5_snare_2",

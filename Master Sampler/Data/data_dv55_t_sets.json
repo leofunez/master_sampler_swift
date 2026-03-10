@@ -219,10 +219,10 @@
 			"volume": 0.945
 		},
 		{
-			"name": "dv55_siren_stab_2",
-			"text": "Siren Stab [2]",
+			"name": "dv55_siren_stab_4",
+			"text": "Siren Stab [4]",
 			"device": "dv55",
-			"volume": 0.97
+			"volume": 0.955
 		},
 		{
 			"name": "dv55_cuica_3",

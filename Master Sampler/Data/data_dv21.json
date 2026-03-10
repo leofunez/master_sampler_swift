@@ -3,19 +3,19 @@
 		"name": "dv21_agogo_hi",
 		"text": "Agogo Hi",
 		"device": "dv21",
-		"volume": 0.96
+		"volume": 0.92
 	},
 	{
 		"name": "dv21_agogo_low",
 		"text": "Agogo Low",
 		"device": "dv21",
-		"volume": 0.96
+		"volume": 0.92
 	},
 	{
 		"name": "dv21_boost",
 		"text": "Boost",
 		"device": "dv21",
-		"volume": 0.99
+		"volume": 0.97
 	},
 	{
 		"name": "dv21_canary",
