@@ -43,7 +43,7 @@ struct BasePadsTablet: View {
 						trackName: "dv14_snare_1",
 						padText: "Snare [1]",
 						padDevice: $selectedDevice,
-						padVolume: 0.98,
+						padVolume: 0.99,
 						padSize: padSize,
 						isRepeating: isRepeating
 					)
@@ -68,7 +68,7 @@ struct BasePadsTablet: View {
 						trackName: "dv5_bongo_1",
 						padText: "Bongo [1]",
 						padDevice: $selectedDevice,
-						padVolume: 0.99,
+						padVolume: 1.0,
 						padSize: padSize,
 						isRepeating: isRepeating
 					)
@@ -76,7 +76,7 @@ struct BasePadsTablet: View {
 						trackName: "dv5_bongo_2",
 						padText: "Bongo [2]",
 						padDevice: $selectedDevice,
-						padVolume: 0.995,
+						padVolume: 1.0,
 						padSize: padSize,
 						isRepeating: isRepeating
 					)
