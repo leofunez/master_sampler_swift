@@ -162,24 +162,6 @@
 		"volume": 0.95
 	},
 	{
-		"name": "dvcl_cough_1",
-		"text": "¡Cough! [1]",
-		"device": "dvcl",
-		"volume": 0.965
-	},
-	{
-		"name": "dvcl_cough_2",
-		"text": "¡Cough! [2]",
-		"device": "dvcl",
-		"volume": 0.965
-	},
-	{
-		"name": "dvcl_cough_3",
-		"text": "¡Cough! [3]",
-		"device": "dvcl",
-		"volume": 0.965
-	},
-	{
 		"name": "dvcl_damn",
 		"text": "¡Damn!",
 		"device": "dvcl",
@@ -249,7 +231,7 @@
 		"name": "dvcl_gimme_short",
 		"text": "¡Gi!",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 0.965
 	},
 	{
 		"name": "dvcl_haa",
@@ -468,6 +450,36 @@
 		"volume": 0.95
 	},
 	{
+		"name": "dvcl_up_1",
+		"text": "¡Up! [1]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
+		"name": "dvcl_up_2",
+		"text": "¡Up! [2]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
+		"name": "dvcl_up_3",
+		"text": "¡Up! [3]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
+		"name": "dvcl_up_4",
+		"text": "¡Up! [4]",
+		"device": "dvcl",
+		"volume": 0.945
+	},
+	{
+		"name": "dvcl_up_5",
+		"text": "¡Up! [5]",
+		"device": "dvcl",
+		"volume": 0.945
+	},
+	{
 		"name": "dvcl_upalepa",
 		"text": "¡Upalepa!",
 		"device": "dvcl",
@@ -522,6 +534,24 @@
 		"volume": 0.96
 	},
 	{
+		"name": "dvcl_yo_1",
+		"text": "¡Yo! [1]",
+		"device": "dvcl",
+		"volume": 0.975
+	},
+	{
+		"name": "dvcl_yo_2",
+		"text": "¡Yo! [2]",
+		"device": "dvcl",
+		"volume": 0.975
+	},
+	{
+		"name": "dvcl_yo_3",
+		"text": "¡Yo! [3]",
+		"device": "dvcl",
+		"volume": 0.975
+	},
+	{
 		"name": "dvcl_buzz_1",
 		"text": "Buzz [1]",
 		"device": "dvcl",
@@ -544,6 +574,24 @@
 		"text": "Buzz [4]",
 		"device": "dvcl",
 		"volume": 0.97
+	},
+	{
+		"name": "dvcl_cough_1",
+		"text": "Cough [1]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_cough_2",
+		"text": "Cough [2]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_cough_3",
+		"text": "Cough [3]",
+		"device": "dvcl",
+		"volume": 0.965
 	},
 	{
 		"name": "dvcl_cuica",

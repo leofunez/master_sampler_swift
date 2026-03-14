@@ -531,7 +531,7 @@
 		"name": "dv14_handclap_8",
 		"text": "Hand Clap [8]",
 		"device": "dv14",
-		"volume": 0.965
+		"volume": 0.96
 	},
 	{
 		"name": "dv14_handclap_9",
@@ -958,6 +958,30 @@
 		"text": "Stumble [2]",
 		"device": "dv14",
 		"volume": 1.0
+	},
+	{
+		"name": "dv14_synth_1",
+		"text": "Synth [1]",
+		"device": "dv14",
+		"volume": 0.98
+	},
+	{
+		"name": "dv14_synth_2",
+		"text": "Synth [2]",
+		"device": "dv14",
+		"volume": 0.985
+	},
+	{
+		"name": "dv14_synth_3",
+		"text": "Synth [3]",
+		"device": "dv14",
+		"volume": 0.99
+	},
+	{
+		"name": "dv14_synth_4",
+		"text": "Synth [4]",
+		"device": "dv14",
+		"volume": 0.99
 	},
 	{
 		"name": "dv14_tambourine_1",
