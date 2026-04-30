@@ -552,6 +552,24 @@
 		"volume": 0.975
 	},
 	{
+		"name": "dvcl_bass_1",
+		"text": "Bass [1]",
+		"device": "dvcl",
+		"volume": 1.0
+	},
+	{
+		"name": "dvcl_bass_2",
+		"text": "Bass [2]",
+		"device": "dvcl",
+		"volume": 1.0
+	},
+	{
+		"name": "dvcl_bass_3",
+		"text": "Bass [3]",
+		"device": "dvcl",
+		"volume": 1.0
+	},
+	{
 		"name": "dvcl_buzz_1",
 		"text": "Buzz [1]",
 		"device": "dvcl",

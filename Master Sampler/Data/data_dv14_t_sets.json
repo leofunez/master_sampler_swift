@@ -7,14 +7,14 @@
 			"volume": 0.965
 		},
 		{
-			"name": "dv14_tom_elect_3",
-			"text": "Tom Elec.[3]",
+			"name": "dv14_tom_elect_7",
+			"text": "Tom Elect.[7]",
 			"device": "dv14",
 			"volume": 0.985
 		},
 		{
-			"name": "dv14_tom_elect_1",
-			"text": "Tom Elec.[1]",
+			"name": "dv14_tom_elect_5",
+			"text": "Tom Elect.[5]",
 			"device": "dv14",
 			"volume": 0.985
 		},
@@ -29,7 +29,7 @@
 			"name": "dv14_handclap_8",
 			"text": "Hand Clap [8]",
 			"device": "dv14",
-			"volume": 0.96
+			"volume": 0.94
 		},
 		{
 			"name": "dv14_snare_whip_1",
@@ -106,7 +106,7 @@
 			"name": "dv14_wood_1",
 			"text": "Wood [1]",
 			"device": "dv14",
-			"volume": 0.96
+			"volume": 0.95
 		},
 		{
 			"name": "dv14_agogo_1",
@@ -161,14 +161,14 @@
 			"volume": 0.965
 		},
 		{
-			"name": "dv14_tom_elect_7",
-			"text": "Tom Elect.[7]",
+			"name": "dv14_tom_elect_3",
+			"text": "Tom Elec.[3]",
 			"device": "dv14",
 			"volume": 0.985
 		},
 		{
-			"name": "dv14_tom_elect_5",
-			"text": "Tom Elect.[5]",
+			"name": "dv14_tom_elect_1",
+			"text": "Tom Elec.[1]",
 			"device": "dv14",
 			"volume": 0.985
 		},
@@ -183,7 +183,7 @@
 			"name": "dv14_handclap_6",
 			"text": "Hand Clap [6]",
 			"device": "dv14",
-			"volume": 0.975
+			"volume": 0.965
 		},
 		{
 			"name": "dv14_snare_whip_2",
@@ -260,7 +260,7 @@
 			"name": "dv14_handclap_2",
 			"text": "Hand Clap [2]",
 			"device": "dv14",
-			"volume": 0.97
+			"volume": 0.96
 		},
 		{
 			"name": "dv14_vocal_hoo_8",
