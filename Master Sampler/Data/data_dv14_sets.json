@@ -87,10 +87,10 @@
 			"volume": 0.965
 		},
 		{
-			"name": "dv14_dog_6",
-			"text": "Dog [6]",
+			"name": "dv14_dog_1",
+			"text": "Dog [1]",
 			"device": "dv14",
-			"volume": 0.96
+			"volume": 0.975
 		},
 		{
 			"name": "dv14_stumble_1",
@@ -137,10 +137,10 @@
 			"volume": 1.0
 		},
 		{
-			"name": "dv14_dog_1",
-			"text": "Dog [1]",
+			"name": "dv14_vocal_ahh_5",
+			"text": "¡Ahh! [5]",
 			"device": "dv14",
-			"volume": 0.975
+			"volume": 0.95
 		},
 		{
 			"name": "dv14_laser_1",
@@ -187,10 +187,10 @@
 			"volume": 0.98
 		},
 		{
-			"name": "dv14_cat_2",
-			"text": "Cat [2]",
+			"name": "dv14_cat_6",
+			"text": "Cat [6]",
 			"device": "dv14",
-			"volume": 0.955
+			"volume": 0.91
 		},
 		{
 			"name": "dv14_agogo_4",

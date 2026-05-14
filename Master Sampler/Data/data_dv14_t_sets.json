@@ -58,10 +58,10 @@
 		},
 		
 		{
-			"name": "dv14_cat_2",
-			"text": "Cat [2]",
+			"name": "dv14_cat_6",
+			"text": "Cat [6]",
 			"device": "dv14",
-			"volume": 0.955
+			"volume": 0.91
 		},
 		{
 			"name": "dv14_cuica_1",
@@ -218,10 +218,10 @@
 			"volume": 0.955
 		},
 		{
-			"name": "dv14_dog_6",
-			"text": "Dog [6]",
+			"name": "dv14_vocal_ahh_5",
+			"text": "¡Ahh! [5]",
 			"device": "dv14",
-			"volume": 0.96
+			"volume": 0.95
 		},
 		{
 			"name": "dv14_stumble_1",

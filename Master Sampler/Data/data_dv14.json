@@ -84,6 +84,30 @@
 		"volume": 0.96
 	},
 	{
+		"name": "dv14_vocal_ahh_4",
+		"text": "¡Ahh! [4]",
+		"device": "dv14",
+		"volume": 0.95
+	},
+	{
+		"name": "dv14_vocal_ahh_5",
+		"text": "¡Ahh! [5]",
+		"device": "dv14",
+		"volume": 0.95
+	},
+	{
+		"name": "dv14_vocal_ahh_6",
+		"text": "¡Ahh! [6]",
+		"device": "dv14",
+		"volume": 0.95
+	},
+	{
+		"name": "dv14_vocal_hoo_1",
+		"text": "¡Hoo! [1]",
+		"device": "dv14",
+		"volume": 0.985
+	},
+	{
 		"name": "dv14_vocal_hoo_2",
 		"text": "¡Hoo! [2]",
 		"device": "dv14",
@@ -122,6 +146,18 @@
 	{
 		"name": "dv14_vocal_hoo_8",
 		"text": "¡Hoo! [8]",
+		"device": "dv14",
+		"volume": 0.98
+	},
+	{
+		"name": "dv14_vocal_hoo_9",
+		"text": "¡Hoo! [9]",
+		"device": "dv14",
+		"volume": 0.98
+	},
+	{
+		"name": "dv14_vocal_hoo_10",
+		"text": "¡Hoo! [10]",
 		"device": "dv14",
 		"volume": 0.98
 	},
@@ -240,6 +276,24 @@
 		"volume": 0.955
 	},
 	{
+		"name": "dv14_cat_5",
+		"text": "Cat [5]",
+		"device": "dv14",
+		"volume": 0.91
+	},
+	{
+		"name": "dv14_cat_6",
+		"text": "Cat [6]",
+		"device": "dv14",
+		"volume": 0.91
+	},
+	{
+		"name": "dv14_cat_7",
+		"text": "Cat [7]",
+		"device": "dv14",
+		"volume": 0.91
+	},
+	{
 		"name": "dv14_claves_1",
 		"text": "Claves [1]",
 		"device": "dv14",
@@ -302,6 +356,18 @@
 	{
 		"name": "dv14_conga_reverb_3",
 		"text": "Conga Rvrb. [3]",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv14_conga_reverb_4",
+		"text": "Conga Rvrb. [4]",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
+		"name": "dv14_conga_reverb_5",
+		"text": "Conga Rvrb. [5]",
 		"device": "dv14",
 		"volume": 1.0
 	},
