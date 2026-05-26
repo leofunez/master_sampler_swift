@@ -74,7 +74,7 @@
 			"text": "Dog [4]",
 			"device": "dv5",
 			"volume": 0.95
-		},
+		}
 	],
 	"set_2": [
 		{
@@ -151,7 +151,7 @@
 			"text": "¡Canary! [3]",
 			"device": "dv5",
 			"volume": 0.955
-		},
+		}
 	],
 	"set_3": [
 		{
@@ -228,7 +228,7 @@
 			"text": "¡Ahh! [4]",
 			"device": "dv5",
 			"volume": 0.97
-		},
+		}
 	],
 	"set_4": [
 		{
@@ -305,7 +305,7 @@
 			"text": "¡Hey! [3]",
 			"device": "dv5",
 			"volume": 0.945
-		},
+		}
 	],
 	"set_5": [
 		{
@@ -382,6 +382,6 @@
 			"text": "Dog_x2 [4]",
 			"device": "dv5",
 			"volume": 0.945
-		},
+		}
 	]
 }

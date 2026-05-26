@@ -147,7 +147,7 @@
 			"text": "Perc Reverb [2]",
 			"device": "dvj",
 			"volume": 0.98
-		},
+		}
 	],
 	"set_4": [
 		{
@@ -197,7 +197,7 @@
 			"text": "Laser [2]",
 			"device": "dvj",
 			"volume": 0.985
-		},
+		}
 	],
 	"set_5": [
 		{
@@ -247,6 +247,6 @@
 			"text": "¡Pehh! [1]",
 			"device": "dvj",
 			"volume": 0.94
-		},
+		}
 	]
 }

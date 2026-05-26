@@ -74,7 +74,7 @@
 			"text": "Monkey [1]",
 			"device": "dv14",
 			"volume": 0.95
-		},
+		}
 	],
 	"set_2": [
 		{
@@ -151,7 +151,7 @@
 			"text": "Laser Gun [1]",
 			"device": "dv14",
 			"volume": 0.93
-		},
+		}
 	],
 	"set_3": [
 		{
@@ -228,7 +228,7 @@
 			"text": "Stumble [1]",
 			"device": "dv14",
 			"volume": 1.0
-		},
+		}
 	],
 	"set_4": [
 		{
@@ -305,7 +305,7 @@
 			"text": "Agogo [4]",
 			"device": "dv14",
 			"volume": 0.98
-		},
+		}
 	],
 	"set_5": [
 		{
@@ -379,6 +379,6 @@
 			"text": "Steel Drum [6]",
 			"device": "dv14",
 			"volume": 0.965
-		},
+		}
 	]
 }

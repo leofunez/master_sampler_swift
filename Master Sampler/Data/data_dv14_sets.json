@@ -47,7 +47,7 @@
 			"text": "Monkey [1]",
 			"device": "dv14",
 			"volume": 0.95
-		},
+		}
 	],
 	"set_2": [
 		{
@@ -197,7 +197,7 @@
 			"text": "Agogo [4]",
 			"device": "dv14",
 			"volume": 0.98
-		},
+		}
 	],
 	"set_5": [
 		{
@@ -247,6 +247,6 @@
 			"text": "¡Ahh! [3]",
 			"device": "dv14",
 			"volume": 0.96
-		},
+		}
 	]
 }

@@ -152,7 +152,7 @@
 			"text": "Agogo [1]",
 			"device": "dv55",
 			"volume": 0.99
-		},
+		}
 	],
 	"set_3": [
 		{
@@ -229,7 +229,7 @@
 			"text": "Cuica [3]",
 			"device": "dv55",
 			"volume": 0.969
-		},
+		}
 	],
 	"set_4": [
 		{

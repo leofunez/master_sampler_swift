@@ -97,7 +97,7 @@
 			"text": "Agogo [1]",
 			"device": "dv55",
 			"volume": 0.99
-		},
+		}
 	],
 	"set_3": [
 		{
@@ -147,7 +147,7 @@
 			"text": "Siren Stab [4]",
 			"device": "dv55",
 			"volume": 0.955
-		},
+		}
 	],
 	"set_4": [
 		{
