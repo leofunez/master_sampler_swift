@@ -10,7 +10,7 @@
 			"name": "dv55_tom_1",
 			"text": "Tom [1]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.98
 		},
 		{
 			"name": "dv55_cowbell_2",
@@ -22,19 +22,19 @@
 			"name": "dv55_handclap_3",
 			"text": "Hand Clap [3]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.98
 		},
 		{
 			"name": "dv55_agogo_3",
 			"text": "Agogo [3]",
 			"device": "dv55",
-			"volume": 0.97
+			"volume": 0.96
 		},
 		{
 			"name": "dv55_timbal_3",
 			"text": "Timbal [3]",
 			"device": "dv55",
-			"volume": 0.975
+			"volume": 0.97
 		},
 		{
 			"name": "dv55_hiccup_2",
@@ -46,7 +46,7 @@
 			"name": "dv55_perc_5",
 			"text": "Perc [5]",
 			"device": "dv55",
-			"volume": 1.0
+			"volume": 0.975
 		}
 	],
 	"set_2": [
@@ -72,7 +72,7 @@
 			"name": "dv55_snare_whip_1",
 			"text": "Snare Whip [1]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.97
 		},
 		{
 			"name": "dv55_dog_3",
@@ -81,22 +81,22 @@
 			"volume": 0.965
 		},
 		{
+			"name": "dv55_agogo_1",
+			"text": "Agogo [1]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_rimshot_2",
+			"text": "Rimshot [2]",
+			"device": "dv55",
+			"volume": 0.985
+		},
+		{
 			"name": "dv55_laser_1",
 			"text": "Laser [1]",
 			"device": "dv55",
 			"volume": 0.915
-		},
-		{
-			"name": "dv55_finger_snap_3",
-			"text": "Finger Snap [3]",
-			"device": "dv55",
-			"volume": 0.97
-		},
-		{
-			"name": "dv55_agogo_1",
-			"text": "Agogo [1]",
-			"device": "dv55",
-			"volume": 0.99
 		}
 	],
 	"set_3": [
@@ -110,13 +110,13 @@
 			"name": "dv55_tom_11",
 			"text": "Tom [11]",
 			"device": "dv55",
-			"volume": 1.0
+			"volume": 0.985
 		},
 		{
 			"name": "dv55_vocal_hit_5",
 			"text": "Hit [5]",
 			"device": "dv55",
-			"volume": 0.965
+			"volume": 0.96
 		},
 		{
 			"name": "dv55_handclap_1",
@@ -128,7 +128,7 @@
 			"name": "dv55_agogo_6",
 			"text": "Agogo [6]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.99
 		},
 		{
 			"name": "dv55_timbal_5",
@@ -146,7 +146,7 @@
 			"name": "dv55_siren_stab_4",
 			"text": "Siren Stab [4]",
 			"device": "dv55",
-			"volume": 0.955
+			"volume": 0.945
 		}
 	],
 	"set_4": [
@@ -154,7 +154,7 @@
 			"name": "dv55_hihat_1",
 			"text": "Hi-Hat [1]",
 			"device": "dv55",
-			"volume": 0.975
+			"volume": 0.965
 		},
 		{
 			"name": "dv55_cowbell_1",
@@ -163,10 +163,10 @@
 			"volume": 0.95
 		},
 		{
-			"name": "dv55_vocal_6",
-			"text": "Vocal [6]",
+			"name": "dv55_vocal_9",
+			"text": "Vocal [9]",
 			"device": "dv55",
-			"volume": 0.955
+			"volume": 0.97
 		},
 		{
 			"name": "dv55_handclap_2",
@@ -175,10 +175,10 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv55_bamboo_1",
-			"text": "Bamboo [1]",
+			"name": "dv55_cuica_4",
+			"text": "Cuica [4]",
 			"device": "dv55",
-			"volume": 1.0
+			"volume": 0.975
 		},
 		{
 			"name": "dv55_bongo_1",
@@ -187,16 +187,16 @@
 			"volume": 1.0
 		},
 		{
-			"name": "dv55_cuica_4",
-			"text": "Cuica [4]",
-			"device": "dv55",
-			"volume": 0.975
-		},
-		{
 			"name": "dv55_reverb_3",
 			"text": "Reverb [3]",
 			"device": "dv55",
 			"volume": 0.95
+		},
+		{
+			"name": "dv55_bamboo_1",
+			"text": "Bamboo [1]",
+			"device": "dv55",
+			"volume": 1.0
 		}
 	],
 	"set_5": [
@@ -210,13 +210,13 @@
 			"name": "dv55_agogo_7",
 			"text": "Agogo [7]",
 			"device": "dv55",
-			"volume": 0.995
+			"volume": 1.0
 		},
 		{
-			"name": "dv55_rimshot_2",
-			"text": "Rimshot [2]",
+			"name": "dv55_finger_snap_3",
+			"text": "Finger Snap [3]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.96
 		},
 		{
 			"name": "dv55_handclap_reverb_2",
@@ -228,25 +228,25 @@
 			"name": "dv55_cowbell_3",
 			"text": "Cowbell [3]",
 			"device": "dv55",
-			"volume": 0.995
+			"volume": 0.99
 		},
 		{
 			"name": "dv55_perc_8",
 			"text": "Perc [8]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.975
 		},
 		{
-			"name": "dv55_kick_1",
-			"text": "Kick [1]",
+			"name": "dv55_perc_9",
+			"text": "Perc [9]",
 			"device": "dv55",
-			"volume": 0.975
+			"volume": 0.98
 		},
 		{
 			"name": "dv55_cuica_7",
 			"text": "Cuica [7]",
 			"device": "dv55",
-			"volume": 0.96
+			"volume": 0.95
 		}
 	]
 }

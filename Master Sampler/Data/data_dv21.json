@@ -3,25 +3,25 @@
 		"name": "dv21_agogo_hi",
 		"text": "Agogo Hi",
 		"device": "dv21",
-		"volume": 0.92
+		"volume": 0.905
 	},
 	{
 		"name": "dv21_agogo_low",
 		"text": "Agogo Low",
 		"device": "dv21",
-		"volume": 0.92
+		"volume": 0.905
 	},
 	{
 		"name": "dv21_boost",
 		"text": "Boost",
 		"device": "dv21",
-		"volume": 0.97
+		"volume": 0.95
 	},
 	{
 		"name": "dv21_canary",
 		"text": "Canary",
 		"device": "dv21",
-		"volume": 0.98
+		"volume": 0.975
 	},
 	{
 		"name": "dv21_clave_hi",
@@ -51,13 +51,13 @@
 		"name": "dv21_cowbell_hi",
 		"text": "Cowbell",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv21_crash",
 		"text": "Crash",
 		"device": "dv21",
-		"volume": 0.98
+		"volume": 0.97
 	},
 	{
 		"name": "dv21_drop0",
@@ -91,15 +91,15 @@
 	},
 	{
 		"name": "dv21_laser_beam_1",
-		"text": "Laser Beam [1]",
+		"text": "Laser Beam Hi",
 		"device": "dv21",
 		"volume": 0.96
 	},
 	{
 		"name": "dv21_laser_beam_2",
-		"text": "Laser Beam [2x]",
+		"text": "Laser Beam Low",
 		"device": "dv21",
-		"volume": 0.96
+		"volume": 0.95
 	},
 	{
 		"name": "dv21_laser_beam_full",

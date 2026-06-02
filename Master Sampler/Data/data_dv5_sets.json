@@ -60,7 +60,7 @@
 			"name": "dv5_vocal_pawn_6",
 			"text": "¡Pawn! [6]",
 			"device": "dv5",
-			"volume": 0.965
+			"volume": 0.95
 		},
 		{
 			"name": "dv5_vocal_canary_5",
@@ -72,7 +72,7 @@
 			"name": "dv5_vocal_pawn_5",
 			"text": "¡Pawn! [5]",
 			"device": "dv5",
-			"volume": 0.965
+			"volume": 0.95
 		},
 		{
 			"name": "dv5_vocal_canary_2",
@@ -84,7 +84,7 @@
 			"name": "dv5_vocal_pawn_4",
 			"text": "¡Pawn! [4]",
 			"device": "dv5",
-			"volume": 0.965
+			"volume": 0.95
 		},
 		{
 			"name": "dv5_vocal_canary_1",
@@ -96,7 +96,7 @@
 			"name": "dv5_vocal_pawn_3",
 			"text": "¡Pawn! [3]",
 			"device": "dv5",
-			"volume": 0.965
+			"volume": 0.95
 		}
 	],
 	"set_3": [
@@ -131,10 +131,10 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dv5_vocal_deep_3",
-			"text": "¡Deep! [3]",
+			"name": "dv5_vocal_pong_4",
+			"text": "¡Pong! [4]",
 			"device": "dv5",
-			"volume": 0.98
+			"volume": 0.945
 		},
 		{
 			"name": "dv5_vocal_ahh_2",
@@ -143,18 +143,18 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dv5_vocal_deep_1",
-			"text": "¡Deep! [1]",
+			"name": "dv5_vocal_pong_3",
+			"text": "¡Pong! [3]",
 			"device": "dv5",
-			"volume": 0.98
+			"volume": 0.945
 		}
 	],
 	"set_4": [
 		{
-			"name": "dv5_dog_4_x2",
-			"text": "Dog_x2 [4]",
+			"name": "dv5_vocal_deep_3",
+			"text": "¡Deep! [3]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.975
 		},
 		{
 			"name": "dv5_bongo_3",
@@ -163,10 +163,10 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv5_dog_3_x2",
-			"text": "Dog_x2 [3]",
+			"name": "dv5_vocal_deep_1",
+			"text": "¡Deep! [1]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.975
 		},
 		{
 			"name": "dv5_bongo_4",
@@ -175,8 +175,8 @@
 			"volume": 0.988
 		},
 		{
-			"name": "dv5_dog_2_x2",
-			"text": "Dog_x2 [2]",
+			"name": "dv5_dog_3_x2",
+			"text": "Dog_x2 [3]",
 			"device": "dv5",
 			"volume": 0.945
 		},
@@ -210,13 +210,13 @@
 			"name": "dv5_laser_gun_2",
 			"text": "Laser Gun [2]",
 			"device": "dv5",
-			"volume": 1.0
+			"volume": 0.975
 		},
 		{
 			"name": "dv5_vocal_woof_1",
 			"text": "¡Woof! [1]",
 			"device": "dv5",
-			"volume": 0.95
+			"volume": 0.945
 		},
 		{
 			"name": "dv5_snare_6",

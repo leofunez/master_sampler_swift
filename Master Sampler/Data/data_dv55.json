@@ -33,19 +33,19 @@
 		"name": "dv55_agogo_1",
 		"text": "Agogo [1]",
 		"device": "dv55",
-		"volume": 0.99
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_agogo_2",
 		"text": "Agogo [2]",
 		"device": "dv55",
-		"volume": 0.97
+		"volume": 0.98
 	},
 	{
 		"name": "dv55_agogo_3",
 		"text": "Agogo [3]",
 		"device": "dv55",
-		"volume": 0.97
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_agogo_4",
@@ -63,13 +63,13 @@
 		"name": "dv55_agogo_6",
 		"text": "Agogo [6]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.99
 	},
 	{
 		"name": "dv55_agogo_7",
 		"text": "Agogo [7]",
 		"device": "dv55",
-		"volume": 0.995
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_bamboo_1",
@@ -159,19 +159,19 @@
 		"name": "dv55_conga_1",
 		"text": "Conga [1]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.995
 	},
 	{
 		"name": "dv55_conga_2",
 		"text": "Conga [2]",
 		"device": "dv55",
-		"volume": 0.975
+		"volume": 0.98
 	},
 	{
 		"name": "dv55_conga_3",
 		"text": "Conga [3]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.99
 	},
 	{
 		"name": "dv55_conga_4",
@@ -183,7 +183,7 @@
 		"name": "dv55_conga_5",
 		"text": "Conga [5]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.99
 	},
 	{
 		"name": "dv55_cowbell_1",
@@ -219,7 +219,7 @@
 		"name": "dv55_cowbell_6",
 		"text": "Cowbell [6]",
 		"device": "dv55",
-		"volume": 0.995
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_cuica_1",
@@ -231,13 +231,13 @@
 		"name": "dv55_cuica_2",
 		"text": "Cuica [2]",
 		"device": "dv55",
-		"volume": 0.96
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_cuica_3",
 		"text": "Cuica [3]",
 		"device": "dv55",
-		"volume": 0.969
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_cuica_4",
@@ -261,19 +261,19 @@
 		"name": "dv55_cuica_7",
 		"text": "Cuica [7]",
 		"device": "dv55",
-		"volume": 0.96
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_cuica_8",
 		"text": "Cuica [8]",
 		"device": "dv55",
-		"volume": 0.96
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_cymbal_1",
 		"text": "Cymbal [1]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.975
 	},
 	{
 		"name": "dv55_cymbal_2",
@@ -291,7 +291,7 @@
 		"name": "dv55_cymbal_4",
 		"text": "Cymbal [4]",
 		"device": "dv55",
-		"volume": 0.975
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_dog_1",
@@ -327,7 +327,7 @@
 		"name": "dv55_finger_snap_3",
 		"text": "Finger Snap [3]",
 		"device": "dv55",
-		"volume": 0.97
+		"volume": 0.96
 	},
 	{
 		"name": "dv55_handclap_1",
@@ -351,19 +351,19 @@
 		"name": "dv55_handclap_4",
 		"text": "Hand Clap [4]",
 		"device": "dv55",
-		"volume": 0.98
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_handclap_5",
 		"text": "Hand Clap [5]",
 		"device": "dv55",
-		"volume": 0.995
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_handclap_6",
 		"text": "Hand Clap [6]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.98
 	},
 	{
 		"name": "dv55_handclap_7",
@@ -411,13 +411,13 @@
 		"name": "dv55_hihat_1",
 		"text": "Hi-Hat [1]",
 		"device": "dv55",
-		"volume": 0.975
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_hihat_2",
 		"text": "Hi-Hat [2]",
 		"device": "dv55",
-		"volume": 0.975
+		"volume": 0.995
 	},
 	{
 		"name": "dv55_hihat_3",
@@ -429,7 +429,7 @@
 		"name": "dv55_hihat_open_1",
 		"text": "Hi-Hat Op.[1]",
 		"device": "dv55",
-		"volume": 0.995
+		"volume": 0.986
 	},
 	{
 		"name": "dv55_hihat_open_2",
@@ -483,13 +483,13 @@
 		"name": "dv55_laser_2",
 		"text": "Laser [2]",
 		"device": "dv55",
-		"volume": 0.925
+		"volume": 0.945
 	},
 	{
 		"name": "dv55_laser_3",
 		"text": "Laser [3]",
 		"device": "dv55",
-		"volume": 0.945
+		"volume": 0.94
 	},
 	{
 		"name": "dv55_laser_4",
@@ -543,7 +543,7 @@
 		"name": "dv55_perc_5",
 		"text": "Perc [5]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.975
 	},
 	{
 		"name": "dv55_perc_6",
@@ -561,13 +561,13 @@
 		"name": "dv55_perc_8",
 		"text": "Perc [8]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.975
 	},
 	{
 		"name": "dv55_perc_9",
 		"text": "Perc [9]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.98
 	},
 	{
 		"name": "dv55_perc_10",
@@ -585,13 +585,13 @@
 		"name": "dv55_reverb_2",
 		"text": "Reverb [2]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.975
 	},
 	{
 		"name": "dv55_reverb_3",
 		"text": "Reverb [3]",
 		"device": "dv55",
-		"volume": 0.95
+		"volume": 0.955
 	},
 	{
 		"name": "dv55_rimshot_1",
@@ -633,13 +633,13 @@
 		"name": "dv55_siren_stab_1",
 		"text": "Siren Stab [1]",
 		"device": "dv55",
-		"volume": 0.97
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_siren_stab_2",
 		"text": "Siren Stab [2]",
 		"device": "dv55",
-		"volume": 0.97
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_siren_stab_3",
@@ -651,7 +651,7 @@
 		"name": "dv55_siren_stab_4",
 		"text": "Siren Stab [4]",
 		"device": "dv55",
-		"volume": 0.955
+		"volume": 0.945
 	},
 	{
 		"name": "dv55_snare_1",
@@ -681,7 +681,7 @@
 		"name": "dv55_snare_5",
 		"text": "Snare [5]",
 		"device": "dv55",
-		"volume": 0.99
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_snare_6",
@@ -693,7 +693,7 @@
 		"name": "dv55_snare_7",
 		"text": "Snare [7]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_snare_8",
@@ -723,31 +723,31 @@
 		"name": "dv55_snare_whip_1",
 		"text": "Snare Whip [1]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_snare_whip_2",
 		"text": "Snare Whip [2]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_stab_1",
 		"text": "Stab [1]",
 		"device": "dv55",
-		"volume": 0.98
+		"volume": 0.99
 	},
 	{
 		"name": "dv55_stab_2",
 		"text": "Stab [2]",
 		"device": "dv55",
-		"volume": 0.98
+		"volume": 0.99
 	},
 	{
 		"name": "dv55_stab_3",
 		"text": "Stab [3]",
 		"device": "dv55",
-		"volume": 0.955
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_stab_4",
@@ -759,7 +759,7 @@
 		"name": "dv55_stab_5",
 		"text": "Stab [5]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.99
 	},
 	{
 		"name": "dv55_string_1",
@@ -813,7 +813,7 @@
 		"name": "dv55_timbal_3",
 		"text": "Timbal [3]",
 		"device": "dv55",
-		"volume": 0.975
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_timbal_4",
@@ -933,7 +933,7 @@
 		"name": "dv55_tom_11",
 		"text": "Tom [11]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv55_tom_12",
@@ -999,7 +999,7 @@
 		"name": "dv55_vocal_6",
 		"text": "Vocal [6]",
 		"device": "dv55",
-		"volume": 0.955
+		"volume": 0.953
 	},
 	{
 		"name": "dv55_vocal_7",
@@ -1011,13 +1011,13 @@
 		"name": "dv55_vocal_8",
 		"text": "Vocal [8]",
 		"device": "dv55",
-		"volume": 0.975
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_vocal_9",
 		"text": "Vocal [9]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_vocal_10",
@@ -1035,7 +1035,7 @@
 		"name": "dv55_vocal_hit_1",
 		"text": "Hit [1]",
 		"device": "dv55",
-		"volume": 0.96
+		"volume": 0.955
 	},
 	{
 		"name": "dv55_vocal_hit_2",
@@ -1047,13 +1047,13 @@
 		"name": "dv55_vocal_hit_3",
 		"text": "Hit [3]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_vocal_hit_4",
 		"text": "Hit [4]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.97
 	},
 	{
 		"name": "dv55_vocal_hit_5",
@@ -1083,6 +1083,6 @@
 		"name": "dv55_vocal_hit_9",
 		"text": "Hit [9]",
 		"device": "dv55",
-		"volume": 0.98
+		"volume": 0.975
 	}
 ]
