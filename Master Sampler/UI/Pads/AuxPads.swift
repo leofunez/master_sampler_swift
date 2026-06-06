@@ -46,7 +46,7 @@ struct AuxiliariesPads: View {
 					trackName: "dv14_conga_reverb_1",
 					padText: "Conga Reverb",
 					padDevice: $selectedDevice,
-					padVolume: 1.0,
+					padVolume: 1.1,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -71,7 +71,7 @@ struct AuxiliariesPads: View {
 					trackName: "dv5_vocal_pawn_2",
 					padText: "¡Pawn! [2]",
 					padDevice: $selectedDevice,
-					padVolume: 0.965,
+					padVolume: 0.955,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -94,7 +94,7 @@ struct AuxiliariesPads: View {
 					trackName: "dv55_cuica_2",
 					padText: "Cuica [2]",
 					padDevice: $selectedDevice,
-					padVolume: 0.96,
+					padVolume: 0.95,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)
@@ -102,7 +102,7 @@ struct AuxiliariesPads: View {
 					trackName: "dv55_siren_stab_2",
 					padText: "Siren Stab [2]",
 					padDevice: $selectedDevice,
-					padVolume: 0.97,
+					padVolume: 0.95,
 					padSize: padSize,
 					isRepeating: isRepeating
 				)

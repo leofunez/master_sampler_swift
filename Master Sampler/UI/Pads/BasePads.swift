@@ -12,6 +12,8 @@ struct BasePads: View {
 	var isRepeating: Bool
 
 	@Binding var selectedDevice: DeviceModel
+	
+	//private var padPlayer: AudioKitPlayer
 
 	init(
 		padSize: CGFloat = 100,
@@ -43,7 +45,7 @@ struct BasePads: View {
 						trackName: "dv14_tom_2",
 						padText: "Tom [2]",
 						padDevice: $selectedDevice,
-						padVolume: 0.995,
+						padVolume: 1.0,
 						padSize: padSize,
 						isRepeating: isRepeating
 					)
@@ -67,7 +69,7 @@ struct BasePads: View {
 						trackName: "dv14_snare_6",
 						padText: "Snare [9]",
 						padDevice: $selectedDevice,
-						padVolume: 0.985,
+						padVolume: 0.978,
 						padSize: padSize,
 						isRepeating: isRepeating
 					)
