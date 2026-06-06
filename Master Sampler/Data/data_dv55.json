@@ -45,7 +45,7 @@
 		"name": "dv55_agogo_3",
 		"text": "Agogo [3]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_agogo_4",
@@ -633,25 +633,25 @@
 		"name": "dv55_siren_stab_1",
 		"text": "Siren Stab [1]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_siren_stab_2",
 		"text": "Siren Stab [2]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_siren_stab_3",
 		"text": "Siren Stab [3]",
 		"device": "dv55",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dv55_siren_stab_4",
 		"text": "Siren Stab [4]",
 		"device": "dv55",
-		"volume": 0.945
+		"volume": 0.94
 	},
 	{
 		"name": "dv55_snare_1",
