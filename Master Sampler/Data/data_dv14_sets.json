@@ -187,10 +187,10 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv14_agogo_4",
-			"text": "Agogo [4]",
+			"name": "dv14_cuica_5",
+			"text": "Cuica [5]",
 			"device": "dv14",
-			"volume": 0.975
+			"volume": 0.97
 		},
 		{
 			"name": "dv14_stumble_1",

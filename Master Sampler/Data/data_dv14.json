@@ -96,6 +96,42 @@
 		"volume": 0.915
 	},
 	{
+		"name": "dv14_vocal_beng_1",
+		"text": "¡Beng! [1]",
+		"device": "dv14",
+		"volume": 0.92
+	},
+	{
+		"name": "dv14_vocal_beng_2",
+		"text": "¡Beng! [2]",
+		"device": "dv14",
+		"volume": 0.92
+	},
+	{
+		"name": "dv14_vocal_beng_3",
+		"text": "¡Beng! [3]",
+		"device": "dv14",
+		"volume": 0.92
+	},
+	{
+		"name": "dv14_vocal_bump_1",
+		"text": "¡Bump! [1]",
+		"device": "dv14",
+		"volume": 0.92
+	},
+	{
+		"name": "dv14_vocal_bump_2",
+		"text": "¡Bump! [2]",
+		"device": "dv14",
+		"volume": 0.92
+	},
+	{
+		"name": "dv14_vocal_bump_3",
+		"text": "¡Bump! [3]",
+		"device": "dv14",
+		"volume": 0.92
+	},
+	{
 		"name": "dv14_vocal_hoo_1",
 		"text": "¡Hoo! [1]",
 		"device": "dv14",
@@ -412,6 +448,12 @@
 		"text": "Cuica [4]",
 		"device": "dv14",
 		"volume": 0.962
+	},
+	{
+		"name": "dv14_cuica_5",
+		"text": "Cuica [5]",
+		"device": "dv14",
+		"volume": 0.97
 	},
 	{
 		"name": "dv14_cymbal_1",

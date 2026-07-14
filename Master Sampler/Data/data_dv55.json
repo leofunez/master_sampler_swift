@@ -312,6 +312,30 @@
 		"volume": 0.965
 	},
 	{
+		"name": "dv55_dog_4",
+		"text": "Dog [4]",
+		"device": "dv55",
+		"volume": 0.98
+	},
+	{
+		"name": "dv55_dog_5",
+		"text": "Dog [5]",
+		"device": "dv55",
+		"volume": 0.98
+	},
+	{
+		"name": "dv55_dog_6",
+		"text": "Dog [6]",
+		"device": "dv55",
+		"volume": 0.98
+	},
+	{
+		"name": "dv55_dog_7",
+		"text": "Dog [7]",
+		"device": "dv55",
+		"volume": 0.98
+	},
+	{
 		"name": "dv55_finger_snap_1",
 		"text": "Finger Snap [1]",
 		"device": "dv55",
@@ -574,6 +598,12 @@
 		"text": "Perc [10]",
 		"device": "dv55",
 		"volume": 0.995
+	},
+	{
+		"name": "dv55_perc_11",
+		"text": "Perc [11]",
+		"device": "dv55",
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_reverb_1",

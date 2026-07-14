@@ -137,10 +137,10 @@
 			"volume": 1.0
 		},
 		{
-			"name": "dv55_vocal_11",
-			"text": "Vocal [11]",
+			"name": "dv55_dog_7",
+			"text": "Dog [7]",
 			"device": "dv55",
-			"volume": 0.96
+			"volume": 0.98
 		},
 		{
 			"name": "dv55_siren_stab_4",
@@ -213,10 +213,10 @@
 			"volume": 1.0
 		},
 		{
-			"name": "dv55_finger_snap_3",
-			"text": "Finger Snap [3]",
+			"name": "dv55_perc_9",
+			"text": "Perc [9]",
 			"device": "dv55",
-			"volume": 0.96
+			"volume": 0.98
 		},
 		{
 			"name": "dv55_handclap_reverb_2",
@@ -237,10 +237,10 @@
 			"volume": 0.975
 		},
 		{
-			"name": "dv55_perc_9",
-			"text": "Perc [9]",
+			"name": "dv55_vocal_11",
+			"text": "Vocal [11]",
 			"device": "dv55",
-			"volume": 0.98
+			"volume": 0.96
 		},
 		{
 			"name": "dv55_cuica_7",

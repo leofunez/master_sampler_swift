@@ -72,6 +72,18 @@
 		"volume": 0.96
 	},
 	{
+		"name": "dvcl_bang_1",
+		"text": "¡Bang! [1]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
+		"name": "dvcl_bang_2",
+		"text": "¡Bang! [2]",
+		"device": "dvcl",
+		"volume": 0.985
+	},
+	{
 		"name": "dvcl_bomb",
 		"text": "¡Bomb!",
 		"device": "dvcl",
