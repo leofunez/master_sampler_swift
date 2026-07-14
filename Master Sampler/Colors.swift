@@ -43,8 +43,8 @@ struct AppColors {
 	static let BLUE_DARK = Color(hex: "#4590BF")
 
 	// SA-21
-	static let YELLOW = Color(hex: "#FFF200")
-	static let YELLOW_LIGHT = Color(hex: "#FDFF97")
+	static let YELLOW = Color(hex: "#fdd630") // #f0c122
+	static let YELLOW_LIGHT = Color(hex: "#fee785")
 	static let YELLOW_DARK = Color(hex: "#D2D521")
 	
 	// URBAN CLASSIC
