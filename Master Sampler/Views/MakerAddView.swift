@@ -31,7 +31,17 @@ struct MakerAddView: View {
 		"Set 5": "E",
 		"Set 6": "F",
 		"Set 7": "G",
-		"Set 8": "H"
+		"Set 8": "H",
+	]
+
+	let getDeviceColor: [DeviceModel: Color] = [
+		.dv14: AppColors.GREEN,
+		.dv5: AppColors.ORANGE,
+		.dv55: AppColors.WHITE,
+		.dvj: AppColors.BLUE,
+		.dvcl: AppColors.PURPLE,
+		.dv21: AppColors.YELLOW,
+		.dvcz: AppColors.RED,
 	]
 
 	func loadAllSounds() {
@@ -50,14 +60,14 @@ struct MakerAddView: View {
 
 		player.play()
 	}
-	
+
 	var body: some View {
 		VStack (spacing: 20) {
 			// Header
 			HStack {
 				HStack (spacing: 5) {
 					CText(
-						text: "Add New Sound",
+						text: "Add New Sound →",
 						size: isTablet ? 14 : 12,
 						color: .white,
 						weight: .bold
@@ -70,9 +80,10 @@ struct MakerAddView: View {
 						weight: .regular
 					)
 				}
-				
+
 				Spacer()
-				
+
+				// Close
 				Button(action: {
 					isPresented.toggle()
 				}, label: {
@@ -97,44 +108,50 @@ struct MakerAddView: View {
 				.padding(10)
 				.background(
 					RoundedRectangle(cornerRadius: 4)
-						.fill(AppColors.DARKER)
+						.fill(AppColors.DARK)
 				)
+				// .Close
 			}
 			.padding(.horizontal, 20)
 			// .Header
-			
+
 			// Body
 			VStack (spacing: 30) {
 				// Tab Buttons
-				ScrollView(.horizontal, showsIndicators: false) {
+				ScrollView (.horizontal, showsIndicators: false) {
 					HStack (spacing: 0) {
 						ForEach(options, id: \.self) { device in
 							if device.rawValue != "maker" {
 								// let deviceName = device.rawValue == "reggae" ? "classic urban" : device.rawValue
 								let deviceName = device.rawValue
+								let isTabActive = selectedOption == device
 								// Text instead of Button to be able to scroll when item is tapped
 								VStack {
 									CText(
 										text: "\(deviceName)",
 										size: isTablet ? 14 : 12,
 										color: .white.opacity(
-											selectedOption == device
+											isTabActive
 											? 1
 											: 0.3
 										),
 										weight: .regular
 									)
 								}
-								.padding(.vertical, 20)
-								.padding(.horizontal, 16)
+								.padding(.vertical, 14)
+								.padding(.horizontal, 20)
 								.contentShape(Rectangle())
 								.overlay(
 									Rectangle()
-										.frame(height: selectedOption == device ? 2 : 0)
-										.foregroundStyle(.white),
+										.frame(height: isTabActive ? 3 : 0)
+										.foregroundStyle(
+											getDeviceColor[selectedOption] ?? AppColors.WHITE
+										),
 									
 									alignment: .bottom
 								)
+								//.background(isTabActive ? AppColors.DARK : AppColors.DARKEST)
+								//.cornerRadius(4)
 								.onTapGesture {
 									selectedOption = device
 								}
@@ -148,11 +165,13 @@ struct MakerAddView: View {
 						
 						alignment: .bottom
 					)
+					.padding(.horizontal, 20)
 				}
 				// .Tab Buttons
-				
+
 				// Tabs Content
-				VStack (alignment: .leading) {
+				VStack (alignment: .leading, spacing: 10) {
+					// Total Sounds
 					let currentSounds = allSounds[selectedOption.rawValue] ?? []
 					CText(
 						text: "_\(currentSounds.count) sounds",
@@ -160,9 +179,11 @@ struct MakerAddView: View {
 						color: .white,
 						weight: .regular
 					)
-					
-					ScrollView (showsIndicators: false) {
-						VStack(spacing: 0) {
+					// .Total Sounds
+
+					// Sound List
+					ScrollView(showsIndicators: false) {
+						VStack(spacing: 8) {
 							ForEach(
 								0..<currentSounds.count,
 								id: \.self
@@ -177,6 +198,9 @@ struct MakerAddView: View {
 								
 								// Sound Row
 								HStack (spacing: 15) {
+									VStack {}
+										.padding(.horizontal, 2)
+
 									// Index
 									CText(
 										text: rowNumber,
@@ -185,7 +209,7 @@ struct MakerAddView: View {
 										weight: .regular
 									)
 									// .Index
-									
+
 									HStack (spacing: 15) {
 										// Play
 										Image(systemName: "play.fill")
@@ -218,7 +242,7 @@ struct MakerAddView: View {
 									)
 
 									Spacer()
-									
+
 									// Add
 									HStack(spacing: 5) {
 										CText(
@@ -242,11 +266,13 @@ struct MakerAddView: View {
 									}
 									// .Add
 								}
+								.background(AppColors.DARK)
+								.cornerRadius(4)
 								// .Sound Row
 							}
-							//.background(AppColors.BLACK_DARK)
 						}
 					}
+					// .Sound List
 				}
 				.padding(.horizontal, 20)
 				// .Tabs Content
@@ -257,8 +283,8 @@ struct MakerAddView: View {
 		}
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
 		.padding(.top, 20)
-		.background(AppColors.BLACK_DARK)
-		.onAppear() {
+		.background(AppColors.DARKEST)
+		.onAppear {
 			loadAllSounds()
 		}
 	}
