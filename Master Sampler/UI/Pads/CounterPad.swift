@@ -18,6 +18,12 @@ struct CounterPad: View {
 	@State private var counter: Int = 1
 	@State private var isPressed: Bool = false
 
+	// Resets `counter` back to 1 after 5 seconds with no press, so a
+	// cycle left mid-way (e.g. stopped on "Two!") doesn't stay stuck
+	// there indefinitely — see rescheduleInactivityReset() below.
+	@State private var inactivityTimer: Timer?
+	private let inactivityResetDelay: TimeInterval = 5.0
+
 	let colorRegular = AppColors.GREEN
 	let colorLight = AppColors.GREEN_LIGHT
 	let colorDark = AppColors.GREEN_DARK
@@ -50,6 +56,27 @@ struct CounterPad: View {
 		}
 	}
 
+	// MARK: - Inactivity reset
+	// Called after every press. `padText` and `playCurrentTrack()` both
+	// read `counter` directly, so resetting it back to 1 here is enough
+	// to put both the displayed text ("One!") and the next sound played
+	// (count_1) back to the start of the cycle — nothing else to reset.
+	private func rescheduleInactivityReset() {
+		inactivityTimer?.invalidate()
+		inactivityTimer = nil
+
+		// Only mid-cycle needs a reset — at rest (counter == 1) there's
+		// nothing to time out.
+		guard counter > 1 else { return }
+
+		let timer = Timer.scheduledTimer(withTimeInterval: inactivityResetDelay, repeats: false) { _ in
+			counter = 1
+			inactivityTimer = nil
+		}
+		RunLoop.current.add(timer, forMode: .common)
+		inactivityTimer = timer
+	}
+
 	var body: some View {
 		PadButton(
 			padSize: padSize,
@@ -72,6 +99,8 @@ struct CounterPad: View {
 						isPressed = true
 						// Increase counter (loop back to 1 after 4)
 						counter = counter == 4 ? 1 : counter + 1
+
+						rescheduleInactivityReset()
 					}
 				}
 				.onEnded { _ in
@@ -80,6 +109,10 @@ struct CounterPad: View {
 		)
 		.onAppear {
 			prewarmAllCounts()
+		}
+		.onDisappear {
+			inactivityTimer?.invalidate()
+			inactivityTimer = nil
 		}
 	}
 }
