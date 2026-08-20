@@ -162,25 +162,6 @@ struct Pad: View {
 	@State private var isPressed: Bool = false
 	@State private var volume: Float = 5.0
 
-	// The voice actually in use for the *current* press/repeat, if any.
-	//
-	// IMPORTANT: this pad never caches a long-lived reference to an
-	// AudioKitPlayer across renders. AudioKitPlayerPool now reuses voice
-	// instances (that's the iOS 26 fix — see AudioKitPool.swift), which
-	// means a voice this pad fetched earlier can silently be repurposed
-	// by the pool for a *different* trackName later (LRU reassignment),
-	// while this pad is still holding onto that same object. Caching
-	// `padPlayer` in @State and only refreshing it on `padDevice` changes
-	// (the previous approach) is exactly what caused sounds from one
-	// device to play on another: the cached reference stayed valid as an
-	// object, but its *content* had been swapped out from under it.
-	//
-	// The fix is to never hold a voice reference longer than the gesture
-	// that's using it. `AudioKitPlayerPool.player(for:volume:)` is a
-	// cheap dictionary lookup in the common case, so resolving fresh on
-	// every press has no real cost — and it guarantees this pad always
-	// plays whatever the pool currently has loaded for `trackName`,
-	// which is the only thing that can ever be correct.
 	@State private var activePlayer: AudioKitPlayer?
 
 	init(

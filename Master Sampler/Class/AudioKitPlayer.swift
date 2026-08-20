@@ -8,34 +8,6 @@
 import AudioKit
 import AVFoundation
 
-/// A single reusable "voice" — one AVAudioUnitSampler, attached to the
-/// mixer once and kept attached for as long as the app runs.
-///
-/// iOS 26 fix: this used to be a one-shot object — created, connected,
-/// eventually `.destroy()`ed and thrown away, with a brand-new instance
-/// (and a brand-new `AVAudioUnitSampler`) built the next time that sound
-/// (or whatever sound reused its pool slot) was needed. Two things about
-/// that lifecycle were fragile and, on iOS 26 specifically, went silent
-/// instead of erroring:
-///
-/// 1. The sample file used to be loaded into `sampler` *before* the node
-///    was ever attached to the engine (attaching only happened afterwards,
-///    via `AudioKitEngineManager.connect`). Loading data into a
-///    freestanding, unattached `AVAudioUnitSampler` is exactly the
-///    ordering Apple's own guidance says to avoid — the Audio Unit isn't
-///    actually hosted yet. iOS 16/17 tolerated it; iOS 26 apparently
-///    doesn't: the node ends up attached and "connected" with no thrown
-///    error anywhere, but produces no audio.
-/// 2. Every eviction/recreate cycle meant another `removeInput` followed
-///    later by another `addInput` on a mixer attached to a *running*
-///    engine — dynamic graph churn that's independently fragile in
-///    AVAudioEngine.
-///
-/// This class now attaches to the mixer exactly once, in `init()`, before
-/// anything is ever loaded into it, and `reload(trackName:volume:)` swaps
-/// what an already-hosted sampler plays without ever detaching/reattaching
-/// the node. `AudioKitPlayerPool` reuses instances of this class instead
-/// of destroying and recreating them.
 final class AudioKitPlayer {
 	private let sampler = AppleSampler()
 	private var noteRepeatTimer: Timer?
@@ -47,16 +19,11 @@ final class AudioKitPlayer {
 
 	var noteRepeatInterval: TimeInterval = 0.045
 
-	/// Attaches this voice to the mixer immediately. Nothing is loaded
-	/// yet — call `reload(trackName:volume:)` right after creating one.
 	init() {
 		AudioKitAudioSessionManager.shared // Configure session once
 		AudioKitEngineManager.shared.connect(node: sampler)
 	}
 
-	/// Repurposes this already-attached voice to play a different sample.
-	/// Never touches the mixer's connections — only what the already
-	/// hosted `AVAudioUnitSampler` has loaded.
 	func reload(trackName: String, volume: Float) {
 		stopNoteRepeat()
 		self.trackName = trackName
@@ -64,6 +31,7 @@ final class AudioKitPlayer {
 		do {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
 			sampler.volume = AUValue(volume * 0.999)
+			primeAfterLoad()
 		} catch {
 			print("❌ Failed to load \(trackName): \(error)")
 		}
@@ -78,6 +46,16 @@ final class AudioKitPlayer {
 				fatalError("❌ Fallback file missing!")
 			}
 			return try AVAudioFile(forReading: fallback)
+		}
+	}
+
+	private func primeAfterLoad() {
+		do {
+			try sampler.play(noteNumber: 60, velocity: 1, channel: 0)
+			try sampler.stop(noteNumber: 60, channel: 0)
+		} catch {
+			// Best-effort: if priming itself fails, the real play() call
+			// is simply left subject to the original quirk — not fatal.
 		}
 	}
 
@@ -103,10 +81,6 @@ final class AudioKitPlayer {
 		noteRepeatTimer = nil
 	}
 
-	/// True teardown — disconnects from the mixer. The pool no longer
-	/// calls this during normal eviction (that's the whole point of the
-	/// reload-based design above); kept only in case a voice ever needs
-	/// to be permanently removed.
 	func destroy() {
 		stopNoteRepeat()
 		AudioKitEngineManager.shared.disconnect(node: sampler)
