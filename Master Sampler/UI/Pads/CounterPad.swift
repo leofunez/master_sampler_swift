@@ -56,22 +56,30 @@ struct CounterPad: View {
 		}
 	}
 
+	// MARK: - Counter reset
+	// Puts the cycle back to the start: `padText` and `playCurrentTrack()`
+	// both read `counter` directly, so this alone is enough to reset both
+	// the displayed text ("One!") and the next sound played (count_1) —
+	// and it cancels any pending inactivity timer, since there's nothing
+	// left to time out once we're already at rest.
+	private func resetCounter() {
+		inactivityTimer?.invalidate()
+		inactivityTimer = nil
+		counter = 1
+	}
+
 	// MARK: - Inactivity reset
-	// Called after every press. `padText` and `playCurrentTrack()` both
-	// read `counter` directly, so resetting it back to 1 here is enough
-	// to put both the displayed text ("One!") and the next sound played
-	// (count_1) back to the start of the cycle — nothing else to reset.
+	// Called after every press. Restarts the 5s countdown so each new tap
+	// pushes the reset further out, or clears it entirely once back at
+	// counter == 1 (nothing to time out at rest).
 	private func rescheduleInactivityReset() {
 		inactivityTimer?.invalidate()
 		inactivityTimer = nil
 
-		// Only mid-cycle needs a reset — at rest (counter == 1) there's
-		// nothing to time out.
 		guard counter > 1 else { return }
 
 		let timer = Timer.scheduledTimer(withTimeInterval: inactivityResetDelay, repeats: false) { _ in
-			counter = 1
-			inactivityTimer = nil
+			resetCounter()
 		}
 		RunLoop.current.add(timer, forMode: .common)
 		inactivityTimer = timer
@@ -113,6 +121,9 @@ struct CounterPad: View {
 		.onDisappear {
 			inactivityTimer?.invalidate()
 			inactivityTimer = nil
+
+			// When selectedDevice changes, reset to ¡ONE!
+			resetCounter()
 		}
 	}
 }
