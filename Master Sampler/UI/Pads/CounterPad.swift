@@ -17,30 +17,37 @@ struct CounterPad: View {
 
 	@State private var counter: Int = 1
 	@State private var isPressed: Bool = false
-	
+
 	let colorRegular = AppColors.GREEN
 	let colorLight = AppColors.GREEN_LIGHT
 	let colorDark = AppColors.GREEN_DARK
 	let colorText = AppColors.DARK
-	
+
 	let counterText:  [String: String] = [
 		"1": "One",
 		"2": "Two",
 		"3": "Three",
 		"4": "Four"
 	]
-	
-	// MARK: - Audio Playback
-	private func playCurrentTrack() {
-		let fileName = "\(padDevice.rawValue)_count_\(counter)"
-		// let fileName = (trackName == "dv9_counter") ? "dv9_count_\(counter)" : "\(padDevice.rawValue)_count_\(counter)"
 
+	// MARK: - Audio Playback
+	private func fileName(for count: Int) -> String {
+		"\(padDevice.rawValue)_count_\(count)"
+	}
+
+	private func playCurrentTrack() {
 		let player = AudioKitPlayerPool.shared.player(
-			for: fileName,
+			for: fileName(for: counter),
 			volume: padVolume
 		)
 
 		player.play()
+	}
+
+	private func prewarmAllCounts() {
+		for count in 1...4 {
+			AudioKitPlayerPool.shared.player(for: fileName(for: count), volume: padVolume)
+		}
 	}
 
 	var body: some View {
@@ -71,5 +78,8 @@ struct CounterPad: View {
 					isPressed = false
 				}
 		)
+		.onAppear {
+			prewarmAllCounts()
+		}
 	}
 }
