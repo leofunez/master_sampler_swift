@@ -26,6 +26,7 @@ final class AudioKitPlayerPool {
 
 		if let existing = voicesByTrack[trackName] {
 			usageTimestamps[trackName] = Date()
+			existing.volume = volume
 			return existing
 		}
 

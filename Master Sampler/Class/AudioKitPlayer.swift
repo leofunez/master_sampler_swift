@@ -13,15 +13,17 @@ final class AudioKitPlayer {
 	private var noteRepeatTimer: Timer?
 
 	private(set) var trackName: String = ""
-	var volume: Float = 0.5 {
-		didSet { sampler.volume = AUValue(volume * 0.999) }
-	}
+
+	var volume: Float = 0.5
 
 	var noteRepeatInterval: TimeInterval = 0.045
+
+	private static let neutralSamplerVolume: AUValue = 0.999
 
 	init() {
 		AudioKitAudioSessionManager.shared // Configure session once
 		AudioKitEngineManager.shared.connect(node: sampler)
+		sampler.volume = Self.neutralSamplerVolume
 	}
 
 	func reload(trackName: String, volume: Float) {
@@ -30,7 +32,7 @@ final class AudioKitPlayer {
 		self.volume = volume
 		do {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
-			sampler.volume = AUValue(volume * 0.999)
+			sampler.volume = Self.neutralSamplerVolume
 			primeAfterLoad()
 		} catch {
 			print("❌ Failed to load \(trackName): \(error)")
@@ -59,9 +61,14 @@ final class AudioKitPlayer {
 		}
 	}
 
+	private func velocityFromVolume() -> UInt8 {
+		let clamped = min(max(volume, 0), 1)
+		return UInt8(max(1, (clamped * 127).rounded()))
+	}
+
 	func play() {
 		do {
-			try sampler.play(noteNumber: 60, velocity: 127, channel: 0)
+			try sampler.play(noteNumber: 60, velocity: velocityFromVolume(), channel: 0)
 		} catch {
 			print("❌ Sampler play failed: \(error)")
 		}
