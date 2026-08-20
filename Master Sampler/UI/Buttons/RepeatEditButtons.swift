@@ -54,9 +54,12 @@ struct RepeatEditButtons: View {
 				)
 				.onLongPressGesture(
 					minimumDuration: 0,
-					perform: {
-						print("🆓 Repeat was unlocked!")
-						isRepeating = false
+					perform: {},
+					onPressingChanged: { isPressing in
+						if !isPressing {
+							print("🆓 Repeat was unlocked!")
+							isRepeating = false
+						}
 					}
 				)
 
