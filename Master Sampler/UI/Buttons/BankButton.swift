@@ -14,7 +14,8 @@ struct BankButton: View {
 	var width: CGFloat = 50
 	var height: CGFloat = 30
 	var color: Color = .gray
-	
+	var symbol: String?
+
 	// Tablet
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
@@ -23,12 +24,20 @@ struct BankButton: View {
 		VStack {
 			Button(action: {
 			}, label: {
-				CText(
-					text: text,
-					size: isTablet ? 14 : 12,
-					color: .white,
-					weight: .bold
-				)
+				ZStack {
+					if (symbol != nil) {
+						Image(systemName: symbol ?? "")
+							.font(.system(size: isTablet ? 20 : 15))
+							.foregroundStyle(.white)
+					} else {
+						CText(
+							text: text,
+							size: isTablet ? 14 : 12,
+							color: .white,
+							weight: .bold
+						)
+					}
+				}
 				.opacity(isActive ? 1 : 0.3)
 				.glow(color: .white, radius: isActive ? 16 : 0)
 			})

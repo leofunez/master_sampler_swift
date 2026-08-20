@@ -40,7 +40,8 @@ struct RepeatEditButtons: View {
 					isActive: isRepeating,
 					width: buttonWidth,
 					height: heightView,
-					color: isRepeating ? .green : .gray
+					color: isRepeating ? .green : .gray,
+					symbol: "repeat"
 				)
 				.simultaneousGesture(
 					DragGesture(minimumDistance: 0)
