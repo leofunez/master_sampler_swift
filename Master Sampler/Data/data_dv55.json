@@ -402,6 +402,18 @@
 		"volume": 0.97
 	},
 	{
+		"name": "dv55_handclap_9",
+		"text": "Hand Clap [9]",
+		"device": "dv55",
+		"volume": 0.97
+	},
+	{
+		"name": "dv55_handclap_10",
+		"text": "Hand Clap [10]",
+		"device": "dv55",
+		"volume": 0.97
+	},
+	{
 		"name": "dv55_handclap_reverb_1",
 		"text": "H.Clap Rvrb.[1]",
 		"device": "dv55",
@@ -994,6 +1006,18 @@
 		"text": "Vibras [3]",
 		"device": "dv55",
 		"volume": 0.985
+	},
+	{
+		"name": "dv55_vocal_hee_1",
+		"text": "¡Hee! [1]",
+		"device": "dv55",
+		"volume": 0.96
+	},
+	{
+		"name": "dv55_vocal_hee_2",
+		"text": "¡Hee! [2]",
+		"device": "dv55",
+		"volume": 0.9
 	},
 	{
 		"name": "dv55_vocal_1",

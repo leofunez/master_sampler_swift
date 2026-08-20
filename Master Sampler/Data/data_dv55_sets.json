@@ -125,10 +125,10 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv55_agogo_6",
-			"text": "Agogo [6]",
+			"name": "dv55_dog_7",
+			"text": "Dog [7]",
 			"device": "dv55",
-			"volume": 0.99
+			"volume": 0.98
 		},
 		{
 			"name": "dv55_timbal_5",
@@ -137,16 +137,16 @@
 			"volume": 1.0
 		},
 		{
-			"name": "dv55_dog_7",
-			"text": "Dog [7]",
+			"name": "dv55_vocal_hee_1",
+			"text": "¡Hee! [1]",
 			"device": "dv55",
-			"volume": 0.98
+			"volume": 0.96
 		},
 		{
-			"name": "dv55_siren_stab_4",
-			"text": "Siren Stab [4]",
+			"name": "dv55_agogo_6",
+			"text": "Agogo [6]",
 			"device": "dv55",
-			"volume": 0.945
+			"volume": 0.99
 		}
 	],
 	"set_4": [
