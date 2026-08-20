@@ -12,14 +12,14 @@ struct PadButton: View {
 	var padSize: CGFloat = 100
 	var padText: String
 	var showDeviceName: Bool = false
-	
+
 	// 1. Change isPressed to a @Binding
 	// This allows the PadButton to change the value in the parent view.
 	@Binding var isPressed: Bool
 
 	// State variable to hold our cancellable timer task
 	// @State private var inactivityWorkItem: DispatchWorkItem?
-	
+
 	@State var padDevice: DeviceModel
 
 	// Colors
@@ -58,7 +58,7 @@ struct PadButton: View {
 			colorLight = AppColors.RED_LIGHT
 		}
 	}
-	
+
 	var body: some View {
 		ZStack {
 			// Border
@@ -134,13 +134,13 @@ struct PadButton: View {
 		.onChange(of: isPressed) { pressed in
 			// Always cancel the previous work item
 			// inactivityWorkItem?.cancel()
-			
+
 			// If the button is pressed, schedule a new work item to turn it off
 			if pressed {
 				let workItem = DispatchWorkItem {
 					isPressed = false
 				}
-				
+
 				// Store the new work item and schedule it to run after 5 seconds
 				// inactivityWorkItem = workItem
 				// DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: workItem)
@@ -162,7 +162,26 @@ struct Pad: View {
 	@State private var isPressed: Bool = false
 	@State private var volume: Float = 5.0
 
-	private var padPlayer: AudioKitPlayer
+	// The voice actually in use for the *current* press/repeat, if any.
+	//
+	// IMPORTANT: this pad never caches a long-lived reference to an
+	// AudioKitPlayer across renders. AudioKitPlayerPool now reuses voice
+	// instances (that's the iOS 26 fix — see AudioKitPool.swift), which
+	// means a voice this pad fetched earlier can silently be repurposed
+	// by the pool for a *different* trackName later (LRU reassignment),
+	// while this pad is still holding onto that same object. Caching
+	// `padPlayer` in @State and only refreshing it on `padDevice` changes
+	// (the previous approach) is exactly what caused sounds from one
+	// device to play on another: the cached reference stayed valid as an
+	// object, but its *content* had been swapped out from under it.
+	//
+	// The fix is to never hold a voice reference longer than the gesture
+	// that's using it. `AudioKitPlayerPool.player(for:volume:)` is a
+	// cheap dictionary lookup in the common case, so resolving fresh on
+	// every press has no real cost — and it guarantees this pad always
+	// plays whatever the pool currently has loaded for `trackName`,
+	// which is the only thing that can ever be correct.
+	@State private var activePlayer: AudioKitPlayer?
 
 	init(
 		trackName: String,
@@ -181,10 +200,6 @@ struct Pad: View {
 
 		let computedVolume = Float(padVolume)
 		self._volume = State(initialValue: computedVolume)
-		self.padPlayer = AudioKitPlayerPool.shared.player(
-			for: trackName,
-			volume: computedVolume
-		)
 	}
 
 	var body: some View {
@@ -233,10 +248,17 @@ struct Pad: View {
 					if !isPressed {
 						//print("👇 Finger down!")
 
+						let player = AudioKitPlayerPool.shared.player(
+							for: trackName,
+							volume: Float(padVolume)
+						)
+						player.volume = Float(padVolume)
+						activePlayer = player
+
 						if isRepeating {
-							padPlayer.startNoteRepeat()
+							player.startNoteRepeat()
 						} else {
-							padPlayer.play()
+							player.play()
 						}
 
 						isPressed = true
@@ -246,7 +268,8 @@ struct Pad: View {
 					//print("👆 Finger up!")
 
 					isPressed = false
-					padPlayer.stopNoteRepeat()
+					activePlayer?.stopNoteRepeat()
+					activePlayer = nil
 				}
 		)
 		.onLongPressGesture(
@@ -254,15 +277,15 @@ struct Pad: View {
 			perform: {
 				print("🆓 \(padText) was unlocked!")
 				isPressed = false
-				padPlayer.stopNoteRepeat()
+				activePlayer?.stopNoteRepeat()
+				activePlayer = nil
 			}
 		)
-		.onChange(of: padDevice) { _ in
-			padPlayer.volume = Float(padVolume)
-			padPlayer.trackName = trackName
-		}
 		.onAppear() {
-			padPlayer.volume = Float(padVolume)
+			AudioKitPlayerPool.shared.player(
+				for: trackName,
+				volume: Float(padVolume)
+			).volume = Float(padVolume)
 		}
 		// .HStack
 	}
@@ -275,9 +298,11 @@ struct PadMaker: View {
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 	var isRepeating: Bool
-	
-	private var padPlayer: AudioKitPlayer
-	
+
+	// See the matching comment in Pad — never cache a voice reference
+	// across renders, only for the duration of an active press.
+	@State private var activePlayer: AudioKitPlayer?
+
 	@State private var isPressed: Bool = false
 	@State private var volume: Float = 1.0
 
@@ -295,24 +320,17 @@ struct PadMaker: View {
 		self.padVolume = padVolume
 		self.padSize = padSize
 		self.isRepeating = isRepeating
-		
+
 		// Init Player
 		//volume = Float(padVolume)
 		let computedVolume = Float(padVolume)
 		self._volume = State(initialValue: computedVolume)
-		self.padPlayer = AudioKitPlayerPool.shared.player(
-			for: trackName,
-			volume: computedVolume
-		)
 	}
-	
+
 	func resetPad() {
 		volume = padVolume
-
-		padPlayer.volume = padVolume
-		padPlayer.trackName = trackName
 	}
-	
+
 	var body: some View {
 		PadButton(
 			padSize: padSize,
@@ -357,10 +375,17 @@ struct PadMaker: View {
 					if !isPressed {
 						//print("👇 Finger down!")
 
+						let player = AudioKitPlayerPool.shared.player(
+							for: trackName,
+							volume: Float(padVolume)
+						)
+						player.volume = Float(padVolume)
+						activePlayer = player
+
 						if isRepeating {
-							padPlayer.startNoteRepeat()
+							player.startNoteRepeat()
 						} else {
-							padPlayer.play()
+							player.play()
 						}
 
 						isPressed = true
@@ -370,7 +395,8 @@ struct PadMaker: View {
 					//print("👆 Finger up!")
 
 					isPressed = false
-					padPlayer.stopNoteRepeat()
+					activePlayer?.stopNoteRepeat()
+					activePlayer = nil
 				}
 		)
 		.onLongPressGesture(
@@ -378,7 +404,8 @@ struct PadMaker: View {
 			perform: {
 				print("🆓 \(padText) was unlocked!")
 				isPressed = false
-				padPlayer.stopNoteRepeat()
+				activePlayer?.stopNoteRepeat()
+				activePlayer = nil
 			}
 		)
 		.onChange(of: padDevice) { _ in
@@ -386,7 +413,10 @@ struct PadMaker: View {
 		}
 		.onAppear() {
 			volume = Float(padVolume)
-			padPlayer.volume = Float(padVolume)
+			AudioKitPlayerPool.shared.player(
+				for: trackName,
+				volume: Float(padVolume)
+			).volume = Float(padVolume)
 		}
 	}
 }
