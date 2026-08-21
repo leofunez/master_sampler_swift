@@ -9,7 +9,7 @@ import SwiftUI
 
 struct PadsView: View {
 	@Binding var selectedDevice: DeviceModel
-	
+
 	// Pad Bank
 	@State private var dataSetsFile: DEVICE_SETS_FILES_ENUM = .dv14_data_sets
 	@State private var setListButtonsByDevice: [String] = ["Set 1", "Set 2", "Set 3", "Set 4"]
@@ -25,18 +25,18 @@ struct PadsView: View {
 		"Set 8"
 	]
 	@State private var selectedMakerSet: String = "Set 1"
-	
+
 	// Sounds
 	@StateObject private var loader = SoundsLoader()
 	@State private var soundsByDevice: [SoundModel] = []
-	
+
 	// Maker
 	@State private var makerEditMode: Bool = false
 	@State private var makerIsEditable: Bool = false
-	
+
 	// Note Repeat
 	@State private var isRepeating: Bool = false
-	
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	init(
@@ -44,7 +44,7 @@ struct PadsView: View {
 	) {
 		_selectedDevice = selectedDevice
 	}
-	
+
 	func setSetFileByDevice(device: DeviceModel = .dv14) {
 		switch device {
 		case .dv14:
@@ -59,13 +59,13 @@ struct PadsView: View {
 			dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
 		}
 	}
-	
+
 	func setSetListButtons(device: DeviceModel = .dv14) {
 		// Reset to Set 1
 		selectedSet = "Set 1"
 		// Load sounds
 		loadSounds(newSet: selectedSet)
-		
+
 		// Update SET button list and the sounds filename by selected device
 		switch device {
 		case .dv14:
@@ -80,14 +80,14 @@ struct PadsView: View {
 			setListButtonsByDevice = []
 		}
 	}
-	
+
 	func formatSet(setName: String) -> String {
 		let lowercased = setName.lowercased()
 		let formatted = lowercased.replacingOccurrences(of: " ", with: "_")
-		
+
 		return formatted
 	}
-	
+
 	func loadSounds(newSet: String = "Set 1") {
 		let allSounds = loader.loadSets(filename: dataSetsFile)
 		soundsByDevice = []
@@ -105,18 +105,18 @@ struct PadsView: View {
 					options: selectedDevice != .maker
 					? setListButtonsByDevice
 					: setListMaker,
-					
+
 					buttonWidth: buttonWidth,
-					
+
 					selectedDevice: $selectedDevice,
-					
+
 					selectedOption: selectedDevice != .maker
 					? $selectedSet
 					: $selectedMakerSet
 				)
-				
+
 				Spacer()
-				
+
 				RepeatEditButtons(
 					isEditDisabled: selectedDevice != .maker,
 					buttonWidth: buttonWidth,
@@ -147,7 +147,7 @@ struct PadsView: View {
 			// .Pad Bank
 		}
 		.frame(maxHeight: 50)
-			
+
 		// Pads Grid
 		if selectedDevice != .maker {
 			if (!isTablet) {
@@ -155,14 +155,14 @@ struct PadsView: View {
 					selectedDevice: $selectedDevice,
 					selectedSet: $selectedSet,
 					sounds: $soundsByDevice,
-					isRepeating: isRepeating,
+					isRepeating: $isRepeating
 				)
 			} else {
 				PadGridTablet(
 					selectedDevice: $selectedDevice,
 					selectedSet: $selectedSet,
 					sounds: $soundsByDevice,
-					isRepeating: isRepeating,
+					isRepeating: $isRepeating
 				)
 				.padding(.top, isTablet ? 10 : 0)
 			}
@@ -170,7 +170,7 @@ struct PadsView: View {
 			MakerView(
 				makerSelectedSet: selectedMakerSet,
 				isEditing: makerEditMode,
-				isRepeating: isRepeating,
+				isRepeating: $isRepeating,
 				isEditable: $makerIsEditable
 			)
 			.padding(.top, isTablet ? 10 : 0)

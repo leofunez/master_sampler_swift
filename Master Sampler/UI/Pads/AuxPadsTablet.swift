@@ -9,17 +9,17 @@ import SwiftUI
 
 struct AuxiliariesPadsTablet: View {
 	var padSize: CGFloat = 100
-	var isRepeating: Bool
+	@Binding var isRepeating: Bool
 
 	@Binding var selectedDevice: DeviceModel
 
 	init(
 		padSize: CGFloat = 100,
-		isRepeating: Bool = false,
+		isRepeating: Binding<Bool> = .constant(false),
 		selectedDevice: Binding<DeviceModel>
 	) {
 		self.padSize = padSize
-		self.isRepeating = isRepeating
+		self._isRepeating = isRepeating
 		self._selectedDevice = selectedDevice
 	}
 
@@ -39,7 +39,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.98,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dv14_conga_reverb_1",
@@ -47,7 +47,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 1.1,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dv14_applause",
@@ -55,7 +55,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.97,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 			case .dv5:
 				Pad(
@@ -64,7 +64,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.975,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dv5_dog_1_x2",
@@ -72,7 +72,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.945,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dv5_beep_voice_2",
@@ -80,7 +80,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.985,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dv5_dog_10",
@@ -88,7 +88,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.94,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 			case .dv55:
 				CounterPad(
@@ -103,7 +103,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.95,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dv55_vocal_11",
@@ -111,7 +111,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.96,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dv55_siren_stab_2",
@@ -119,7 +119,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.95,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 			case .dvj:
 				CounterPad(
@@ -134,7 +134,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.97,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dvj_vocal_ahh_1",
@@ -142,7 +142,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.945,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 				Pad(
 					trackName: "dvj_eagle_2",
@@ -150,7 +150,7 @@ struct AuxiliariesPadsTablet: View {
 					padDevice: $selectedDevice,
 					padVolume: 0.98,
 					padSize: padSize,
-					isRepeating: isRepeating
+					isRepeating: $isRepeating
 				)
 			default:
 				HStack {

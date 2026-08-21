@@ -155,7 +155,8 @@ struct Pad: View {
 	var padText: String
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
-	var isRepeating: Bool
+
+	@Binding var isRepeating: Bool
 
 	@Binding var padDevice: DeviceModel
 
@@ -170,14 +171,14 @@ struct Pad: View {
 		padDevice: Binding<DeviceModel>,
 		padVolume: Float,
 		padSize: CGFloat = 100,
-		isRepeating: Bool = false
+		isRepeating: Binding<Bool> = .constant(false)
 	) {
 		self.trackName = trackName
 		self.padText = padText
 		self._padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
-		self.isRepeating = isRepeating
+		self._isRepeating = isRepeating
 
 		let computedVolume = Float(padVolume)
 		self._volume = State(initialValue: computedVolume)
@@ -192,37 +193,6 @@ struct Pad: View {
 		)
 		.id("\(padDevice)-\(trackName)")
 		.frame(width: padSize, height: padSize)
-		/*
-		.simultaneousGesture(
-			DragGesture(minimumDistance: 0)
-				.onChanged { _ in
-					if !isPressed {
-						if isRepeating {
-							padPlayer.startNoteRepeat()
-						} else {
-							padPlayer.play()
-						}
-
-						isPressed = true
-					}
-				}
-				.onEnded { _ in
-					isPressed = false
-					padPlayer.stopNoteRepeat()
-				}
-		)
-		.onLongPressGesture(minimumDuration: 0) {
-			/*
-			if isRepeating {
-				padPlayer.startNoteRepeat()
-			}
-			*/
-		} onPressingChanged: { isPressing in
-			if !isPressing {
-				padPlayer.stopNoteRepeat()
-			}
-		}
-		*/
 		.gesture(
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in
@@ -278,10 +248,8 @@ struct PadMaker: View {
 	var padDevice: DeviceModel = .dv14
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
-	var isRepeating: Bool
 
-	// See the matching comment in Pad — never cache a voice reference
-	// across renders, only for the duration of an active press.
+	@Binding var isRepeating: Bool
 	@State private var activePlayer: AudioKitPlayer?
 
 	@State private var isPressed: Bool = false
@@ -293,14 +261,14 @@ struct PadMaker: View {
 		padDevice: DeviceModel,
 		padVolume: Float,
 		padSize: CGFloat = 100,
-		isRepeating: Bool = false
+		isRepeating: Binding<Bool> = .constant(false)
 	) {
 		self.trackName = trackName
 		self.padText = padText
 		self.padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
-		self.isRepeating = isRepeating
+		self._isRepeating = isRepeating
 
 		// Init Player
 		//volume = Float(padVolume)
@@ -321,35 +289,6 @@ struct PadMaker: View {
 			padDevice: padDevice
 		)
 		.id("\(padDevice)-\(trackName)")
-		/*
-		.simultaneousGesture(
-			DragGesture(minimumDistance: 0)
-				.onChanged { _ in
-					if !isPressed {
-						if isRepeating {
-							padPlayer.startNoteRepeat()
-						} else {
-							padPlayer.play()
-						}
-						//padPlayer.play()
-						isPressed = true
-					}
-				}
-				.onEnded { _ in
-					isPressed = false
-					padPlayer.stopNoteRepeat()
-				}
-		)
-		.onLongPressGesture(minimumDuration: 0) {
-			if isRepeating {
-				padPlayer.startNoteRepeat()
-			}
-		} onPressingChanged: { isPressing in
-			if !isPressing {
-				padPlayer.stopNoteRepeat()
-			}
-		}
-		*/
 		.gesture(
 			DragGesture(minimumDistance: 0)
 				.onChanged { _ in

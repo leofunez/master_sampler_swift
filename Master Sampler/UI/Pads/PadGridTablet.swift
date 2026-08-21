@@ -11,21 +11,20 @@ struct PadGridTablet: View {
 	@Binding var selectedDevice: DeviceModel
 	@Binding var selectedSet: String
 	@Binding var sounds: [SoundModel]
-	
-	var isRepeating: Bool = false
-	
+	@Binding var isRepeating: Bool
+
 	init(
 		selectedDevice: Binding<DeviceModel>,
 		selectedSet: Binding<String>,
 		sounds: Binding<[SoundModel]>,
-		isRepeating: Bool = false
+		isRepeating: Binding<Bool> = .constant(false)
 	) {
 		_selectedDevice = selectedDevice
 		_selectedSet = selectedSet
 		_sounds = sounds
-		self.isRepeating = isRepeating
+		_isRepeating = isRepeating
 	}
-	
+
 	var body: some View {
 		VStack(spacing: 0) {
 			// GeometryReader
@@ -36,7 +35,7 @@ struct PadGridTablet: View {
 				let dynamicCols: CGFloat = 3
 
 				let padSize: CGFloat = (screenWidth - 60) / 4
-				
+
 				let baseWidth = padSize
 				let dynamicsWidth = (screenWidth - baseWidth) - gridSpacing
 				let auxiliariesWidth = dynamicsWidth + baseWidth + gridSpacing
@@ -46,7 +45,7 @@ struct PadGridTablet: View {
 						// Dynamics
 						VStack(spacing: 5) {
 							BlockTitle(text: "Dynamics")
-							
+
 							LazyVGrid(
 								columns: Array(
 									repeating: GridItem(
@@ -63,14 +62,14 @@ struct PadGridTablet: View {
 											let trackName = "\(soundFile.name)"
 											let trackText = "\(soundFile.text)"
 											let trackVolume = Float(soundFile.volume)
-											
+
 											Pad(
 												trackName: trackName,
 												padText: trackText,
 												padDevice: $selectedDevice,
 												padVolume: trackVolume,
 												padSize: padSize,
-												isRepeating: isRepeating,
+												isRepeating: $isRepeating
 											)
 										}
 									}
@@ -79,22 +78,22 @@ struct PadGridTablet: View {
 						}
 						.frame(width: dynamicsWidth)
 						// .Dynamics
-						
+
 						// Base
 						BasePadsTablet(
 							padSize: padSize,
-							isRepeating: isRepeating,
+							isRepeating: $isRepeating,
 							selectedDevice: $selectedDevice
 						)
 						.frame(width: baseWidth)
 						// .Base
 					}
 					.frame(width: screenWidth)
-					
+
 					// Auxiliaries
 					AuxiliariesPadsTablet(
 						padSize: padSize,
-						isRepeating: isRepeating,
+						isRepeating: $isRepeating,
 						selectedDevice: $selectedDevice
 					)
 					.frame(width: auxiliariesWidth)

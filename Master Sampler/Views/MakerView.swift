@@ -11,9 +11,9 @@ import CoreData
 struct EmptyPadView: View {
 	var padSize: CGFloat = 0
 	var index: Int = 1
-	
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
 	var body: some View {
 		HStack {
 			CText(
@@ -63,10 +63,11 @@ struct DeletePadView: View {
 struct MakerView: View {
 	var makerSelectedSet: String = "Set 1"
 	var isEditing: Bool = false
-	var isRepeating: Bool = false
-	
+
+	@Binding var isRepeating: Bool
+
 	@Binding var isEditable: Bool
-	
+
 	@State private var selectedSound: SoundModel = SoundModel(
 		name: "", text: "", device: .dv14, volume: 1.0
 	)
@@ -96,7 +97,7 @@ struct MakerView: View {
 			"Set 8": emptyArray,
 		]
 	}()
-	
+
 	func insertSound(_ sound: SoundModel, into setName: String, at index: Int) {
 		if var setSounds = makerSounds[setName] {
 			if index <= setSounds.count {
@@ -110,14 +111,14 @@ struct MakerView: View {
 			makerSounds[setName] = setSounds
 		}
 	}
-	
+
 	// MARK: CORE DATA - Maker
 	@Environment(\.managedObjectContext) private var viewContext
 	@FetchRequest(entity: MakerBanksEnt.entity(), sortDescriptors: [])
 	private var MakerBanksDB: FetchedResults<MakerBanksEnt>
-	
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
 	func printMakerBanksDB() {
 		for bank in MakerBanksDB {
 			if let data = bank.sounds,
@@ -136,13 +137,13 @@ struct MakerView: View {
 			}
 		}
 	}
-	
+
 	func loadMakerSounds() {
 		let fetchRequest: NSFetchRequest<MakerBanksEnt> = MakerBanksEnt.fetchRequest()
-		
+
 		do {
 			let dataFetched = try viewContext.fetch(fetchRequest)
-			
+
 			for entity in dataFetched {
 				if let data = entity.sounds,
 				   let sounds = try? JSONDecoder().decode([String: [SoundModel]].self, from: data) {
@@ -163,7 +164,7 @@ struct MakerView: View {
 			print("❌ Failed to create entity \(entityName)")
 			return
 		}
-		
+
 		do {
 			let encoded = try JSONEncoder().encode(makerSounds)
 			entity.setValue(encoded, forKey: "sounds")
@@ -173,7 +174,7 @@ struct MakerView: View {
 			print("❌ Failed to save maker sounds to \(entityName): \(error)")
 		}
 	}
-	
+
 	func deleteSound(setName: String, index: Int) {
 		if let setSounds = makerSounds[setName] {
 			if index < setSounds.count {
@@ -187,28 +188,28 @@ struct MakerView: View {
 					into: setName,
 					at: index
 				)
-				
+
 				saveMakerSounds()
 			}
 		}
 	}
-	
+
 	func cleanEntity(_ entityName: String, context: NSManagedObjectContext) {
 		let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
-		
+
 		do {
 			let objects = try context.fetch(fetchRequest)
 			for case let object as NSManagedObject in objects {
 				context.delete(object)
 			}
-			
+
 			try context.save()
 			print("✅ Entity \(entityName) cleaned manually.")
 		} catch {
 			print("❌ Failed to manually clean entity \(entityName): \(error)")
 		}
 	}
-	
+
 	var body: some View {
 		VStack(spacing: 5) {
 			BlockTitle(text: "Custom Sampler")
@@ -238,7 +239,7 @@ struct MakerView: View {
 							// If pad has a sound
 							if makerSounds[makerSelectedSet] != nil {
 								let setSounds = makerSounds[makerSelectedSet]
-								
+
 								if setSounds?.indices.contains(index) == true,
 								let sound = setSounds?[index], !sound.name.isEmpty {
 									let device = DeviceModel(rawValue: sound.device.rawValue)
@@ -284,11 +285,11 @@ struct MakerView: View {
 												padDevice: device!,
 												padVolume: Float(sound.volume),
 												padSize: padSize,
-												isRepeating: isRepeating
+												isRepeating: $isRepeating
 											)
 											.id(device)
 										}
-										
+
 										if isEditing {
 											DeletePadView()
 												.simultaneousGesture(
@@ -350,9 +351,9 @@ struct MakerView: View {
 					into: makerSelectedSet,
 					at: selectedIndex
 				)
-				
+
 				makerAddSound = false
-				
+
 				saveMakerSounds()
 			}
 		}
