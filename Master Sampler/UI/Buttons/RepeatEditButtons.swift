@@ -12,8 +12,10 @@ struct RepeatEditButtons: View {
 	var buttonWidth: CGFloat
 
 	@Binding var isEditing: Bool
-	@Binding var isRepeating: Bool
 	@Binding var selectedDevice: DeviceModel
+
+	// The owner/writer of the global repeat state — see RepeatState.swift.
+	@ObservedObject private var repeatState = RepeatState.shared
 
 	@State var editButtonColor: Color = .green
 	@State var textLabel: String = "Repeat"
@@ -37,19 +39,19 @@ struct RepeatEditButtons: View {
 			HStack(spacing: isTablet ? 12 : 5) {
 				BankButton(
 					text: "1/64",
-					isActive: isRepeating,
+					isActive: repeatState.isRepeating,
 					width: buttonWidth,
 					height: heightView,
-					color: isRepeating ? .green : .gray,
+					color: repeatState.isRepeating ? .green : .gray,
 					symbol: "repeat"
 				)
 				.simultaneousGesture(
 					DragGesture(minimumDistance: 0)
 						.onChanged { _ in
-							isRepeating = true
+							repeatState.isRepeating = true
 						}
 						.onEnded { _ in
-							isRepeating = false
+							repeatState.isRepeating = false
 						}
 				)
 				.onLongPressGesture(
@@ -58,7 +60,7 @@ struct RepeatEditButtons: View {
 					onPressingChanged: { isPressing in
 						if !isPressing {
 							print("🆓 Repeat was unlocked!")
-							isRepeating = false
+							repeatState.isRepeating = false
 						}
 					}
 				)
