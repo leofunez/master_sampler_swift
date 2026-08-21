@@ -156,8 +156,6 @@ struct Pad: View {
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 
-	@Binding var isRepeating: Bool
-
 	@Binding var padDevice: DeviceModel
 
 	@State private var isPressed: Bool = false
@@ -170,15 +168,13 @@ struct Pad: View {
 		padText: String,
 		padDevice: Binding<DeviceModel>,
 		padVolume: Float,
-		padSize: CGFloat = 100,
-		isRepeating: Binding<Bool> = .constant(false)
+		padSize: CGFloat = 100
 	) {
 		self.trackName = trackName
 		self.padText = padText
 		self._padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
-		self._isRepeating = isRepeating
 
 		let computedVolume = Float(padVolume)
 		self._volume = State(initialValue: computedVolume)
@@ -206,7 +202,8 @@ struct Pad: View {
 						player.volume = Float(padVolume)
 						activePlayer = player
 
-						if isRepeating {
+						// Global repeat state - see RepeatState.swift
+						if RepeatState.shared.isRepeating {
 							player.startNoteRepeat()
 						} else {
 							player.play()
@@ -249,7 +246,6 @@ struct PadMaker: View {
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 
-	@Binding var isRepeating: Bool
 	@State private var activePlayer: AudioKitPlayer?
 
 	@State private var isPressed: Bool = false
@@ -260,15 +256,13 @@ struct PadMaker: View {
 		padText: String,
 		padDevice: DeviceModel,
 		padVolume: Float,
-		padSize: CGFloat = 100,
-		isRepeating: Binding<Bool> = .constant(false)
+		padSize: CGFloat = 100
 	) {
 		self.trackName = trackName
 		self.padText = padText
 		self.padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
-		self._isRepeating = isRepeating
 
 		// Init Player
 		//volume = Float(padVolume)
@@ -302,7 +296,8 @@ struct PadMaker: View {
 						player.volume = Float(padVolume)
 						activePlayer = player
 
-						if isRepeating {
+						// Global repeat state - see RepeatState.swift
+						if RepeatState.shared.isRepeating {
 							player.startNoteRepeat()
 						} else {
 							player.play()

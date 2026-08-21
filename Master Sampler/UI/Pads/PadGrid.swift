@@ -11,18 +11,15 @@ struct PadGrid: View {
 	@Binding var selectedDevice: DeviceModel
 	@Binding var selectedSet: String
 	@Binding var sounds: [SoundModel]
-	@Binding var isRepeating: Bool
 
 	init(
 		selectedDevice: Binding<DeviceModel>,
 		selectedSet: Binding<String>,
-		sounds: Binding<[SoundModel]>,
-		isRepeating: Binding<Bool> = .constant(false)
+		sounds: Binding<[SoundModel]>
 	) {
 		_selectedDevice = selectedDevice
 		_selectedSet = selectedSet
 		_sounds = sounds
-		_isRepeating = isRepeating
 	}
 
 	var body: some View {
@@ -66,8 +63,7 @@ struct PadGrid: View {
 										padText: trackText,
 										padDevice: $selectedDevice,
 										padVolume: trackVolume,
-										padSize: padSize,
-										isRepeating: $isRepeating
+										padSize: padSize
 									)
 								}
 							}
@@ -79,7 +75,6 @@ struct PadGrid: View {
 					// Base
 					BasePads(
 						padSize: padSize,
-						isRepeating: $isRepeating,
 						selectedDevice: $selectedDevice
 					)
 					.frame(width: baseWidth)
@@ -90,7 +85,6 @@ struct PadGrid: View {
 				// Auxiliaries
 				AuxiliariesPads(
 					padSize: padSize,
-					isRepeating: $isRepeating,
 					selectedDevice: $selectedDevice
 				)
 				.frame(width: auxiliariesWidth)

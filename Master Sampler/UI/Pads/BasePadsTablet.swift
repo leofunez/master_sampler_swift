@@ -9,17 +9,14 @@ import SwiftUI
 
 struct BasePadsTablet: View {
 	var padSize: CGFloat = 100
-	@Binding var isRepeating: Bool
 
 	@Binding var selectedDevice: DeviceModel
 
 	init(
 		padSize: CGFloat = 100,
-		isRepeating: Binding<Bool> = .constant(false),
 		selectedDevice: Binding<DeviceModel>
 	) {
 		self.padSize = padSize
-		self._isRepeating = isRepeating
 		self._selectedDevice = selectedDevice
 	}
 
@@ -36,32 +33,28 @@ struct BasePadsTablet: View {
 						padText: "Tom [2]",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv14_snare_1",
 						padText: "Snare [1]",
 						padDevice: $selectedDevice,
 						padVolume: 0.99,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv14_snare_2",
 						padText: "Snare [2]",
 						padDevice: $selectedDevice,
 						padVolume: 0.98,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv14_snare_6",
 						padText: "Snare [9]",
 						padDevice: $selectedDevice,
 						padVolume: 0.978,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 				case .dv5:
 					Pad(
@@ -69,32 +62,28 @@ struct BasePadsTablet: View {
 						padText: "Bongo [1]",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_bongo_2",
 						padText: "Bongo [2]",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_laser_gun",
 						padText: "Laser Gun",
 						padDevice: $selectedDevice,
 						padVolume: 0.945,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_lion",
 						padText: "Lion",
 						padDevice: $selectedDevice,
 						padVolume: 0.955,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 				case .dv55:
 					Pad(
@@ -102,32 +91,28 @@ struct BasePadsTablet: View {
 						padText: "Timbal [2]",
 						padDevice: $selectedDevice,
 						padVolume: 0.975,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv55_snare_1",
 						padText: "Snare [1]",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv55_snare_2",
 						padText: "Snare [2]",
 						padDevice: $selectedDevice,
 						padVolume: 0.975,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dv55_snare_6",
 						padText: "Snare [6]",
 						padDevice: $selectedDevice,
 						padVolume: 0.985,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 				default:
 					Pad(
@@ -135,32 +120,28 @@ struct BasePadsTablet: View {
 						padText: "Tom [1]",
 						padDevice: $selectedDevice,
 						padVolume: 0.97,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dvj_snare_3",
 						padText: "Snare [3]",
 						padDevice: $selectedDevice,
 						padVolume: 0.995,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dvj_snare_7",
 						padText: "Snare [7]",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 					Pad(
 						trackName: "dvj_snare_1",
 						padText: "Snare [1]",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
-						padSize: padSize,
-						isRepeating: $isRepeating
+						padSize: padSize
 					)
 				}
 			}

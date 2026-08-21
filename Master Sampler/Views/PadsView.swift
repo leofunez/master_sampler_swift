@@ -34,9 +34,6 @@ struct PadsView: View {
 	@State private var makerEditMode: Bool = false
 	@State private var makerIsEditable: Bool = false
 
-	// Note Repeat
-	@State private var isRepeating: Bool = false
-
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	init(
@@ -121,7 +118,6 @@ struct PadsView: View {
 					isEditDisabled: selectedDevice != .maker,
 					buttonWidth: buttonWidth,
 					isEditing: $makerEditMode,
-					isRepeating: $isRepeating,
 					selectedDevice: $selectedDevice
 				)
 			}
@@ -154,15 +150,13 @@ struct PadsView: View {
 				PadGrid(
 					selectedDevice: $selectedDevice,
 					selectedSet: $selectedSet,
-					sounds: $soundsByDevice,
-					isRepeating: $isRepeating
+					sounds: $soundsByDevice
 				)
 			} else {
 				PadGridTablet(
 					selectedDevice: $selectedDevice,
 					selectedSet: $selectedSet,
-					sounds: $soundsByDevice,
-					isRepeating: $isRepeating
+					sounds: $soundsByDevice
 				)
 				.padding(.top, isTablet ? 10 : 0)
 			}
@@ -170,7 +164,6 @@ struct PadsView: View {
 			MakerView(
 				makerSelectedSet: selectedMakerSet,
 				isEditing: makerEditMode,
-				isRepeating: $isRepeating,
 				isEditable: $makerIsEditable
 			)
 			.padding(.top, isTablet ? 10 : 0)

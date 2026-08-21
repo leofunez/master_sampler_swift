@@ -64,8 +64,6 @@ struct MakerView: View {
 	var makerSelectedSet: String = "Set 1"
 	var isEditing: Bool = false
 
-	@Binding var isRepeating: Bool
-
 	@Binding var isEditable: Bool
 
 	@State private var selectedSound: SoundModel = SoundModel(
@@ -284,8 +282,7 @@ struct MakerView: View {
 												padText: sound.text,
 												padDevice: device!,
 												padVolume: Float(sound.volume),
-												padSize: padSize,
-												isRepeating: $isRepeating
+												padSize: padSize
 											)
 											.id(device)
 										}
