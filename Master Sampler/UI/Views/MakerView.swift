@@ -243,12 +243,12 @@ struct MakerView: View {
 									let device = DeviceModel(rawValue: sound.device.rawValue)
 									ZStack {
 										if sound.name == "dv14_counter" {
-											CounterPad(
+											PadCounter(
 												padSize: padSize
 											)
 											.id(device)
 										} else if sound.name == "dv9_counter" {
-											CounterPad(
+											PadCounter(
 												trackName: "dv9_counter",
 												padSize: padSize,
 												padDevice: .dv14,
@@ -256,21 +256,21 @@ struct MakerView: View {
 											)
 											.id(device)
 										} else if sound.name == "dv55_counter" {
-											CounterPad(
+											PadCounter(
 												padSize: padSize,
 												padDevice: .dv55,
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
 										} else if sound.name == "dvj_counter" {
-											CounterPad(
+											PadCounter(
 												padSize: padSize,
 												padDevice: .dvj,
 												padVolume: Float(sound.volume)
 											)
 											.id(device)
 										} else if sound.name == "dvcl_counter" {
-											CounterPad(
+											PadCounter(
 												padSize: padSize,
 												padDevice: .dvcl,
 												padVolume: Float(sound.volume)

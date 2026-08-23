@@ -1,5 +1,5 @@
 //
-//  AuxPadsTablet.swift
+//  AuxPads.swift
 //  Master Sampler
 //
 //  Created by Leonardo Funez on 20/01/26.
@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct AuxiliariesPadsTablet: View {
-	var padSize: CGFloat = 100
+struct AuxiliariesPads: View {
+	var padSize: CGFloat
 
 	@Binding var selectedDevice: DeviceModel
 
@@ -23,19 +23,21 @@ struct AuxiliariesPadsTablet: View {
 	var body: some View {
 		BlockTitle()
 
-		HStack(spacing: 20) {
+		LazyVGrid(
+			columns: Array(
+				repeating: GridItem(
+					.flexible(),
+					spacing: 10
+				),
+				count: 3
+			),
+			spacing: 10
+		) {
 			switch selectedDevice {
 			case .dv14:
-				CounterPad(
+				PadCounter(
 					padSize: padSize,
 					showDeviceName: false
-				)
-				Pad(
-					trackName: "dv14_jungle_1",
-					padText: "Jungle",
-					padDevice: $selectedDevice,
-					padVolume: 0.98,
-					padSize: padSize
 				)
 				Pad(
 					trackName: "dv14_conga_reverb_1",
@@ -45,10 +47,10 @@ struct AuxiliariesPadsTablet: View {
 					padSize: padSize
 				)
 				Pad(
-					trackName: "dv14_applause",
-					padText: "Applause",
+					trackName: "dv14_jungle_1",
+					padText: "Jungle",
 					padDevice: $selectedDevice,
-					padVolume: 0.97,
+					padVolume: 0.98,
 					padSize: padSize
 				)
 			case .dv5:
@@ -60,17 +62,10 @@ struct AuxiliariesPadsTablet: View {
 					padSize: padSize
 				)
 				Pad(
-					trackName: "dv5_dog_1_x2",
-					padText: "Dog_x2 [1]",
+					trackName: "dv5_vocal_pawn_2",
+					padText: "¡Pawn! [2]",
 					padDevice: $selectedDevice,
-					padVolume: 0.945,
-					padSize: padSize
-				)
-				Pad(
-					trackName: "dv5_beep_voice_2",
-					padText: "Beep Voice [2]",
-					padDevice: $selectedDevice,
-					padVolume: 0.985,
+					padVolume: 0.955,
 					padSize: padSize
 				)
 				Pad(
@@ -81,7 +76,7 @@ struct AuxiliariesPadsTablet: View {
 					padSize: padSize
 				)
 			case .dv55:
-				CounterPad(
+				PadCounter(
 					padSize: padSize,
 					padDevice: .dv55,
 					padVolume: 0.97,
@@ -95,13 +90,6 @@ struct AuxiliariesPadsTablet: View {
 					padSize: padSize
 				)
 				Pad(
-					trackName: "dv55_vocal_11",
-					padText: "Vocal [11]",
-					padDevice: $selectedDevice,
-					padVolume: 0.96,
-					padSize: padSize
-				)
-				Pad(
 					trackName: "dv55_siren_stab_2",
 					padText: "Siren Stab [2]",
 					padDevice: $selectedDevice,
@@ -109,7 +97,7 @@ struct AuxiliariesPadsTablet: View {
 					padSize: padSize
 				)
 			case .dvj:
-				CounterPad(
+				PadCounter(
 					padSize: padSize,
 					padDevice: .dvj,
 					padVolume: 0.975,
@@ -127,13 +115,6 @@ struct AuxiliariesPadsTablet: View {
 					padText: "¡Ahh! [1]",
 					padDevice: $selectedDevice,
 					padVolume: 0.945,
-					padSize: padSize
-				)
-				Pad(
-					trackName: "dvj_eagle_2",
-					padText: "Eagle [2]",
-					padDevice: $selectedDevice,
-					padVolume: 0.98,
 					padSize: padSize
 				)
 			default:

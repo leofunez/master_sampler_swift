@@ -1,13 +1,13 @@
 //
-//  DevicesViewTablet.swift
+//  DevicesTabletView.swift
 //  Master Sampler
 //
-//  Created by Leonardo Funez on 13/06/25.
+//  Created by Leonardo Funez on 22/08/26.
 //
 
 import SwiftUI
 
-struct DevicesViewTablet: View {
+struct DevicesTabletView: View {
 	@Binding var selectedDevice: DeviceModel
 	
 	@State private var buttonDeviceHeight: CGFloat = 0
