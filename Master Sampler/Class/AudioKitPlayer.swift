@@ -16,7 +16,7 @@ final class AudioKitPlayer {
 
 	var volume: Float = 0.5
 
-	var noteRepeatInterval: TimeInterval = 0.045
+	var noteRepeatInterval: TimeInterval = 0.035 // 0.035 - 0.045 - 0.055
 
 	private static let neutralSamplerVolume: AUValue = 0.999
 
