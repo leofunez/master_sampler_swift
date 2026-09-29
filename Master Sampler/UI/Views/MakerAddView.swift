@@ -68,15 +68,15 @@ struct MakerAddView: View {
 				HStack (spacing: 5) {
 					CText(
 						text: "Add New Sound →",
-						size: isTablet ? 14 : 12,
+						size: isTablet ? 16 : 14,
 						color: .white,
 						weight: .bold
 					)
 
 					CText(
 						text: "[Bank \(selectedBankOptions[selectedBank] ?? "A") - Pad \(selectedPad + 1)]",
-						size: isTablet ? 14 : 12,
-						color: .white.opacity(0.5),
+						size: isTablet ? 16 : 14,
+						color: AppColors.DARK_TEXT,
 						weight: .regular
 					)
 				}
@@ -87,29 +87,16 @@ struct MakerAddView: View {
 				Button(action: {
 					isPresented.toggle()
 				}, label: {
-					HStack(spacing: 5) {
-						CText(
-							text: "Close",
-							size: isTablet ? 12 : 10,
-							color: .white,
-							weight: .regular
-						)
-						
-						Image(systemName: "xmark")
-							.foregroundColor(.white)
-							.font(
-								.system(
-									size: isTablet ? 12 : 10,
-									weight: .medium
-								)
+					Image(systemName: "xmark")
+						.foregroundColor(.white)
+						.font(
+							.system(
+								size: isTablet ? 17 : 15,
+								weight: .medium
 							)
-					}
+						)
 				})
 				.padding(10)
-				.background(
-					RoundedRectangle(cornerRadius: 4)
-						.fill(AppColors.DARK)
-				)
 				// .Close
 			}
 			.padding(.horizontal, 20)
@@ -130,11 +117,7 @@ struct MakerAddView: View {
 									CText(
 										text: "\(deviceName)",
 										size: isTablet ? 14 : 12,
-										color: .white.opacity(
-											isTabActive
-											? 1
-											: 0.3
-										),
+										color: isTabActive ? AppColors.WHITE : AppColors.DARK_TEXT,
 										weight: .regular
 									)
 								}
@@ -150,8 +133,6 @@ struct MakerAddView: View {
 									
 									alignment: .bottom
 								)
-								//.background(isTabActive ? AppColors.DARK : AppColors.DARKEST)
-								//.cornerRadius(4)
 								.onTapGesture {
 									selectedOption = device
 								}
@@ -161,7 +142,7 @@ struct MakerAddView: View {
 					.overlay(
 						Rectangle()
 							.frame(height: 1)
-							.foregroundStyle(AppColors.GRAY_DARK),
+							.foregroundStyle(AppColors.DARK_TEXT),
 						
 						alignment: .bottom
 					)
@@ -266,7 +247,7 @@ struct MakerAddView: View {
 									}
 									// .Add
 								}
-								.background(AppColors.DARK)
+								.background(AppColors.DARKER)
 								.cornerRadius(4)
 								// .Sound Row
 							}
