@@ -26,7 +26,7 @@ struct RepeatEditButtons: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	func setWidth() {
-		textLabel = selectedDevice == .maker ? "Repeat / Edit" : "Repeat"
+		textLabel = selectedDevice == .maker ? "Edit / Loop" : "Loop"
 		widthView = (selectedDevice == .maker ? (buttonWidth * 2) : buttonWidth) - 5
 		heightView = isTablet ? 40 : 30
 	}
@@ -37,6 +37,24 @@ struct RepeatEditButtons: View {
 				.frame(width: widthView)
 
 			HStack(spacing: isTablet ? 12 : 5) {
+				if (selectedDevice == .maker) {
+					BankButton(
+						text: !isEditDisabled && isEditing ? "Save" : "Edit",
+						isActive: isEditDisabled,
+						width: buttonWidth,
+						height: heightView,
+						color: isEditing ? .green : .gray
+					)
+					.simultaneousGesture(
+						TapGesture()
+							.onEnded { _ in
+								if !isEditDisabled {
+									isEditing.toggle()
+								}
+							}
+					)
+				}
+
 				BankButton(
 					text: "1/64",
 					isActive: repeatState.isRepeating,
@@ -64,24 +82,6 @@ struct RepeatEditButtons: View {
 						}
 					}
 				)
-
-				if (selectedDevice == .maker) {
-					BankButton(
-						text: !isEditDisabled && isEditing ? "Save" : "Edit",
-						isActive: isEditDisabled,
-						width: buttonWidth,
-						height: heightView,
-						color: isEditing ? .green : .gray
-					)
-					.simultaneousGesture(
-						TapGesture()
-							.onEnded { _ in
-								if !isEditDisabled {
-									isEditing.toggle()
-								}
-							}
-					)
-				}
 			}
 			.frame(height: heightView)
 		}
