@@ -109,13 +109,14 @@ struct MakerView: View {
 			makerSounds[setName] = setSounds
 		}
 	}
+	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	// MARK: CORE DATA - Maker
 	@Environment(\.managedObjectContext) private var viewContext
+	// CORE DATA -> GET
 	@FetchRequest(entity: MakerBanksEnt.entity(), sortDescriptors: [])
 	private var MakerBanksDB: FetchedResults<MakerBanksEnt>
-
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	func printMakerBanksDB() {
 		for bank in MakerBanksDB {
@@ -207,6 +208,7 @@ struct MakerView: View {
 			print("❌ Failed to manually clean entity \(entityName): \(error)")
 		}
 	}
+	// .CORE DATA
 
 	var body: some View {
 		VStack(spacing: 5) {

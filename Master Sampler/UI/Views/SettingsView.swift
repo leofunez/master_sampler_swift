@@ -24,7 +24,8 @@ struct VolumeSlider: View {
 	@FetchRequest(
 		entity: VolumeEnt.entity(),
 		sortDescriptors: []
-	) private var volumeDB: FetchedResults<VolumeEnt>
+	)
+	private var volumeDB: FetchedResults<VolumeEnt>
 
 	// SET
 	func saveVolumeToDB(newVolume: Float, context: NSManagedObjectContext) {
