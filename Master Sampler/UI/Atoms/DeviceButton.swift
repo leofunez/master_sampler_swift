@@ -26,13 +26,13 @@ struct DeviceButton: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
 	let deviceAlias: [String: String] = [
-		"dv14": "Dev1",
-		"dv5" : "Dev2",
-		"dv55": "Dev3",
-		"dvj" : "Dev4",
-		"dv21": "Dev5",
-		"dvcl": "Dev6",
-		"dvcz": "Dev7",
+		"dv14": "Dev_1",
+		"dv5" : "Dev_2",
+		"dv55": "Dev_3",
+		"dvj" : "Dev_4",
+		"dv21": "Dev_5",
+		"dvcl": "Dev_6",
+		"dvcz": "Dev_7",
 	]
 
 	init(
