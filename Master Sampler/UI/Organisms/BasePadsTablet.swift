@@ -46,7 +46,7 @@ struct BasePadsTablet: View {
 						trackName: "dv14_snare_2",
 						padText: "Snare [2]",
 						padDevice: $selectedDevice,
-						padVolume: 0.98,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					Pad(
@@ -75,14 +75,14 @@ struct BasePadsTablet: View {
 						trackName: "dv5_laser_gun",
 						padText: "Laser Gun",
 						padDevice: $selectedDevice,
-						padVolume: 0.945,
+						padVolume: 0.9,
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_lion",
 						padText: "Lion",
 						padDevice: $selectedDevice,
-						padVolume: 0.955,
+						padVolume: 0.91,
 						padSize: padSize
 					)
 				case .dv55:
