@@ -6,20 +6,75 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct VolumeSlider: View {
 	@Binding var value: Double
-	var height: CGFloat = 1 // Set your custom height here
-	
+	var height: CGFloat = 1
+
+	@State private var initValue: Float = 5.0
+
+	// Control left-right limits
+	@State private var lastProcessedStep: Int = 5
+
+	// MARK: CORE DATA - VolumeEnt
+	@Environment(\.managedObjectContext) private var viewContext
+
+	// GET
+	@FetchRequest(
+		entity: VolumeEnt.entity(),
+		sortDescriptors: []
+	) private var volumeDB: FetchedResults<VolumeEnt>
+
+	// SET
+	func saveVolumeToDB(newVolume: Float, context: NSManagedObjectContext) {
+		do {
+			let volume: VolumeEnt
+
+			if let existing = volumeDB.first {
+				volume = existing
+			} else {
+				volume = VolumeEnt(context: context)
+			}
+
+			volume.value = newVolume
+
+			try context.save()
+
+			print("✅ Volume saved/updated to: \(newVolume)")
+		} catch {
+			print("❌ Failed to save/update volume: \(error.localizedDescription)")
+		}
+	}
+	// .CORE DATA
+
 	var body: some View {
 		GeometryReader { geometry in
 			let totalWidth = geometry.size.width - 24 // Account for thumb padding
-			let percentage = (value - 1) / (11 - 1) // 0...10 step mapping
+			let percentage = (initValue - 1) / (11 - 1) // 0...10 step mapping
 			
 			ZStack(alignment: .leading) {
-				Slider(value: $value, in: 1...11, step: 1.0)
+				Slider(value: $initValue, in: 1...11, step: 1.0)
 					.tint(.clear)
 					.opacity(0.03)
+					.onChange(of: initValue) { newValue in
+						let intValue = Int(newValue)
+
+						if (intValue != lastProcessedStep) {
+							lastProcessedStep = intValue
+
+							if (intValue >= 0 || intValue <= 10) {
+								saveVolumeToDB(
+									newVolume: Float(intValue),
+									context: viewContext
+								)
+							}
+						}
+					}
+					.onAppear {
+						// Set the initial value with the one of DB
+						self.initValue = volumeDB.first?.value ?? 5.0
+					}
 				
 				// Progress Track
 				Group {
