@@ -8,7 +8,7 @@ import SwiftUI
 import CoreData
 
 struct DevicesButtons: View {
-	let devices: [DeviceModel] = [.dv14, .dv5, .dv55, .dvj, .maker]
+	let devices: [DeviceModel] = [.maker, .dv14, .dv5, .dv55, .dvj]
 	
 	@Binding var selectedDevice: DeviceModel
 	@State var deviceButtonColor: Color = .orange
