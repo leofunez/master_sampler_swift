@@ -43,7 +43,7 @@ struct AuxiliariesPads: View {
 					trackName: "dv14_conga_reverb_1",
 					padText: "Conga Reverb",
 					padDevice: $selectedDevice,
-					padVolume: 1.1,
+					padVolume: 1.0,
 					padSize: padSize
 				)
 				Pad(
