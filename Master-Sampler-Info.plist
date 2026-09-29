@@ -4,9 +4,9 @@
 <dict>
 	<key>UIAppFonts</key>
 	<array>
-		<string>JetBrainsMono-ExtraBold.ttf</string>
-		<string>JetBrainsMono-Bold.ttf</string>
-		<string>JetBrainsMono-Regular.ttf</string>
+		<string>KodeMono-Regular.ttf</string>
+		<string>KodeMono-Medium.ttf</string>
+		<string>KodeMono-Bold.ttf</string>
 	</array>
 </dict>
 </plist>
