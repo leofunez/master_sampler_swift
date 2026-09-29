@@ -116,8 +116,7 @@ struct PadButton: View {
 				.frame(maxWidth: padSize, alignment: .leading)
 				.foregroundColor(.black)
 			}
-			.padding(.horizontal, 15)
-			.padding(.vertical, 15)
+			.padding(15)
 			// .Pad Text
 		}
 		.cornerRadius(8)

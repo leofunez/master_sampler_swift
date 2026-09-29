@@ -8,10 +8,10 @@
 import SwiftUI
 
 struct AppColors {
-	static let DARK = Color(hex: "#232935")
-	static let DARKER = Color(hex: "#1B202B")
-	static let DARKEST = Color(hex: "#181D28")
-	static let DARK_TEXT = Color(hex: "#515B5E")
+	static let DARK = Color(hex: "#1B2027")
+	static let DARKER = Color(hex: "#13171C")
+	static let DARKEST = Color(hex: "#0B0D10")
+	static let DARK_TEXT = Color(hex: "#404752")
 	
 	static let BLACK = Color(hex: "#181E1F")
 	static let BLACK_DARK = Color(hex: "#151819")
