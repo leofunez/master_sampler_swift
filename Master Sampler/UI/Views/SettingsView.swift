@@ -9,44 +9,14 @@ import SwiftUI
 import CoreData
 
 struct VolumeSlider: View {
-	@Binding var value: Double
-	var height: CGFloat = 1
-
-	@State private var initValue: Float = 5.0
+	@State private var initValue: Float = VolumeState.defaultDbValue
 
 	// Control left-right limits
-	@State private var lastProcessedStep: Int = 5
+	@State private var lastProcessedStep: Int = Int(VolumeState.defaultDbValue)
 
-	// MARK: CORE DATA - VolumeEnt
+	// MARK: CORE DATA - VolumeEnt via VolumeState (single source of truth)
 	@Environment(\.managedObjectContext) private var viewContext
-
-	// GET
-	@FetchRequest(
-		entity: VolumeEnt.entity(),
-		sortDescriptors: []
-	)
-	private var volumeDB: FetchedResults<VolumeEnt>
-
-	// SET
-	func saveVolumeToDB(newVolume: Float, context: NSManagedObjectContext) {
-		do {
-			let volume: VolumeEnt
-
-			if let existing = volumeDB.first {
-				volume = existing
-			} else {
-				volume = VolumeEnt(context: context)
-			}
-
-			volume.value = newVolume
-
-			try context.save()
-
-			print("✅ Volume saved/updated to: \(newVolume)")
-		} catch {
-			print("❌ Failed to save/update volume: \(error.localizedDescription)")
-		}
-	}
+	@ObservedObject private var volumeState = VolumeState.shared
 	// .CORE DATA
 
 	var body: some View {
@@ -65,16 +35,18 @@ struct VolumeSlider: View {
 							lastProcessedStep = intValue
 
 							if (intValue >= 0 || intValue <= 10) {
-								saveVolumeToDB(
-									newVolume: Float(intValue),
+								volumeState.setDb(
+									Float(intValue),
 									context: viewContext
 								)
 							}
 						}
 					}
 					.onAppear {
-						// Set the initial value with the one of DB
-						self.initValue = volumeDB.first?.value ?? 5.0
+						// Restore persisted value, then sync slider UI.
+						volumeState.loadFromStore(context: viewContext)
+						self.initValue = volumeState.dbValue
+						self.lastProcessedStep = Int(volumeState.dbValue)
 					}
 				
 				// Progress Track
@@ -109,19 +81,47 @@ struct VolumeSlider: View {
 }
 
 struct RepeatLevelSlider: View {
-	@Binding var value: Double
-	var height: CGFloat = 1 // Set your custom height here
-	
+	@State private var initValue: Float = RepeatState.defaultLevel
+
+	// Control left-right limits (dedupe: only persist once per integer step).
+	@State private var lastProcessedStep: Int = Int(RepeatState.defaultLevel)
+
+	// MARK: CORE DATA - RepeatLevelEnt via RepeatState (single source of truth)
+	@Environment(\.managedObjectContext) private var viewContext
+	@ObservedObject private var repeatState = RepeatState.shared
+	// .CORE DATA
+
 	var body: some View {
 		GeometryReader { geometry in
 			let totalWidth = geometry.size.width - 24 // Account for thumb padding
-			let percentage = (value - 1) / (3 - 1) // 1...3 step mapping
-			
+			let percentage = initValue / 10 // 0...10 level mapping
+
 			ZStack(alignment: .leading) {
 				// 1. Native Slider (invisible, driving the touch gestures)
-				Slider(value: $value, in: 1...3, step: 1.0)
+				Slider(value: $initValue, in: 0...10, step: 1.0)
 					.tint(.clear) // Hides native bar track
 					.opacity(0.03) // Keeps it alive for gestures
+					.onChange(of: initValue) { newValue in
+						let intValue = Int(newValue)
+
+						if intValue != lastProcessedStep {
+							lastProcessedStep = intValue
+
+							if intValue >= 0 && intValue <= 10 {
+								repeatState.setLevel(
+									Float(intValue),
+									context: viewContext
+								)
+							}
+						}
+					}
+					.onAppear {
+						// Restore persisted value, then sync slider UI.
+						repeatState.loadFromStore(context: viewContext)
+
+						self.initValue = repeatState.level
+						self.lastProcessedStep = Int(repeatState.level)
+					}
 				
 				// 2. Your Custom Height Progress Track
 				Group {
@@ -177,9 +177,7 @@ struct SettingsVolumeView: View {
 				)
 			}
 			
-			VolumeSlider(
-				value: $sliderValue
-			)
+			VolumeSlider()
 			
 			HStack {
 				CText(
@@ -209,14 +207,14 @@ struct SettingsVolumeView: View {
 }
 
 struct SettingsRepeatLevelView: View {
-	@State private var sliderValue: Double = 2.0
-	
+	@ObservedObject private var repeatState = RepeatState.shared
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
 	var currentLabel: String {
-		switch sliderValue {
-		case 1: return "Low"
-		case 3: return "High"
+		switch Int(repeatState.level) {
+		case 0...3: return "Low"
+		case 7...10: return "High"
 		default: return "Mid"
 		}
 	}
@@ -240,10 +238,7 @@ struct SettingsRepeatLevelView: View {
 				)
 			}
 			
-			RepeatLevelSlider(
-				value: $sliderValue,
-				height: 12
-			)
+			RepeatLevelSlider()
 			
 			HStack {
 				CText(
