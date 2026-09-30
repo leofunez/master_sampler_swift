@@ -125,14 +125,20 @@ struct PadsView: View {
 			.frame(maxWidth: .infinity)
 			// When device changed
 			.onChange(of: selectedDevice) { _ in
+				AudioKitPlayerPool.shared.stopAllNoteRepeats()
+
 				setSetListButtons(device: selectedDevice)
 				setSetFileByDevice(device: selectedDevice)
+
 				loadSounds(newSet: "Set 1")
+
 				makerEditMode = false
 				makerIsEditable = false
 			}
 			// When set changed
 			.onChange(of: selectedSet) { _ in
+				AudioKitPlayerPool.shared.stopAllNoteRepeats()
+
 				loadSounds(newSet: selectedSet)
 			}
 			// Init
