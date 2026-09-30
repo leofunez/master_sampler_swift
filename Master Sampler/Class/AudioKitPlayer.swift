@@ -14,9 +14,12 @@ final class AudioKitPlayer {
 
 	private(set) var trackName: String = ""
 
+	// Per-sound base from JSON/pad, vs. effective after master multiplier.
+	// `volume` is what `play()` uses; pool keeps it as base * master.
+	var baseVolume: Float = 0.5
 	var volume: Float = 0.5
 
-	var noteRepeatInterval: TimeInterval = 0.035 // 0.035 - 0.045 - 0.055
+	var noteRepeatInterval: TimeInterval = 0.055
 
 	private static let neutralSamplerVolume: AUValue = 0.999
 
@@ -26,10 +29,13 @@ final class AudioKitPlayer {
 		sampler.volume = Self.neutralSamplerVolume
 	}
 
-	func reload(trackName: String, volume: Float) {
+	func reload(trackName: String, volume: Float, masterVolume: Float = 1.0) {
 		stopNoteRepeat()
+
 		self.trackName = trackName
-		self.volume = volume
+		self.baseVolume = volume
+		self.volume = baseVolume * masterVolume
+
 		do {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
 			sampler.volume = Self.neutralSamplerVolume
@@ -66,6 +72,10 @@ final class AudioKitPlayer {
 		return UInt8(max(1, (clamped * 127).rounded()))
 	}
 
+	func applyMaster(_ master: Float) {
+		volume = baseVolume * min(max(master, 0), 1)
+	}
+
 	func play() {
 		do {
 			try sampler.play(noteNumber: 60, velocity: velocityFromVolume(), channel: 0)
@@ -76,16 +86,28 @@ final class AudioKitPlayer {
 
 	func startNoteRepeat(interval: TimeInterval? = nil) {
 		stopNoteRepeat()
+
 		let interval = interval ?? noteRepeatInterval
-		noteRepeatTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+		let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
 			self?.play()
 		}
-		RunLoop.current.add(noteRepeatTimer!, forMode: .common)
+
+		RunLoop.current.add(timer, forMode: .common)
+
+		noteRepeatTimer = timer
 	}
 
 	func stopNoteRepeat() {
 		noteRepeatTimer?.invalidate()
 		noteRepeatTimer = nil
+	}
+
+	func stopNote() {
+		do {
+			try sampler.stop(noteNumber: 60, channel: 0)
+		} catch {
+			// Best-effort release of a one-shot keep-alive voice.
+		}
 	}
 
 	func destroy() {
