@@ -25,29 +25,55 @@ struct ContentView: View {
 	@State private var selectedSet: String = "Set 1"
 
 	@State private var keepAliveTimer: Timer?
+	@State private var keepAlivePlayer: AudioKitPlayer?
+	@Environment(\.scenePhase) private var scenePhase
 
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	// It looks like the audio, after 3 seconds with no press, turns down.
 	// This function is to avoid the audio drops when the device is connected via USB-C.
+	// Uses a dedicated (non-pooled) player so the 1.5s tick never pollutes
+	// the shared pool LRU or fights user pads for voices.
 	private func playKeepAliveTick() {
-		let player = AudioKitPlayerPool.shared.player(
-			for: "dv14_hihat_closed_3",
-			volume: 0.06
-		)
+		if keepAlivePlayer == nil {
+			let player = AudioKitPlayer()
+
+			player.reload(
+				trackName: "dv14_hihat_closed_3",
+				volume: 0.06,
+				masterVolume: AudioKitPlayerPool.shared.globalVolume
+			)
+
+			keepAlivePlayer = player
+		} else {
+			keepAlivePlayer?.baseVolume = 0.06
+			keepAlivePlayer?.applyMaster(AudioKitPlayerPool.shared.globalVolume)
+		}
+
+		guard let player = keepAlivePlayer else { return }
 
 		player.play()
+
+		// Release the one-shot voice after it has sounded so repeated
+		// ticks can't stack hanging sampler voices over a long session.
+		let tickPlayer = player
+
+		DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+			tickPlayer.stopNote()
+		}
 	}
 
 	private func startKeepAlive() {
-		keepAliveTimer?.invalidate()
+		stopKeepAlive()
 
 		playKeepAliveTick()
 
-		let timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { _ in
+		let timer = Timer(timeInterval: 1.5, repeats: true) { _ in
 			playKeepAliveTick()
 		}
+
 		RunLoop.current.add(timer, forMode: .common)
+
 		keepAliveTimer = timer
 	}
 
@@ -76,11 +102,26 @@ struct ContentView: View {
 		)
 		.onAppear {
 			keepScreenOn(true)
+
+			VolumeState.shared.loadFromStore()
+			RepeatState.shared.loadFromStore()
+
 			startKeepAlive()
 		}
 		.onDisappear {
 			keepScreenOn(false)
+
 			stopKeepAlive()
+
+			AudioKitPlayerPool.shared.stopAllNoteRepeats()
+		}
+		.onChange(of: scenePhase) { phase in
+			if phase == .background {
+				stopKeepAlive()
+				AudioKitPlayerPool.shared.stopAllNoteRepeats()
+			} else if phase == .active {
+				startKeepAlive()
+			}
 		}
 	}
 }
