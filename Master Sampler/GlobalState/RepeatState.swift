@@ -6,14 +6,122 @@
 //
 
 import Combine
+import CoreData
 import Foundation
 
-// RepeatEditButtons is the only writer; any view that needs the
+// RepeatEditButtons is the only writer of isRepeating; any view that needs the
 // value, most notably Pad/PadMaker, reads it directly from here.
+// Repeat level (slider 0...10 -> interval seconds) persists via RepeatLevelEnt,
+// mirroring VolumeState/VolumeEnt. Audio hot path stays O(1): the interval is
+// pushed to the pool once per change, never fetched per play.
 final class RepeatState: ObservableObject {
 	static let shared = RepeatState()
 
 	@Published var isRepeating: Bool = false
 
+	static let defaultLevel: Float = 5.0
+	static let levelRange: ClosedRange<Float> = 0...10
+
+	@Published var level: Float = defaultLevel
+
+	var interval: TimeInterval {
+		Self.levelToInterval(level)
+	}
+
 	private init() {}
+
+	// MARK: Intervals
+	/// Slider level 0...10 -> repeat interval seconds.
+	/// 00 -> 0.09, 01 -> 0.08, 02 -> 0.07, 03 -> 0.065, 04 -> 0.06,
+	/// 05 -> 0.055, 06 -> 0.05, 07 -> 0.045, 08 -> 0.04, 09 -> 0.035, 10 -> 0.03
+	static let intervals: [TimeInterval] = [
+		0.09, 0.08, 0.07, 0.065, 0.06, 0.055, 0.05, 0.045, 0.04, 0.035, 0.03
+	]
+
+	static func levelToInterval(_ level: Float) -> TimeInterval {
+		let clamped = min(max(level.rounded(), levelRange.lowerBound), levelRange.upperBound)
+		return intervals[Int(clamped)]
+	}
+
+	static func intervalToLevel(_ interval: TimeInterval) -> Float {
+		var best: Int = Int(defaultLevel)
+		var bestDistance = TimeInterval.greatestFiniteMagnitude
+		for (index, candidate) in intervals.enumerated() {
+			let distance = abs(candidate - interval)
+			if distance < bestDistance {
+				bestDistance = distance
+				best = index
+			}
+		}
+		return Float(best)
+	}
+
+	// MARK: Persistence
+	private func resolveContext(_ context: NSManagedObjectContext?) -> NSManagedObjectContext {
+		if let context {
+			return context
+		}
+		return PersistenceController.shared.container.viewContext
+	}
+
+	private func fetchRepeatLevel(context: NSManagedObjectContext) -> RepeatLevelEnt? {
+		let request = RepeatLevelEnt.fetchRequest()
+		request.fetchLimit = 1
+		return (try? context.fetch(request))?.first
+	}
+
+	/// Load saved level (if any) and push its interval to the audio pool.
+	/// Call once at launch before first repeat, and on Settings appear.
+	func loadFromStore(context: NSManagedObjectContext? = nil) {
+		let ctx = resolveContext(context)
+		var loaded: Float = Self.defaultLevel
+
+		ctx.performAndWait {
+			loaded = fetchRepeatLevel(context: ctx)?.value ?? Self.defaultLevel
+		}
+
+		let clamped = min(max(loaded, Self.levelRange.lowerBound), Self.levelRange.upperBound)
+
+		publishLevel(clamped)
+		AudioKitPlayerPool.shared.setGlobalRepeatInterval(Self.levelToInterval(clamped))
+	}
+
+	/// Persist new slider level and live-update all cached players.
+	func setLevel(_ newLevel: Float, context: NSManagedObjectContext? = nil) {
+		let ctx = resolveContext(context)
+		let clamped = min(max(newLevel, Self.levelRange.lowerBound), Self.levelRange.upperBound)
+		ctx.performAndWait {
+			let stored: RepeatLevelEnt
+			if let existing = fetchRepeatLevel(context: ctx) {
+				stored = existing
+			} else {
+				stored = RepeatLevelEnt(context: ctx)
+			}
+			stored.value = clamped
+			do {
+				if ctx.hasChanges {
+					try ctx.save()
+				}
+				print("✅ Repeat level saved/updated to: \(clamped)")
+			} catch {
+				print("❌ Failed to save/update repeat level: \(error.localizedDescription)")
+			}
+		}
+		publishLevel(clamped)
+		AudioKitPlayerPool.shared.setGlobalRepeatInterval(Self.levelToInterval(clamped))
+	}
+
+	private func publishLevel(_ value: Float) {
+		if Thread.isMainThread {
+			level = value
+		} else {
+			DispatchQueue.main.sync {
+				level = value
+			}
+		}
+	}
+
+	func setLevel(_ newLevel: Int, context: NSManagedObjectContext? = nil) {
+		setLevel(Float(newLevel), context: context)
+	}
 }
