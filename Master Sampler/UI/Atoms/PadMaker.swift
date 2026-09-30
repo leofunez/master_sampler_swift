@@ -62,7 +62,6 @@ struct PadMaker: View {
 							for: trackName,
 							volume: Float(padVolume)
 						)
-						player.volume = Float(padVolume)
 						activePlayer = player
 						
 						// Global repeat state - see RepeatState.swift
@@ -97,10 +96,15 @@ struct PadMaker: View {
 		}
 		.onAppear() {
 			volume = Float(padVolume)
-			AudioKitPlayerPool.shared.player(
+
+			_ = AudioKitPlayerPool.shared.player(
 				for: trackName,
 				volume: Float(padVolume)
-			).volume = Float(padVolume)
+			)
+		}
+		.onDisappear() {
+			activePlayer?.stopNoteRepeat()
+			activePlayer = nil
 		}
 	}
 }
