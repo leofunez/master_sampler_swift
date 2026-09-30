@@ -892,5 +892,41 @@
 		"text": "Synth [7]",
 		"device": "dvcl",
 		"volume": 0.965
+	},
+	{
+		"name": "dvcl_train_1_1",
+		"text": "Train [1]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_train_1_2",
+		"text": "Train_ [1]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_train_2_1",
+		"text": "Train [2]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_train_2_2",
+		"text": "Train_ [2]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_train_3_1",
+		"text": "Train [2]",
+		"device": "dvcl",
+		"volume": 0.965
+	},
+	{
+		"name": "dvcl_train_3_2",
+		"text": "Train_ [3]",
+		"device": "dvcl",
+		"volume": 0.965
 	}
 ]

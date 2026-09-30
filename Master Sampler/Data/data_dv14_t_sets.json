@@ -67,13 +67,13 @@
 			"name": "dv14_vocal_hoo_9",
 			"text": "¡Hoo! [9]",
 			"device": "dv14",
-			"volume": 0.955
+			"volume": 0.925
 		},
 		{
 			"name": "dv14_monkey_1",
 			"text": "Monkey [1]",
 			"device": "dv14",
-			"volume": 0.945
+			"volume": 0.8
 		}
 	],
 	"set_2": [
@@ -87,13 +87,13 @@
 			"name": "dv14_tom_elect_7",
 			"text": "Tom Elect.[7]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.96
 		},
 		{
 			"name": "dv14_tom_elect_5",
 			"text": "Tom Elect.[5]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.96
 		},
 		
 		{
@@ -112,7 +112,7 @@
 			"name": "dv14_agogo_1",
 			"text": "Agogo [1]",
 			"device": "dv14",
-			"volume": 0.984
+			"volume": 1.0
 		},
 
 		{
@@ -138,7 +138,7 @@
 			"name": "dv14_buzzer_1",
 			"text": "Buzzer [1]",
 			"device": "dv14",
-			"volume": 0.972
+			"volume": 0.96
 		},
 		{
 			"name": "dv14_dog_1",
@@ -241,20 +241,20 @@
 			"name": "dv14_timbal_2",
 			"text": "Timbale [2]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 1.0
 		},
 		{
 			"name": "dv14_timbal_1",
 			"text": "Timbale [1]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.99
 		},
 
 		{
 			"name": "dv14_whistle_1",
 			"text": "Whistle [1]",
 			"device": "dv14",
-			"volume": 0.95
+			"volume": 0.90
 		},
 		{
 			"name": "dv14_handclap_2",
@@ -299,7 +299,7 @@
 			"name": "dv14_car_horn_3",
 			"text": "Car Horn [3]",
 			"device": "dv14",
-			"volume": 0.935
+			"volume": 0.9
 		},
 		{
 			"name": "dv14_agogo_4",
