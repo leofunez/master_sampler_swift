@@ -102,9 +102,12 @@ struct ContentView: View {
 		)
 		.onAppear {
 			keepScreenOn(true)
-
+			
+			// Load GlobalStates
 			VolumeState.shared.loadFromStore()
 			RepeatState.shared.loadFromStore()
+			PadThemeState.shared.loadFromStore()
+			// .Load GlobalStates
 
 			startKeepAlive()
 		}
