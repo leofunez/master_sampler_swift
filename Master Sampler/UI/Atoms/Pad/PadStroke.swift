@@ -1,0 +1,82 @@
+//
+//  PadStroke.swift
+//  Master Sampler
+//
+//  Created by Leonardo Funez on 1/10/26.
+//
+
+import SwiftUI
+
+struct PadStroke: View {
+	var padSize: CGFloat = 100
+	var padText: String
+	var padDevice: DeviceModel
+	var padColor: Color = AppColors.GREEN
+	var showDeviceName: Bool = false
+	var colorRegular: Color
+	var colorLight: Color
+	var isPressed: Bool
+	var isStroke: Bool = false
+	
+	private let darkColor: Color = AppColors.DARK
+	private let darkerColor: Color = AppColors.DARKER
+	private let padRadius: CGFloat = 8
+	private let innerBgSize: CGFloat = 90
+	
+	var body: some View {
+		ZStack {
+			// 1. Device Border
+			RoundedRectangle(cornerRadius: padRadius - 2)
+				.fill(padColor)
+			
+			// 2. Cross
+			if(!isStroke) {
+				Group {
+					// Vertical line
+					Rectangle()
+						.fill(darkerColor)
+						.frame(width: 8, height: padSize)
+					
+					// Horizontal line
+					Rectangle()
+						.fill(darkerColor)
+						.frame(width: padSize, height: 10)
+				}
+			}
+			
+			// 3. Center BG
+			RoundedRectangle(cornerRadius: padRadius - (isPressed ? 3 : 4))
+				.fill(
+					RadialGradient(
+						colors: [darkColor, darkerColor],
+						center: .center,
+						startRadius: 0,
+						endRadius: isPressed ? 60 : 40
+					)
+				)
+				.frame(
+					width: padSize - (isPressed ? 12 : 10),
+					height: padSize - (isPressed ? 12 : 10)
+				)
+			
+			// 4. Text
+			VStack {
+				Spacer()
+				
+				HStack {
+					CText(
+						text: padText,
+						size: 8,
+						color: isPressed ? AppColors.WHITE.opacity(0.9) : AppColors.GRAY_LIGHT,
+						weight: .bold
+					)
+					
+					Spacer()
+				}
+			}
+			.padding(14) // Adjust the text inside the pad
+		}
+		.frame(width: padSize, height: padSize)
+		.background(darkerColor)
+	}
+}
