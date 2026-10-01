@@ -388,6 +388,16 @@ struct SettingsPadThemeView: View {
 
 struct SettingsPadColorStyleView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+
+	// MARK: CORE DATA - PadColorStyleEnt via PadColorStyleState (single source of truth)
+	@Environment(\.managedObjectContext) private var viewContext
+	@ObservedObject private var colorStyleState = PadColorStyleState.shared
+	// .CORE DATA
+
+	private func handleSelectedPadColor(newColor: PadColorStyleEnum) {
+		guard newColor != colorStyleState.colorStyle else { return }
+		colorStyleState.setColorStyle(newColor, context: viewContext)
+	}
 	
 	var body: some View {
 		VStack(alignment: .leading, spacing: 20) {
@@ -409,10 +419,34 @@ struct SettingsPadColorStyleView: View {
 			}
 			
 			HStack(spacing: 30) {
-				Checkbox(text: "Original", isActive: false)
-				Checkbox(text: "Neon", isActive: false)
-				Checkbox(text: "Pastel", isActive: false)
+				Checkbox(
+					text: "Original",
+					isActive: colorStyleState.colorStyle == .original
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .original)
+				}
+				
+				Checkbox(
+					text: "Neon",
+					isActive: colorStyleState.colorStyle == .neon
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .neon)
+				}
+
+				Checkbox(
+					text: "Pastel",
+					isActive: colorStyleState.colorStyle == .pastel
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .pastel)
+				}
 			}
+		}
+		.onAppear {
+			// Restore persisted value so the checkmarks reflect the stored style.
+			colorStyleState.loadFromStore(context: viewContext)
 		}
 	}
 }
