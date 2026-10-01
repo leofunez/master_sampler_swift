@@ -24,8 +24,8 @@ struct PadSolid: View {
 			VStack {}
 				.frame(maxWidth: padSize, maxHeight: padSize)
 				.border(
-					colorLight.opacity(0.9),
-					width: 5
+					colorLight,
+					width: 8
 				)
 			// .Border
 			
