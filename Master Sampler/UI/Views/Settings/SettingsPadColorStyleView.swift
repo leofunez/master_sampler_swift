@@ -28,7 +28,7 @@ struct SettingsPadColorStyleView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isTablet ? 19 : 17,
+							size: isTablet ? 17 : 15,
 							weight: .medium
 						)
 					)

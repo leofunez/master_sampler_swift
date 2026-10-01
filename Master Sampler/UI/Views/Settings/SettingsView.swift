@@ -15,7 +15,7 @@ struct ModalSettingsView: View {
 	
 	var body: some View {
 		NavigationStack {
-			ScrollView {
+			ScrollView(showsIndicators: false) {
 				VStack(alignment: .leading, spacing: 0) {
 					// Header
 					HStack {
@@ -63,6 +63,8 @@ struct ModalSettingsView: View {
 					SettingsVolumeView()
 					Divider()
 					SettingsRepeatLevelView()
+					Divider()
+					SettingsBackgroundView()
 					Divider()
 					SettingsPadColorStyleView()
 					Divider()

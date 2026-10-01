@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-
 struct SettingsDonateView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	

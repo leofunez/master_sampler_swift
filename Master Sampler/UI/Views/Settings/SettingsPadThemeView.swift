@@ -30,7 +30,7 @@ struct SettingsPadThemeView: View {
 	}
 	
 	var body: some View {
-		VStack(alignment: .leading) {
+		VStack(alignment: .leading, spacing: 20) {
 			HStack (alignment: .center) {
 				Image(systemName: "camera.metering.center.weighted.average")
 					.foregroundColor(.white)
