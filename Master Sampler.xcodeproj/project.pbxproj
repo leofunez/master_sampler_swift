@@ -14,6 +14,8 @@
 		A3D81556306C36A100766056 /* RepeatLevelEnt+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D81550306C36A100766056 /* RepeatLevelEnt+CoreDataProperties.swift */; };
 		A3D81557306C36A100766056 /* RepeatLevelEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D8154F306C36A100766056 /* RepeatLevelEnt+CoreDataClass.swift */; };
 		A3D81558306C36A100766056 /* PadThemeEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D8154D306C36A100766056 /* PadThemeEnt+CoreDataClass.swift */; };
+		A3D827B3306F0D5300766056 /* PadColorStyleEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D827B1306F0D5300766056 /* PadColorStyleEnt+CoreDataClass.swift */; };
+		A3D827B4306F0D5300766056 /* PadColorStyleEnt+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D827B2306F0D5300766056 /* PadColorStyleEnt+CoreDataProperties.swift */; };
 		A3E4CC592DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E4CC572DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataProperties.swift */; };
 		A3E4CC5B2DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E4CC562DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataClass.swift */; };
 		A3E4CC662DF79C2D008EF2B3 /* DeviceEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E4CC642DF79C2D008EF2B3 /* DeviceEnt+CoreDataClass.swift */; };
@@ -27,6 +29,8 @@
 		A3D81550306C36A100766056 /* RepeatLevelEnt+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RepeatLevelEnt+CoreDataProperties.swift"; path = "Master Sampler/CoreData/RepeatLevelEnt+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		A3D81551306C36A100766056 /* VolumeEnt+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VolumeEnt+CoreDataClass.swift"; path = "Master Sampler/CoreData/VolumeEnt+CoreDataClass.swift"; sourceTree = "<group>"; };
 		A3D81552306C36A100766056 /* VolumeEnt+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VolumeEnt+CoreDataProperties.swift"; path = "Master Sampler/CoreData/VolumeEnt+CoreDataProperties.swift"; sourceTree = "<group>"; };
+		A3D827B1306F0D5300766056 /* PadColorStyleEnt+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PadColorStyleEnt+CoreDataClass.swift"; path = "Master Sampler/CoreData/PadColorStyleEnt+CoreDataClass.swift"; sourceTree = "<group>"; };
+		A3D827B2306F0D5300766056 /* PadColorStyleEnt+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PadColorStyleEnt+CoreDataProperties.swift"; path = "Master Sampler/CoreData/PadColorStyleEnt+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		A3E4C8082DF79879008EF2B3 /* Master Sampler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Master Sampler.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3E4CC562DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MakerBanksEnt+CoreDataClass.swift"; path = "Master Sampler/CoreData/MakerBanksEnt+CoreDataClass.swift"; sourceTree = "<group>"; };
 		A3E4CC572DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MakerBanksEnt+CoreDataProperties.swift"; path = "Master Sampler/CoreData/MakerBanksEnt+CoreDataProperties.swift"; sourceTree = "<group>"; };
@@ -57,6 +61,8 @@
 		A3E4C7FF2DF79879008EF2B3 = {
 			isa = PBXGroup;
 			children = (
+				A3D827B1306F0D5300766056 /* PadColorStyleEnt+CoreDataClass.swift */,
+				A3D827B2306F0D5300766056 /* PadColorStyleEnt+CoreDataProperties.swift */,
 				A3D8154D306C36A100766056 /* PadThemeEnt+CoreDataClass.swift */,
 				A3D8154E306C36A100766056 /* PadThemeEnt+CoreDataProperties.swift */,
 				A3D8154F306C36A100766056 /* RepeatLevelEnt+CoreDataClass.swift */,
@@ -162,6 +168,8 @@
 				A3E4CC5B2DF79AE2008EF2B3 /* MakerBanksEnt+CoreDataClass.swift in Sources */,
 				A3E4CC662DF79C2D008EF2B3 /* DeviceEnt+CoreDataClass.swift in Sources */,
 				A3D81553306C36A100766056 /* PadThemeEnt+CoreDataProperties.swift in Sources */,
+				A3D827B3306F0D5300766056 /* PadColorStyleEnt+CoreDataClass.swift in Sources */,
+				A3D827B4306F0D5300766056 /* PadColorStyleEnt+CoreDataProperties.swift in Sources */,
 				A3D81554306C36A100766056 /* VolumeEnt+CoreDataClass.swift in Sources */,
 				A3D81555306C36A100766056 /* VolumeEnt+CoreDataProperties.swift in Sources */,
 				A3D81556306C36A100766056 /* RepeatLevelEnt+CoreDataProperties.swift in Sources */,
