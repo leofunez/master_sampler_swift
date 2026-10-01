@@ -389,7 +389,7 @@ struct SettingsPadThemeView: View {
 struct SettingsPadColorStyleView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
-	// MARK: CORE DATA - PadColorStyleEnt via PadColorStyleState (single source of truth)
+	// MARK: CORE DATA - PadColorStyleEnt via PadColorStyleState
 	@Environment(\.managedObjectContext) private var viewContext
 	@ObservedObject private var colorStyleState = PadColorStyleState.shared
 	// .CORE DATA
