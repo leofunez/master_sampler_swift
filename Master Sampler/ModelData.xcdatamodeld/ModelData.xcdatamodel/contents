@@ -6,6 +6,9 @@
     <entity name="MakerBanksEnt" representedClassName="MakerBanksEnt" syncable="YES">
         <attribute name="sounds" optional="YES" attributeType="Binary"/>
     </entity>
+    <entity name="PadColorStyleEnt" representedClassName="PadColorStyleEnt" syncable="YES">
+        <attribute name="value" optional="YES" attributeType="String"/>
+    </entity>
     <entity name="PadThemeEnt" representedClassName="PadThemeEnt" syncable="YES">
         <attribute name="value" optional="YES" attributeType="String"/>
     </entity>
