@@ -355,7 +355,7 @@ struct SettingsPadThemeView: View {
 					handleSelectedPad(.stroke)
 				}
 				// .Stroke
-
+				
 				// Stencil
 				VStack {
 					PadStroke(
@@ -386,11 +386,42 @@ struct SettingsPadThemeView: View {
 	}
 }
 
+struct SettingsPadColorStyleView: View {
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	
+	var body: some View {
+		VStack(alignment: .leading, spacing: 20) {
+			HStack (alignment: .center) {
+				Image(systemName: "paintbrush.fill")
+					.foregroundColor(.white)
+					.font(
+						.system(
+							size: isTablet ? 19 : 17,
+							weight: .medium
+						)
+					)
+				
+				CText(
+					text: "Pad Color Style",
+					size: isTablet ? 14 : 12,
+					color: AppColors.WHITE,
+				)
+			}
+			
+			HStack(spacing: 30) {
+				Checkbox(text: "Original", isActive: false)
+				Checkbox(text: "Neon", isActive: false)
+				Checkbox(text: "Pastel", isActive: false)
+			}
+		}
+	}
+}
+
 struct SettingsDonateView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	var body: some View {
-		VStack {
+		VStack(alignment: .leading, spacing: 10) {
 			HStack (alignment: .center) {
 				Image(systemName: "dollarsign.circle")
 					.foregroundColor(.white)
@@ -466,6 +497,8 @@ struct ModalSettingsView: View {
 					SettingsVolumeView()
 					Divider()
 					SettingsRepeatLevelView()
+					Divider()
+					SettingsPadColorStyleView()
 					Divider()
 					SettingsPadThemeView()
 					Divider()
