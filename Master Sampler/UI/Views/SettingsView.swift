@@ -272,11 +272,18 @@ struct SettingsRepeatLevelView: View {
 struct SettingsPadThemeView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
+	@State private var selectedPadTheme: PadThemeEnum = .solid
+	@State private var isPressed: Bool = false
+
+	private var padSize: CGFloat = 110
+	
+	private func handleSelectedPad(_ newPad: PadThemeEnum) {
+		selectedPadTheme = newPad
+	}
+
 	var body: some View {
 		VStack(alignment: .leading) {
 			HStack (alignment: .center) {
-				// camera.metering.center.weighted.average
-				// app.shadow
 				Image(systemName: "camera.metering.center.weighted.average")
 					.foregroundColor(.white)
 					.font(
@@ -293,48 +300,99 @@ struct SettingsPadThemeView: View {
 				)
 			}
 			
-			HStack {
+			HStack (spacing: 10) {
+				// Solid
 				VStack {
-					Rectangle()
-						.fill(AppColors.DARK)
-						.cornerRadius(4)
-						.aspectRatio(1, contentMode: .fit)
+					PadSolid(
+						padSize: padSize,
+						padText: "Snare [1]",
+						padDevice: .dv14,
+						showDeviceName: true,
+						colorText: AppColors.DARK,
+						colorRegular: AppColors.GREEN,
+						colorLight: AppColors.GREEN_LIGHT,
+						isPressed: false
+					)
 					
-					CText(
+					Checkbox(
 						text: "Solid",
-						size: isTablet ? 12 : 10,
-						color: AppColors.WHITE,
-						weight: .medium
+						isActive: selectedPadTheme == .solid
 					)
 				}
-				
+				.onTapGesture {
+					handleSelectedPad(.solid)
+				}
+				// .Solid
+
+				// Stroke
 				VStack {
-					Rectangle()
-						.fill(AppColors.DARK)
-						.cornerRadius(4)
-						.aspectRatio(1, contentMode: .fit)
+					PadStroke(
+						padSize: padSize,
+						padText: "Snare [1]",
+						padDevice: .dv14,
+						showDeviceName: true,
+						colorRegular: AppColors.GREEN,
+						colorLight: AppColors.GREEN_LIGHT,
+						isPressed: false,
+						isStroke: true
+					)
 					
-					CText(
-						text: "Bordered",
-						size: isTablet ? 12 : 10,
-						color: AppColors.WHITE,
-						weight: .medium
+					Checkbox(
+						text: "Stroke",
+						isActive: selectedPadTheme == .stroke
 					)
 				}
-				
+				.onTapGesture {
+					handleSelectedPad(.stroke)
+				}
+				// .Stroke
+
+				// Stencil
 				VStack {
-					Rectangle()
-						.fill(AppColors.DARK)
-						.cornerRadius(4)
-						.aspectRatio(1, contentMode: .fit)
+					PadStroke(
+						padSize: padSize,
+						padText: "Snare [1]",
+						padDevice: .dv14,
+						showDeviceName: true,
+						colorRegular: AppColors.GREEN,
+						colorLight: AppColors.GREEN_LIGHT,
+						isPressed: false
+					)
 					
-					CText(
-						text: "Outlined",
-						size: isTablet ? 12 : 10,
-						color: AppColors.WHITE,
-						weight: .medium
+					Checkbox(
+						text: "Stencil",
+						isActive: selectedPadTheme == .stencil
 					)
 				}
+				.onTapGesture {
+					handleSelectedPad(.stencil)
+				}
+				// .Stencil
+			}
+		}
+	}
+}
+
+struct SettingsDonateView: View {
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+
+	var body: some View {
+		VStack {
+			HStack (alignment: .center) {
+				Image(systemName: "dollarsign.circle")
+					.foregroundColor(.white)
+					.font(
+						.system(
+							size: isTablet ? 19 : 17,
+							weight: .medium
+						)
+					)
+				
+				CText(
+					text: "Donate",
+					size: isTablet ? 14 : 12,
+					color: AppColors.WHITE,
+				)
 			}
 		}
 	}
@@ -397,6 +455,8 @@ struct ModalSettingsView: View {
 					SettingsRepeatLevelView()
 					Divider()
 					SettingsPadThemeView()
+					Divider()
+					SettingsDonateView()
 					Divider()
 					// .Body
 				}
