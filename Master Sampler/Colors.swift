@@ -26,11 +26,17 @@ struct AppColors {
 	static let ORANGE = Color(hex: "#FA9E0C") //Color(hex: "#f2b85c")
 	static let ORANGE_LIGHT = Color(hex: "#FFBB53")
 	static let ORANGE_DARK = Color(hex: "#d17303")
+	// Neon
+	static let ORANGE_NEON = Color(hex: "#ff6300")
+	static let ORANGE_NEON_LIGHT = Color(hex: "#ff8436")
 	
 	// DD-14
 	static let GREEN = Color(hex: "#00d8c9")//Color(hex: "#16dbd1")
 	static let GREEN_LIGHT = Color(hex: "#46FFF9")
 	static let GREEN_DARK = Color(hex: "#04A0A0")
+	// Neon
+	static let GREEN_NEON = Color(hex: "#00ff3d")
+	static let GREEN_NEON_LIGHT = Color(hex: "#61ff87")
 
 	// DD-55
 	static let WHITE = Color(hex: "#D4D6D5")
@@ -41,16 +47,25 @@ struct AppColors {
 	static let BLUE = Color(hex: "#09B5FF")
 	static let BLUE_LIGHT = Color(hex: "#09E6FF")
 	static let BLUE_DARK = Color(hex: "#4590BF")
+	// Neon
+	static let BLUE_NEON = Color(hex: "#0021ff")
+	static let BLUE_NEON_LIGHT = Color(hex: "#0046ff")
 
 	// SA-21
 	static let YELLOW = Color(hex: "#fdd630") // #f0c122
 	static let YELLOW_LIGHT = Color(hex: "#fee785")
 	static let YELLOW_DARK = Color(hex: "#D2D521")
+	// Neon
+	static let YELLOW_NEON = Color(hex: "#e7ff00")
+	static let YELLOW_NEON_LIGHT = Color(hex: "#f1ff6b")
 	
 	// URBAN CLASSIC
 	static let PURPLE = Color(hex: "#9538ff")
 	static let PURPLE_LIGHT = Color(hex: "#b26eff")
 	static let PURPLE_DARK = Color(hex: "#4b00a1")
+	// Neon
+	static let PURPLE_NEON = Color(hex: "#fe00f6")
+	static let PURPLE_NEON_LIGHT = Color(hex: "#ff58fa")
 	
 	// CZ-230S
 	static let RED = Color(hex: "#ff0000")
