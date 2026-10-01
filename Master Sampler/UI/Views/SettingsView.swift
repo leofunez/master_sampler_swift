@@ -271,14 +271,23 @@ struct SettingsRepeatLevelView: View {
 
 struct SettingsPadThemeView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
-	@State private var selectedPadTheme: PadThemeEnum = .solid
+
 	@State private var isPressed: Bool = false
 
+	// MARK: CORE DATA - PadThemeEnt via PadThemeState
+	@Environment(\.managedObjectContext) private var viewContext
+	@ObservedObject private var padThemeState = PadThemeState.shared
+	// .CORE DATA
+
 	private var padSize: CGFloat = 110
-	
+
 	private func handleSelectedPad(_ newPad: PadThemeEnum) {
-		selectedPadTheme = newPad
+		guard newPad != padThemeState.theme else { return }
+
+		padThemeState.setTheme(
+			newPad,
+			context: viewContext
+		)
 	}
 
 	var body: some View {
@@ -316,7 +325,7 @@ struct SettingsPadThemeView: View {
 					
 					Checkbox(
 						text: "Solid",
-						isActive: selectedPadTheme == .solid
+						isActive: padThemeState.theme == .solid
 					)
 				}
 				.onTapGesture {
@@ -339,7 +348,7 @@ struct SettingsPadThemeView: View {
 					
 					Checkbox(
 						text: "Stroke",
-						isActive: selectedPadTheme == .stroke
+						isActive: padThemeState.theme == .stroke
 					)
 				}
 				.onTapGesture {
@@ -361,7 +370,7 @@ struct SettingsPadThemeView: View {
 					
 					Checkbox(
 						text: "Stencil",
-						isActive: selectedPadTheme == .stencil
+						isActive: padThemeState.theme == .stencil
 					)
 				}
 				.onTapGesture {
@@ -369,6 +378,10 @@ struct SettingsPadThemeView: View {
 				}
 				// .Stencil
 			}
+		}
+		.onAppear {
+			// Restore persisted value so the checkmarks reflect the stored theme.
+			padThemeState.loadFromStore(context: viewContext)
 		}
 	}
 }
