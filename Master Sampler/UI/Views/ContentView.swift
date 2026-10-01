@@ -107,6 +107,7 @@ struct ContentView: View {
 			VolumeState.shared.loadFromStore()
 			RepeatState.shared.loadFromStore()
 			PadThemeState.shared.loadFromStore()
+			PadColorStyleState.shared.loadFromStore()
 			// .Load GlobalStates
 
 			startKeepAlive()
