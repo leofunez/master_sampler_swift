@@ -171,6 +171,9 @@ struct PadButton: View {
 	@State private var colorRegular: Color = AppColors.ORANGE
 	@State private var colorLight: Color = AppColors.ORANGE_LIGHT
 	@State private var colorText: Color = AppColors.DARK
+
+	// Pad visual theme (Solid / Stroke / Stencil), persisted via CoreData-PadThemeEnt.
+	@ObservedObject private var themeState = PadThemeState.shared
 	
 	func setColors(
 		device: DeviceModel,
@@ -206,31 +209,44 @@ struct PadButton: View {
 	
 	var body: some View {
 		HStack {
-			/*
-			PadSolid(
-				padSize:        padSize,
-				padText:        padText,
-				padDevice:      padDevice,
-				showDeviceName: showDeviceName,
-				colorText:      colorText,
-				colorRegular:   colorRegular,
-				colorLight:     colorLight,
-				isPressed:      isPressed
-			)
-			 */
-			
-			PadStroke(
-				padSize:        padSize,
-				padText:        padText,
-				padDevice:      padDevice,
-				padColor:       isPressed ? colorLight : colorRegular,
-				showDeviceName: showDeviceName,
-				colorRegular:   colorRegular,
-				colorLight:     colorLight,
-				isPressed:      isPressed,
-				isStroke: true
-			)
-			
+			switch themeState.theme {
+			case .solid:
+				PadSolid(
+					padSize:        padSize,
+					padText:        padText,
+					padDevice:      padDevice,
+					showDeviceName: showDeviceName,
+					colorText:      colorText,
+					colorRegular:   colorRegular,
+					colorLight:     colorLight,
+					isPressed:      isPressed
+				)
+			case .stencil:
+				PadStroke(
+					padSize:        padSize,
+					padText:        padText,
+					padDevice:      padDevice,
+					padColor:       isPressed ? colorLight : colorRegular,
+					showDeviceName: showDeviceName,
+					colorRegular:   colorRegular,
+					colorLight:     colorLight,
+					isPressed:      isPressed,
+					isStroke:       false
+				)
+			case .stroke:
+				PadStroke(
+					padSize:        padSize,
+					padText:        padText,
+					padDevice:      padDevice,
+					padColor:       isPressed ? colorLight : colorRegular,
+					showDeviceName: showDeviceName,
+					colorRegular:   colorRegular,
+					colorLight:     colorLight,
+					isPressed:      isPressed,
+					isStroke:       true
+				)
+			}
+
 		}
 		.onAppear() {
 			setColors(device: padDevice)
