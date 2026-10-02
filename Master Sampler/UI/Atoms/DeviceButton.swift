@@ -151,9 +151,7 @@ struct DeviceButton: View {
 				)
 		)
 		.shadow(
-			color: isOn
-			? colorBorderTop.opacity(0.4)
-			: .black.opacity(0.25),
+			color: .black.opacity(isOn ? 0 : 0.6),
 			radius: 4, x: isOn ? 0 : 4, y: isOn ? 0 : 4
 		)
 		.onChange(of: isOn) { _ in

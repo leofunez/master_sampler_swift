@@ -150,6 +150,11 @@ struct PadButton: View {	var padSize: CGFloat = 100
 			}
 
 		}
+		.padding(1)
+		.background(
+			AppColors.DARK_TEXT
+		)
+		.cornerRadius(8)
 		.onAppear() {
 			setColors(
 				device: padDevice,

@@ -144,8 +144,8 @@ struct BankDoubleButton: View {
 				)
 		)
 		.shadow(
-			color: .black.opacity(0.6),
-			radius: 4, x: 4, y: 4
+			color: .black.opacity(isActive ? 0 : 0.6),
+			radius: 4, x: isActive ? 0 : 4, y: isActive ? 0 : 4
 		)
 		.opacity(isDisabled ? 0.4 : 1)
 		// .Button
