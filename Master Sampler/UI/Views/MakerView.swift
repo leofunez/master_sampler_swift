@@ -112,6 +112,9 @@ struct MakerView: View {
 	
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
+	// App background (Dark / White / Gray), persisted via BackgroundEnt.
+	@ObservedObject private var backgroundState = BackgroundColorState.shared
+
 	// MARK: CORE DATA - Maker
 	@Environment(\.managedObjectContext) private var viewContext
 	// CORE DATA -> GET
@@ -324,7 +327,7 @@ struct MakerView: View {
 				}
 			}
 			.background(
-				AppColors.DARKEST
+				resolveBackgroundColor(backgroundState.background)
 			)
 			// .Geometry
 		}

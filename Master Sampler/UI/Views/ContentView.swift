@@ -28,6 +28,9 @@ struct ContentView: View {
 	@State private var keepAlivePlayer: AudioKitPlayer?
 	@Environment(\.scenePhase) private var scenePhase
 
+	// App background (Dark / White / Gray), persisted via BackgroundEnt.
+	@ObservedObject private var backgroundState = BackgroundColorState.shared
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	// It looks like the audio, after 3 seconds with no press, turns down.
@@ -98,7 +101,7 @@ struct ContentView: View {
 		.padding(.horizontal, isTablet ? 20 : 0)
 		.defersSystemGestures(on: .bottom)
 		.background(
-			AppColors.DARKEST
+			resolveBackgroundColor(backgroundState.background)
 		)
 		.onAppear {
 			keepScreenOn(true)
@@ -108,6 +111,7 @@ struct ContentView: View {
 			RepeatState.shared.loadFromStore()
 			PadThemeState.shared.loadFromStore()
 			PadColorStyleState.shared.loadFromStore()
+			BackgroundColorState.shared.loadFromStore()
 			// .Load GlobalStates
 
 			startKeepAlive()
