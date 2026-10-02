@@ -20,6 +20,7 @@ struct AppColors {
 	
 	static let GRAY = Color(hex: "#3B4446")
 	static let GRAY_LIGHT = Color(hex: "#4A5456")
+	static let GRAY_LIGHTER = Color(hex: "#b0afad")
 	static let GRAY_DARK = Color(hex: "#272B2C")
 
 	// SK-5
