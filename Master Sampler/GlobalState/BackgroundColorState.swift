@@ -97,17 +97,3 @@ final class BackgroundColorState: ObservableObject {
 		setBackground(BackgroundColorEnum(rawValue: rawValue) ?? Self.defaultBackground, context: context)
 	}
 }
-
-/// Resolves the app background color for a background option.
-/// Pure lookup over existing AppColors constants — no Core Data or I/O,
-/// safe to call from body.
-func resolveBackgroundColor(_ background: BackgroundColorEnum) -> Color {
-	switch background {
-	case .dark:
-		return AppColors.DARKEST
-	case .white:
-		return AppColors.WHITE_LIGHT
-	case .gray:
-		return AppColors.GRAY_LIGHTER
-	}
-}
