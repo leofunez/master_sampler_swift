@@ -8,5 +8,6 @@
 enum PadColorStyleEnum: String {
 	case original = "Original"
 	case neon     = "Neon"
-	case pastel   = "Pastel"
+	case vivid    = "Vivid"
+	case dark     = "Dark"
 }
