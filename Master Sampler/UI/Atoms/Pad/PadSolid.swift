@@ -15,6 +15,7 @@ struct PadSolid: View {
 	var colorText: Color
 	var colorRegular: Color
 	var colorLight: Color
+	var colorBorder: Color
 	var isPressed: Bool
 	
 	var body: some View {
@@ -23,7 +24,7 @@ struct PadSolid: View {
 			VStack {}
 				.frame(maxWidth: padSize, maxHeight: padSize)
 				.border(
-					colorLight,
+					colorBorder,
 					width: 8
 				)
 			// .Border

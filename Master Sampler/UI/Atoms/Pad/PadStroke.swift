@@ -15,6 +15,7 @@ struct PadStroke: View {
 	var showDeviceName: Bool = false
 	var colorRegular: Color
 	var colorLight: Color
+	var colorBorder: Color
 	var isPressed: Bool
 	var isStroke: Bool = false
 	
@@ -27,7 +28,7 @@ struct PadStroke: View {
 		ZStack {
 			// 1. Device Border
 			RoundedRectangle(cornerRadius: padRadius - 2)
-				.fill(padColor)
+				.fill(colorBorder)
 			
 			// 2. Cross
 			if(!isStroke) {
@@ -76,7 +77,6 @@ struct PadStroke: View {
 			}
 			.padding(14) // Adjust the text inside the pad
 		}
-		.frame(width: padSize, height: padSize)
-		.background(darkerColor)
+		.frame(width: padSize - 2, height: padSize - 2)
 	}
 }
