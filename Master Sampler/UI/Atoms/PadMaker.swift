@@ -11,6 +11,7 @@ import SwiftUI
 struct PadMaker: View {
 	var trackName: String
 	var padText: String
+	var padIndex: String
 	var padDevice: DeviceModel = .dv14
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
@@ -23,12 +24,14 @@ struct PadMaker: View {
 	init(
 		trackName: String,
 		padText: String,
+		padIndex: String,
 		padDevice: DeviceModel,
 		padVolume: Float,
-		padSize: CGFloat = 100
+		padSize: CGFloat = 100,
 	) {
 		self.trackName = trackName
 		self.padText = padText
+		self.padIndex = padIndex
 		self.padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
@@ -47,6 +50,7 @@ struct PadMaker: View {
 		PadButton(
 			padSize: padSize,
 			padText: padText,
+			padIndex: padIndex,
 			showDeviceName: true,
 			isPressed: $isPressed,
 			padDevice: padDevice

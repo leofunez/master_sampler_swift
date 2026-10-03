@@ -10,6 +10,7 @@ import SwiftUI
 
 struct PadCounter: View {
 	var trackName: String = ""
+	var padIndex: String
 	var padSize: CGFloat
 	var padDevice: DeviceModel = .dv14
 	var padVolume: Float = 1.0
@@ -94,6 +95,7 @@ struct PadCounter: View {
 			// padText: "🎤 \(counterText[String(counter)] ?? String(counter))!",
 			// padText: "«\(counterText[String(counter)] ?? String(counter))»",
 			padText: "¡\(counterText[String(counter)] ?? String(counter))!",
+			padIndex: padIndex,
 			showDeviceName: showDeviceName,
 			isPressed: $isPressed,
 			padDevice: padDevice
