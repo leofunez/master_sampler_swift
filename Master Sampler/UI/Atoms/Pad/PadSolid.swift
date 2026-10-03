@@ -10,6 +10,7 @@ import SwiftUI
 struct PadSolid: View {
 	var padSize: CGFloat = 100
 	var padText: String
+	var padIndex: String
 	var padDevice: DeviceModel
 	var showDeviceName: Bool = false
 	var colorText: Color
@@ -49,20 +50,14 @@ struct PadSolid: View {
 			
 			// Pad Text
 			VStack(alignment: .leading) {
-				if showDeviceName {
-					let deviceName = padDevice.rawValue == "reggae"
-					? "classic_urban"
-					: padDevice.rawValue
-					
-					CText(
-						text: "_\(deviceName)",
-						size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
-						color: colorText.opacity(0.2),
-						weight: .bold
-					)
-					.frame(maxWidth: padSize, alignment: .leading)
-					.foregroundColor(.black)
-				}
+				CText(
+					text: ".\(padIndex)",
+					size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
+					color: colorText.opacity(0.4),
+					weight: .bold
+				)
+				.frame(maxWidth: padSize, alignment: .leading)
+				.foregroundColor(.black)
 				
 				Spacer()
 				
@@ -75,7 +70,7 @@ struct PadSolid: View {
 				.frame(maxWidth: padSize, alignment: .leading)
 				.foregroundColor(.black)
 			}
-			.padding(15)
+			.padding(10)
 			// .Pad Text
 		}
 		.cornerRadius(8)

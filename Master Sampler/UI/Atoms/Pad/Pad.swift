@@ -11,6 +11,7 @@ import SwiftUI
 struct Pad: View {
 	var trackName: String
 	var padText: String
+	var padIndex: String
 	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 
@@ -24,12 +25,14 @@ struct Pad: View {
 	init(
 		trackName: String,
 		padText: String,
+		padIndex: String,
 		padDevice: Binding<DeviceModel>,
 		padVolume: Float,
 		padSize: CGFloat = 100
 	) {
 		self.trackName = trackName
 		self.padText = padText
+		self.padIndex = padIndex
 		self._padDevice = padDevice
 		self.padVolume = padVolume
 		self.padSize = padSize
@@ -42,6 +45,7 @@ struct Pad: View {
 		PadButton(
 			padSize: padSize,
 			padText: padText,
+			padIndex: padIndex,
 			isPressed: $isPressed,
 			padDevice: padDevice
 		)

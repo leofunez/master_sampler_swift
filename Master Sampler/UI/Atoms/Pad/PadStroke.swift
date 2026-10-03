@@ -10,6 +10,7 @@ import SwiftUI
 struct PadStroke: View {
 	var padSize: CGFloat = 100
 	var padText: String
+	var padIndex: String
 	var padDevice: DeviceModel
 	var padColor: Color = AppColors.GREEN
 	var showDeviceName: Bool = false
@@ -62,13 +63,21 @@ struct PadStroke: View {
 			
 			// 4. Text
 			VStack {
+				CText(
+					text: ".\(padIndex)",
+					size: UIDevice.current.userInterfaceIdiom == .pad ? 10 : 8,
+					color: AppColors.PAD_DARK_TEXT.opacity(isPressed ? 1 : 0.6),
+					weight: .bold
+				)
+				.frame(maxWidth: padSize, alignment: .leading)
+				
 				Spacer()
 				
 				HStack {
 					CText(
 						text: padText,
 						size: 8,
-						color: isPressed ? AppColors.WHITE.opacity(0.9) : AppColors.GRAY_LIGHT,
+						color: AppColors.PAD_DARK_TEXT.opacity(isPressed ? 1 : 0.6),
 						weight: .bold
 					)
 					

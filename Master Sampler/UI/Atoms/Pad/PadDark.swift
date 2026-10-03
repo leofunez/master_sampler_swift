@@ -10,6 +10,7 @@ import SwiftUI
 struct PadDark: View {
 	var padSize: CGFloat = 100
 	var padText: String
+	var padIndex: String
 	var padDevice: DeviceModel
 	var showDeviceName: Bool = false
 	var isPressed: Bool
@@ -51,20 +52,13 @@ struct PadDark: View {
 			
 			// Pad Text
 			VStack(alignment: .leading) {
-				if showDeviceName {
-					let deviceName = padDevice.rawValue == "reggae"
-					? "classic_urban"
-					: padDevice.rawValue
-					
-					CText(
-						text: "_\(deviceName)",
-						size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
-						color: AppColors.PAD_DARK_TEXT,
-						weight: .bold
-					)
-					.frame(maxWidth: padSize, alignment: .leading)
-					.foregroundColor(.black)
-				}
+				CText(
+					text: ".\(padIndex)",
+					size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+					color: AppColors.PAD_DARK_TEXT.opacity(isPressed ? 1 : 0.6),
+					weight: .bold
+				)
+				.frame(maxWidth: padSize, alignment: .leading)
 				
 				Spacer()
 				

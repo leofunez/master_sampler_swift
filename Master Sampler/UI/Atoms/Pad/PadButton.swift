@@ -10,6 +10,7 @@ import SwiftUI
 struct PadButton: View {
 	var padSize: CGFloat = 100
 	var padText: String
+	var padIndex: String
 	var showDeviceName: Bool = false
 	
 	@Binding var isPressed: Bool
@@ -44,6 +45,7 @@ struct PadButton: View {
 				PadDark(
 					padSize:        padSize,
 					padText:        padText,
+					padIndex:       padIndex,
 					padDevice:      padDevice,
 					showDeviceName: showDeviceName,
 					isPressed:      isPressed
@@ -54,6 +56,7 @@ struct PadButton: View {
 					PadSolid(
 						padSize:        padSize,
 						padText:        padText,
+						padIndex:       padIndex,
 						padDevice:      padDevice,
 						showDeviceName: showDeviceName,
 						colorText:      colorText,
@@ -66,6 +69,7 @@ struct PadButton: View {
 					PadStroke(
 						padSize:        padSize,
 						padText:        padText,
+						padIndex:       padIndex,
 						padDevice:      padDevice,
 						padColor:       isPressed ? colorLight : colorRegular,
 						showDeviceName: showDeviceName,
@@ -79,6 +83,7 @@ struct PadButton: View {
 					PadStroke(
 						padSize:        padSize,
 						padText:        padText,
+						padIndex:       padIndex,
 						padDevice:      padDevice,
 						padColor:       isPressed ? colorLight : colorRegular,
 						showDeviceName: showDeviceName,
