@@ -12,12 +12,25 @@ struct SettingsButton: View {
 	
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
+	// Background visual theme (Dark / White / Gray / Silver / Golden / Red / Army),
+	// persisted via CoreData-BackgroundEnt.
+	@ObservedObject private var backgroundState = BackgroundColorState.shared
+	
+	private var TextColor: Color {
+		switch backgroundState.background{
+		case .red, .golden, .army, .aqua:
+			return AppColors.DARKEST
+		default:
+			return AppColors.DARK_TEXT
+		}
+	}
+	
 	var body: some View {
 		VStack(spacing: 0) {
 			CText(
 				text: "Settings",
 				size: isTablet ? 14 : 10,
-				color: AppColors.DARK_TEXT,
+				color: TextColor,
 				weight: .bold
 			)
 			
