@@ -8,36 +8,6 @@
 import SwiftUI
 import CoreData
 
-struct EmptyPadView: View {
-	var padSize: CGFloat = 0
-	var index: Int = 1
-
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-
-	var body: some View {
-		HStack {
-			CText(
-				text: "Pad \(index)",
-				size: isTablet ? 12 : 10,
-				color: AppColors.GRAY_LIGHT,
-				weight: .bold
-			)
-		}
-		.frame(minWidth: padSize, minHeight: padSize)
-		.background(
-			RoundedRectangle(cornerRadius: 6)
-				.fill(AppColors.DARK)
-		)
-		.overlay(
-			RoundedRectangle(cornerRadius: 6)
-				.stroke(
-					AppColors.GRAY_LIGHT,
-					lineWidth: 2
-				)
-		)
-	}
-}
-
 struct DeletePadView: View {
 	var body: some View {
 		Button(action: {
@@ -220,8 +190,8 @@ struct MakerView: View {
 			GeometryReader { geometry in
 				let screenWidth = geometry.size.width
 				let cols = isTablet ? 4 : 3
-				let padSize: CGFloat = screenWidth / CGFloat(cols)
-				let gridSpacing: CGFloat = isTablet ? 20 : 10
+				let padSize: CGFloat = (screenWidth / CGFloat(cols)) - 6
+				let gridSpacing: CGFloat = isTablet ? 20 : 16
 				let totalPads: Int = isTablet ? 20 : 15
 
 				LazyVGrid(
@@ -246,15 +216,19 @@ struct MakerView: View {
 								if setSounds?.indices.contains(index) == true,
 								let sound = setSounds?[index], !sound.name.isEmpty {
 									let device = DeviceModel(rawValue: sound.device.rawValue)
+									let padIndex = index < 9 ? "0\(index+1)" : "\(index+1)"
+									
 									ZStack {
 										if sound.name == "dv14_counter" {
 											PadCounter(
+												padIndex: padIndex,
 												padSize: padSize
 											)
 											.id(device)
 										} else if sound.name == "dv9_counter" {
 											PadCounter(
 												trackName: "dv9_counter",
+												padIndex: padIndex,
 												padSize: padSize,
 												padDevice: .dv14,
 												padVolume: Float(sound.volume)
@@ -262,6 +236,7 @@ struct MakerView: View {
 											.id(device)
 										} else if sound.name == "dv55_counter" {
 											PadCounter(
+												padIndex: padIndex,
 												padSize: padSize,
 												padDevice: .dv55,
 												padVolume: Float(sound.volume)
@@ -269,6 +244,7 @@ struct MakerView: View {
 											.id(device)
 										} else if sound.name == "dvj_counter" {
 											PadCounter(
+												padIndex: padIndex,
 												padSize: padSize,
 												padDevice: .dvj,
 												padVolume: Float(sound.volume)
@@ -276,6 +252,7 @@ struct MakerView: View {
 											.id(device)
 										} else if sound.name == "dvcl_counter" {
 											PadCounter(
+												padIndex: padIndex,
 												padSize: padSize,
 												padDevice: .dvcl,
 												padVolume: Float(sound.volume)
@@ -285,6 +262,7 @@ struct MakerView: View {
 											PadMaker(
 												trackName: sound.name,
 												padText: sound.text,
+												padIndex: padIndex,
 												padDevice: device!,
 												padVolume: Float(sound.volume),
 												padSize: padSize
@@ -308,8 +286,8 @@ struct MakerView: View {
 								// If pad hasn't a sound
 								} else {
 									ZStack {
-										EmptyPadView(
-											padSize: padSize - (isTablet ? 15 : 10),
+										PadEmpty(
+											padSize: padSize,
 											index: index + 1
 										)
 									}
