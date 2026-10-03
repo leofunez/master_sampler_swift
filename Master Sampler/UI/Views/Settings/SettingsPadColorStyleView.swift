@@ -40,7 +40,7 @@ struct SettingsPadColorStyleView: View {
 				)
 			}
 			
-			HStack(spacing: 30) {
+			HStack(spacing: 20) {
 				Checkbox(
 					text: "Original",
 					isActive: colorStyleState.colorStyle == .original
@@ -58,11 +58,19 @@ struct SettingsPadColorStyleView: View {
 				}
 				
 				Checkbox(
-					text: "Pastel",
-					isActive: colorStyleState.colorStyle == .pastel
+					text: "Vivid",
+					isActive: colorStyleState.colorStyle == .vivid
 				)
 				.onTapGesture {
-					handleSelectedPadColor(newColor: .pastel)
+					handleSelectedPadColor(newColor: .vivid)
+				}
+				
+				Checkbox(
+					text: "Dark",
+					isActive: colorStyleState.colorStyle == .dark
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .dark)
 				}
 			}
 		}
