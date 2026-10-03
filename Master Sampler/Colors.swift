@@ -23,6 +23,17 @@ struct AppColors {
 	static let GRAY_LIGHTER = Color(hex: "#b0afad")
 	static let GRAY_DARK = Color(hex: "#272B2C")
 	
+	// Backgrounds
+	static let BG_DARK   = Color(hex: "#11161D")
+	static let BG_WHITE  = Color(hex: "#FFFFFF")
+	static let BG_GRAY   = Color(hex: "#232830")
+	static let BG_RED    = Color(hex: "#d20000")
+	static let BG_SILVER = Color(hex: "#929292") // #797979, #ababab, #c4c4c4
+	static let BG_GOLDEN = Color(hex: "#bf9b30")
+	static let BG_ARMI   = Color(hex: "#4B5320")
+	static let BG_AQUA   = Color(hex: "#01366e")
+	// .Backgrounds
+	
 	// Pad Dark
 	static let PAD_DARK = Color(hex: "#13171D")
 	static let PAD_DARK_LIGHT = Color(hex: "#222833")
