@@ -21,6 +21,34 @@ struct PadGrid: View {
 		_selectedSet = selectedSet
 		_sounds = sounds
 	}
+	
+	func getPadIndex(index: Int) -> String {
+		switch index {
+		// Row 1
+		case 0:
+			return "01"
+		case 1:
+			return "02"
+		// Row 2
+		case 2:
+			return "04"
+		case 3:
+			return "05"
+		// Row 3
+		case 4:
+			return "07"
+		case 5:
+			return "08"
+		// Row 4
+		case 6:
+			return "10"
+		case 7:
+			return "11"
+		// _
+		default:
+			return "01"
+		}
+	}
 
 	var body: some View {
 		// GeometryReader
@@ -61,6 +89,7 @@ struct PadGrid: View {
 									Pad(
 										trackName: trackName,
 										padText: trackText,
+										padIndex: getPadIndex(index: index), //"\(index)"
 										padDevice: $selectedDevice,
 										padVolume: trackVolume,
 										padSize: padSize
