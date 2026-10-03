@@ -39,30 +39,74 @@ struct SettingsBackgroundView: View {
 				color: AppColors.WHITE,
 			)
 		}
+		
+		VStack(alignment: .leading, spacing: 20) {
+			HStack(spacing: 30) {
+				Checkbox(
+					text: "Dark",
+					isActive: backgroundState.background == .dark
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .dark)
+				}
+				
+				Checkbox(
+					text: "Gray",
+					isActive: backgroundState.background == .gray
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .gray)
+				}
+				
+				Checkbox(
+					text: "White",
+					isActive: backgroundState.background == .white
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .white)
+				}
 
-		HStack(spacing: 30) {
-			Checkbox(
-				text: "White",
-				isActive: backgroundState.background == .white
-			)
-			.onTapGesture {
-				handleSelectedBackground(newColor: .white)
+				Checkbox(
+					text: "Red",
+					isActive: backgroundState.background == .red
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .red)
+				}
 			}
 
-			Checkbox(
-				text: "Dark",
-				isActive: backgroundState.background == .dark
-			)
-			.onTapGesture {
-				handleSelectedBackground(newColor: .dark)
-			}
+			HStack(spacing: 30) {
+				Checkbox(
+					text: "Silver",
+					isActive: backgroundState.background == .silver
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .silver)
+				}
 
-			Checkbox(
-				text: "Gray",
-				isActive: backgroundState.background == .gray
-			)
-			.onTapGesture {
-				handleSelectedBackground(newColor: .gray)
+				Checkbox(
+					text: "Golden",
+					isActive: backgroundState.background == .golden
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .golden)
+				}
+				
+				Checkbox(
+					text: "Army",
+					isActive: backgroundState.background == .army
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .army)
+				}
+
+				Checkbox(
+					text: "Aqua",
+					isActive: backgroundState.background == .aqua
+				)
+				.onTapGesture {
+					handleSelectedBackground(newColor: .aqua)
+				}
 			}
 		}
 	}

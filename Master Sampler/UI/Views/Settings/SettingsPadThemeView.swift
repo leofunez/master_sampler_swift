@@ -54,6 +54,7 @@ struct SettingsPadThemeView: View {
 					PadSolid(
 						padSize: padSize,
 						padText: "Snare [1]",
+						padIndex: "01",
 						padDevice: .dv14,
 						showDeviceName: true,
 						colorText: AppColors.DARK,
@@ -78,6 +79,7 @@ struct SettingsPadThemeView: View {
 					PadStroke(
 						padSize: padSize,
 						padText: "Snare [1]",
+						padIndex: "02",
 						padDevice: .dv14,
 						showDeviceName: true,
 						colorRegular: AppColors.GREEN,
@@ -102,6 +104,7 @@ struct SettingsPadThemeView: View {
 					PadStroke(
 						padSize: padSize,
 						padText: "Snare [1]",
+						padIndex: "03",
 						padDevice: .dv14,
 						showDeviceName: true,
 						colorRegular: AppColors.GREEN,
