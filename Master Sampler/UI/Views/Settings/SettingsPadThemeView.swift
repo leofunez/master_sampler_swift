@@ -59,6 +59,7 @@ struct SettingsPadThemeView: View {
 						colorText: AppColors.DARK,
 						colorRegular: AppColors.GREEN,
 						colorLight: AppColors.GREEN_LIGHT,
+						colorBorder: AppColors.GREEN_BORDER,
 						isPressed: false
 					)
 					
@@ -81,6 +82,7 @@ struct SettingsPadThemeView: View {
 						showDeviceName: true,
 						colorRegular: AppColors.GREEN,
 						colorLight: AppColors.GREEN_LIGHT,
+						colorBorder: AppColors.GREEN_BORDER,
 						isPressed: false,
 						isStroke: true
 					)
@@ -104,6 +106,7 @@ struct SettingsPadThemeView: View {
 						showDeviceName: true,
 						colorRegular: AppColors.GREEN,
 						colorLight: AppColors.GREEN_LIGHT,
+						colorBorder: AppColors.GREEN_BORDER,
 						isPressed: false
 					)
 					
