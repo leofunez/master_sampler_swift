@@ -11,20 +11,31 @@ struct BlockTitle: View {
 	var text: String = "Auxiliaries"
 
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	
+	// Background visual theme (Dark / White / Gray / Silver / Golden / Red / Army),
+	// persisted via CoreData-BackgroundEnt.
+	@ObservedObject private var backgroundState = BackgroundColorState.shared
+	
+	private var TextColor: Color {
+		switch backgroundState.background{
+		case .red, .golden, .army, .aqua:
+			return AppColors.DARKEST
+		default:
+			return AppColors.DARK_TEXT
+		}
+	}
 
 	var body: some View {
 		HStack(alignment: .center) {
 			Rectangle()
 				.frame(height: 1)
 				.frame(minWidth: 5)
-				.foregroundColor(
-					AppColors.DARK_TEXT
-				)
+				.foregroundColor(TextColor)
 			
 			CText(
 				text: text,
 				size: isTablet ? 14 : 10,
-				color: AppColors.DARK_TEXT,
+				color: TextColor,
 				weight: .bold
 			)
 			.padding(.horizontal, 2)
@@ -32,10 +43,11 @@ struct BlockTitle: View {
 			Rectangle()
 				.frame(height: 1)
 				.frame(minWidth: 5)
-				.foregroundColor(
-					AppColors.DARK_TEXT
-				)
+				.foregroundColor(TextColor)
 		}
 		.frame(maxWidth: .infinity)
+		.onAppear {
+			print(backgroundState)
+		}
 	}
 }
