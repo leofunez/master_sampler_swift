@@ -6,7 +6,12 @@
 //
 
 enum BackgroundColorEnum: String {
-	case white = "White"
-	case dark  = "Dark"
-	case gray  = "Gray"
+	case dark   = "Dark"
+	case gray   = "Gray"
+	case white  = "White"
+	case silver = "Silver"
+	case golden = "Golden"
+	case army   = "Army"
+	case red    = "Red"
+	case aqua   = "Aqua"
 }
