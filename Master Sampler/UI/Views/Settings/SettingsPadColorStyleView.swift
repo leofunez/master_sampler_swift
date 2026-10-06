@@ -14,11 +14,21 @@ struct SettingsPadColorStyleView: View {
 	// MARK: CORE DATA - PadColorStyleEnt via PadColorStyleState
 	@Environment(\.managedObjectContext) private var viewContext
 	@ObservedObject private var colorStyleState = PadColorStyleState.shared
+	@ObservedObject private var backgroundState = BackgroundColorState.shared
 	// .CORE DATA
 	
 	private func handleSelectedPadColor(newColor: PadColorStyleEnum) {
 		guard newColor != colorStyleState.colorStyle else { return }
 		colorStyleState.setColorStyle(newColor, context: viewContext)
+	}
+	
+	private func setDefaultPadColor(bgColorSelected: BackgroundColorEnum) {
+		switch bgColorSelected {
+		case .dark, .gray:
+			handleSelectedPadColor(newColor: .original)
+		default:
+			handleSelectedPadColor(newColor: .dark)
+		}
 	}
 	
 	var body: some View {
@@ -34,45 +44,51 @@ struct SettingsPadColorStyleView: View {
 					)
 				
 				CText(
-					text: "Pad Color Style",
+					text: "Pad Colored Style",
 					size: isTablet ? 14 : 12,
 					color: AppColors.WHITE,
 				)
 			}
 			
 			HStack(spacing: 20) {
-				Checkbox(
-					text: "Original",
-					isActive: colorStyleState.colorStyle == .original
-				)
-				.onTapGesture {
-					handleSelectedPadColor(newColor: .original)
-				}
-				
-				Checkbox(
-					text: "Neon",
-					isActive: colorStyleState.colorStyle == .neon
-				)
-				.onTapGesture {
-					handleSelectedPadColor(newColor: .neon)
-				}
-				
-				Checkbox(
-					text: "Vivid",
-					isActive: colorStyleState.colorStyle == .vivid
-				)
-				.onTapGesture {
-					handleSelectedPadColor(newColor: .vivid)
-				}
-				
-				Checkbox(
-					text: "Dark",
-					isActive: colorStyleState.colorStyle == .dark
-				)
-				.onTapGesture {
-					handleSelectedPadColor(newColor: .dark)
+				switch backgroundState.background {
+				case .aqua, .army, .golden, .red, .silver, .white:
+					Checkbox(
+						text: "Dark",
+						isActive: colorStyleState.colorStyle == .dark
+					)
+					.onTapGesture {
+						handleSelectedPadColor(newColor: .dark)
+					}
+				default:
+					Checkbox(
+						text: "Original",
+						isActive: colorStyleState.colorStyle == .original
+					)
+					.onTapGesture {
+						handleSelectedPadColor(newColor: .original)
+					}
+					
+					Checkbox(
+						text: "Neon",
+						isActive: colorStyleState.colorStyle == .neon
+					)
+					.onTapGesture {
+						handleSelectedPadColor(newColor: .neon)
+					}
+					
+					Checkbox(
+						text: "Vivid",
+						isActive: colorStyleState.colorStyle == .vivid
+					)
+					.onTapGesture {
+						handleSelectedPadColor(newColor: .vivid)
+					}
 				}
 			}
+		}
+		.onChange(of: backgroundState.background) { _ in
+			setDefaultPadColor(bgColorSelected: backgroundState.background)
 		}
 		.onAppear {
 			// Restore persisted value so the checkmarks reflect the stored style.
