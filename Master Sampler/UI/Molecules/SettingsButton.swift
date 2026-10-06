@@ -18,10 +18,12 @@ struct SettingsButton: View {
 	
 	private var TextColor: Color {
 		switch backgroundState.background{
-		case .red, .golden, .army, .aqua:
-			return AppColors.DARKEST
+		case .dark:
+			return AppColors.BLOCK_TEXT_LIGHT
+		case .gray:
+			return AppColors.BLOCK_TEXT_LIGHTER
 		default:
-			return AppColors.DARK_TEXT
+			return AppColors.BLOCK_TEXT_DARK
 		}
 	}
 	
