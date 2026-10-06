@@ -15,66 +15,88 @@ struct PadDark: View {
 	var showDeviceName: Bool = false
 	var isPressed: Bool
 	
+	// Pad visual theme (Solid / Stroke / Stencil), persisted via CoreData-PadThemeEnt.
+	@ObservedObject private var padThemeState = PadThemeState.shared
+	
 	var body: some View {
-		ZStack {
-			// Main BG Color
-			HStack {
-				
-			}
-			.frame(width: padSize - 4, height: padSize - 4)
-			.background(
-				RadialGradient(
-					gradient: Gradient(colors: [
-						AppColors.PAD_DARK_LIGHT,
-						isPressed ? AppColors.PAD_DARK_LIGHT : AppColors.PAD_DARK
-					]),
-					center: .center,
-					startRadius: 10,
-					endRadius: 70
-				)
+		switch padThemeState.theme {
+		case .stroke, .stencil:
+			PadStroke(
+				padSize:        padSize,
+				padText:        padText,
+				padIndex:       padIndex,
+				padDevice:      padDevice,
+				padColor:       isPressed ? AppColors.WHITE_LIGHT : AppColors.WHITE,
+				showDeviceName: showDeviceName,
+				colorRegular:   AppColors.WHITE,
+				colorLight:     AppColors.WHITE_LIGHT,
+				colorBorder:    AppColors.WHITE,
+				isPressed:      isPressed,
+				isStroke:       padThemeState.theme == .stroke
 			)
-			.cornerRadius(8)
-			.overlay(
-				RoundedRectangle(cornerRadius: 8)
-					.strokeBorder(
-						LinearGradient(
-							colors: [
-								AppColors.PAD_DARK_SHADOW_LIGHT,
-								AppColors.PAD_DARK_SHADOW_DARK
-							],
-							startPoint: .topLeading,
-							endPoint: .bottomTrailing
-						),
-						lineWidth: isPressed ? 6 : 4
+		default:
+			ZStack {
+				// Main BG Color
+				HStack {
+					
+				}
+				.frame(width: padSize - 4, height: padSize - 4)
+				.background(
+					RadialGradient(
+						gradient: Gradient(colors: [
+							AppColors.PAD_DARK_LIGHT,
+							isPressed ? AppColors.PAD_DARK_LIGHT : AppColors.PAD_DARK
+						]),
+						center: .center,
+						startRadius: 10,
+						endRadius: 70
 					)
-			)
-			// .Main BG Color
-			
-			// Pad Text
-			VStack(alignment: .leading) {
-				CText(
-					text: ".\(padIndex)",
-					size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
-					color: AppColors.PAD_DARK_TEXT.opacity(isPressed ? 1 : 0.6),
-					weight: .bold
 				)
-				.frame(maxWidth: padSize, alignment: .leading)
-				
-				Spacer()
-				
-				CText(
-					text: padText,
-					size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
-					color: AppColors.PAD_DARK_TEXT.opacity(isPressed ? 1 : 0.6),
-					weight: .bold
+				.cornerRadius(8)
+				.overlay(
+					RoundedRectangle(cornerRadius: 8)
+						.strokeBorder(
+							LinearGradient(
+								colors: [
+									AppColors.PAD_DARK_SHADOW_LIGHT,
+									AppColors.PAD_DARK_SHADOW_DARK
+								],
+								startPoint: .topLeading,
+								endPoint: .bottomTrailing
+							),
+							lineWidth: isPressed ? 6 : 4
+						)
 				)
-				.frame(maxWidth: padSize, alignment: .leading)
-				.foregroundColor(.black)
+				// .Main BG Color
+				
+				// Pad Text
+				VStack(alignment: .leading) {
+					CText(
+						text: ".\(padIndex)",
+						size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
+						weight: .bold
+					)
+					.frame(maxWidth: padSize, alignment: .leading)
+					.glow(color: .white, radius: isPressed ? 16 : 0)
+					
+					Spacer()
+					
+					CText(
+						text: padText,
+						size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
+						weight: .bold
+					)
+					.frame(maxWidth: padSize, alignment: .leading)
+					.foregroundColor(.black)
+					.glow(color: .white, radius: isPressed ? 16 : 0)
+				}
+				.padding(10)
+				// .Pad Text
 			}
-			.padding(10)
-			// .Pad Text
+			.cornerRadius(8)
+			.frame(maxWidth: padSize, maxHeight: padSize)
 		}
-		.cornerRadius(8)
-		.frame(maxWidth: padSize, maxHeight: padSize)
 	}
 }
