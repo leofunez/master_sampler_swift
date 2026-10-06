@@ -56,41 +56,29 @@ struct DeviceButton: View {
 	func getBgColors(_ color: Color = .gray) {
 		switch color {
 		case .orange:
-			colorCenter = .yellow
-			colorMid = AppColors.ORANGE_DARK
-			colorOuter = .red
-			
-			colorBorderTop = AppColors.ORANGE_LIGHT
-			colorBorderBottom = AppColors.ORANGE
-			
-			colorText = .black
-		case .white:
-			colorCenter = .white.opacity(0.9)
-			colorMid = AppColors.GRAY_LIGHT.opacity(0.5)
-			colorOuter = AppColors.GRAY
-			
-			colorBorderTop = .white.opacity(0.6)
-			colorBorderBottom = .white.opacity(0.3)
-			
-			colorText = .black
+			// ON
+			colorText         = AppColors.DEV_TEXT_ON
+			colorCenter       = AppColors.DEV_BG_CENTER_ON
+			colorMid          = AppColors.DEV_BG_MID_ON
+			colorOuter        = AppColors.DEV_BG_OUTER_ON
+			colorBorderTop    = AppColors.DEV_BORDER_TOP_ON
+			colorBorderBottom = AppColors.DEV_BORDER_BOTTOM_ON
 		case .green:
-			colorCenter = Color(hex: "#9BFFAD")
-			colorMid = Color(hex: "#41D75D")
-			colorOuter = Color(hex: "#15A22F")
-			
-			colorBorderTop = Color(hex: "#C8FFCE")
-			colorBorderBottom = Color(hex: "#41D75D")
-			
-			colorText = .black
+			// ON
+			colorCenter       = AppColors.DEV_BG_CENTER_GREEN
+			colorMid          = AppColors.DEV_BG_MID_GREEN
+			colorOuter        = AppColors.DEV_BG_OUTER_GREEN
+			colorBorderTop    = AppColors.DEV_BORDER_TOP_GREEN
+			colorBorderBottom = AppColors.DEV_BORDER_BOTTOM_GREEN
+			colorText         = AppColors.DEV_TEXT_GREEN
 		default:
-			colorCenter = AppColors.GRAY
-			colorMid = AppColors.GRAY
-			colorOuter = AppColors.DARKER
-			
-			colorBorderTop = .white.opacity(0.2)
-			colorBorderBottom = AppColors.DARK
-			
-			colorText = .white
+			// OFF
+			colorText         = AppColors.DEV_TEXT_OFF
+			colorCenter       = AppColors.DEV_BG_CENTER_OFF
+			colorMid          = AppColors.DEV_BG_MID_OFF
+			colorOuter        = AppColors.DEV_BG_OUTER_OFF
+			colorBorderTop    = AppColors.DEV_BORDER_TOP_OFF
+			colorBorderBottom = AppColors.DEV_BORDER_BOTTOM_OFF
 		}
 	}
 	
@@ -137,7 +125,7 @@ struct DeviceButton: View {
 							startPoint: .topLeading,
 							endPoint: .bottomTrailing
 						),
-						lineWidth: 1
+						lineWidth: 2
 					)
 			)
 		}
@@ -147,7 +135,7 @@ struct DeviceButton: View {
 			RoundedRectangle(cornerRadius: 6)
 				.stroke(
 					.black.opacity(isOn ? 0.7 : 1),
-					lineWidth: isOn ? 2 : 1
+					lineWidth: 2
 				)
 		)
 		.shadow(
