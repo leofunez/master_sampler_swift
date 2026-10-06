@@ -8,14 +8,23 @@
 import SwiftUI
 import CoreData
 
+enum BackgroundTabsEnum: String, CaseIterable, Identifiable {
+	case darkPad  = "For Dark Pads"
+	case colorPad = "For Color Pads"
+	
+	var id: String { self.rawValue }
+}
+
 struct SettingsBackgroundView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	
+	@State private var selectedTab: BackgroundTabsEnum = .darkPad
 
 	// MARK: CORE DATA - BackgroundEnt via BackgroundColorState (single source of truth)
 	@Environment(\.managedObjectContext) private var viewContext
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
 	// .CORE DATA
-
+	
 	private func handleSelectedBackground(newColor: BackgroundColorEnum) {
 		guard newColor != backgroundState.background else { return }
 		backgroundState.setBackground(newColor, context: viewContext)
@@ -33,86 +42,157 @@ struct SettingsBackgroundView: View {
 						)
 					)
 				
-			CText(
-				text: "Background Color",
-				size: isTablet ? 14 : 12,
-				color: AppColors.WHITE,
-			)
-		}
-		
-		VStack(alignment: .leading, spacing: 20) {
-			HStack(spacing: 30) {
-				Checkbox(
-					text: "Dark",
-					isActive: backgroundState.background == .dark
+				CText(
+					text: "Background Color",
+					size: isTablet ? 14 : 12,
+					color: AppColors.WHITE,
 				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .dark)
-				}
-				
-				Checkbox(
-					text: "Gray",
-					isActive: backgroundState.background == .gray
-				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .gray)
-				}
-				
-				Checkbox(
-					text: "White",
-					isActive: backgroundState.background == .white
-				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .white)
-				}
-
-				Checkbox(
-					text: "Red",
-					isActive: backgroundState.background == .red
-				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .red)
+			}
+			
+			Picker("Background", selection: $selectedTab) {
+				ForEach(BackgroundTabsEnum.allCases) { tab in
+					CText(text: tab.rawValue, size: 12).tag(tab)
 				}
 			}
-
-			HStack(spacing: 30) {
-				Checkbox(
-					text: "Silver",
-					isActive: backgroundState.background == .silver
-				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .silver)
-				}
-
-				Checkbox(
-					text: "Golden",
-					isActive: backgroundState.background == .golden
-				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .golden)
-				}
+			.pickerStyle(.segmented)
+			.padding(.bottom, 10)
+			.cornerRadius(4).onAppear {
+				let customFont = UIFont(name: "KodeMono-Bold", size: 12) ?? UIFont.systemFont(ofSize: 12)
 				
-				Checkbox(
-					text: "Army",
-					isActive: backgroundState.background == .army
-				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .army)
+				// Inactive
+				UISegmentedControl.appearance().setTitleTextAttributes([
+					.font: customFont,
+					.foregroundColor: UIColor.gray
+				], for: .normal)
+				
+				// Active
+				UISegmentedControl.appearance().setTitleTextAttributes([
+					.font: customFont,
+					.foregroundColor: UIColor.white
+				], for: .selected)
+			}
+			
+			VStack(alignment: .leading, spacing: 20) {
+				if (selectedTab == .darkPad) {
+					HStack(spacing: 10) {
+						Checkbox(
+							text: "White",
+							isActive: backgroundState.background == .white
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .white)
+						}
+						
+						Checkbox(
+							text: "Red",
+							isActive: backgroundState.background == .red
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .red)
+						}
+						
+						Checkbox(
+							text: "Silver",
+							isActive: backgroundState.background == .silver
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .silver)
+						}
+					}
+					
+					HStack(spacing: 10) {
+						Checkbox(
+							text: "Golden",
+							isActive: backgroundState.background == .golden
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .golden)
+						}
+						
+						Checkbox(
+							text: "Army",
+							isActive: backgroundState.background == .army
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .army)
+						}
+						
+						Checkbox(
+							text: "Aqua",
+							isActive: backgroundState.background == .aqua
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .aqua)
+						}
+					}
+					
+					HStack(spacing: 10) {
+						Checkbox(
+							text: "Neon 1",
+							isActive: backgroundState.background == .neon1
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .neon1)
+						}
+						
+						Checkbox(
+							text: "Neon 2",
+							isActive: backgroundState.background == .neon2
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .neon2)
+						}
+						
+						Checkbox(
+							text: "Neon 3",
+							isActive: backgroundState.background == .neon3
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .neon3)
+						}
+					}
+				} else {
+					HStack(spacing: 10) {
+						Checkbox(
+							text: "Dark",
+							isActive: backgroundState.background == .dark
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .dark)
+						}
+						
+						Checkbox(
+							text: "Gray",
+							isActive: backgroundState.background == .gray
+						)
+						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .gray)
+						}
+					}
 				}
+			}
+		}
+		.onAppear {
+			// Restore persisted value so the checkmarks reflect the stored background.
+			backgroundState.loadFromStore(context: viewContext)
 
-				Checkbox(
-					text: "Aqua",
-					isActive: backgroundState.background == .aqua
-				)
-				.onTapGesture {
-					handleSelectedBackground(newColor: .aqua)
-				}
+			// Set selectedTab by default based on the backgroundState
+			if (backgroundState.background == .dark || backgroundState.background == .gray) {
+				self.selectedTab = .colorPad
+			} else {
+				self.selectedTab = .darkPad
 			}
 		}
 	}
-	.onAppear {
-		// Restore persisted value so the checkmarks reflect the stored background.
-		backgroundState.loadFromStore(context: viewContext)
-	}
-}
 }
