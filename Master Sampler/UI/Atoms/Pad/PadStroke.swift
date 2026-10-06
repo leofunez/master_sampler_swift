@@ -66,10 +66,11 @@ struct PadStroke: View {
 				CText(
 					text: ".\(padIndex)",
 					size: UIDevice.current.userInterfaceIdiom == .pad ? 10 : 8,
-					color: AppColors.PAD_DARK_TEXT.opacity(isPressed ? 1 : 0.6),
+					color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 					weight: .bold
 				)
 				.frame(maxWidth: padSize, alignment: .leading)
+				.glow(color: .white, radius: isPressed ? 16 : 0)
 				
 				Spacer()
 				
@@ -77,9 +78,10 @@ struct PadStroke: View {
 					CText(
 						text: padText,
 						size: 8,
-						color: AppColors.PAD_DARK_TEXT.opacity(isPressed ? 1 : 0.6),
+						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 						weight: .bold
 					)
+					.glow(color: .white, radius: isPressed ? 16 : 0)
 					
 					Spacer()
 				}
