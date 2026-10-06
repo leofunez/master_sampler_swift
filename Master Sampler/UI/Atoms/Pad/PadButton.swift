@@ -27,6 +27,13 @@ struct PadButton: View {
 
 	// Pad color style (Original / Neon / Vivid / Dark), persisted via PadColorStyleEnt.
 	@ObservedObject private var colorStyleState = PadColorStyleState.shared
+	
+	// Background Color (White / Red / Silver / Golden / Army / Dark), persisted via BackgroundColorEnt
+	@ObservedObject private var backgroundState = BackgroundColorState.shared
+	
+	private var isStroke: Bool {
+		return (padThemeState.theme == .stroke || padThemeState.theme == .stencil)
+	}
 
 	func setColors(
 		device: DeviceModel,
@@ -37,6 +44,19 @@ struct PadButton: View {
 		colorRegular = resolved.regular
 		colorLight   = resolved.light
 		colorBorder  = resolved.border
+	}
+	
+	func getOuterBorder() -> Color {
+		switch backgroundState.background {
+		case .red:
+			return isStroke ? AppColors.DARK : AppColors.RED
+		case .golden:
+			return isStroke ? AppColors.DARK : AppColors.BG_GOLDEN
+		case .aqua:
+			return isStroke ? AppColors.DARK : AppColors.BG_AQUA
+		default:
+			return AppColors.DARK_TEXT
+		}
 	}
 	
 	var body: some View {
@@ -98,6 +118,7 @@ struct PadButton: View {
 		}
 		.padding(2)
 		.overlay(
+			// Inner border
 			RoundedRectangle(cornerRadius: 9)
 				.strokeBorder(
 					AppColors.DARKEST,
@@ -106,12 +127,10 @@ struct PadButton: View {
 		)
 		.padding(1)
 		.overlay(
+			// Outer border
 			RoundedRectangle(cornerRadius: 10)
 				.strokeBorder(
-					AppColors.DARK_TEXT.opacity(
-						(padThemeState.theme != .stroke && padThemeState.theme != .stencil)
-						? 1 : 0
-					),
+					getOuterBorder(),
 					lineWidth: 1
 				)
 		)
