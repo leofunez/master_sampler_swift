@@ -25,5 +25,11 @@ func resolveBackgroundColor(_ background: BackgroundColorEnum) -> Color {
 		return AppColors.BG_RED
 	case .aqua:
 		return AppColors.BG_AQUA
+	case .neon1:
+		return AppColors.BG_NEON_1
+	case .neon2:
+		return AppColors.BG_NEON_2
+	case .neon3:
+		return AppColors.BG_NEON_3
 	}
 }
