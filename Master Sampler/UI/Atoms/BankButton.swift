@@ -28,17 +28,16 @@ struct BankButton: View {
 					if (symbol != nil) {
 						Image(systemName: symbol ?? "")
 							.font(.system(size: isTablet ? 20 : 15))
-							.foregroundStyle(.white)
+							.foregroundStyle(isActive ? AppColors.MINI_TEXT_ON : AppColors.MINI_TEXT_OFF)
 					} else {
 						CText(
 							text: text,
 							size: isTablet ? 14 : 12,
-							color: .white,
+							color: isActive ? AppColors.MINI_TEXT_ON : AppColors.MINI_TEXT_OFF,
 							weight: .bold
 						)
 					}
 				}
-				.opacity(isActive ? 1 : 0.3)
 				.glow(color: .white, radius: isActive ? 16 : 0)
 			})
 			.frame(height: height)
@@ -49,8 +48,8 @@ struct BankButton: View {
 					.fill(
 						RadialGradient(
 							colors: [
-								AppColors.BLACK,
-								AppColors.BLACK_DARKER
+								AppColors.MINI_BG_INNER_OFF,
+								AppColors.MINI_BG_OUTER_OFF
 							],
 							center: .center,
 							startRadius: 10,
@@ -64,8 +63,8 @@ struct BankButton: View {
 					.stroke(
 						LinearGradient(
 							colors: [
-								isActive ? .white.opacity(0.7) : .white.opacity(0.2),
-								isActive ? .white.opacity(0.7) : .white.opacity(0.2),
+								isActive ? AppColors.MINI_BORDER_ON : AppColors.MINI_BORDER_OFF,
+								isActive ? AppColors.MINI_BORDER_ON : AppColors.MINI_BORDER_OFF,
 							],
 							startPoint: .topLeading,
 							endPoint: .bottomTrailing
