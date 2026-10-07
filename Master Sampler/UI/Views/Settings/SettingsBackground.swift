@@ -49,6 +49,7 @@ struct SettingsBackgroundView: View {
 				)
 			}
 			
+			// Tabs
 			Picker("Background", selection: $selectedTab) {
 				ForEach(BackgroundTabsEnum.allCases) { tab in
 					CText(text: tab.rawValue, size: 12).tag(tab)
@@ -71,111 +72,99 @@ struct SettingsBackgroundView: View {
 					.foregroundColor: UIColor.white
 				], for: .selected)
 			}
+			// .Tabs
 			
-			VStack(alignment: .leading, spacing: 20) {
+			VStack(alignment: .leading, spacing: 10) {
 				if (selectedTab == .darkPad) {
 					HStack(spacing: 10) {
-						Checkbox(
-							text: "White",
-							isActive: backgroundState.background == .white
+						ColorPicker(
+							color: AppColors.WHITE,
+							isSelected: backgroundState.background == .white
 						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .white)
 						}
 						
-						Checkbox(
-							text: "Red",
-							isActive: backgroundState.background == .red
+						ColorPicker(
+							color: AppColors.BG_SILVER,
+							isSelected: backgroundState.background == .silver
 						)
-						.frame(width: 80)
-						.onTapGesture {
-							handleSelectedBackground(newColor: .red)
-						}
-						
-						Checkbox(
-							text: "Silver",
-							isActive: backgroundState.background == .silver
-						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .silver)
 						}
-					}
-					
-					HStack(spacing: 10) {
-						Checkbox(
-							text: "Golden",
-							isActive: backgroundState.background == .golden
-						)
-						.frame(width: 80)
-						.onTapGesture {
-							handleSelectedBackground(newColor: .golden)
-						}
 						
-						Checkbox(
-							text: "Army",
-							isActive: backgroundState.background == .army
+						ColorPicker(
+							color: AppColors.BG_ARMI,
+							isSelected: backgroundState.background == .army
 						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .army)
 						}
 						
-						Checkbox(
-							text: "Aqua",
-							isActive: backgroundState.background == .aqua
+						ColorPicker(
+							color: AppColors.BG_AQUA,
+							isSelected: backgroundState.background == .aqua
 						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .aqua)
 						}
-					}
-					
-					HStack(spacing: 10) {
-						Checkbox(
-							text: "Neon 1",
-							isActive: backgroundState.background == .neon1
+						
+						ColorPicker(
+							color: AppColors.BG_GOLDEN,
+							isSelected: backgroundState.background == .golden
 						)
-						.frame(width: 80)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .golden)
+						}
+						
+						ColorPicker(
+							color: AppColors.BG_RED,
+							isSelected: backgroundState.background == .red
+						)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .red)
+						}
+					}
+
+					HStack(spacing: 10) {
+						ColorPicker(
+							color: AppColors.BG_NEON_1,
+							isSelected: backgroundState.background == .neon1
+						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon1)
 						}
-						
-						Checkbox(
-							text: "Neon 2",
-							isActive: backgroundState.background == .neon2
+
+						ColorPicker(
+							color: AppColors.BG_NEON_2,
+							isSelected: backgroundState.background == .neon2
 						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon2)
 						}
-						
-						Checkbox(
-							text: "Neon 3",
-							isActive: backgroundState.background == .neon3
+
+						ColorPicker(
+							color: AppColors.BG_NEON_3,
+							isSelected: backgroundState.background == .neon3
 						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon3)
 						}
 					}
 				} else {
 					HStack(spacing: 10) {
-						Checkbox(
-							text: "Dark",
-							isActive: backgroundState.background == .dark
+						ColorPicker(
+							color: AppColors.BG_DARK,
+							isSelected: backgroundState.background == .dark
 						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .dark)
 						}
-						
-						Checkbox(
-							text: "Gray",
-							isActive: backgroundState.background == .gray
+
+						ColorPicker(
+							color: AppColors.BG_GRAY,
+							isSelected: backgroundState.background == .gray
 						)
-						.frame(width: 80)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .gray)
 						}
