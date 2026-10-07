@@ -150,6 +150,14 @@ struct SettingsBackgroundView: View {
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon3)
 						}
+
+						ColorPicker(
+							color: AppColors.BG_NEON_4,
+							isSelected: backgroundState.background == .neon4
+						)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .neon4)
+						}
 					}
 				} else {
 					HStack(spacing: 10) {
