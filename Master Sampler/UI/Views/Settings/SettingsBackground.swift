@@ -76,6 +76,8 @@ struct SettingsBackgroundView: View {
 			
 			VStack(alignment: .leading, spacing: 10) {
 				if (selectedTab == .darkPad) {
+					CText(text: "Solid Colors", size: 10)
+
 					HStack(spacing: 10) {
 						ColorPicker(
 							color: AppColors.WHITE,
@@ -125,6 +127,8 @@ struct SettingsBackgroundView: View {
 							handleSelectedBackground(newColor: .red)
 						}
 					}
+					
+					CText(text: "Neon Gradients", size: 10)
 
 					HStack(spacing: 10) {
 						ColorPicker(
@@ -158,8 +162,26 @@ struct SettingsBackgroundView: View {
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon4)
 						}
+
+						ColorPicker(
+							color: AppColors.BG_NEON_5,
+							isSelected: backgroundState.background == .neon5
+						)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .neon5)
+						}
+
+						ColorPicker(
+							color: AppColors.BLUE_NEON,
+							isSelected: backgroundState.background == .neon6
+						)
+						.onTapGesture {
+							handleSelectedBackground(newColor: .neon6)
+						}
 					}
 				} else {
+					CText(text: "Solid Colors", size: 10)
+
 					HStack(spacing: 10) {
 						ColorPicker(
 							color: AppColors.BG_DARK,
