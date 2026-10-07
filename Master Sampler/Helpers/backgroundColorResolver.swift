@@ -53,5 +53,19 @@ func resolveBackgroundColor(_ background: BackgroundColorEnum) -> AnyShapeStyle 
 			endPoint: .bottom
 		)
 		return AnyShapeStyle(gradient)
+	case .neon5:
+		let gradient = LinearGradient(
+			colors: [AppColors.BG_NEON_5, AppColors.BG_NEON_5, AppColors.ORANGE],
+			startPoint: .top,
+			endPoint: .bottom
+		)
+		return AnyShapeStyle(gradient)
+	case .neon6:
+		let gradient = LinearGradient(
+			colors: [AppColors.BG_NEON_6, AppColors.BLUE_NEON],
+			startPoint: .top,
+			endPoint: .bottom
+		)
+		return AnyShapeStyle(gradient)
 	}
 }
