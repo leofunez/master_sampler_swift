@@ -27,30 +27,30 @@ func resolveBackgroundColor(_ background: BackgroundColorEnum) -> AnyShapeStyle 
 		return AnyShapeStyle(AppColors.BG_AQUA)
 	case .neon1:
 		let gradient = LinearGradient(
-			colors: [AppColors.BG_NEON_1, AppColors.BG_NEON_2],
-			startPoint: .topLeading,
-			endPoint: .bottomTrailing
+			colors: [AppColors.BG_NEON_1, AppColors.BG_NEON_1, AppColors.BG_NEON_2],
+			startPoint: .top,
+			endPoint: .bottom
 		)
 		return AnyShapeStyle(gradient)
 	case .neon2:
 		let gradient = LinearGradient(
-			colors: [AppColors.BG_NEON_2, AppColors.BG_NEON_1],
-			startPoint: .topLeading,
-			endPoint: .bottomTrailing
+			colors: [AppColors.BG_NEON_2, AppColors.BG_NEON_2, AppColors.BG_NEON_1],
+			startPoint: .top,
+			endPoint: .bottom
 		)
 		return AnyShapeStyle(gradient)
 	case .neon3:
 		let gradient = LinearGradient(
-			colors: [AppColors.BG_NEON_3, AppColors.BG_NEON_4],
-			startPoint: .topLeading,
-			endPoint: .bottomTrailing
+			colors: [AppColors.BG_NEON_3, AppColors.BG_NEON_3, AppColors.BG_NEON_4],
+			startPoint: .top,
+			endPoint: .bottom
 		)
 		return AnyShapeStyle(gradient)
 	case .neon4:
 		let gradient = LinearGradient(
-			colors: [AppColors.BG_NEON_4, AppColors.BG_NEON_3],
-			startPoint: .topLeading,
-			endPoint: .bottomTrailing
+			colors: [AppColors.BG_NEON_4, AppColors.BG_NEON_4, AppColors.BG_NEON_3],
+			startPoint: .top,
+			endPoint: .bottom
 		)
 		return AnyShapeStyle(gradient)
 	}
