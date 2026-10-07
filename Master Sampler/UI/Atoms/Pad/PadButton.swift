@@ -130,11 +130,25 @@ struct PadButton: View {
 			// Outer border
 			RoundedRectangle(cornerRadius: 10)
 				.strokeBorder(
-					getOuterBorder(),
+					(
+						backgroundState.background == .dark ||
+						backgroundState.background == .gray
+					) ? getOuterBorder() : AppColors.DARKEST,
+ 					//getOuterBorder(),
+					//AppColors.DARKEST,
 					lineWidth: 1
 				)
 		)
 		.frame(width: padSize - 4, height: padSize - 4)
+		.shadow(
+			color: .black.opacity(
+				isPressed ? 0 : (
+					backgroundState.background == .dark ||
+					backgroundState.background == .gray
+				) ? 0 : 0.6
+			),
+			radius: 4, x: isPressed ? 0 : 4, y: isPressed ? 0 : 4
+		)
 
 		.onAppear() {
 			setColors(
