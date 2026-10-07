@@ -7,29 +7,51 @@
 
 import SwiftUI
 
-func resolveBackgroundColor(_ background: BackgroundColorEnum) -> Color {
+func resolveBackgroundColor(_ background: BackgroundColorEnum) -> AnyShapeStyle {
 	switch background {
 	case .dark:
-		return AppColors.BG_DARK
+		return AnyShapeStyle(AppColors.BG_DARK)
 	case .gray:
-		return AppColors.BG_GRAY
+		return AnyShapeStyle(AppColors.BG_GRAY)
 	case .silver:
-		return AppColors.BG_SILVER
+		return AnyShapeStyle(AppColors.BG_SILVER)
 	case .white:
-		return AppColors.BG_WHITE
+		return AnyShapeStyle(AppColors.BG_WHITE)
 	case .golden:
-		return AppColors.BG_GOLDEN
+		return AnyShapeStyle(AppColors.BG_GOLDEN)
 	case .army:
-		return AppColors.BG_ARMI
+		return AnyShapeStyle(AppColors.BG_ARMI)
 	case .red:
-		return AppColors.BG_RED
+		return AnyShapeStyle(AppColors.BG_RED)
 	case .aqua:
-		return AppColors.BG_AQUA
+		return AnyShapeStyle(AppColors.BG_AQUA)
 	case .neon1:
-		return AppColors.BG_NEON_1
+		let gradient = LinearGradient(
+			colors: [AppColors.BG_NEON_1, AppColors.BG_NEON_2],
+			startPoint: .topLeading,
+			endPoint: .bottomTrailing
+		)
+		return AnyShapeStyle(gradient)
 	case .neon2:
-		return AppColors.BG_NEON_2
+		let gradient = LinearGradient(
+			colors: [AppColors.BG_NEON_2, AppColors.BG_NEON_1],
+			startPoint: .topLeading,
+			endPoint: .bottomTrailing
+		)
+		return AnyShapeStyle(gradient)
 	case .neon3:
-		return AppColors.BG_NEON_3
+		let gradient = LinearGradient(
+			colors: [AppColors.BG_NEON_3, AppColors.BG_NEON_4],
+			startPoint: .topLeading,
+			endPoint: .bottomTrailing
+		)
+		return AnyShapeStyle(gradient)
+	case .neon4:
+		let gradient = LinearGradient(
+			colors: [AppColors.BG_NEON_4, AppColors.BG_NEON_3],
+			startPoint: .topLeading,
+			endPoint: .bottomTrailing
+		)
+		return AnyShapeStyle(gradient)
 	}
 }
