@@ -43,6 +43,8 @@ struct AppColors {
 	static let BG_NEON_2 = Color(hex: "#00FF28") // Green 00FF28 / 7EFF00 / 35FF00
 	static let BG_NEON_3 = Color(hex: "#FF0099") // Fucsia
 	static let BG_NEON_4 = Color(hex: "#BB00FF") // Purple
+	static let BG_NEON_5 = Color(hex: "#fd4218") // Orange
+	static let BG_NEON_6 = Color(hex: "#007cff") // Blue
 	// .Backgrounds
 	
 	// Device Buttons
