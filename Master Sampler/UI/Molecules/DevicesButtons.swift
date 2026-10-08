@@ -8,7 +8,7 @@ import SwiftUI
 import CoreData
 
 struct DevicesButtons: View {
-	let devices: [DeviceModel] = [.maker, .dv14, .dv5, .dv55, .dvj]
+	let devices: [DeviceModel] = [.dv14, .dv5, .dv55, .dvj]
 	
 	@Binding var selectedDevice: DeviceModel
 	@State var deviceButtonColor: Color = .orange
@@ -48,22 +48,41 @@ struct DevicesButtons: View {
 	}
 	// .CORE DATA
 	
+	// Background visual theme (Dark / White / Gray / Silver / Golden / Red / Army),
+	// persisted via CoreData-BackgroundEnt.
+	@ObservedObject private var backgroundState = BackgroundColorState.shared
+	
+	private var TextColor: Color {
+		switch backgroundState.background{
+		case .dark:
+			return AppColors.BLOCK_TEXT_LIGHT
+		case .gray:
+			return AppColors.BLOCK_TEXT_LIGHTER
+		default:
+			return AppColors.BLOCK_TEXT_DARK
+		}
+	}
+	
 	func setBGColor() {
 		deviceButtonColor = selectedDevice == .maker ? .green : .orange
 	}
 	
 	var body: some View {
-		HStack(spacing: isTablet ? 12 : 5) {
-			ForEach(Array(devices.enumerated()), id: \.element) { index, device in
-				let isSelected = selectedDevice.rawValue == device.rawValue
-				
-				// Button
+		HStack(spacing: isTablet ? 20 : 5) {
+			// Maker
+			VStack(alignment: .center, spacing: isTablet ? 10 : 0) {
+				CText(
+					text: "Customize",
+					size: isTablet ? 14 : 10,
+					color: TextColor,
+					weight: .bold
+				)
+
 				DeviceButton(
-					text: device.rawValue,
+					text: "Maker",
 					size: isTablet ? 14 : 12,
-					//color: device.rawValue == "maker" ? .green : .orange,
 					color: $deviceButtonColor,
-					isOn: isSelected,
+					isOn: selectedDevice == .maker,
 					width: buttonWidth,
 					height: buttonHeight
 				)
@@ -71,17 +90,58 @@ struct DevicesButtons: View {
 					DragGesture(minimumDistance: 0)
 						.onEnded { _ in
 							saveDevice(
-								newDevice: device.rawValue,
+								newDevice: "maker",
 								context: viewContext
 							)
 							
-							selectedDevice = device
+							selectedDevice = .maker
 							
 							setBGColor()
 						}
 				)
-				// .Button
 			}
+			// .Maker
+			
+			// Preset Devices
+			VStack(alignment: .center, spacing: isTablet ? 10 : 0) {
+				BlockTitle(text: "Preset Devices")
+					.frame(width: (buttonWidth * 4) + (isTablet ? 40 : 20))
+				
+				HStack(spacing: isTablet ? 12 : 5) {
+					ForEach(Array(devices.enumerated()), id: \.element) { index, device in
+						let isSelected = selectedDevice.rawValue == device.rawValue
+						
+						// Button
+						DeviceButton(
+							text: device.rawValue,
+							size: isTablet ? 14 : 12,
+							color: $deviceButtonColor,
+							isOn: isSelected,
+							width: buttonWidth,
+							height: buttonHeight
+						)
+						.simultaneousGesture(
+							DragGesture(minimumDistance: 0)
+								.onEnded { _ in
+									saveDevice(
+										newDevice: device.rawValue,
+										context: viewContext
+									)
+									
+									selectedDevice = device
+									
+									setBGColor()
+								}
+						)
+						// .Button
+					}
+				}
+			}
+			// .Preset Devices
+			
+			// Settings
+			SettingsButton()
+			// .Settings
 		}
 		.frame(maxWidth: .infinity, maxHeight: buttonHeight)
 		.onAppear() {
