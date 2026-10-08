@@ -8,13 +8,6 @@
 import SwiftUI
 import CoreData
 
-enum BackgroundTabsEnum: String, CaseIterable, Identifiable {
-	case darkPad  = "For Dark Pads"
-	case colorPad = "For Color Pads"
-	
-	var id: String { self.rawValue }
-}
-
 struct SettingsBackgroundView: View {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
