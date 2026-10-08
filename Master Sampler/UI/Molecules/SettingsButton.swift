@@ -28,7 +28,7 @@ struct SettingsButton: View {
 	}
 	
 	var body: some View {
-		VStack(spacing: 0) {
+		VStack(spacing: isTablet ? 10 : 2) {
 			CText(
 				text: "Settings",
 				size: isTablet ? 14 : 10,
@@ -38,7 +38,8 @@ struct SettingsButton: View {
 			
 			BankButton(
 				isActive: isOpen,
-				width: 50,
+				width: isTablet ? 70 : 50,
+				height: isTablet ? 40 : 30,
 				symbol: "ellipsis"
 			)
 			.simultaneousGesture(
