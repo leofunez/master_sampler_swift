@@ -31,6 +31,10 @@ struct ContentView: View {
 	// App background (Dark / White / Gray), persisted via BackgroundEnt.
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
 
+	// App background image (Wallpapers bg_1...bg_24), persisted via BackgroundImageEnt.
+	// Takes precedence over the color while set.
+	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	// It looks like the audio, after 3 seconds with no press, turns down.
@@ -100,9 +104,20 @@ struct ContentView: View {
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
 		.padding(.horizontal, isTablet ? 20 : 0)
 		.defersSystemGestures(on: .bottom)
-		.background(
-			resolveBackgroundColor(backgroundState.background)
-		)
+		.background {
+			if let wallpaper = backgroundImageState.imageName {
+				Image(wallpaper)
+					.resizable()
+					.scaledToFill()
+					.frame(maxWidth: .infinity, maxHeight: .infinity)
+					.clipped()
+					.ignoresSafeArea()
+			} else {
+				Rectangle()
+					.fill(resolveBackgroundColor(backgroundState.background))
+					.ignoresSafeArea()
+			}
+		}
 		.onAppear {
 			keepScreenOn(true)
 			
@@ -112,6 +127,7 @@ struct ContentView: View {
 			PadThemeState.shared.loadFromStore()
 			PadColorStyleState.shared.loadFromStore()
 			BackgroundColorState.shared.loadFromStore()
+			BackgroundImageState.shared.loadFromStore()
 			// .Load GlobalStates
 
 			startKeepAlive()
