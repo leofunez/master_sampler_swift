@@ -17,7 +17,7 @@ struct SettingsBackgroundImageView: View {
 	// .CORE DATA
 
 	private let columns = Array(
-		repeating: GridItem(.flexible(), spacing: 10),
+		repeating: GridItem(.flexible(), spacing: 12),
 		count: 4
 	)
 
@@ -42,6 +42,7 @@ struct SettingsBackgroundImageView: View {
 					let isSelected = imageState.imageName == name
 
 					ZStack {
+						// Image
 						Color.clear
 							.aspectRatio(1, contentMode: .fit)
 							.overlay(
@@ -50,18 +51,19 @@ struct SettingsBackgroundImageView: View {
 									.scaledToFill()
 							)
 							.clipped()
-							.cornerRadius(8)
+							.cornerRadius(12)
 
+						// Inner border
 						RoundedRectangle(cornerRadius: 10)
 							.stroke(AppColors.DARKEST, lineWidth: 2)
 							.padding(1)
 
+						// Selected border
 						RoundedRectangle(cornerRadius: 12)
 							.stroke(
 								isSelected ? AppColors.WHITE_LIGHT : AppColors.GRAY.opacity(0.6),
 								lineWidth: isSelected ? 3 : 2
 							)
-							.padding(-2)
 					}
 					.contentShape(Rectangle())
 					.onTapGesture {
