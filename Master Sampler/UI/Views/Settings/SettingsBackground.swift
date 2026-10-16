@@ -16,9 +16,11 @@ struct SettingsBackgroundView: View {
 	// MARK: CORE DATA - BackgroundEnt via BackgroundColorState (single source of truth)
 	@Environment(\.managedObjectContext) private var viewContext
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
+	@ObservedObject private var imageState = BackgroundImageState.shared
 	// .CORE DATA
-	
+
 	private func handleSelectedBackground(newColor: BackgroundColorEnum) {
+		imageState.clear(context: viewContext)
 		guard newColor != backgroundState.background else { return }
 		backgroundState.setBackground(newColor, context: viewContext)
 	}
@@ -74,7 +76,7 @@ struct SettingsBackgroundView: View {
 					HStack(spacing: 10) {
 						ColorPicker(
 							color: AppColors.WHITE,
-							isSelected: backgroundState.background == .white
+							isSelected: imageState.imageName == nil && backgroundState.background == .white
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .white)
@@ -82,7 +84,7 @@ struct SettingsBackgroundView: View {
 						
 						ColorPicker(
 							color: AppColors.BG_SILVER,
-							isSelected: backgroundState.background == .silver
+							isSelected: imageState.imageName == nil && backgroundState.background == .silver
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .silver)
@@ -90,7 +92,7 @@ struct SettingsBackgroundView: View {
 						
 						ColorPicker(
 							color: AppColors.BG_ARMI,
-							isSelected: backgroundState.background == .army
+							isSelected: imageState.imageName == nil && backgroundState.background == .army
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .army)
@@ -98,7 +100,7 @@ struct SettingsBackgroundView: View {
 						
 						ColorPicker(
 							color: AppColors.BG_AQUA,
-							isSelected: backgroundState.background == .aqua
+							isSelected: imageState.imageName == nil && backgroundState.background == .aqua
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .aqua)
@@ -106,7 +108,7 @@ struct SettingsBackgroundView: View {
 						
 						ColorPicker(
 							color: AppColors.BG_GOLDEN,
-							isSelected: backgroundState.background == .golden
+							isSelected: imageState.imageName == nil && backgroundState.background == .golden
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .golden)
@@ -114,7 +116,7 @@ struct SettingsBackgroundView: View {
 						
 						ColorPicker(
 							color: AppColors.BG_RED,
-							isSelected: backgroundState.background == .red
+							isSelected: imageState.imageName == nil && backgroundState.background == .red
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .red)
@@ -126,7 +128,7 @@ struct SettingsBackgroundView: View {
 					HStack(spacing: 10) {
 						ColorPicker(
 							color: AppColors.BG_NEON_1,
-							isSelected: backgroundState.background == .neon1
+							isSelected: imageState.imageName == nil && backgroundState.background == .neon1
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon1)
@@ -134,7 +136,7 @@ struct SettingsBackgroundView: View {
 
 						ColorPicker(
 							color: AppColors.BG_NEON_2,
-							isSelected: backgroundState.background == .neon2
+							isSelected: imageState.imageName == nil && backgroundState.background == .neon2
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon2)
@@ -142,7 +144,7 @@ struct SettingsBackgroundView: View {
 
 						ColorPicker(
 							color: AppColors.BG_NEON_3,
-							isSelected: backgroundState.background == .neon3
+							isSelected: imageState.imageName == nil && backgroundState.background == .neon3
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon3)
@@ -150,7 +152,7 @@ struct SettingsBackgroundView: View {
 
 						ColorPicker(
 							color: AppColors.BG_NEON_4,
-							isSelected: backgroundState.background == .neon4
+							isSelected: imageState.imageName == nil && backgroundState.background == .neon4
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon4)
@@ -158,7 +160,7 @@ struct SettingsBackgroundView: View {
 
 						ColorPicker(
 							color: AppColors.BG_NEON_5,
-							isSelected: backgroundState.background == .neon5
+							isSelected: imageState.imageName == nil && backgroundState.background == .neon5
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon5)
@@ -166,7 +168,7 @@ struct SettingsBackgroundView: View {
 
 						ColorPicker(
 							color: AppColors.BLUE_NEON,
-							isSelected: backgroundState.background == .neon6
+							isSelected: imageState.imageName == nil && backgroundState.background == .neon6
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .neon6)
@@ -178,7 +180,7 @@ struct SettingsBackgroundView: View {
 					HStack(spacing: 10) {
 						ColorPicker(
 							color: AppColors.BG_DARK,
-							isSelected: backgroundState.background == .dark
+							isSelected: imageState.imageName == nil && backgroundState.background == .dark
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .dark)
@@ -186,7 +188,7 @@ struct SettingsBackgroundView: View {
 
 						ColorPicker(
 							color: AppColors.BG_GRAY,
-							isSelected: backgroundState.background == .gray
+							isSelected: imageState.imageName == nil && backgroundState.background == .gray
 						)
 						.onTapGesture {
 							handleSelectedBackground(newColor: .gray)
@@ -198,6 +200,7 @@ struct SettingsBackgroundView: View {
 		.onAppear {
 			// Restore persisted value so the checkmarks reflect the stored background.
 			backgroundState.loadFromStore(context: viewContext)
+			imageState.loadFromStore(context: viewContext)
 
 			// Set selectedTab by default based on the backgroundState
 			if (backgroundState.background == .dark || backgroundState.background == .gray) {
