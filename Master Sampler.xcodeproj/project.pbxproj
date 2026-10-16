@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A3860E94308287C000564EBB /* BackgroundImageEnt+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3860E93308287C000564EBB /* BackgroundImageEnt+CoreDataProperties.swift */; };
+		A3860E95308287C000564EBB /* BackgroundImageEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3860E92308287C000564EBB /* BackgroundImageEnt+CoreDataClass.swift */; };
 		A3943A372E1AF9E500A87186 /* AudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = A3943A362E1AF9E500A87186 /* AudioKit */; };
 		A3D81553306C36A100766056 /* PadThemeEnt+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D8154E306C36A100766056 /* PadThemeEnt+CoreDataProperties.swift */; };
 		A3D81554306C36A100766056 /* VolumeEnt+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D81551306C36A100766056 /* VolumeEnt+CoreDataClass.swift */; };
@@ -24,6 +26,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A3860E92308287C000564EBB /* BackgroundImageEnt+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackgroundImageEnt+CoreDataClass.swift"; path = "Master Sampler/CoreData/BackgroundImageEnt+CoreDataClass.swift"; sourceTree = "<group>"; };
+		A3860E93308287C000564EBB /* BackgroundImageEnt+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackgroundImageEnt+CoreDataProperties.swift"; path = "Master Sampler/CoreData/BackgroundImageEnt+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		A3D8154D306C36A100766056 /* PadThemeEnt+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PadThemeEnt+CoreDataClass.swift"; path = "Master Sampler/CoreData/PadThemeEnt+CoreDataClass.swift"; sourceTree = "<group>"; };
 		A3D8154E306C36A100766056 /* PadThemeEnt+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PadThemeEnt+CoreDataProperties.swift"; path = "Master Sampler/CoreData/PadThemeEnt+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		A3D8154F306C36A100766056 /* RepeatLevelEnt+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RepeatLevelEnt+CoreDataClass.swift"; path = "Master Sampler/CoreData/RepeatLevelEnt+CoreDataClass.swift"; sourceTree = "<group>"; };
@@ -63,6 +67,8 @@
 		A3E4C7FF2DF79879008EF2B3 = {
 			isa = PBXGroup;
 			children = (
+				A3860E92308287C000564EBB /* BackgroundImageEnt+CoreDataClass.swift */,
+				A3860E93308287C000564EBB /* BackgroundImageEnt+CoreDataProperties.swift */,
 				A3D827E0306FB4BB00766056 /* BackgroundEnt+CoreDataProperties.swift */,
 				A3D827B1306F0D5300766056 /* PadColorStyleEnt+CoreDataClass.swift */,
 				A3D827B2306F0D5300766056 /* PadColorStyleEnt+CoreDataProperties.swift */,
@@ -180,6 +186,8 @@
 				A3D81557306C36A100766056 /* RepeatLevelEnt+CoreDataClass.swift in Sources */,
 				A3D81558306C36A100766056 /* PadThemeEnt+CoreDataClass.swift in Sources */,
 				A3E4CC672DF79C2D008EF2B3 /* DeviceEnt+CoreDataProperties.swift in Sources */,
+				A3860E94308287C000564EBB /* BackgroundImageEnt+CoreDataProperties.swift in Sources */,
+				A3860E95308287C000564EBB /* BackgroundImageEnt+CoreDataClass.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
