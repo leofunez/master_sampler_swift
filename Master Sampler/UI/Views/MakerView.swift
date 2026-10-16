@@ -304,9 +304,6 @@ struct MakerView: View {
 					}
 				}
 			}
-			.background(
-				resolveBackgroundColor(backgroundState.background)
-			)
 			// .Geometry
 		}
 		.padding(.horizontal, isTablet ? 0 : 10)
