@@ -118,6 +118,14 @@ struct PadButton: View {
 		}
 		.padding(2)
 		.overlay(
+			// White corners bright
+			RoundedRectangle(cornerRadius: 10)
+				.strokeBorder(
+					AppColors.WHITE,
+					lineWidth: 2
+				)
+		)
+		.overlay(
 			// Inner border
 			RoundedRectangle(cornerRadius: 9)
 				.strokeBorder(
