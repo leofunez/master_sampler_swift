@@ -38,7 +38,7 @@ struct SettingsBackgroundView: View {
 					)
 				
 				CText(
-					text: "Background Color",
+					text: "Background",
 					size: isTablet ? 14 : 12,
 					color: AppColors.WHITE,
 				)
@@ -197,6 +197,7 @@ struct SettingsBackgroundView: View {
 				}
 			}
 		}
+		.padding(.bottom, 10)
 		.onAppear {
 			// Restore persisted value so the checkmarks reflect the stored background.
 			backgroundState.loadFromStore(context: viewContext)

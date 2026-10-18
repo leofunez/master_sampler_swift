@@ -31,8 +31,7 @@ struct ContentView: View {
 	// App background (Dark / White / Gray), persisted via BackgroundEnt.
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
 
-	// App background image (Wallpapers bg_1...bg_24), persisted via BackgroundImageEnt.
-	// Takes precedence over the color while set.
+	// App background image, persisted via BackgroundImageEnt.
 	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
 
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
@@ -90,7 +89,7 @@ struct ContentView: View {
 	}
 
 	var body: some View {
-		VStack(spacing: isTablet ? 10 : 5) {
+		VStack(spacing: 6) {
 			DevicesView(
 				selectedDevice: $selectedDevice
 			)
