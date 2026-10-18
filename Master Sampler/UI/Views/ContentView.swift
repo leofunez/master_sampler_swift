@@ -105,12 +105,20 @@ struct ContentView: View {
 		.defersSystemGestures(on: .bottom)
 		.background {
 			if let wallpaper = backgroundImageState.imageName {
-				Image(wallpaper)
-					.resizable()
-					.scaledToFill()
-					.frame(maxWidth: .infinity, maxHeight: .infinity)
-					.clipped()
-					.ignoresSafeArea()
+				GeometryReader { geo in
+					let fullWidth = geo.size.width
+						+ geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing
+					let fullHeight = geo.size.height
+						+ geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
+
+					Image(wallpaper)
+						.resizable()
+						.scaledToFill()
+						.frame(width: fullWidth, height: fullHeight)
+						.clipped()
+						.offset(x: -geo.safeAreaInsets.leading,
+							y: -geo.safeAreaInsets.top)
+				}
 			} else {
 				Rectangle()
 					.fill(resolveBackgroundColor(backgroundState.background))
