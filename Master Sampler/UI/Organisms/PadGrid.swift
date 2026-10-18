@@ -11,6 +11,8 @@ struct PadGrid: View {
 	@Binding var selectedDevice: DeviceModel
 	@Binding var selectedSet: String
 	@Binding var sounds: [SoundModel]
+	
+	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	init(
 		selectedDevice: Binding<DeviceModel>,
@@ -68,7 +70,7 @@ struct PadGrid: View {
 				HStack(spacing: gridSpacing) {
 
 					// Dynamics
-					VStack(spacing: 5) {
+					VStack(spacing: isTablet ? 10 : 4) {
 						BlockTitle(text: "Dynamics")
 
 						LazyVGrid(

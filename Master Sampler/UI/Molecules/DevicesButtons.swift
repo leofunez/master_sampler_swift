@@ -51,6 +51,13 @@ struct DevicesButtons: View {
 	// Background visual theme (Dark / White / Gray / Silver / Golden / Red / Army),
 	// persisted via CoreData-BackgroundEnt.
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
+
+	// App background image, persisted via BackgroundImageEnt.
+	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
+
+	var appHasWallpaper: Bool {
+		backgroundImageState.imageName != nil
+	}
 	
 	private var TextColor: Color {
 		switch backgroundState.background{
@@ -70,12 +77,19 @@ struct DevicesButtons: View {
 	var body: some View {
 		HStack(spacing: isTablet ? 20 : 5) {
 			// Maker
-			VStack(alignment: .center, spacing: isTablet ? 10 : 0) {
+			VStack(alignment: .center, spacing: 4) {
 				CText(
 					text: "Customize",
 					size: isTablet ? 14 : 10,
-					color: TextColor,
+					color: appHasWallpaper ? AppColors.WHITE : TextColor,
 					weight: .bold
+				)
+				.padding(.horizontal, 2)
+				.background(
+					Rectangle()
+						.fill(
+							appHasWallpaper ? AppColors.DARKEST : Color.clear
+						)
 				)
 
 				DeviceButton(
@@ -103,7 +117,7 @@ struct DevicesButtons: View {
 			// .Maker
 			
 			// Preset Devices
-			VStack(alignment: .center, spacing: isTablet ? 10 : 0) {
+			VStack(alignment: .center, spacing: 4) {
 				BlockTitle(text: "Preset Devices")
 					.frame(width: (buttonWidth * 4) + (isTablet ? 40 : 20))
 				

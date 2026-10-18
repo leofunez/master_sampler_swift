@@ -15,6 +15,13 @@ struct BlockTitle: View {
 	// Background visual theme (Dark / White / Gray / Silver / Golden / Red / Army),
 	// persisted via CoreData-BackgroundEnt.
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
+
+	// App background image, persisted via BackgroundImageEnt.
+	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
+
+	var appHasWallpaper: Bool {
+		backgroundImageState.imageName != nil
+	}
 	
 	private var TextColor: Color {
 		switch backgroundState.background{
@@ -37,10 +44,16 @@ struct BlockTitle: View {
 			CText(
 				text: text,
 				size: isTablet ? 14 : 10,
-				color: TextColor,
+				color: appHasWallpaper ? AppColors.WHITE : TextColor,
 				weight: .bold
 			)
 			.padding(.horizontal, 2)
+			.background(
+				Rectangle()
+					.fill(
+						appHasWallpaper ? AppColors.DARKEST : Color.clear
+					)
+			)
 			
 			Rectangle()
 				.frame(height: 1)

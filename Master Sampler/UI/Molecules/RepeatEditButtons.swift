@@ -32,7 +32,7 @@ struct RepeatEditButtons: View {
 	}
 
 	var body: some View {
-		VStack(alignment: .center, spacing: isTablet ? 5 : 2) {
+		VStack(alignment: .center, spacing: 6) {
 			BlockTitle(text: textLabel)
 				.frame(width: widthView)
 

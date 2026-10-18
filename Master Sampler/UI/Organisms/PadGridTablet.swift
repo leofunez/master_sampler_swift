@@ -99,7 +99,7 @@ struct PadGridTablet: View {
 											Pad(
 												trackName: trackName,
 												padText: trackText,
-												padIndex: "00",
+												padIndex: getPadIndex(index: index),
 												padDevice: $selectedDevice,
 												padVolume: trackVolume,
 												padSize: padSize

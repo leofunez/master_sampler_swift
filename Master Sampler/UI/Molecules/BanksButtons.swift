@@ -44,7 +44,7 @@ struct BanksButtons: View {
 	}
 
 	var body: some View {
-		VStack(spacing: isTablet ? 5 : 2) {
+		VStack(spacing: 6) {
 			BlockTitle(text: "Pad Bank")
 			
 			// Preset Banks
@@ -113,7 +113,6 @@ struct BanksButtons: View {
 			}
 		}
 		.frame(width: widthView)
-		.padding(.bottom, 3)
 		.onChange(of: selectedDevice) { _ in
 			setWith()
 		}

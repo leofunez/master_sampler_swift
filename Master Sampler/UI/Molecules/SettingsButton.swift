@@ -16,6 +16,13 @@ struct SettingsButton: View {
 	// persisted via CoreData-BackgroundEnt.
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
 	
+	// App background image, persisted via BackgroundImageEnt.
+	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
+
+	var appHasWallpaper: Bool {
+		backgroundImageState.imageName != nil
+	}
+
 	private var TextColor: Color {
 		switch backgroundState.background{
 		case .dark:
@@ -28,12 +35,19 @@ struct SettingsButton: View {
 	}
 	
 	var body: some View {
-		VStack(spacing: isTablet ? 10 : 2) {
+		VStack(spacing: 4) {
 			CText(
 				text: "Settings",
 				size: isTablet ? 14 : 10,
-				color: TextColor,
+				color: appHasWallpaper ? AppColors.WHITE : TextColor,
 				weight: .bold
+			)
+			.padding(.horizontal, 2)
+			.background(
+				Rectangle()
+					.fill(
+						appHasWallpaper ? AppColors.DARKEST : Color.clear
+					)
 			)
 			
 			BankButton(
