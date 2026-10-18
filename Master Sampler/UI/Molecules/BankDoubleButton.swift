@@ -94,8 +94,8 @@ struct BankDoubleButton: View {
 					.fill(
 						RadialGradient(
 							colors: [
-								AppColors.BLACK,
-								AppColors.BLACK_DARKER
+								AppColors.MINI_BG_INNER_OFF,
+								AppColors.MINI_BG_OUTER_OFF
 							],
 							center: .center,
 							startRadius: 10,
@@ -109,7 +109,8 @@ struct BankDoubleButton: View {
 					.stroke(
 						LinearGradient(
 							colors: [
-								isActive ? .white.opacity(0.7) : .white.opacity(0.2)
+								isActive ? AppColors.MINI_BORDER_ON : AppColors.MINI_BORDER_OFF,
+								isActive ? AppColors.MINI_BORDER_ON : AppColors.MINI_BORDER_OFF,
 							],
 							startPoint: .topLeading,
 							endPoint: .bottomTrailing
