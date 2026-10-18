@@ -149,6 +149,7 @@ struct PadsView: View {
 			// .Pad Bank
 		}
 		.frame(maxHeight: 50)
+		.padding(.bottom, isTablet ? 6 : 0)
 
 		// Pads Grid
 		if selectedDevice != .maker {
