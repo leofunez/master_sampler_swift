@@ -46,7 +46,7 @@ struct SettingsBackgroundImageView: View {
 						Color.clear
 							.aspectRatio(1, contentMode: .fit)
 							.overlay(
-								Image(name)
+								Image("\(name)_thumb")
 									.resizable()
 									.scaledToFill()
 							)
