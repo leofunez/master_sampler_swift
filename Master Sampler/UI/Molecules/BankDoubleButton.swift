@@ -12,8 +12,6 @@ struct BankDoubleButton: View {
 	var textB: String = ""
 	var isActive: Bool = false
 
-	@State var isActiveA: Bool = false
-	@State var isActiveB: Bool = false
 	@State var isDisabled: Bool = false
 
 	@Binding var selectedBankOption: String
@@ -37,10 +35,11 @@ struct BankDoubleButton: View {
 	]
 
 	func toggleActive() {
-		selectedBankOption = mapBanks[isActiveA ? textB : textA] ?? ""
-
-		isActiveA = !isActiveA
-		isActiveB = !isActiveB
+		if getSelectedBank() == textA {
+			selectedBankOption = mapBanks[textB] ?? ""
+		} else {
+			selectedBankOption = mapBanks[textA] ?? ""
+		}
 	}
 
 	func getSelectedBank() -> String {
@@ -52,6 +51,9 @@ struct BankDoubleButton: View {
 
 		return ""
 	}
+
+	var isAActive: Bool { getSelectedBank() == textA }
+	var isBActive: Bool { getSelectedBank() == textB }
 
 	var body: some View {
 		// Button
@@ -66,7 +68,7 @@ struct BankDoubleButton: View {
 						weight: .bold
 					)
 					.opacity(getSelectedBank() == textA ? 1 : 0.2)
-					.glow(color: .white, radius: (isActive && isActiveA) ? 16 : 0)
+					.glow(color: .white, radius: (isActive && isAActive) ? 16 : 0)
 
 					CText(
 						text: "-",
@@ -83,7 +85,7 @@ struct BankDoubleButton: View {
 						weight: .bold
 					)
 					.opacity((getSelectedBank() == textB) ? 1 : 0.2)
-					.glow(color: .white, radius: (isActive && isActiveB) ? 16 : 0)
+					.glow(color: .white, radius: (isActive && isBActive) ? 16 : 0)
 				}
 			})
 			.frame(height: height)
@@ -124,16 +126,6 @@ struct BankDoubleButton: View {
 						toggleActive()
 					}
 			)
-			.onChange(of: isActive) { pressed in
-				// When pad bank change reset to first position the inactive ones
-				if (pressed && !isActive) {
-					isActiveA = true
-					isActiveB = false
-				} else if (!pressed && isActive) {
-					isActiveA = false
-					isActiveB = true
-				}
-			}
 		}
 		.padding(2)
 		.overlay(
