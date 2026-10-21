@@ -10,7 +10,7 @@
 			"name": "dv5_snare_1",
 			"text": "Snare [1]",
 			"device": "dv5",
-			"volume": 0.985
+			"volume": 1.2
 		},
 		{
 			"name": "dv5_dog_4",
@@ -57,10 +57,10 @@
 			"volume": 0.975
 		},
 		{
-			"name": "dv5_vocal_pawn_6",
-			"text": "¡Pawn! [6]",
+			"name": "dv5_vocal_ahh_6",
+			"text": "¡Ahh! [6]",
 			"device": "dv5",
-			"volume": 0.95
+			"volume": 0.955
 		},
 		{
 			"name": "dv5_vocal_canary_5",
@@ -69,10 +69,10 @@
 			"volume": 0.975
 		},
 		{
-			"name": "dv5_vocal_pawn_5",
-			"text": "¡Pawn! [5]",
+			"name": "dv5_vocal_ahh_5",
+			"text": "¡Ahh! [5]",
 			"device": "dv5",
-			"volume": 0.95
+			"volume": 0.955
 		},
 		{
 			"name": "dv5_vocal_canary_2",
@@ -81,10 +81,10 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dv5_vocal_pawn_4",
-			"text": "¡Pawn! [4]",
+			"name": "dv5_vocal_ahh_3",
+			"text": "¡Ahh! [3]",
 			"device": "dv5",
-			"volume": 0.95
+			"volume": 0.955
 		},
 		{
 			"name": "dv5_vocal_canary_1",
@@ -93,10 +93,10 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dv5_vocal_pawn_3",
-			"text": "¡Pawn! [3]",
+			"name": "dv5_vocal_ahh_2",
+			"text": "¡Ahh! [2]",
 			"device": "dv5",
-			"volume": 0.95
+			"volume": 0.955
 		}
 	],
 	"set_3": [
@@ -104,49 +104,49 @@
 			"name": "dv5_vocal_bumb_5",
 			"text": "¡Ping! [5]",
 			"device": "dv5",
-			"volume": 0.955
+			"volume": 0.945
 		},
 		{
 			"name": "dv5_vocal_hey_4",
 			"text": "¡Hey! [4]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.935
 		},
 		{
 			"name": "dv5_vocal_bumb_3",
 			"text": "¡Ping! [3]",
 			"device": "dv5",
-			"volume": 0.955
+			"volume": 0.945
 		},
 		{
 			"name": "dv5_vocal_hey_2",
 			"text": "¡Hey! [2]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.935
 		},
 		{
-			"name": "dv5_vocal_ahh_4",
-			"text": "¡Ahh! [4]",
+			"name": "dv5_vocal_pawn_5",
+			"text": "¡Pawn! [5]",
 			"device": "dv5",
-			"volume": 0.97
+			"volume": 0.95
 		},
 		{
 			"name": "dv5_vocal_pong_4",
 			"text": "¡Pong! [4]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.935
 		},
 		{
-			"name": "dv5_vocal_ahh_2",
-			"text": "¡Ahh! [2]",
+			"name": "dv5_vocal_pawn_3",
+			"text": "¡Pawn! [3]",
 			"device": "dv5",
-			"volume": 0.97
+			"volume": 0.95
 		},
 		{
 			"name": "dv5_vocal_pong_3",
 			"text": "¡Pong! [3]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.935
 		}
 	],
 	"set_4": [
@@ -160,7 +160,7 @@
 			"name": "dv5_bongo_3",
 			"text": "Bongo [3]",
 			"device": "dv5",
-			"volume": 0.985
+			"volume": 1.0
 		},
 		{
 			"name": "dv5_vocal_deep_1",
@@ -172,7 +172,7 @@
 			"name": "dv5_bongo_4",
 			"text": "Bongo [4]",
 			"device": "dv5",
-			"volume": 0.988
+			"volume": 1.0
 		},
 		{
 			"name": "dv5_dog_3_x2",
@@ -184,7 +184,7 @@
 			"name": "dv5_vocal_fast_2",
 			"text": "Fast Voice [2]",
 			"device": "dv5",
-			"volume": 0.921
+			"volume": 0.82
 		},
 		{
 			"name": "dv5_dog_1_x2",
@@ -196,7 +196,7 @@
 			"name": "dv5_vocal_fast_3",
 			"text": "Fast Voice [3]",
 			"device": "dv5",
-			"volume": 0.988
+			"volume": 1.05
 		}
 	],
 	"set_5": [
@@ -204,25 +204,25 @@
 			"name": "dv5_hihat_1",
 			"text": "HiHat [1]",
 			"device": "dv5",
-			"volume": 0.995
+			"volume": 1.2
 		},
 		{
 			"name": "dv5_laser_gun_2",
 			"text": "Laser Gun [2]",
 			"device": "dv5",
-			"volume": 0.975
+			"volume": 1.2
 		},
 		{
 			"name": "dv5_vocal_woof_1",
 			"text": "¡Woof! [1]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.85
 		},
 		{
 			"name": "dv5_snare_6",
 			"text": "Snare [6]",
 			"device": "dv5",
-			"volume": 0.99
+			"volume": 1.0
 		},
 		{
 			"name": "dv5_clap_1",
@@ -234,13 +234,13 @@
 			"name": "dv5_tom_1",
 			"text": "Tom [1]",
 			"device": "dv5",
-			"volume": 0.985
+			"volume": 1.2
 		},
 		{
 			"name": "dv5_beep_3",
 			"text": "Beep [3]",
 			"device": "dv5",
-			"volume": 0.92
+			"volume": 0.72
 		},
 		{
 			"name": "dv5_beep_voice_2",
