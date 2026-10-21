@@ -35,11 +35,11 @@ struct AuxiliariesPadsTablet: View {
 						showDeviceName: false
 					)
 					Pad(
-						trackName: "dv14_jungle_1",
-						padText: "Jungle",
-						padIndex: "18",
+						trackName: "dv14_applause",
+						padText: "Applause",
+						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: 0.98,
+						padVolume: 0.97,
 						padSize: padSize
 					)
 					Pad(
@@ -51,11 +51,11 @@ struct AuxiliariesPadsTablet: View {
 						padSize: padSize
 					)
 					Pad(
-						trackName: "dv14_applause",
-						padText: "Applause",
-						padIndex: "20",
+						trackName: "dv14_jungle_1",
+						padText: "Jungle",
+						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: 0.97,
+						padVolume: 0.98,
 						padSize: padSize
 					)
 				case .dv5:
@@ -76,19 +76,19 @@ struct AuxiliariesPadsTablet: View {
 						padSize: padSize
 					)
 					Pad(
-						trackName: "dv5_beep_voice_2",
-						padText: "Beep Voice [2]",
-						padIndex: "19",
+						trackName: "dv5_vocal_ahh_4",
+						padText: "¡Ahh! [4]",
+						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 0.985,
+						padVolume: 0.955,
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_dog_10",
 						padText: "Dog [10]",
-						padIndex: "20",
+						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.94,
+						padVolume: 0.9,
 						padSize: padSize
 					)
 				case .dv55:

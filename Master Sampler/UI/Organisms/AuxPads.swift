@@ -69,8 +69,8 @@ struct AuxiliariesPads: View {
 						padSize: padSize
 					)
 					Pad(
-						trackName: "dv5_vocal_pawn_2",
-						padText: "¡Pawn! [2]",
+						trackName: "dv5_vocal_ahh_4",
+						padText: "¡Ahh! [4]",
 						padIndex: "14",
 						padDevice: $selectedDevice,
 						padVolume: 0.955,
@@ -81,7 +81,7 @@ struct AuxiliariesPads: View {
 						padText: "Dog [10]",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.94,
+						padVolume: 0.9,
 						padSize: padSize
 					)
 				case .dv55:
