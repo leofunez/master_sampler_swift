@@ -89,7 +89,7 @@ struct AuxiliariesPads: View {
 						padIndex: "13",
 						padSize: padSize,
 						padDevice: .dv55,
-						padVolume: 0.97,
+						padVolume: 0.89,
 						showDeviceName: false
 					)
 					Pad(
@@ -97,7 +97,7 @@ struct AuxiliariesPads: View {
 						padText: "Cuica [2]",
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 0.95,
+						padVolume: 0.8,
 						padSize: padSize
 					)
 					Pad(
@@ -105,7 +105,7 @@ struct AuxiliariesPads: View {
 						padText: "Siren Stab [2]",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.95,
+						padVolume: 0.82,
 						padSize: padSize
 					)
 				case .dvj:

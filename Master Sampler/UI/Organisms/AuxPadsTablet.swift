@@ -96,16 +96,8 @@ struct AuxiliariesPadsTablet: View {
 						padIndex: "17",
 						padSize: padSize,
 						padDevice: .dv55,
-						padVolume: 0.97,
+						padVolume: 0.89,
 						showDeviceName: false
-					)
-					Pad(
-						trackName: "dv55_cuica_2",
-						padText: "Cuica [2]",
-						padIndex: "18",
-						padDevice: $selectedDevice,
-						padVolume: 0.95,
-						padSize: padSize
 					)
 					Pad(
 						trackName: "dv55_vocal_11",
@@ -116,11 +108,19 @@ struct AuxiliariesPadsTablet: View {
 						padSize: padSize
 					)
 					Pad(
+						trackName: "dv55_cuica_2",
+						padText: "Cuica [2]",
+						padIndex: "14",
+						padDevice: $selectedDevice,
+						padVolume: 0.8,
+						padSize: padSize
+					)
+					Pad(
 						trackName: "dv55_siren_stab_2",
 						padText: "Siren Stab [2]",
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: 0.95,
+						padVolume: 0.82,
 						padSize: padSize
 					)
 				case .dvj:

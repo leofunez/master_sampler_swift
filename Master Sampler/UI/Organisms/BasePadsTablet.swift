@@ -29,8 +29,8 @@ struct BasePadsTablet: View {
 				switch selectedDevice {
 				case .dv14:
 					Pad(
-						trackName: "dv14_tom_2",
-						padText: "Tom [2]",
+						trackName: "dv14_tom_1",
+						padText: "Tom [1]",
 						padIndex: "04",
 						padDevice: $selectedDevice,
 						padVolume: 1.0,
@@ -49,12 +49,12 @@ struct BasePadsTablet: View {
 						padText: "Snare [2]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.2,
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv14_snare_6",
-						padText: "Snare [9]",
+						padText: "Snare [6]",
 						padIndex: "16",
 						padDevice: $selectedDevice,
 						padVolume: 0.978,
@@ -66,7 +66,7 @@ struct BasePadsTablet: View {
 						padText: "Bongo [1]",
 						padIndex: "04",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.1,
 						padSize: padSize
 					)
 					Pad(
@@ -74,7 +74,7 @@ struct BasePadsTablet: View {
 						padText: "Bongo [2]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.1,
 						padSize: padSize
 					)
 					Pad(
@@ -82,7 +82,7 @@ struct BasePadsTablet: View {
 						padText: "Laser Gun",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 0.9,
+						padVolume: 0.85,
 						padSize: padSize
 					)
 					Pad(
@@ -90,7 +90,7 @@ struct BasePadsTablet: View {
 						padText: "Lion",
 						padIndex: "16",
 						padDevice: $selectedDevice,
-						padVolume: 0.91,
+						padVolume: 0.85,
 						padSize: padSize
 					)
 				case .dv55:
