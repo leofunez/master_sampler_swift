@@ -2,54 +2,54 @@
 {
 	"set_1": [
 		{
-			"name": "dv55_cymbal_1",
-			"text": "Cymbal [1]",
-			"device": "dv55",
-			"volume": 0.975
-		},
-		{
 			"name": "dv55_tom_3",
 			"text": "Tom [3]",
 			"device": "dv55",
 			"volume": 0.985
 		},
 		{
+			"name": "dv55_tom_2",
+			"text": "Tom [2]",
+			"device": "dv55",
+			"volume": 0.98
+		},
+		{
 			"name": "dv55_tom_1",
 			"text": "Tom [1]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.98
+		},
+		
+		{
+			"name": "dv55_cymbal_1",
+			"text": "Cymbal [1]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_cowbell_2",
+			"text": "Cowbell [2]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_handclap_3",
+			"text": "Hand Clap [3]",
+			"device": "dv55",
+			"volume": 1.0
 		},
 		
 		{
 			"name": "dv55_vibras_2",
 			"text": "Vibras [2]",
 			"device": "dv55",
-			"volume": 0.995
-		},
-		{
-			"name": "dv55_cowbell_2",
-			"text": "Cowbell [2]",
-			"device": "dv55",
-			"volume": 0.985
-		},
-		{
-			"name": "dv55_handclap_3",
-			"text": "Hand Clap [3]",
-			"device": "dv55",
-			"volume": 0.985
-		},
-
-		{
-			"name": "dv55_tambourine_1",
-			"text": "Tambourine [1]",
-			"device": "dv55",
-			"volume": 0.985
+			"volume": 1.0
 		},
 		{
 			"name": "dv55_agogo_3",
 			"text": "Agogo [3]",
 			"device": "dv55",
-			"volume": 0.95
+			"volume": 0.88
 		},
 		{
 			"name": "dv55_timbal_3",
@@ -59,184 +59,30 @@
 		},
 
 		{
-			"name": "dv55_vocal_3",
-			"text": "Vocal [3]",
+			"name": "dv55_tambourine_1",
+			"text": "Tambourine [1]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 1.0
 		},
 		{
 			"name": "dv55_hiccup_2",
 			"text": "Hiccup [2]",
 			"device": "dv55",
-			"volume": 0.935
+			"volume": 0.89
 		},
 		{
 			"name": "dv55_perc_5",
 			"text": "Perc [5]",
 			"device": "dv55",
-			"volume": 0.975
+			"volume": 1.0
 		}
 	],
 	"set_2": [
 		{
-			"name": "dv55_cymbal_2",
-			"text": "Cymbal [2]",
-			"device": "dv55",
-			"volume": 0.98
-		},
-		{
-			"name": "dv55_tom_10",
-			"text": "Tom [10]",
+			"name": "dv55_timbal_7",
+			"text": "Timbal [7]",
 			"device": "dv55",
 			"volume": 1.0
-		},
-		{
-			"name": "dv55_tom_8",
-			"text": "Tom [8]",
-			"device": "dv55",
-			"volume": 1.0
-		},
-		
-		{
-			"name": "dv55_stab_1",
-			"text": "Stab [1]",
-			"device": "dv55",
-			"volume": 0.98
-		},
-		{
-			"name": "dv55_cuica_1",
-			"text": "Cuica [1]",
-			"device": "dv55",
-			"volume": 0.95
-		},
-		{
-			"name": "dv55_snare_whip_1",
-			"text": "Snare Whip [1]",
-			"device": "dv55",
-			"volume": 0.97
-		},
-
-		{
-			"name": "dv55_vibras_1",
-			"text": "Vibras [1]",
-			"device": "dv55",
-			"volume": 0.985
-		},
-		{
-			"name": "dv55_dog_3",
-			"text": "Dog [3]",
-			"device": "dv55",
-			"volume": 0.965
-		},
-		{
-			"name": "dv55_laser_1",
-			"text": "Laser [1]",
-			"device": "dv55",
-			"volume": 0.915
-		},
-
-		{
-			"name": "dv55_vocal_2",
-			"text": "Vocal [2]",
-			"device": "dv55",
-			"volume": 0.99
-		},
-		{
-			"name": "dv55_rimshot_2",
-			"text": "Rimshot [2]",
-			"device": "dv55",
-			"volume": 0.985
-		},
-		{
-			"name": "dv55_agogo_1",
-			"text": "Agogo [1]",
-			"device": "dv55",
-			"volume": 1.0
-		}
-	],
-	"set_3": [
-		{
-			"name": "dv55_cymbal_3",
-			"text": "Cymbal [3]",
-			"device": "dv55",
-			"volume": 0.965
-		},
-		{
-			"name": "dv55_tom_13",
-			"text": "Tom [13]",
-			"device": "dv55",
-			"volume": 1.0
-		},
-		{
-			"name": "dv55_tom_11",
-			"text": "Tom [11]",
-			"device": "dv55",
-			"volume": 0.985
-		},
-
-		{
-			"name": "dv55_vocal_hit_5",
-			"text": "Hit [5]",
-			"device": "dv55",
-			"volume": 0.965
-		},
-		{
-			"name": "dv55_snare_roll_1",
-			"text": "Snare Roll[1]",
-			"device": "dv55",
-			"volume": 0.985
-		},
-		{
-			"name": "dv55_handclap_1",
-			"text": "Hand Clap [1]",
-			"device": "dv55",
-			"volume": 0.985
-		},
-
-		{
-			"name": "dv55_children_2",
-			"text": "Children [2]",
-			"device": "dv55",
-			"volume": 0.975
-		},
-		{
-			"name": "dv55_vocal_hee_1",
-			"text": "¡Hee! [1]",
-			"device": "dv55",
-			"volume": 0.96
-		},
-		{
-			"name": "dv55_timbal_5",
-			"text": "Timbal [5]",
-			"device": "dv55",
-			"volume": 1.0
-		},
-		
-		{
-			"name": "dv55_hiccup_3",
-			"text": "Hiccup [3]",
-			"device": "dv55",
-			"volume": 0.945
-		},
-		{
-			"name": "dv55_agogo_6",
-			"text": "Agogo [6]",
-			"device": "dv55",
-			"volume": 0.99
-		},
-		{
-			"name": "dv55_cuica_3",
-			"text": "Cuica [3]",
-			"device": "dv55",
-			"volume": 0.969
-		}
-	],
-	"set_4": [
-		{
-			"name": "dv55_cymbal_4",
-			"text": "Cymbal [4]",
-			"device": "dv55",
-			"volume": 0.965
 		},
 		{
 			"name": "dv55_timbal_6",
@@ -250,6 +96,179 @@
 			"device": "dv55",
 			"volume": 1.0
 		},
+		
+		{
+			"name": "dv55_cymbal_2",
+			"text": "Cymbal [2]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_cuica_1",
+			"text": "Cuica [1]",
+			"device": "dv55",
+			"volume": 0.95
+		},
+		{
+			"name": "dv55_handclap_4",
+			"text": "Hand Clap [4]",
+			"device": "dv55",
+			"volume": 0.94
+		},
+
+		{
+			"name": "dv55_vibras_1",
+			"text": "Vibras [1]",
+			"device": "dv55",
+			"volume": 0.985
+		},
+		{
+			"name": "dv55_dog_3",
+			"text": "Dog [3]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_agogo_1",
+			"text": "Agogo [1]",
+			"device": "dv55",
+			"volume": 1.7
+		},
+
+		{
+			"name": "dv55_vocal_2",
+			"text": "Vocal [2]",
+			"device": "dv55",
+			"volume": 0.99
+		},
+		{
+			"name": "dv55_rimshot_2",
+			"text": "Rimshot [2]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_laser_1",
+			"text": "Laser [1]",
+			"device": "dv55",
+			"volume": 1.5
+		}
+	],
+	"set_3": [
+		{
+			"name": "dv55_tom_13",
+			"text": "Tom [13]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_tom_12",
+			"text": "Tom [12]",
+			"device": "dv55",
+			"volume": 0.985
+		},
+		{
+			"name": "dv55_tom_11",
+			"text": "Tom [11]",
+			"device": "dv55",
+			"volume": 0.985
+		},
+		
+		{
+			"name": "dv55_cymbal_3",
+			"text": "Cymbal [3]",
+			"device": "dv55",
+			"volume": 0.965
+		},
+		{
+			"name": "dv55_vocal_hit_5",
+			"text": "Hit [5]",
+			"device": "dv55",
+			"volume": 0.98
+		},
+		{
+			"name": "dv55_handclap_1",
+			"text": "Hand Clap [1]",
+			"device": "dv55",
+			"volume": 0.985
+		},
+
+		{
+			"name": "dv55_stab_1",
+			"text": "Stab [1]",
+			"device": "dv55",
+			"volume": 0.98
+		},
+		{
+			"name": "dv55_dog_7",
+			"text": "Dog [7]",
+			"device": "dv55",
+			"volume": 1.2
+		},
+		{
+			"name": "dv55_timbal_5",
+			"text": "Timbal [5]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		
+		{
+			"name": "dv55_cuica_3",
+			"text": "Cuica [3]",
+			"device": "dv55",
+			"volume": 0.969
+		},
+		{
+			"name": "dv55_vocal_hee_1",
+			"text": "¡Hee! [1]",
+			"device": "dv55",
+			"volume": 0.9
+		},
+		{
+			"name": "dv55_agogo_6",
+			"text": "Agogo [6]",
+			"device": "dv55",
+			"volume": 1.2
+		},
+	],
+	"set_4": [
+		{
+			"name": "dv55_bongo_4",
+			"text": "Bongo [4]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_bongo_2",
+			"text": "Bongo [2]",
+			"device": "dv55",
+			"volume": 1.2
+		},
+		{
+			"name": "dv55_bongo_1",
+			"text": "Bongo [1]",
+			"device": "dv55",
+			"volume": 1.2
+		},
+
+		{
+			"name": "dv55_vibras_3",
+			"text": "Vibras [3]",
+			"device": "dv55",
+			"volume": 1.0
+		},
+		{
+			"name": "dv55_vocal_9",
+			"text": "Vocal [9]",
+			"device": "dv55",
+			"volume": 0.99
+		},
+		{
+			"name": "dv55_handclap_2",
+			"text": "Hand Clap [2]",
+			"device": "dv55",
+			"volume": 1.0
+		},
 
 		{
 			"name": "dv55_hihat_1",
@@ -258,16 +277,16 @@
 			"volume": 0.965
 		},
 		{
+			"name": "dv55_cuica_4",
+			"text": "Cuica [4]",
+			"device": "dv55",
+			"volume": 0.975
+		},
+		{
 			"name": "dv55_cowbell_1",
 			"text": "Cowbell [1]",
 			"device": "dv55",
 			"volume": 0.95
-		},
-		{
-			"name": "dv55_vocal_9",
-			"text": "Vocal [9]",
-			"device": "dv55",
-			"volume": 0.97
 		},
 
 		{
@@ -277,38 +296,57 @@
 			"volume": 0.995
 		},
 		{
-			"name": "dv55_handclap_2",
-			"text": "Hand Clap [2]",
+			"name": "dv55_reverb_3",
+			"text": "Reverb [3]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.95
 		},
-		{
-			"name": "dv55_bongo_1",
-			"text": "Bongo [1]",
-			"device": "dv55",
-			"volume": 1.0
-		},
-		
 		{
 			"name": "dv55_bamboo_1",
 			"text": "Bamboo [1]",
 			"device": "dv55",
 			"volume": 1.0
-		},
-		{
-			"name": "dv55_cuica_4",
-			"text": "Cuica [4]",
-			"device": "dv55",
-			"volume": 0.975
-		},
-		{
-			"name": "dv55_reverb_3",
-			"text": "Reverb [3]",
-			"device": "dv55",
-			"volume": 0.95
 		}
 	],
 	"set_5": [
+		{
+			"name": "dv55_tom_10",
+			"text": "Tom [10]",
+			"device": "dv55",
+			"volume": 1.6
+		},
+		{
+			"name": "dv55_tom_9",
+			"text": "Tom [9]",
+			"device": "dv55",
+			"volume": 1.4
+		},
+		{
+			"name": "dv55_tom_8",
+			"text": "Tom [8]",
+			"device": "dv55",
+			"volume": 1.2
+		},
+
+		{
+			"name": "dv55_cymbal_4",
+			"text": "Cymbal [4]",
+			"device": "dv55",
+			"volume": 0.965
+		},
+		{
+			"name": "dv55_vocal_1",
+			"text": "Vocal [1]",
+			"device": "dv55",
+			"volume": 0.82
+		},
+		{
+			"name": "dv55_handclap_8",
+			"text": "Hand Clap [8]",
+			"device": "dv55",
+			"volume": 0.97
+		},
+
 		{
 			"name": "dv55_stab_5",
 			"text": "Stab [5]",
@@ -316,37 +354,18 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv55_timbal_10",
-			"text": "Timbal [10]",
+			"name": "dv55_perc_3",
+			"text": "Perc [3]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.975
 		},
 		{
-			"name": "dv55_timbal_8",
-			"text": "Timbal [8]",
+			"name": "dv55_cowbell_3",
+			"text": "Cowbell [3]",
 			"device": "dv55",
-			"volume": 0.985
+			"volume": 1.2
 		},
 		
-		{
-			"name": "dv55_finger_snap_3",
-			"text": "Finger Snap [3]",
-			"device": "dv55",
-			"volume": 0.96
-		},
-		{
-			"name": "dv55_agogo_7",
-			"text": "Agogo [7]",
-			"device": "dv55",
-			"volume": 1.0
-		},
-		{
-			"name": "dv55_handclap_reverb_2",
-			"text": "Handclap R.[2]",
-			"device": "dv55",
-			"volume": 0.965
-		},
-
 		{
 			"name": "dv55_shaker_3",
 			"text": "Shaker [3]",
@@ -354,35 +373,16 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv55_cowbell_3",
-			"text": "Cowbell [3]",
+			"name": "dv55_cuica_9",
+			"text": "Cuica [9]",
 			"device": "dv55",
-			"volume": 0.995
+			"volume": 0.9
 		},
 		{
-			"name": "dv55_perc_8",
-			"text": "Perc [8]",
+			"name": "dv55_vocal_hit_1",
+			"text": "Hit [1]",
 			"device": "dv55",
-			"volume": 0.975
-		},
-
-		{
-			"name": "dv55_perc_9",
-			"text": "Perc [9]",
-			"device": "dv55",
-			"volume": 0.98
-		},
-		{
-			"name": "dv55_cuica_7",
-			"text": "Cuica [7]",
-			"device": "dv55",
-			"volume": 0.95
-		},
-		{
-			"name": "dv55_conga_3",
-			"text": "Conga [3]",
-			"device": "dv55",
-			"volume": 0.985
+			"volume": 0.8
 		}
 	]
 }
