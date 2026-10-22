@@ -3,13 +3,13 @@
 		"name": "dv21_agogo_hi",
 		"text": "Agogo Hi",
 		"device": "dv21",
-		"volume": 0.905
+		"volume": 0.8
 	},
 	{
 		"name": "dv21_agogo_low",
 		"text": "Agogo Low",
 		"device": "dv21",
-		"volume": 0.905
+		"volume": 0.8
 	},
 	{
 		"name": "dv21_boost",
@@ -27,67 +27,73 @@
 		"name": "dv21_clave_hi",
 		"text": "Clave Hi",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 2.0
 	},
 	{
 		"name": "dv21_clave_low",
 		"text": "Clave Low",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 2.0
 	},
 	{
 		"name": "dv21_conga_hi",
 		"text": "Conga Hi",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 1.4
 	},
 	{
 		"name": "dv21_conga_low",
 		"text": "Conga Low",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 2.0
 	},
 	{
 		"name": "dv21_cowbell_hi",
-		"text": "Cowbell",
+		"text": "Cowbell Hi",
 		"device": "dv21",
-		"volume": 0.985
+		"volume": 1.2
+	},
+	{
+		"name": "dv21_cowbell_low",
+		"text": "Cowbell Low",
+		"device": "dv21",
+		"volume": 1.2
 	},
 	{
 		"name": "dv21_crash",
 		"text": "Crash",
 		"device": "dv21",
-		"volume": 0.97
+		"volume": 1.0
 	},
 	{
 		"name": "dv21_drop0",
 		"text": "Drop 1",
 		"device": "dv21",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dv21_drop1",
 		"text": "Drop 2",
 		"device": "dv21",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dv21_drop2",
 		"text": "Drop 3",
 		"device": "dv21",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dv21_drop3",
 		"text": "Drop 4",
 		"device": "dv21",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dv21_hihat",
 		"text": "Hi-Hat",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 1.6
 	},
 	{
 		"name": "dv21_laser_beam_1",
@@ -111,13 +117,13 @@
 		"name": "dv21_laser_beam_mod",
 		"text": "Laser Beam Mod",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 1.6
 	},
 	{
 		"name": "dv21_select",
 		"text": "Select",
 		"device": "dv21",
-		"volume": 1.0
+		"volume": 2.0
 	},
 	{
 		"name": "dv21_snare",
@@ -129,25 +135,25 @@
 		"name": "dv21_tom_hi",
 		"text": "Tom Hi",
 		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_tom_mid",
+		"text": "Tom Mid",
+		"device": "dv21",
+		"volume": 1.0
+	},
+	{
+		"name": "dv21_tom_mid_low",
+		"text": "Tom SemiLow",
+		"device": "dv21",
 		"volume": 0.98
 	},
 	{
 		"name": "dv21_tom_low",
 		"text": "Tom Low",
 		"device": "dv21",
-		"volume": 0.98
-	},
-	{
-		"name": "dv21_tom_mid",
-		"text": "Tom Mid",
-		"device": "dv21",
-		"volume": 0.98
-	},
-	{
-		"name": "dv21_tom_mid_low",
-		"text": "Tom Mid_",
-		"device": "dv21",
-		"volume": 0.98
+		"volume": 1.1
 	},
 	{
 		"name": "dv21_warning",

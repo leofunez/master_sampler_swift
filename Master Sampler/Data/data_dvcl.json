@@ -3,31 +3,31 @@
 		"name": "dvcl_count_1",
 		"text": "¡One!",
 		"device": "dvcl",
-		"volume": 0.96
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_count_2",
 		"text": "¡Two!",
 		"device": "dvcl",
-		"volume": 0.95
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_count_3",
 		"text": "¡Three!",
 		"device": "dvcl",
-		"volume": 0.96
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_count_4",
 		"text": "¡Four!",
 		"device": "dvcl",
-		"volume": 0.96
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_counter",
 		"text": "Counter [1, 2, 3, 4]",
 		"device": "dvcl",
-		"volume": 0.95
+		"volume": 0.98
 	},
 	{
 		"name": "dvcl_ack",
@@ -39,19 +39,19 @@
 		"name": "dvcl_ahh_1",
 		"text": "¡Ahh! [1]",
 		"device": "dvcl",
-		"volume": 0.97
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_ahh_2",
 		"text": "¡Ahh! [2]",
 		"device": "dvcl",
-		"volume": 0.97
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_ahh_3",
 		"text": "¡Ahh! [3]",
 		"device": "dvcl",
-		"volume": 0.97
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_ahh_4",
@@ -75,13 +75,13 @@
 		"name": "dvcl_bang_1",
 		"text": "¡Bang! [1]",
 		"device": "dvcl",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_bang_2",
-		"text": "¡Bang! [2]",
+		"text": "¡Bang! x2",
 		"device": "dvcl",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_bomb",
@@ -168,12 +168,6 @@
 		"volume": 0.955
 	},
 	{
-		"name": "dvcl_come_on_3",
-		"text": "¡Come on! [3]",
-		"device": "dvcl",
-		"volume": 0.95
-	},
-	{
 		"name": "dvcl_damn",
 		"text": "¡Damn!",
 		"device": "dvcl",
@@ -219,13 +213,13 @@
 		"name": "dvcl_digi_1",
 		"text": "¡Digi! [1]",
 		"device": "dvcl",
-		"volume": 0.955
+		"volume": 0.975
 	},
 	{
 		"name": "dvcl_digi_2",
 		"text": "¡Digi! [2]",
 		"device": "dvcl",
-		"volume": 0.955
+		"volume": 0.975
 	},
 	{
 		"name": "dvcl_don",
@@ -267,7 +261,7 @@
 		"name": "dvcl_haa_2",
 		"text": "¡Haa! [2]",
 		"device": "dvcl",
-		"volume": 0.96
+		"volume": 0.985
 	},
 	{
 		"name": "dvcl_hee_1",
@@ -321,7 +315,7 @@
 		"name": "dvcl_hoo_1",
 		"text": "¡Hoo! [1]",
 		"device": "dvcl",
-		"volume": 0.945
+		"volume": 0.9
 	},
 	{
 		"name": "dvcl_hoo_2",
@@ -348,14 +342,8 @@
 		"volume": 0.965
 	},
 	{
-		"name": "dvcl_lets_go",
-		"text": "¡Let's go! [1]",
-		"device": "dvcl",
-		"volume": 0.98
-	},
-	{
 		"name": "dvcl_lets_go_2",
-		"text": "¡Let's go! [2]",
+		"text": "¡Let's go!",
 		"device": "dvcl",
 		"volume": 0.96
 	},
@@ -363,13 +351,13 @@
 		"name": "dvcl_lov_no_1",
 		"text": "¡No! [1]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_lov_no_2",
 		"text": "¡No! [2]",
 		"device": "dvcl",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvcl_nop",
@@ -408,28 +396,22 @@
 		"volume": 0.953
 	},
 	{
-		"name": "dvcl_rowlit",
-		"text": "¡Rowl it!",
-		"device": "dvcl",
-		"volume": 0.985
-	},
-	{
 		"name": "dvcl_uhh_1",
 		"text": "¡Uhh! [1]",
 		"device": "dvcl",
-		"volume": 0.975
+		"volume": 0.995
 	},
 	{
 		"name": "dvcl_uhh_2",
 		"text": "¡Uhh! [2]",
 		"device": "dvcl",
-		"volume": 0.975
+		"volume": 0.995
 	},
 	{
 		"name": "dvcl_uhh_3",
 		"text": "¡Uhh! [3]",
 		"device": "dvcl",
-		"volume": 0.974
+		"volume": 0.995
 	},
 	{
 		"name": "dvcl_uhh_4",
@@ -477,19 +459,19 @@
 		"name": "dvcl_up_1",
 		"text": "¡Up! [1]",
 		"device": "dvcl",
-		"volume": 0.955
+		"volume": 0.975
 	},
 	{
 		"name": "dvcl_up_2",
 		"text": "¡Up! [2]",
 		"device": "dvcl",
-		"volume": 0.955
+		"volume": 0.975
 	},
 	{
 		"name": "dvcl_up_3",
 		"text": "¡Up! [3]",
 		"device": "dvcl",
-		"volume": 0.955
+		"volume": 0.975
 	},
 	{
 		"name": "dvcl_up_4",
@@ -513,13 +495,13 @@
 		"name": "dvcl_what_1",
 		"text": "¡What! [1]",
 		"device": "dvcl",
-		"volume": 0.97
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_what_2",
 		"text": "¡What! [2]",
 		"device": "dvcl",
-		"volume": 0.97
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_why",
@@ -621,19 +603,19 @@
 		"name": "dvcl_cuica",
 		"text": "Cuica",
 		"device": "dvcl",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_dog_1",
 		"text": "Dog [1]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_dog_2",
 		"text": "Dog [2]",
 		"device": "dvcl",
-		"volume": 0.945
+		"volume": 0.995
 	},
 	{
 		"name": "dvcl_dog_3",
@@ -735,7 +717,7 @@
 		"name": "dvcl_laser_gun_1",
 		"text": "Laser Gun [1]",
 		"device": "dvcl",
-		"volume": 0.88
+		"volume": 0.8
 	},
 	{
 		"name": "dvcl_laser_gun_2",
@@ -747,37 +729,37 @@
 		"name": "dvcl_piano_1",
 		"text": "Piano [1]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 1.2
 	},
 	{
 		"name": "dvcl_piano_2",
 		"text": "Piano [2]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 1.2
 	},
 	{
 		"name": "dvcl_piano_3",
 		"text": "Piano [3]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 1.2
 	},
 	{
 		"name": "dvcl_piano_4",
 		"text": "Piano [4]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 1.2
 	},
 	{
 		"name": "dvcl_saxo_1",
 		"text": "Saxo [1]",
 		"device": "dvcl",
-		"volume": 0.975
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_saxo_2",
 		"text": "Saxo [2]",
 		"device": "dvcl",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dvcl_scratch_1",
