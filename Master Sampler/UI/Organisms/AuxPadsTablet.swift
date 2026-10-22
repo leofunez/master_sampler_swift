@@ -132,11 +132,11 @@ struct AuxiliariesPadsTablet: View {
 						showDeviceName: false
 					)
 					Pad(
-						trackName: "dvj_vocal_go_6",
-						padText: "¡Go! [6]",
+						trackName: "dvj_eagle_2",
+						padText: "Eagle [2]",
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: 0.97,
+						padVolume: 0.98,
 						padSize: padSize
 					)
 					Pad(
@@ -144,15 +144,15 @@ struct AuxiliariesPadsTablet: View {
 						padText: "¡Ahh! [1]",
 						padIndex: "19",
 						padDevice: $selectedDevice,
-						padVolume: 0.945,
+						padVolume: 0.82,
 						padSize: padSize
 					)
 					Pad(
-						trackName: "dvj_eagle_2",
-						padText: "Eagle [2]",
+						trackName: "dvj_cowboy_3",
+						padText: "Cowboy [3]",
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: 0.98,
+						padVolume: 0.97,
 						padSize: padSize
 					)
 				default:
