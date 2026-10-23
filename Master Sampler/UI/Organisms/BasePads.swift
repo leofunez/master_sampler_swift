@@ -142,7 +142,7 @@ struct BasePads: View {
 						padText: "Tom [1]",
 						padIndex: "03",
 						padDevice: $selectedDevice,
-						padVolume: 0.92,
+						padVolume: 1.0,
 						padSize: padSize
 					)
 					Pad(
