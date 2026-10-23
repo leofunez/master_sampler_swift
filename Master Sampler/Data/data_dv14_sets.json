@@ -1,14 +1,14 @@
 {
 	"set_1": [
 		{
-			"name": "dv14_tom_3",
-			"text": "Tom [3]",
+			"name": "dv14_tom_5",
+			"text": "Tom [5]",
 			"device": "dv14",
 			"volume": 0.985
 		},
 		{
-			"name": "dv14_tom_2",
-			"text": "Tom [2]",
+			"name": "dv14_tom_4",
+			"text": "Tom [4]",
 			"device": "dv14",
 			"volume": 0.98
 		},
@@ -51,8 +51,8 @@
 	],
 	"set_2": [
 		{
-			"name": "dv14_tom_elect_3",
-			"text": "Tom Elect.[3]",
+			"name": "dv14_tom_elect_2",
+			"text": "Tom Elect.[2]",
 			"device": "dv14",
 			"volume": 0.90
 		},
@@ -90,7 +90,7 @@
 			"name": "dv14_vocal_now_1",
 			"text": "¡Now! [1]",
 			"device": "dv14",
-			"volume": 1.1
+			"volume": 0.985
 		},
 		{
 			"name": "dv14_dog_1",

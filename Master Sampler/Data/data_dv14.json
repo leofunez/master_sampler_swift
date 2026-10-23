@@ -195,13 +195,13 @@
 		"name": "dv14_vocal_now_1",
 		"text": "¡Now! [1]",
 		"device": "dv14",
-		"volume": 1.1
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_vocal_now_2",
 		"text": "¡Now! [2]",
 		"device": "dv14",
-		"volume": 1.1
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_vocal_yeah_1",
@@ -1137,7 +1137,7 @@
 		"name": "dv14_tom_2",
 		"text": "Tom [2]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 1.0
 	},
 	{
 		"name": "dv14_tom_3",
@@ -1148,6 +1148,18 @@
 	{
 		"name": "dv14_tom_4",
 		"text": "Tom [4]",
+		"device": "dv14",
+		"volume": 0.985
+	},
+	{
+		"name": "dv14_tom_5",
+		"text": "Tom [5]",
+		"device": "dv14",
+		"volume": 0.985
+	},
+	{
+		"name": "dv14_tom_6",
+		"text": "Tom [6]",
 		"device": "dv14",
 		"volume": 0.985
 	},
@@ -1173,7 +1185,7 @@
 		"name": "dv14_tom_elect_4",
 		"text": "Tom Elec.[4]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 0.90
 	},
 	{
 		"name": "dv14_tom_elect_5",
@@ -1184,6 +1196,12 @@
 	{
 		"name": "dv14_tom_elect_6",
 		"text": "Tom Elec.[6]",
+		"device": "dv14",
+		"volume": 0.98
+	},
+	{
+		"name": "dv14_tom_elect_7",
+		"text": "Tom Elec.[7]",
 		"device": "dv14",
 		"volume": 0.98
 	},
