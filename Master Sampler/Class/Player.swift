@@ -28,14 +28,14 @@ class Player {
 	init(trackName: String, volume: Float = 0.5) {
 		self.volume = volume
 
-		if let url = Bundle.main.url(forResource: trackName, withExtension: "mp3") {
+		if let url = Bundle.main.url(forResource: trackName, withExtension: "wav") {
 			self.trackName = trackName
 			self.soundURL = url
 		} else {
-			print("⚠️ Could not find \(trackName).mp3, falling back to dv14_kick_1.mp3")
+			print("⚠️ Could not find \(trackName).wav, falling back to dv14_kick_1.wav")
 			self.trackName = "dv14_kick_1"
-			guard let fallbackURL = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "mp3") else {
-				fatalError("❌ Could not find default audio file dv14_kick_1.mp3 in bundle.")
+			guard let fallbackURL = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "wav") else {
+				fatalError("❌ Could not find default audio file dv14_kick_1.wav in bundle.")
 			}
 			self.soundURL = fallbackURL
 		}
