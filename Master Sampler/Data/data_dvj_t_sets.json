@@ -81,19 +81,19 @@
 			"name": "dvj_tom_4",
 			"text": "Tom [4]",
 			"device": "dvj",
-			"volume": 1.0
+			"volume": 1.2
 		},
 		{
 			"name": "dvj_tom_3",
 			"text": "Tom [3]",
 			"device": "dvj",
-			"volume": 1.0
+			"volume": 1.2
 		},
 		{
 			"name": "dvj_tom_2",
 			"text": "Tom [2]",
 			"device": "dvj",
-			"volume": 1.0
+			"volume": 1.2
 		},
 
 		{
@@ -232,35 +232,35 @@
 	],
 	"set_4": [
 		{
-			"name": "dvj_vocal_lets_go_2",
-			"text": "¡Let's Go! [2]",
+			"name": "dvj_tom_8",
+			"text": "Tom [8]",
 			"device": "dvj",
-			"volume": 1.0
+			"volume": 1.1
 		},
 		{
-			"name": "dvj_vocal_huh_1",
-			"text": "¡Huh! [1]",
+			"name": "dvj_tom_7",
+			"text": "Tom [7]",
 			"device": "dvj",
-			"volume": 0.96
+			"volume": 1.2
 		},
 		{
-			"name": "dvj_snare_roll_1",
-			"text": "Snare Roll [1]",
+			"name": "dvj_tom_5",
+			"text": "Tom [5]",
 			"device": "dvj",
 			"volume": 1.2
 		},
 
 		{
+			"name": "dvj_cymbal_4",
+			"text": "Cymbal [4]",
+			"device": "dv55",
+			"volume": 0.965
+		},
+		{
 			"name": "dvj_vocal_hah_1",
 			"text": "¡Hah!",
 			"device": "dvj",
 			"volume": 1.0
-		},
-		{
-			"name": "dvj_clave_1",
-			"text": "Clave [1]",
-			"device": "dvj",
-			"volume": 1.2
 		},
 		{
 			"name": "dvj_handclap_3",

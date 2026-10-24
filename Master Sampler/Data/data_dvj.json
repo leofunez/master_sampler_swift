@@ -1059,7 +1059,7 @@
 		"name": "dvj_snare_1",
 		"text": "Snare [1]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dvj_snare_2",
@@ -1095,7 +1095,7 @@
 		"name": "dvj_snare_7",
 		"text": "Snare [7]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dvj_snare_8",
@@ -1341,37 +1341,37 @@
 		"name": "dvj_tom_1",
 		"text": "Tom [1]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_tom_2",
 		"text": "Tom [2]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_tom_3",
 		"text": "Tom [3]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_tom_4",
 		"text": "Tom [4]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_tom_5",
 		"text": "Tom [5]",
 		"device": "dvj",
-		"volume": 1.1
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_tom_6",
 		"text": "Tom [6]",
 		"device": "dvj",
-		"volume": 1.1
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_tom_7",
@@ -1382,18 +1382,6 @@
 	{
 		"name": "dvj_tom_8",
 		"text": "Tom [8]",
-		"device": "dvj",
-		"volume": 1.0
-	},
-	{
-		"name": "dvj_tom_9",
-		"text": "Tom [9]",
-		"device": "dvj",
-		"volume": 1.0
-	},
-	{
-		"name": "dvj_tom_10",
-		"text": "Tom [10]",
 		"device": "dvj",
 		"volume": 1.1
 	},

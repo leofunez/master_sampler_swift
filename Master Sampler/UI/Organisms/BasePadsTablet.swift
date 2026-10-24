@@ -148,7 +148,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [7]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.1,
 						padSize: padSize
 					)
 					Pad(
@@ -156,7 +156,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [1]",
 						padIndex: "16",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.1,
 						padSize: padSize
 					)
 				}

@@ -142,7 +142,7 @@ struct BasePads: View {
 						padText: "Tom [1]",
 						padIndex: "03",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.2,
 						padSize: padSize
 					)
 					Pad(
@@ -158,7 +158,7 @@ struct BasePads: View {
 						padText: "Snare [7]",
 						padIndex: "09",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.1,
 						padSize: padSize
 					)
 					Pad(
@@ -166,7 +166,7 @@ struct BasePads: View {
 						padText: "Snare [1]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: 1.1,
 						padSize: padSize
 					)
 				}
