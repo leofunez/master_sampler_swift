@@ -138,8 +138,8 @@ struct BasePads: View {
 					)
 				default:
 					Pad(
-						trackName: "dvj_tom_1",
-						padText: "Tom [1]",
+						trackName: "dvj_tom_2",
+						padText: "Tom [2]",
 						padIndex: "03",
 						padDevice: $selectedDevice,
 						padVolume: 1.2,
