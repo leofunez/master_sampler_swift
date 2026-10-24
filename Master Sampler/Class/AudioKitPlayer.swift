@@ -46,11 +46,11 @@ final class AudioKitPlayer {
 	}
 
 	private func loadAudioFile(named name: String) throws -> AVAudioFile {
-		if let url = Bundle.main.url(forResource: name, withExtension: "mp3") {
+		if let url = Bundle.main.url(forResource: name, withExtension: "wav") {
 			return try AVAudioFile(forReading: url)
 		} else {
-			print("⚠️ Missing file: \(name).mp3 — fallback to dv14_kick_1")
-			guard let fallback = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "mp3") else {
+			print("⚠️ Missing file: \(name).wav — fallback to dv14_kick_1")
+			guard let fallback = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "wav") else {
 				fatalError("❌ Fallback file missing!")
 			}
 			return try AVAudioFile(forReading: fallback)
