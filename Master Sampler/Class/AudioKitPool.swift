@@ -13,7 +13,6 @@ final class AudioKitPlayerPool {
 
 	private var voicesByTrack: [String: AudioKitPlayer] = [:]
 	private var usageTimestamps: [String: Date] = [:]
-	private let lock = NSLock()
 
 	// Master multiplier from VolumeState (DB 1...11 → 0...1).
 	// Default 0.4 matches VolumeState.defaultDbValue 5.0.
@@ -28,17 +27,11 @@ final class AudioKitPlayerPool {
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	private var effectiveCap: Int { isTablet ? 120 : 60 }
 
+	// Hot path: O(1) dictionary lookup, no allocation, no side effects.
+	// Volume and repeat interval are pushed lazily via setGlobalVolume /
+	// setGlobalRepeatInterval — not recalculated on every tap.
 	func player(for trackName: String, volume: Float) -> AudioKitPlayer {
-		lock.lock()
-		defer { lock.unlock() }
-
 		if let existing = voicesByTrack[trackName] {
-			usageTimestamps[trackName] = Date()
-
-			existing.baseVolume = volume
-			existing.applyMaster(globalVolume)
-			existing.noteRepeatInterval = globalRepeatInterval
-
 			return existing
 		}
 
@@ -46,27 +39,28 @@ final class AudioKitPlayerPool {
 			return reuseLeastRecentlyUsedVoice(for: trackName, volume: volume)
 		}
 
-		// Still room to grow: attach a brand-new voice. This only runs
-		// while warming up the pool, never on a steady-state cache miss
-		// once capacity is reached.
 		let voice = AudioKitPlayer()
-
 		voice.noteRepeatInterval = globalRepeatInterval
 		voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
-
 		voicesByTrack[trackName] = voice
 		usageTimestamps[trackName] = Date()
-
 		return voice
 	}
 
+	// Called from onAppear — dispatches async to main so it doesn't block
+	// the layout pass, and node creation stays on the correct thread.
+	func prewarm(tracks: [(name: String, volume: Float)]) {
+		for track in tracks {
+			guard voicesByTrack[track.name] == nil else { continue }
+			DispatchQueue.main.async { [weak self] in
+				guard let self, self.voicesByTrack[track.name] == nil else { return }
+				_ = self.player(for: track.name, volume: track.volume)
+			}
+		}
+	}
+
 	func setGlobalVolume(_ master: Float) {
-		lock.lock()
-
-		defer { lock.unlock() }
-
 		globalVolume = min(max(master, 0), 1)
-
 		for voice in voicesByTrack.values {
 			voice.applyMaster(globalVolume)
 		}
@@ -75,35 +69,20 @@ final class AudioKitPlayerPool {
 	/// Update the repeat interval used by future `startNoteRepeat()` calls.
 	/// Cheap fan-out (one Double store per cached voice); never called per tick.
 	func setGlobalRepeatInterval(_ interval: TimeInterval) {
-		lock.lock()
-
-		defer { lock.unlock() }
-
 		globalRepeatInterval = min(max(interval, 0.03), 0.09)
-
 		for voice in voicesByTrack.values {
 			voice.noteRepeatInterval = globalRepeatInterval
 		}
 	}
 
 	var count: Int {
-		lock.lock()
-
-		defer { lock.unlock() }
-
 		return voicesByTrack.count
 	}
 
 	/// Stop any runaway note-repeat timers (e.g. device/set switch,
 	/// backgrounding, or gesture cancelled while repeating).
 	func stopAllNoteRepeats() {
-		lock.lock()
-
-		let voices = Array(voicesByTrack.values)
-
-		lock.unlock()
-
-		for voice in voices {
+		for voice in voicesByTrack.values {
 			voice.stopNoteRepeat()
 		}
 	}
@@ -111,15 +90,9 @@ final class AudioKitPlayerPool {
 	/// Disconnect every cached voice and empty the pool.
 	/// Callers must re-fetch players afterwards (pool warms up again on demand).
 	func clearAll() {
-		lock.lock()
-
 		let voices = Array(voicesByTrack.values)
-
 		voicesByTrack.removeAll()
 		usageTimestamps.removeAll()
-
-		lock.unlock()
-
 		for voice in voices {
 			voice.destroy()
 		}
