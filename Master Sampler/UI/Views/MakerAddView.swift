@@ -19,10 +19,10 @@ struct MakerAddView: View {
 
 	@State var selectedOption: DeviceModel = .dv5
 	@State var allSounds: [String: [SoundModel]] = [:]
-	
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	let options: [DeviceModel] = DeviceModel.allCases
-	
+
 	let selectedBankOptions: [String: String] = [
 		"Set 1": "A",
 		"Set 2": "B",
@@ -44,35 +44,40 @@ struct MakerAddView: View {
 		.dvcz: AppColors.RED,
 	]
 
+	// Decode all JSON on a background thread so the sheet presents instantly
+	// and the main thread is never blocked during sound list loading.
 	func loadAllSounds() {
-		allSounds = loader.loadAllSounds()
+		DispatchQueue.global(qos: .userInitiated).async {
+			let sounds = loader.loadAllSounds()
+			DispatchQueue.main.async {
+				allSounds = sounds
+			}
+		}
 	}
-	
+
 	func addSound(sound: SoundModel) {
 		selectedSound = sound
 	}
-	
+
 	func playSound(sound: SoundModel) {
 		let player = AudioKitPlayerPool.shared.player(
 			for: sound.name,
 			volume: sound.volume
 		)
-
 		player.play()
 	}
 
 	var body: some View {
-		VStack (spacing: 20) {
+		VStack(spacing: 20) {
 			// Header
 			HStack {
-				HStack (spacing: 5) {
+				HStack(spacing: 5) {
 					CText(
 						text: "Add New Sound →",
 						size: isTablet ? 16 : 14,
 						color: .white,
 						weight: .bold
 					)
-
 					CText(
 						text: "[Bank \(selectedBankOptions[selectedBank] ?? "A") - Pad \(selectedPad + 1)]",
 						size: isTablet ? 16 : 14,
@@ -83,36 +88,27 @@ struct MakerAddView: View {
 
 				Spacer()
 
-				// Close
 				Button(action: {
 					isPresented.toggle()
 				}, label: {
 					Image(systemName: "xmark")
 						.foregroundColor(.white)
-						.font(
-							.system(
-								size: isTablet ? 17 : 15,
-								weight: .medium
-							)
-						)
+						.font(.system(size: isTablet ? 17 : 15, weight: .medium))
 				})
 				.padding(10)
-				// .Close
 			}
 			.padding(.horizontal, 20)
 			// .Header
 
 			// Body
-			VStack (spacing: 30) {
+			VStack(spacing: 30) {
 				// Tab Buttons
-				ScrollView (.horizontal, showsIndicators: false) {
-					HStack (spacing: 0) {
+				ScrollView(.horizontal, showsIndicators: false) {
+					HStack(spacing: 0) {
 						ForEach(options, id: \.self) { device in
 							if device.rawValue != "maker" {
-								// let deviceName = device.rawValue == "reggae" ? "classic urban" : device.rawValue
 								let deviceName = device.rawValue
 								let isTabActive = selectedOption == device
-								// Text instead of Button to be able to scroll when item is tapped
 								VStack {
 									CText(
 										text: "\(deviceName)",
@@ -127,10 +123,7 @@ struct MakerAddView: View {
 								.overlay(
 									Rectangle()
 										.frame(height: isTabActive ? 3 : 0)
-										.foregroundStyle(
-											getDeviceColor[selectedOption] ?? AppColors.WHITE
-										),
-									
+										.foregroundStyle(getDeviceColor[selectedOption] ?? AppColors.WHITE),
 									alignment: .bottom
 								)
 								.onTapGesture {
@@ -143,7 +136,6 @@ struct MakerAddView: View {
 						Rectangle()
 							.frame(height: 1)
 							.foregroundStyle(AppColors.DARK_TEXT),
-						
 						alignment: .bottom
 					)
 					.padding(.horizontal, 20)
@@ -151,75 +143,62 @@ struct MakerAddView: View {
 				// .Tab Buttons
 
 				// Tabs Content
-				VStack (alignment: .leading, spacing: 10) {
-					// Total Sounds
+				VStack(alignment: .leading, spacing: 10) {
 					let currentSounds = allSounds[selectedOption.rawValue] ?? []
+
 					CText(
 						text: "_\(currentSounds.count) sounds",
 						size: isTablet ? 12 : 10,
 						color: .white,
 						weight: .regular
 					)
-					// .Total Sounds
 
 					// Sound List
 					ScrollView(showsIndicators: false) {
 						VStack(spacing: 8) {
-							ForEach(
-								0..<currentSounds.count,
-								id: \.self
-							) { index in
-								// Add 0 to index
-								let rowNumber = index <= 8
-								? "0\(index + 1)."
-								: "\(index + 1)."
-								
+							ForEach(0..<currentSounds.count, id: \.self) { index in
+								let rowNumber = index <= 8 ? "0\(index + 1)." : "\(index + 1)."
 								let currentSound = currentSounds[index]
 								var isPressed: Bool = false
-								
+
 								// Sound Row
-								HStack (spacing: 15) {
+								HStack(spacing: 15) {
 									VStack {}
 										.padding(.horizontal, 2)
 
-									// Index
 									CText(
 										text: rowNumber,
 										size: isTablet ? 12 : 10,
 										color: .white,
 										weight: .regular
 									)
-									// .Index
 
-									HStack (spacing: 15) {
-										// Play
+									// Play button — instantTouch fires at touchesBegan,
+									// same timing as the repeat Timer path.
+									HStack(spacing: 15) {
 										Image(systemName: "play.fill")
 											.foregroundColor(.white)
 											.font(.system(size: 12))
-										// .Play
-										
-										// Name
+
 										CText(
 											text: "\(currentSound.text)",
 											size: isTablet ? 13 : 11,
 											color: .white,
 											weight: .regular
 										)
-										// .Name
 									}
 									.opacity(isPressed ? 0.7 : 1)
 									.padding(.trailing, 20)
-									.simultaneousGesture(
-										DragGesture(minimumDistance: 0)
-											.onChanged { _ in
-												if (!isPressed) {
-													playSound(sound: currentSound)
-													isPressed = true
-												}
+									.instantTouch(
+										onBegan: {
+											if !isPressed {
+												playSound(sound: currentSound)
+												isPressed = true
 											}
-											.onEnded { _ in
-												isPressed = false
-											}
+										},
+										onEnded: {
+											isPressed = false
+										}
 									)
 
 									Spacer()
@@ -232,7 +211,6 @@ struct MakerAddView: View {
 											color: .white,
 											weight: .bold
 										)
-										
 										Image(systemName: "plus")
 											.foregroundColor(.white)
 											.font(.system(size: 10))
@@ -259,7 +237,7 @@ struct MakerAddView: View {
 				// .Tabs Content
 			}
 			// .Body
-			
+
 			Spacer()
 		}
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
