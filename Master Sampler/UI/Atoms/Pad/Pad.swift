@@ -51,55 +51,38 @@ struct Pad: View {
 		)
 		.id("\(padDevice)-\(trackName)")
 		.frame(width: padSize, height: padSize)
-		.gesture(
-			DragGesture(minimumDistance: 0)
-				.onChanged { _ in
-					if !isPressed {
-						//print("👇 Finger down!")
-
-						let player = AudioKitPlayerPool.shared.player(
-							for: trackName,
-							volume: Float(padVolume)
-						)
-						activePlayer = player
-
-						// Global repeat state - see RepeatState.swift
-						if RepeatState.shared.isRepeating {
-							player.startNoteRepeat()
-						} else {
-							player.play()
-						}
-
-						isPressed = true
-					}
+		// instantTouch fires at touchesBegan — same timing as a Timer callback,
+		// before SwiftUI's gesture disambiguation pipeline runs.
+		// This is why repeat feels instant: it uses a Timer. Now single taps do too.
+		.instantTouch(
+			onBegan: {
+				guard !isPressed else { return }
+				let player = AudioKitPlayerPool.shared.player(
+					for: trackName,
+					volume: Float(padVolume)
+				)
+				activePlayer = player
+				if RepeatState.shared.isRepeating {
+					player.startNoteRepeat()
+				} else {
+					player.play()
 				}
-				.onEnded { _ in
-					//print("👆 Finger up!")
-
-					isPressed = false
-					activePlayer?.stopNoteRepeat()
-					activePlayer = nil
-				}
-		)
-		.onLongPressGesture(
-			minimumDuration: 0,
-			perform: {
-				print("🆓 \(padText) was unlocked!")
+				isPressed = true
+			},
+			onEnded: {
 				isPressed = false
 				activePlayer?.stopNoteRepeat()
 				activePlayer = nil
 			}
 		)
 		.onAppear() {
-			_ = AudioKitPlayerPool.shared.player(
-				for: trackName,
-				volume: Float(padVolume)
-			)
+			AudioKitPlayerPool.shared.prewarm(tracks: [
+				(name: trackName, volume: Float(padVolume))
+			])
 		}
 		.onDisappear() {
 			activePlayer?.stopNoteRepeat()
 			activePlayer = nil
 		}
-		// .HStack
 	}
 }

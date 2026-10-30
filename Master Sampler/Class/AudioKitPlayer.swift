@@ -23,6 +23,10 @@ final class AudioKitPlayer {
 
 	private static let neutralSamplerVolume: AUValue = 0.999
 
+	// Pre-computed MIDI velocity — updated only when volume changes,
+	// never recomputed on the tap path.
+	private var cachedVelocity: UInt8 = 64
+
 	init() {
 		AudioKitAudioSessionManager.shared // Configure session once
 		AudioKitEngineManager.shared.connect(node: sampler)
@@ -35,6 +39,7 @@ final class AudioKitPlayer {
 		self.trackName = trackName
 		self.baseVolume = volume
 		self.volume = baseVolume * masterVolume
+		cachedVelocity = Self.computeVelocity(self.volume)
 
 		do {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
@@ -46,11 +51,11 @@ final class AudioKitPlayer {
 	}
 
 	private func loadAudioFile(named name: String) throws -> AVAudioFile {
-		if let url = Bundle.main.url(forResource: name, withExtension: "mp3") {
+		if let url = Bundle.main.url(forResource: name, withExtension: "wav") {
 			return try AVAudioFile(forReading: url)
 		} else {
-			print("⚠️ Missing file: \(name).mp3 — fallback to dv14_kick_1")
-			guard let fallback = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "mp3") else {
+			print("⚠️ Missing file: \(name).wav — fallback to dv14_kick_1")
+			guard let fallback = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "wav") else {
 				fatalError("❌ Fallback file missing!")
 			}
 			return try AVAudioFile(forReading: fallback)
@@ -67,21 +72,19 @@ final class AudioKitPlayer {
 		}
 	}
 
-	private func velocityFromVolume() -> UInt8 {
-		let clamped = min(max(volume, 0), 1)
+	private static func computeVelocity(_ vol: Float) -> UInt8 {
+		let clamped = min(max(vol, 0), 1)
 		return UInt8(max(1, (clamped * 127).rounded()))
 	}
 
 	func applyMaster(_ master: Float) {
 		volume = baseVolume * min(max(master, 0), 1)
+		cachedVelocity = Self.computeVelocity(volume)
 	}
 
+	// Hot path: one sampler call, no allocation, no recomputation.
 	func play() {
-		do {
-			try sampler.play(noteNumber: 60, velocity: velocityFromVolume(), channel: 0)
-		} catch {
-			print("❌ Sampler play failed: \(error)")
-		}
+		try? sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
 	}
 
 	func startNoteRepeat(interval: TimeInterval? = nil) {

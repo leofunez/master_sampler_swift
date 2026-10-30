@@ -24,7 +24,10 @@ final class AudioKitAudioSessionManager {
 				options: [.mixWithOthers] // Avoid ducking Spotify
 			)
 			try session.setPreferredSampleRate(44100)
-			try session.setPreferredIOBufferDuration(0.00075)
+			// 0.75 ms was too aggressive for iOS 20 power scheduling (stutters on
+			// iPhone 17/ProMotion) and wasteful on iPhone X. 5 ms keeps low latency
+			// while being kinder to the CPU wakeup rate.
+			try session.setPreferredIOBufferDuration(0.005)
 			try session.setActive(true, options: [.notifyOthersOnDeactivation])
 			
 			print("🎧 Audio session configured successfully")

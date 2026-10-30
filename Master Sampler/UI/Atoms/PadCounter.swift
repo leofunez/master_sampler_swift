@@ -52,9 +52,10 @@ struct PadCounter: View {
 	}
 	
 	private func prewarmAllCounts() {
-		for count in 1...4 {
-			AudioKitPlayerPool.shared.player(for: fileName(for: count), volume: padVolume)
+		let tracks = (1...4).map { count in
+			(name: fileName(for: count), volume: padVolume)
 		}
+		AudioKitPlayerPool.shared.prewarm(tracks: tracks)
 	}
 	
 	// MARK: - Counter reset
@@ -89,33 +90,23 @@ struct PadCounter: View {
 	var body: some View {
 		PadButton(
 			padSize: padSize,
-			// 『』
-			// «»
-			// ¡!
-			// padText: "🎤 \(counterText[String(counter)] ?? String(counter))!",
-			// padText: "«\(counterText[String(counter)] ?? String(counter))»",
 			padText: "¡\(counterText[String(counter)] ?? String(counter))!",
 			padIndex: padIndex,
 			showDeviceName: showDeviceName,
 			isPressed: $isPressed,
 			padDevice: padDevice
 		)
-		//.id(padDevice)
-		.simultaneousGesture(
-			DragGesture(minimumDistance: 0)
-				.onChanged { _ in
-					if !isPressed {
-						playCurrentTrack()
-						isPressed = true
-						// Increase counter (loop back to 1 after 4)
-						counter = counter == 4 ? 1 : counter + 1
-						
-						rescheduleInactivityReset()
-					}
-				}
-				.onEnded { _ in
-					isPressed = false
-				}
+		.instantTouch(
+			onBegan: {
+				guard !isPressed else { return }
+				playCurrentTrack()
+				isPressed = true
+				counter = counter == 4 ? 1 : counter + 1
+				rescheduleInactivityReset()
+			},
+			onEnded: {
+				isPressed = false
+			}
 		)
 		.onAppear {
 			prewarmAllCounts()
@@ -123,8 +114,6 @@ struct PadCounter: View {
 		.onDisappear {
 			inactivityTimer?.invalidate()
 			inactivityTimer = nil
-			
-			// When selectedDevice changes, reset to ¡ONE!
 			resetCounter()
 		}
 	}

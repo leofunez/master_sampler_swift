@@ -9,11 +9,12 @@ import AudioKit
 
 final class AudioKitEngineManager {
 	static let shared = AudioKitEngineManager()
-	
+
 	private let engine = AudioEngine()
 	private let mainMixer = Mixer()
-	
+
 	private init() {
+		_ = AudioKitAudioSessionManager.shared
 		engine.output = mainMixer
 		do {
 			try engine.start()
@@ -22,11 +23,11 @@ final class AudioKitEngineManager {
 			print("❌ Engine failed to start: \(error)")
 		}
 	}
-	
+
 	func connect(node: Node) {
 		mainMixer.addInput(node)
 	}
-	
+
 	func disconnect(node: Node) {
 		mainMixer.removeInput(node)
 	}

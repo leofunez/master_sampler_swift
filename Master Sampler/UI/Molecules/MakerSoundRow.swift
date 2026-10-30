@@ -1,0 +1,96 @@
+//
+//  MakerSoundRow.swift
+//  Master Sampler
+//
+//  Created by Leonardo Funez on 27/10/26.
+//
+
+import SwiftUI
+
+struct MakerSoundRow: View {
+	let sound: SoundModel
+	let rowNumber: String
+	let showDevice: Bool
+	let deviceColor: Color
+	let isTablet: Bool
+	let onPlay: () -> Void
+	let onAdd: () -> Void
+	
+	@State private var isPressed: Bool = false
+	
+	var body: some View {
+		HStack(spacing: 15) {
+			VStack {}
+				.padding(.horizontal, 2)
+			
+			CText(
+				text: rowNumber,
+				size: isTablet ? 12 : 10,
+				color: .white,
+				weight: .regular
+			)
+			
+			// Play button — instantTouch fires at touchesBegan,
+			// same timing as the repeat Timer path.
+			HStack(spacing: 15) {
+				Image(systemName: "play.fill")
+					.foregroundColor(.white)
+					.font(.system(size: 12))
+				
+				if showDevice {
+					CText(
+						text: "\(sound.device.rawValue)",
+						size: isTablet ? 12 : 10,
+						color: deviceColor,
+						weight: .regular
+					)
+				}
+				
+				CText(
+					text: "\(sound.text)",
+					size: isTablet ? 13 : 11,
+					color: .white,
+					weight: .regular
+				)
+			}
+			.opacity(isPressed ? 0.7 : 1)
+			.padding(.trailing, 20)
+			.instantTouch(
+				onBegan: {
+					if !isPressed {
+						onPlay()
+						isPressed = true
+					}
+				},
+				onEnded: {
+					isPressed = false
+				}
+			)
+			
+			Spacer()
+			
+			// Add
+			HStack(spacing: 5) {
+				CText(
+					text: "Add",
+					size: isTablet ? 13 : 11,
+					color: .white,
+					weight: .bold
+				)
+				Image(systemName: "plus")
+					.foregroundColor(.white)
+					.font(.system(size: 10))
+					.fontWeight(.bold)
+			}
+			.frame(minHeight: 45)
+			.padding(.horizontal, 10)
+			.contentShape(Rectangle())
+			.onTapGesture {
+				onAdd()
+			}
+			// .Add
+		}
+		.background(AppColors.DARKER)
+		.cornerRadius(4)
+	}
+}

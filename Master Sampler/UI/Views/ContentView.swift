@@ -36,50 +36,39 @@ struct ContentView: View {
 
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
-	// It looks like the audio, after 3 seconds with no press, turns down.
-	// This function is to avoid the audio drops when the device is connected via USB-C.
-	// Uses a dedicated (non-pooled) player so the 1.5s tick never pollutes
-	// the shared pool LRU or fights user pads for voices.
+	// Keeps the audio engine alive when connected via USB-C — without this,
+	// iOS drops the audio session after ~3s of silence.
+	// The player is built ONCE in startKeepAlive() so reload() (file read +
+	// sampler prime) never runs on the main thread during an active session.
+	private func buildKeepAlivePlayerIfNeeded() {
+		guard keepAlivePlayer == nil else { return }
+		let player = AudioKitPlayer()
+		player.reload(
+			trackName: "dv14_hihat_closed_3",
+			volume: 0.06,
+			masterVolume: AudioKitPlayerPool.shared.globalVolume
+		)
+		keepAlivePlayer = player
+	}
+
 	private func playKeepAliveTick() {
-		if keepAlivePlayer == nil {
-			let player = AudioKitPlayer()
-
-			player.reload(
-				trackName: "dv14_hihat_closed_3",
-				volume: 0.06,
-				masterVolume: AudioKitPlayerPool.shared.globalVolume
-			)
-
-			keepAlivePlayer = player
-		} else {
-			keepAlivePlayer?.baseVolume = 0.06
-			keepAlivePlayer?.applyMaster(AudioKitPlayerPool.shared.globalVolume)
-		}
-
 		guard let player = keepAlivePlayer else { return }
-
 		player.play()
-
-		// Release the one-shot voice after it has sounded so repeated
-		// ticks can't stack hanging sampler voices over a long session.
-		let tickPlayer = player
-
+		// Stop after the sound has rung so voices don't stack over long sessions.
 		DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-			tickPlayer.stopNote()
+			player.stopNote()
 		}
 	}
 
 	private func startKeepAlive() {
 		stopKeepAlive()
-
+		buildKeepAlivePlayerIfNeeded()
 		playKeepAliveTick()
 
 		let timer = Timer(timeInterval: 1.5, repeats: true) { _ in
 			playKeepAliveTick()
 		}
-
 		RunLoop.current.add(timer, forMode: .common)
-
 		keepAliveTimer = timer
 	}
 

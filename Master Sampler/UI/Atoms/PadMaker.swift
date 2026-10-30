@@ -56,40 +56,22 @@ struct PadMaker: View {
 			padDevice: padDevice
 		)
 		.id("\(padDevice)-\(trackName)")
-		.gesture(
-			DragGesture(minimumDistance: 0)
-				.onChanged { _ in
-					if !isPressed {
-						//print("👇 Finger down!")
-						
-						let player = AudioKitPlayerPool.shared.player(
-							for: trackName,
-							volume: Float(padVolume)
-						)
-						activePlayer = player
-						
-						// Global repeat state - see RepeatState.swift
-						if RepeatState.shared.isRepeating {
-							player.startNoteRepeat()
-						} else {
-							player.play()
-						}
-						
-						isPressed = true
-					}
+		.instantTouch(
+			onBegan: {
+				guard !isPressed else { return }
+				let player = AudioKitPlayerPool.shared.player(
+					for: trackName,
+					volume: Float(padVolume)
+				)
+				activePlayer = player
+				if RepeatState.shared.isRepeating {
+					player.startNoteRepeat()
+				} else {
+					player.play()
 				}
-				.onEnded { _ in
-					//print("👆 Finger up!")
-					
-					isPressed = false
-					activePlayer?.stopNoteRepeat()
-					activePlayer = nil
-				}
-		)
-		.onLongPressGesture(
-			minimumDuration: 0,
-			perform: {
-				print("🆓 \(padText) was unlocked!")
+				isPressed = true
+			},
+			onEnded: {
 				isPressed = false
 				activePlayer?.stopNoteRepeat()
 				activePlayer = nil
@@ -100,11 +82,9 @@ struct PadMaker: View {
 		}
 		.onAppear() {
 			volume = Float(padVolume)
-
-			_ = AudioKitPlayerPool.shared.player(
-				for: trackName,
-				volume: Float(padVolume)
-			)
+			AudioKitPlayerPool.shared.prewarm(tracks: [
+				(name: trackName, volume: Float(padVolume))
+			])
 		}
 		.onDisappear() {
 			activePlayer?.stopNoteRepeat()

@@ -30,6 +30,10 @@ struct PadsView: View {
 	@StateObject private var loader = SoundsLoader()
 	@State private var soundsByDevice: [SoundModel] = []
 
+	// When false, pads/banks are hidden while sounds are prewarmed so the
+	// first tap never blocks on file I/O.
+	@State private var isBankReady = false
+
 	// Maker
 	@State private var makerEditMode: Bool = false
 	@State private var makerIsEditable: Bool = false
@@ -127,10 +131,19 @@ struct PadsView: View {
 			.onChange(of: selectedDevice) { _ in
 				AudioKitPlayerPool.shared.stopAllNoteRepeats()
 
+				isBankReady = false
+
 				setSetListButtons(device: selectedDevice)
 				setSetFileByDevice(device: selectedDevice)
 
 				loadSounds(newSet: "Set 1")
+
+				// Prewarm the new device's sounds off the main thread so pad
+				// taps only trigger `sampler.play()` (no file I/O).
+				let trackNames = soundsByDevice.map { $0.name }
+				AudioKitPlayerPool.shared.prewarm(trackNames: trackNames, volume: 1.0) {
+					isBankReady = true
+				}
 
 				makerEditMode = false
 				makerIsEditable = false
@@ -139,17 +152,33 @@ struct PadsView: View {
 			.onChange(of: selectedSet) { _ in
 				AudioKitPlayerPool.shared.stopAllNoteRepeats()
 
+				isBankReady = false
+
 				loadSounds(newSet: selectedSet)
+
+				// Prewarm the new set's sounds off the main thread.
+				let trackNames = soundsByDevice.map { $0.name }
+				AudioKitPlayerPool.shared.prewarm(trackNames: trackNames, volume: 1.0) {
+					isBankReady = true
+				}
 			}
 			// Init
 			.onAppear() {
 				dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
 				setSetListButtons()
+
+				// Prewarm the initial device's sounds so the first tap is instant.
+				let trackNames = soundsByDevice.map { $0.name }
+				AudioKitPlayerPool.shared.prewarm(trackNames: trackNames, volume: 1.0) {
+					isBankReady = true
+				}
 			}
 			// .Pad Bank
 		}
 		.frame(maxHeight: 50)
 		.padding(.bottom, isTablet ? 6 : 0)
+		.opacity(isBankReady ? 1 : 0)
+		.allowsHitTesting(isBankReady)
 
 		// Pads Grid
 		if selectedDevice != .maker {
