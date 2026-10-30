@@ -20,6 +20,9 @@ struct MakerAddView: View {
 	@State var selectedOption: DeviceModel = .dv5
 	@State var allSounds: [String: [SoundModel]] = [:]
 
+	@State private var searchText: String = ""
+	@FocusState private var isSearchFocused: Bool
+
 	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	let options: [DeviceModel] = DeviceModel.allCases
 
@@ -67,6 +70,33 @@ struct MakerAddView: View {
 		player.play()
 	}
 
+	// Trimmed, lowercased search query
+	var trimmedQuery: String {
+		searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+	}
+
+	// True while the user is actively searching (query is not empty)
+	var isSearchQueryActive: Bool {
+		!trimmedQuery.isEmpty
+	}
+
+	// Sounds from every device whose name or display text matches the search key
+	var searchResults: [SoundModel] {
+		guard isSearchQueryActive else { return [] }
+		return allSounds
+			.sorted { $0.key < $1.key }
+			.flatMap { $0.value }
+			.filter {
+				$0.name.lowercased().contains(trimmedQuery) ||
+				$0.text.lowercased().contains(trimmedQuery)
+			}
+	}
+
+	// The tabs are hidden only when the search actually has results
+	var showSearchResults: Bool {
+		isSearchQueryActive && !searchResults.isEmpty
+	}
+
 	var body: some View {
 		VStack(spacing: 20) {
 			// Header
@@ -100,54 +130,56 @@ struct MakerAddView: View {
 			.padding(.horizontal, 20)
 			// .Header
 
-			// Body
-			VStack(spacing: 30) {
-				// Tab Buttons
-				ScrollView(.horizontal, showsIndicators: false) {
-					HStack(spacing: 0) {
-						ForEach(options, id: \.self) { device in
-							if device.rawValue != "maker" {
-								let deviceName = device.rawValue
-								let isTabActive = selectedOption == device
-								VStack {
-									CText(
-										text: "\(deviceName)",
-										size: isTablet ? 14 : 12,
-										color: isTabActive ? AppColors.WHITE : AppColors.DARK_TEXT,
-										weight: .regular
-									)
-								}
-								.padding(.vertical, 14)
-								.padding(.horizontal, 20)
-								.contentShape(Rectangle())
-								.overlay(
-									Rectangle()
-										.frame(height: isTabActive ? 3 : 0)
-										.foregroundStyle(getDeviceColor[selectedOption] ?? AppColors.WHITE),
-									alignment: .bottom
-								)
-								.onTapGesture {
-									selectedOption = device
-								}
-							}
-						}
+			// Search/filter form
+			HStack(spacing: 10) {
+				ZStack(alignment: .leading) {
+					if searchText.isEmpty {
+						CText(
+							text: "_Search: snare, kick, tom, laser...",
+							size: isTablet ? 14 : 12,
+							color: AppColors.DARK_TEXT,
+							weight: .regular
+						)
 					}
-					.overlay(
-						Rectangle()
-							.frame(height: 1)
-							.foregroundStyle(AppColors.DARK_TEXT),
-						alignment: .bottom
-					)
-					.padding(.horizontal, 20)
+
+					TextField("", text: $searchText)
+						.textFieldStyle(.plain)
+						.foregroundColor(.white)
+						.tint(getDeviceColor[selectedOption] ?? AppColors.WHITE)
+						.autocorrectionDisabled()
+						.textInputAutocapitalization(.never)
+						.submitLabel(.search)
+						.focused($isSearchFocused)
+						.padding(.trailing, 28)
+						.onSubmit {
+							isSearchFocused = false
+						}
 				}
-				// .Tab Buttons
+				.frame(maxWidth: .infinity)
+				.padding(.horizontal, 15)
+				.padding(.vertical, 14)
+				.background(AppColors.DARKER)
+				.cornerRadius(4)
+				.overlay(alignment: .trailing) {
+					Button(action: {
+						isSearchFocused = false
+					}, label: {
+						Image(systemName: "magnifyingglass")
+							.foregroundColor(AppColors.DARK_TEXT)
+							.font(.system(size: 14))
+					})
+					.padding(.trailing, 15)
+				}
+			}
+			.padding(.horizontal, 20)
+			// .Search/filter form
 
-				// Tabs Content
+			// Body
+			if showSearchResults {
+				// Search Results
 				VStack(alignment: .leading, spacing: 10) {
-					let currentSounds = allSounds[selectedOption.rawValue] ?? []
-
 					CText(
-						text: "_\(currentSounds.count) sounds",
+						text: "_\(searchResults.count) sounds",
 						size: isTablet ? 12 : 10,
 						color: .white,
 						weight: .regular
@@ -156,77 +188,23 @@ struct MakerAddView: View {
 					// Sound List
 					ScrollView(showsIndicators: false) {
 						VStack(spacing: 8) {
-							ForEach(0..<currentSounds.count, id: \.self) { index in
+							ForEach(searchResults.indices, id: \.self) { index in
 								let rowNumber = index <= 8 ? "0\(index + 1)." : "\(index + 1)."
-								let currentSound = currentSounds[index]
-								var isPressed: Bool = false
+								let currentSound = searchResults[index]
 
 								// Sound Row
-								HStack(spacing: 15) {
-									VStack {}
-										.padding(.horizontal, 2)
-
-									CText(
-										text: rowNumber,
-										size: isTablet ? 12 : 10,
-										color: .white,
-										weight: .regular
-									)
-
-									// Play button — instantTouch fires at touchesBegan,
-									// same timing as the repeat Timer path.
-									HStack(spacing: 15) {
-										Image(systemName: "play.fill")
-											.foregroundColor(.white)
-											.font(.system(size: 12))
-
-										CText(
-											text: "\(currentSound.text)",
-											size: isTablet ? 13 : 11,
-											color: .white,
-											weight: .regular
-										)
-									}
-									.opacity(isPressed ? 0.7 : 1)
-									.padding(.trailing, 20)
-									.instantTouch(
-										onBegan: {
-											if !isPressed {
-												playSound(sound: currentSound)
-												isPressed = true
-											}
-										},
-										onEnded: {
-											isPressed = false
-										}
-									)
-
-									Spacer()
-
-									// Add
-									HStack(spacing: 5) {
-										CText(
-											text: "Add",
-											size: isTablet ? 13 : 11,
-											color: .white,
-											weight: .bold
-										)
-										Image(systemName: "plus")
-											.foregroundColor(.white)
-											.font(.system(size: 10))
-											.fontWeight(.bold)
-									}
-									.frame(minHeight: 45)
-									.padding(.horizontal, 10)
-									.contentShape(Rectangle())
-									.onTapGesture {
+								MakerSoundRow(
+									sound: currentSound,
+									rowNumber: rowNumber,
+									showDevice: true,
+									deviceColor: getDeviceColor[currentSound.device] ?? AppColors.WHITE,
+									isTablet: isTablet,
+									onPlay: { playSound(sound: currentSound) },
+									onAdd: {
 										isPresented.toggle()
 										addSound(sound: currentSound)
 									}
-									// .Add
-								}
-								.background(AppColors.DARKER)
-								.cornerRadius(4)
+								)
 								// .Sound Row
 							}
 						}
@@ -234,7 +212,102 @@ struct MakerAddView: View {
 					// .Sound List
 				}
 				.padding(.horizontal, 20)
-				// .Tabs Content
+				// .Search Results
+			} else {
+				VStack(spacing: 30) {
+					// Tab Buttons
+					ScrollView(.horizontal, showsIndicators: false) {
+						HStack(spacing: 0) {
+							ForEach(options, id: \.self) { device in
+								if device.rawValue != "maker" {
+									let deviceName = device.rawValue
+									let isTabActive = selectedOption == device
+									VStack {
+										CText(
+											text: "\(deviceName)",
+											size: isTablet ? 14 : 12,
+											color: isTabActive ? AppColors.WHITE : AppColors.DARK_TEXT,
+											weight: .regular
+										)
+									}
+									.padding(.vertical, 14)
+									.padding(.horizontal, 20)
+									.contentShape(Rectangle())
+									.overlay(
+										Rectangle()
+											.frame(height: isTabActive ? 3 : 0)
+											.foregroundStyle(getDeviceColor[selectedOption] ?? AppColors.WHITE),
+										alignment: .bottom
+									)
+									.onTapGesture {
+										selectedOption = device
+									}
+								}
+							}
+						}
+						.overlay(
+							Rectangle()
+								.frame(height: 1)
+								.foregroundStyle(AppColors.DARK_TEXT),
+							alignment: .bottom
+						)
+						.padding(.horizontal, 20)
+					}
+					// .Tab Buttons
+
+					// Tabs Content
+					VStack(alignment: .leading, spacing: 10) {
+						if isSearchQueryActive {
+							// Search is active but has no matches —
+							// keep the tab buttons visible.
+							CText(
+								text: "_No sounds found",
+								size: isTablet ? 14 : 12,
+								color: AppColors.DARK_TEXT,
+								weight: .regular
+							)
+							.frame(maxWidth: .infinity, alignment: .center)
+							.padding(.top, 40)
+						} else {
+							let currentSounds = allSounds[selectedOption.rawValue] ?? []
+
+							CText(
+								text: "_\(currentSounds.count) sounds",
+								size: isTablet ? 12 : 10,
+								color: .white,
+								weight: .regular
+							)
+
+							// Sound List
+							ScrollView(showsIndicators: false) {
+								VStack(spacing: 8) {
+									ForEach(0..<currentSounds.count, id: \.self) { index in
+										let rowNumber = index <= 8 ? "0\(index + 1)." : "\(index + 1)."
+										let currentSound = currentSounds[index]
+
+										// Sound Row
+										MakerSoundRow(
+											sound: currentSound,
+											rowNumber: rowNumber,
+											showDevice: false,
+											deviceColor: getDeviceColor[currentSound.device] ?? AppColors.WHITE,
+											isTablet: isTablet,
+											onPlay: { playSound(sound: currentSound) },
+											onAdd: {
+												isPresented.toggle()
+												addSound(sound: currentSound)
+											}
+										)
+										// .Sound Row
+									}
+								}
+							}
+							// .Sound List
+						}
+					}
+					.padding(.horizontal, 20)
+					// .Tabs Content
+				}
 			}
 			// .Body
 
