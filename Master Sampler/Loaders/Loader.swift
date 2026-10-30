@@ -17,6 +17,12 @@ class SoundsLoader: ObservableObject {
 	private let fileNameBySet: DEVICE_SETS_FILES_ENUM
 	private let device: DeviceModel
 
+	/// In-memory cache so each bundled JSON file is decoded exactly once per launch.
+	/// All public loaders go through this cache; callers on any thread are safe.
+	private static let cacheLock = NSLock()
+	private static var decodedSets: [String: [String: [SoundModel]]] = [:]
+	private static var decodedAllSounds: [String: [SoundModel]]? = nil
+
 	init(
 		fileNameBySet: DEVICE_SETS_FILES_ENUM = .dv14_t_data_sets,
 		device: DeviceModel = .dv14
@@ -27,6 +33,14 @@ class SoundsLoader: ObservableObject {
 	
 	func loadAllSounds() -> [String: [SoundModel]] {
 		var allSounds: [String: [SoundModel]] = [:]
+
+		// Return cached decode if we already parsed all device files.
+		Self.cacheLock.lock()
+		if let cached = Self.decodedAllSounds {
+			Self.cacheLock.unlock()
+			return cached
+		}
+		Self.cacheLock.unlock()
 
 		DEVICES_FILES_ENUM.allCases.forEach { enumDevice in
 			// File location check
@@ -56,7 +70,11 @@ class SoundsLoader: ObservableObject {
 				print("Failed to decode \(enumDevice.rawValue).json")
 			}
 		}
-		
+
+		Self.cacheLock.lock()
+		Self.decodedAllSounds = allSounds
+		Self.cacheLock.unlock()
+
 		return allSounds
 	}
 	
@@ -68,10 +86,23 @@ class SoundsLoader: ObservableObject {
 			print("File \(self.fileNameBySet.rawValue).json not found in bundle")
 			return [:]
 		}
-		
+
+		// Return cached decode if we already parsed this file.
+		Self.cacheLock.lock()
+		if let cached = Self.decodedSets[filename.rawValue] {
+			Self.cacheLock.unlock()
+			return cached
+		}
+		Self.cacheLock.unlock()
+
 		do {
 			let data = try Data(contentsOf: url)
 			let decodedSounds = try JSONDecoder().decode([String: [SoundModel]].self, from: data)
+
+			Self.cacheLock.lock()
+			Self.decodedSets[filename.rawValue] = decodedSounds
+			Self.cacheLock.unlock()
+
 			soundsSets = decodedSounds
 			return decodedSounds
 		} catch {

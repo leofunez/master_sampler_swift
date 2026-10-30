@@ -59,6 +59,31 @@ final class AudioKitPlayerPool {
 		}
 	}
 
+	/// Same as `prewarm(tracks:)` but reports back on the main queue once every
+	/// pending track has been created — used by PadsView to gate pad visibility
+	/// so the first tap never blocks on file I/O.
+	func prewarm(trackNames: [String], volume: Float, completion: (() -> Void)? = nil) {
+		let pending = trackNames.filter { voicesByTrack[$0] == nil }
+
+		guard !pending.isEmpty else {
+			DispatchQueue.main.async { completion?() }
+			return
+		}
+
+		let group = DispatchGroup()
+		for trackName in pending {
+			group.enter()
+			DispatchQueue.main.async { [weak self] in
+				if let self, self.voicesByTrack[trackName] == nil {
+					_ = self.player(for: trackName, volume: volume)
+				}
+				group.leave()
+			}
+		}
+
+		group.notify(queue: .main) { completion?() }
+	}
+
 	func setGlobalVolume(_ master: Float) {
 		globalVolume = min(max(master, 0), 1)
 		for voice in voicesByTrack.values {

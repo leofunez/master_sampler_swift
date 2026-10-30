@@ -64,10 +64,10 @@
 			"volume": 0.98
 		},
 		{
-			"name": "dv14_buzzer_1",
-			"text": "Buzzer [1]",
+			"name": "dv14_dog_1",
+			"text": "Dog [1]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.962
 		},
 		{
 			"name": "dv14_cuica_1",
@@ -147,10 +147,10 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv14_dog_1",
-			"text": "Dog [1]",
+			"name": "dv14_buzzer_1",
+			"text": "Buzzer [1]",
 			"device": "dv14",
-			"volume": 0.962
+			"volume": 0.985
 		}
 	],
 	"set_3": [
