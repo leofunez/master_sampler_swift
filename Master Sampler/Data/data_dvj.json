@@ -817,19 +817,19 @@
 	},
 	{
 		"name": "dvj_finger_snap_1",
-		"text": "Finge Snap [1]",
+		"text": "Finger Snap [1]",
 		"device": "dvj",
 		"volume": 0.97
 	},
 	{
 		"name": "dvj_finger_snap_2",
-		"text": "Finge Snap [2]",
+		"text": "Finger Snap [2]",
 		"device": "dvj",
 		"volume": 0.97
 	},
 	{
 		"name": "dvj_finger_snap_3",
-		"text": "Finge Snap [3]",
+		"text": "Finger Snap [3]",
 		"device": "dvj",
 		"volume": 1.0
 	},

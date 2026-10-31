@@ -90,7 +90,7 @@
 			"name": "dv14_vocal_now_1",
 			"text": "¡Now! [1]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 1.0
 		},
 		{
 			"name": "dv14_buzzer_1",
@@ -128,7 +128,7 @@
 			"name": "dv14_cuica_2",
 			"text": "Cuica [2]",
 			"device": "dv14",
-			"volume": 0.85
+			"volume": 0.95
 		},
 		{
 			"name": "dv14_vocal_yeah_2",
@@ -146,7 +146,7 @@
 			"name": "dv14_car_horn_3",
 			"text": "Car Horn [3]",
 			"device": "dv14",
-			"volume": 0.80
+			"volume": 0.90
 		}
 	],
 	"set_4": [
