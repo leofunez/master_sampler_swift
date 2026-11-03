@@ -136,9 +136,9 @@ struct AppColors {
 	static let GREEN_PASTEL        = Color(hex: "#caffbf")
 	static let GREEN_PASTEL_LIGHT  = Color(hex: "#dfffd9")
 	/// Vivid
-	static let GREEN_VIVID_BORDER = Color(hex: "#00FFDD")
-	static let GREEN_VIVID_OUT    = Color(hex: "#00FF90")
-	static let GREEN_VIVID_IN     = Color(hex: "#00BBFF")
+	static let GREEN_VIVID_BORDER = Color(hex: "#00eb88")
+	static let GREEN_VIVID_OUT    = Color(hex: "#00ff94")
+	static let GREEN_VIVID_IN     = Color(hex: "#baff71")
 	// .DD-14
 
 	// DD-55
