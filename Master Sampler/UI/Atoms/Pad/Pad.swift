@@ -12,10 +12,10 @@ struct Pad: View {
 	var trackName: String
 	var padText: String
 	var padIndex: String
-	var padVolume: Float // Volume from .json file
 	var padSize: CGFloat
 
 	@Binding var padDevice: DeviceModel
+	@Binding var padVolume: Float
 
 	@State private var isPressed: Bool = false
 	@State private var volume: Float = 5.0
@@ -27,18 +27,15 @@ struct Pad: View {
 		padText: String,
 		padIndex: String,
 		padDevice: Binding<DeviceModel>,
-		padVolume: Float,
+		padVolume: Binding<Float>,
 		padSize: CGFloat = 100
 	) {
 		self.trackName = trackName
 		self.padText = padText
 		self.padIndex = padIndex
 		self._padDevice = padDevice
-		self.padVolume = padVolume
+		self._padVolume = padVolume
 		self.padSize = padSize
-
-		let computedVolume = Float(padVolume)
-		self._volume = State(initialValue: computedVolume)
 	}
 
 	var body: some View {
@@ -49,7 +46,7 @@ struct Pad: View {
 			isPressed: $isPressed,
 			padDevice: padDevice
 		)
-		.id("\(padDevice)-\(trackName)")
+		.id("\(padDevice)-\(trackName)-\(padVolume)")
 		.frame(width: padSize, height: padSize)
 		// instantTouch fires at touchesBegan — same timing as a Timer callback,
 		// before SwiftUI's gesture disambiguation pipeline runs.
