@@ -51,39 +51,35 @@ struct SettingsPadColorStyleView: View {
 			}
 			
 			HStack(spacing: 20) {
-				switch backgroundState.background {
-				case .dark, .gray:
-					Checkbox(
-						text: "Original",
-						isActive: colorStyleState.colorStyle == .original
-					)
-					.onTapGesture {
-						handleSelectedPadColor(newColor: .original)
-					}
-					
-					Checkbox(
-						text: "Neon",
-						isActive: colorStyleState.colorStyle == .neon
-					)
-					.onTapGesture {
-						handleSelectedPadColor(newColor: .neon)
-					}
-					
-					Checkbox(
-						text: "Vivid",
-						isActive: colorStyleState.colorStyle == .vivid
-					)
-					.onTapGesture {
-						handleSelectedPadColor(newColor: .vivid)
-					}
-				default:
-					Checkbox(
-						text: "Dark",
-						isActive: colorStyleState.colorStyle == .dark
-					)
-					.onTapGesture {
-						handleSelectedPadColor(newColor: .dark)
-					}
+				Checkbox(
+					text: "Dark",
+					isActive: colorStyleState.colorStyle == .dark
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .dark)
+				}
+				Checkbox(
+					text: "Original",
+					isActive: colorStyleState.colorStyle == .original
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .original)
+				}
+				
+				Checkbox(
+					text: "Neon",
+					isActive: colorStyleState.colorStyle == .neon
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .neon)
+				}
+				
+				Checkbox(
+					text: "Vivid",
+					isActive: colorStyleState.colorStyle == .vivid
+				)
+				.onTapGesture {
+					handleSelectedPadColor(newColor: .vivid)
 				}
 			}
 		}

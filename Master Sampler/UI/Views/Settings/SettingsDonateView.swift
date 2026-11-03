@@ -28,6 +28,25 @@ struct SettingsDonateView: View {
 					color: AppColors.WHITE,
 				)
 			}
+			
+			Text(
+				"¿Te gusta esta app? ❤️"
+			)
+			.font(.custom("KodeMono-Bold", size: 12))
+			.textCase(.none)
+			.foregroundColor(AppColors.WHITE)
+			.lineLimit(nil)
+			.multilineTextAlignment(.leading) // Centers or aligns your paragraph
+			.fixedSize(horizontal: false, vertical: true)
+			
+			Text("Hola! Como desarrollador independiente, creé esta app en mi tiempo libre porque amo la música y nuestra hermosa cultura champetera 🎹 \n\nTu donación me ayuda a pagar para mantener activa esta app, comprar café para las noches de programación y mantener la app 100% libre de anuncios molestos 😌 \n\nSi no puedes donar, no te preocupes. Con solo usar la app y dejar una reseña de 5⭐️ en la tienda me ayudas muchísimo 🙏🏻 \n\n Síguenos en TikTok!"
+			)
+			.font(.custom("KodeMono-Medium", size: 12))
+			.textCase(.none)
+			.foregroundColor(AppColors.WHITE)
+			.lineLimit(nil)
+			.multilineTextAlignment(.leading) // Centers or aligns your paragraph
+			.fixedSize(horizontal: false, vertical: true)
 		}
 	}
 }

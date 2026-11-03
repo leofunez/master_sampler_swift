@@ -44,6 +44,113 @@ struct SettingsBackgroundView: View {
 				)
 			}
 			
+			VStack(alignment: .leading, spacing: 10) {
+				CText(text: "Solid Colors", size: 11)
+
+				HStack(spacing: 10) {
+					ColorPicker(
+						color: AppColors.WHITE,
+						isSelected: imageState.imageName == nil && backgroundState.background == .white
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .white)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_SILVER,
+						isSelected: imageState.imageName == nil && backgroundState.background == .silver
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .silver)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_ARMI,
+						isSelected: imageState.imageName == nil && backgroundState.background == .army
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .army)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_AQUA,
+						isSelected: imageState.imageName == nil && backgroundState.background == .aqua
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .aqua)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_GOLDEN,
+						isSelected: imageState.imageName == nil && backgroundState.background == .golden
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .golden)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_RED,
+						isSelected: imageState.imageName == nil && backgroundState.background == .red
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .red)
+					}
+				}
+
+				CText(text: "Neon Gradients", size: 11)
+
+				HStack(spacing: 10) {
+					ColorPicker(
+						color: AppColors.BG_NEON_1,
+						isSelected: imageState.imageName == nil && backgroundState.background == .neon1
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .neon1)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_NEON_2,
+						isSelected: imageState.imageName == nil && backgroundState.background == .neon2
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .neon2)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_NEON_3,
+						isSelected: imageState.imageName == nil && backgroundState.background == .neon3
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .neon3)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_NEON_4,
+						isSelected: imageState.imageName == nil && backgroundState.background == .neon4
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .neon4)
+					}
+
+					ColorPicker(
+						color: AppColors.BG_NEON_5,
+						isSelected: imageState.imageName == nil && backgroundState.background == .neon5
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .neon5)
+					}
+
+					ColorPicker(
+						color: AppColors.BLUE_NEON,
+						isSelected: imageState.imageName == nil && backgroundState.background == .neon6
+					)
+					.onTapGesture {
+						handleSelectedBackground(newColor: .neon6)
+					}
+				}
+			}
+
+			/*
 			// Tabs
 			Picker("Background", selection: $selectedTab) {
 				ForEach(BackgroundTabsEnum.allCases) { tab in
@@ -196,6 +303,7 @@ struct SettingsBackgroundView: View {
 					}
 				}
 			}
+			*/
 		}
 		.padding(.bottom, 10)
 		.onAppear {
