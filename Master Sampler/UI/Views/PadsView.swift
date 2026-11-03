@@ -161,8 +161,6 @@ struct PadsView: View {
 			.onChange(of: selectedSet) { _ in
 				AudioKitPlayerPool.shared.stopAllNoteRepeats()
 
-				isBankReady = false
-
 				loadSounds(newSet: selectedSet)
 
 				// Prewarm the new set's sounds.
