@@ -205,102 +205,101 @@ struct MakerView: View {
 					spacing: gridSpacing // Vertical
 				) {
 					ForEach(0..<totalPads, id: \.self) { index in
-						Button(action: {
-							// This opens the AddView when delete sound pad is pressed
-							// makerAddSound.toggle()
-						}, label: {
-							// If pad has a sound
-							if makerSounds[makerSelectedSet] != nil {
-								let setSounds = makerSounds[makerSelectedSet]
+						if makerSounds[makerSelectedSet] != nil {
+							let setSounds = makerSounds[makerSelectedSet]
 
-								if setSounds?.indices.contains(index) == true,
-								let sound = setSounds?[index], !sound.name.isEmpty {
-									let device = DeviceModel(rawValue: sound.device.rawValue)
-									let padIndex = index < 9 ? "0\(index+1)" : "\(index+1)"
-									
-									ZStack {
-										if sound.name == "dv14_counter" {
-											PadCounter(
-												padIndex: padIndex,
-												padSize: padSize
-											)
-											.id(device)
-										} else if sound.name == "dv9_counter" {
-											PadCounter(
-												trackName: "dv9_counter",
-												padIndex: padIndex,
-												padSize: padSize,
-												padDevice: .dv14,
-												padVolume: Float(sound.volume)
-											)
-											.id(device)
-										} else if sound.name == "dv55_counter" {
-											PadCounter(
-												padIndex: padIndex,
-												padSize: padSize,
-												padDevice: .dv55,
-												padVolume: Float(sound.volume)
-											)
-											.id(device)
-										} else if sound.name == "dvj_counter" {
-											PadCounter(
-												padIndex: padIndex,
-												padSize: padSize,
-												padDevice: .dvj,
-												padVolume: Float(sound.volume)
-											)
-											.id(device)
-										} else if sound.name == "dvcl_counter" {
-											PadCounter(
-												padIndex: padIndex,
-												padSize: padSize,
-												padDevice: .dvcl,
-												padVolume: Float(sound.volume)
-											)
-											.id(device)
-										} else {
-											PadMaker(
-												trackName: sound.name,
-												padText: sound.text,
-												padIndex: padIndex,
-												padDevice: device!,
-												padVolume: Float(sound.volume),
-												padSize: padSize
-											)
-											.id(device)
-										}
-
-										if isEditing {
-											DeletePadView()
-												.simultaneousGesture(
-													DragGesture(minimumDistance: 0)
-														.onChanged { _ in
-															deleteSound(
-																setName: makerSelectedSet,
-																index: index
-															)
-														}
-												)
-										}
-									}
-								// If pad hasn't a sound
-								} else {
-									ZStack {
-										PadEmpty(
+							// With sound
+							if setSounds?.indices.contains(index) == true,
+							   let sound = setSounds?[index], !sound.name.isEmpty {
+								let device = DeviceModel(rawValue: sound.device.rawValue)
+								let padIndex = index < 9 ? "0\(index+1)" : "\(index+1)"
+								
+								ZStack {
+									if sound.name == "dv14_counter" {
+										PadCounter(
+											padIndex: padIndex,
 											padSize: padSize,
-											index: index + 1
+											padVolume: .constant(1.0)
 										)
+										.id(device)
+									} else if sound.name == "dv9_counter" {
+										PadCounter(
+											trackName: "dv9_counter",
+											padIndex: padIndex,
+											padSize: padSize,
+											padDevice: .dv14,
+											padVolume: .constant(1.0)
+										)
+										.id(device)
+									} else if sound.name == "dv55_counter" {
+										PadCounter(
+											padIndex: padIndex,
+											padSize: padSize,
+											padDevice: .dv55,
+											padVolume: .constant(0.89)
+										)
+										.id(device)
+									} else if sound.name == "dvj_counter" {
+										PadCounter(
+											padIndex: padIndex,
+											padSize: padSize,
+											padDevice: .dvj,
+											padVolume: .constant(0.975)
+										)
+										.id(device)
+									} else if sound.name == "dvcl_counter" {
+										PadCounter(
+											padIndex: padIndex,
+											padSize: padSize,
+											padDevice: .dvcl,
+											padVolume: .constant(1.0)
+										)
+										.id(device)
+									} else {
+										PadMaker(
+											trackName: sound.name,
+											padText: sound.text,
+											padIndex: padIndex,
+											padDevice: device!,
+											padVolume: Float(sound.volume),
+											padSize: padSize
+										)
+										.id(device)
 									}
-									.simultaneousGesture(
-										DragGesture(minimumDistance: 0)
-											.onChanged { _ in
-												selectedIndex = index
-												makerAddSound = true
-											}
+									
+									if isEditing {
+										DeletePadView()
+											.simultaneousGesture(
+												DragGesture(minimumDistance: 0)
+													.onChanged { _ in
+														deleteSound(
+															setName: makerSelectedSet,
+															index: index
+														)
+													}
+											)
+									}
+								}
+							// .With sound
+
+							// No sound
+							} else {
+								ZStack {
+									PadEmpty(
+										padSize: padSize,
+										index: index + 1
 									)
 								}
+								.simultaneousGesture(
+									DragGesture(minimumDistance: 0)
+										.onChanged { _ in
+											selectedIndex = index
+											makerAddSound = true
+										}
+								)
 							}
-						})
+							// .No sound
+						}
 					}
 				}
 			}
@@ -318,8 +317,6 @@ struct MakerView: View {
 		})
 		.onAppear() {
 			loadMakerSounds()
-			//printMakerBanksDB()
-			//cleanEntity("MakerBanksEnt", context: viewContext)
 		}
 		.onChange(of: selectedSound) { _ in
 			if !makerAddSound {
