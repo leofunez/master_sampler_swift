@@ -11,36 +11,40 @@ import AVFoundation
 final class AudioKitPlayer {
 	private let sampler = AppleSampler()
 	private var noteRepeatTimer: Timer?
-
+	
 	private(set) var trackName: String = ""
-
+	
 	// Per-sound base from JSON/pad, vs. effective after master multiplier.
-	// `volume` is what `play()` uses; pool keeps it as base * master.
+	// `volume` is what `play()` uses (via cachedVelocity): base * master.
 	var baseVolume: Float = 0.5
 	var volume: Float = 0.5
-
+	
+	// Last master value applied, kept so a per-track volume change can
+	// recompute the effective volume without the pool re-sending it.
+	private var masterVolume: Float = 1.0
+	
 	var noteRepeatInterval: TimeInterval = 0.055
-
+	
 	private static let neutralSamplerVolume: AUValue = 0.999
-
+	
 	// Pre-computed MIDI velocity — updated only when volume changes,
 	// never recomputed on the tap path.
 	private var cachedVelocity: UInt8 = 64
-
+	
 	init() {
 		AudioKitAudioSessionManager.shared // Configure session once
 		AudioKitEngineManager.shared.connect(node: sampler)
 		sampler.volume = Self.neutralSamplerVolume
 	}
-
+	
 	func reload(trackName: String, volume: Float, masterVolume: Float = 1.0) {
 		stopNoteRepeat()
-
+		
 		self.trackName = trackName
 		self.baseVolume = volume
-		self.volume = baseVolume * masterVolume
-		cachedVelocity = Self.computeVelocity(self.volume)
-
+		self.masterVolume = Self.clamp(masterVolume)
+		recomputeEffectiveVolume()
+		
 		do {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
 			sampler.volume = Self.neutralSamplerVolume
@@ -49,7 +53,27 @@ final class AudioKitPlayer {
 			print("❌ Failed to load \(trackName): \(error)")
 		}
 	}
-
+	
+	/// Per-track volume (from the .json). Called by the pool on every hit,
+	/// so it early-returns when nothing changed — just a float compare on
+	/// the tap path in the common case.
+	func applyTrackVolume(_ volume: Float) {
+		guard volume != baseVolume else { return }
+		baseVolume = volume
+		recomputeEffectiveVolume()
+	}
+	
+	/// Master multiplier from VolumeState, pushed by the pool to every voice.
+	func applyMaster(_ master: Float) {
+		masterVolume = Self.clamp(master)
+		recomputeEffectiveVolume()
+	}
+	
+	private func recomputeEffectiveVolume() {
+		volume = baseVolume * masterVolume
+		cachedVelocity = Self.computeVelocity(volume)
+	}
+	
 	private func loadAudioFile(named name: String) throws -> AVAudioFile {
 		if let url = Bundle.main.url(forResource: name, withExtension: "wav") {
 			return try AVAudioFile(forReading: url)
@@ -61,7 +85,7 @@ final class AudioKitPlayer {
 			return try AVAudioFile(forReading: fallback)
 		}
 	}
-
+	
 	private func primeAfterLoad() {
 		do {
 			try sampler.play(noteNumber: 60, velocity: 1, channel: 0)
@@ -71,40 +95,39 @@ final class AudioKitPlayer {
 			// is simply left subject to the original quirk — not fatal.
 		}
 	}
-
+	
+	private static func clamp(_ value: Float) -> Float {
+		min(max(value, 0), 1)
+	}
+	
 	private static func computeVelocity(_ vol: Float) -> UInt8 {
-		let clamped = min(max(vol, 0), 1)
+		let clamped = clamp(vol)
 		return UInt8(max(1, (clamped * 127).rounded()))
 	}
-
-	func applyMaster(_ master: Float) {
-		volume = baseVolume * min(max(master, 0), 1)
-		cachedVelocity = Self.computeVelocity(volume)
-	}
-
+	
 	// Hot path: one sampler call, no allocation, no recomputation.
 	func play() {
 		try? sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
 	}
-
+	
 	func startNoteRepeat(interval: TimeInterval? = nil) {
 		stopNoteRepeat()
-
+		
 		let interval = interval ?? noteRepeatInterval
 		let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
 			self?.play()
 		}
-
+		
 		RunLoop.current.add(timer, forMode: .common)
-
+		
 		noteRepeatTimer = timer
 	}
-
+	
 	func stopNoteRepeat() {
 		noteRepeatTimer?.invalidate()
 		noteRepeatTimer = nil
 	}
-
+	
 	func stopNote() {
 		do {
 			try sampler.stop(noteNumber: 60, channel: 0)
@@ -112,7 +135,7 @@ final class AudioKitPlayer {
 			// Best-effort release of a one-shot keep-alive voice.
 		}
 	}
-
+	
 	func destroy() {
 		stopNoteRepeat()
 		AudioKitEngineManager.shared.disconnect(node: sampler)
