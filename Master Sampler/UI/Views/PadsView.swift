@@ -95,6 +95,18 @@ struct PadsView: View {
 		soundsByDevice = allSounds[formatSet(setName: newSet)] ?? []
 	}
 
+	/// Prewarm the current sounds with each sound's own volume from the
+	/// .json (not a fixed 1.0), then reveal the bank. Single place for the
+	/// three call sites (appear, device change, set change).
+	func prewarmCurrentSounds() {
+		let tracks = soundsByDevice.map { sound in
+			(name: sound.name, volume: Float(sound.volume))
+		}
+		AudioKitPlayerPool.shared.prewarm(tracks: tracks) {
+			isBankReady = true
+		}
+	}
+
 	var body: some View {
 		GeometryReader { geometry in
 			let screenWidth = geometry.size.width
@@ -138,13 +150,10 @@ struct PadsView: View {
 
 				loadSounds(newSet: "Set 1")
 
-				// Prewarm the new device's sounds off the main thread so pad
-				// taps only trigger `sampler.play()` (no file I/O).
-				let trackNames = soundsByDevice.map { $0.name }
-				AudioKitPlayerPool.shared.prewarm(trackNames: trackNames, volume: 1.0) {
-					isBankReady = true
-				}
-
+				// Prewarm the new device's sounds so pad taps only trigger
+				// `sampler.play()` (no file I/O).
+				prewarmCurrentSounds()
+				
 				makerEditMode = false
 				makerIsEditable = false
 			}
@@ -156,11 +165,8 @@ struct PadsView: View {
 
 				loadSounds(newSet: selectedSet)
 
-				// Prewarm the new set's sounds off the main thread.
-				let trackNames = soundsByDevice.map { $0.name }
-				AudioKitPlayerPool.shared.prewarm(trackNames: trackNames, volume: 1.0) {
-					isBankReady = true
-				}
+				// Prewarm the new set's sounds.
+				prewarmCurrentSounds()
 			}
 			// Init
 			.onAppear() {
@@ -168,10 +174,7 @@ struct PadsView: View {
 				setSetListButtons()
 
 				// Prewarm the initial device's sounds so the first tap is instant.
-				let trackNames = soundsByDevice.map { $0.name }
-				AudioKitPlayerPool.shared.prewarm(trackNames: trackNames, volume: 1.0) {
-					isBankReady = true
-				}
+				prewarmCurrentSounds()
 			}
 			// .Pad Bank
 		}
