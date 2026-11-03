@@ -13,7 +13,7 @@ struct SoundModel: Codable, Hashable {
 	let name: String
 	let text: String
 	let device: DeviceModel
-	let volume: Float
+	var volume: Float
 	
 	// Map JSON keys to properties
 	enum CodingKeys: String, CodingKey {
