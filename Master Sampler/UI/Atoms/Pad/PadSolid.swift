@@ -21,23 +21,21 @@ struct PadSolid: View {
 	
 	var body: some View {
 		ZStack {
-			// Border
+			// Outer Border
 			VStack {}
 				.frame(maxWidth: padSize, maxHeight: padSize)
-				.border(
-					colorBorder,
-					width: 8
-				)
-			// .Border
+				.background(colorBorder)
+			// .Outer Border
 			
-			// Main BG Color
+			// Gradient
 			VStack {}
 				.frame(maxWidth: padSize, maxHeight: padSize)
 				.background(
 					//isPressed ? colorLight : colorRegular
 					RadialGradient(
 						gradient: Gradient(colors: [
-							colorLight, isPressed ? colorLight : colorRegular
+							colorLight,
+							isPressed ? colorLight : colorRegular
 						]),
 						center: .center,
 						startRadius: 10,
@@ -45,11 +43,12 @@ struct PadSolid: View {
 					)
 				)
 				.cornerRadius(6)
-				.padding(2)
-			// .Main BG Color
+				.padding(4)
+			// .Gradient
 			
-			// Pad Text
+			// Text
 			VStack(alignment: .leading) {
+				// Index
 				CText(
 					text: ".\(padIndex)",
 					size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
@@ -58,9 +57,11 @@ struct PadSolid: View {
 				)
 				.frame(maxWidth: padSize, alignment: .leading)
 				.foregroundColor(.black)
+				// .Index
 				
 				Spacer()
 				
+				// Sound name
 				CText(
 					text: padText,
 					size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
@@ -69,9 +70,10 @@ struct PadSolid: View {
 				)
 				.frame(maxWidth: padSize, alignment: .leading)
 				.foregroundColor(.black)
+				// .Sound name
 			}
 			.padding(10)
-			// .Pad Text
+			// .Text
 		}
 		.cornerRadius(8)
 		.frame(maxWidth: padSize, maxHeight: padSize)
