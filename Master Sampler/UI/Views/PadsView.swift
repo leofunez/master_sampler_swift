@@ -178,7 +178,6 @@ struct PadsView: View {
 		}
 		.frame(maxHeight: 50)
 		.padding(.bottom, isTablet ? 6 : 0)
-		.opacity(isBankReady ? 1 : 0)
 		.allowsHitTesting(isBankReady)
 
 		// Pads Grid
