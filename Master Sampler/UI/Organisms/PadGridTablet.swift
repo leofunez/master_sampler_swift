@@ -94,14 +94,14 @@ struct PadGridTablet: View {
 										if let soundFile = sounds[safe: index] {
 											let trackName = "\(soundFile.name)"
 											let trackText = "\(soundFile.text)"
-											let trackVolume = Float(soundFile.volume)
+											//let trackVolume = Float(soundFile.volume)
 
 											Pad(
 												trackName: trackName,
 												padText: trackText,
 												padIndex: getPadIndex(index: index),
 												padDevice: $selectedDevice,
-												padVolume: trackVolume,
+												padVolume: $sounds[index].volume,
 												padSize: padSize
 											)
 										}

@@ -29,11 +29,11 @@ struct BasePadsTablet: View {
 				switch selectedDevice {
 				case .dv14:
 					Pad(
-						trackName: "dv14_tom_1",
-						padText: "Tom [1]",
+						trackName: "dv14_tom_2",
+						padText: "Tom [2]",
 						padIndex: "04",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 					Pad(
@@ -41,7 +41,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [1]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: 0.99,
+						padVolume: .constant(0.99),
 						padSize: padSize
 					)
 					Pad(
@@ -49,7 +49,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [2]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 1.2,
+						padVolume: .constant(1.2),
 						padSize: padSize
 					)
 					Pad(
@@ -57,7 +57,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [6]",
 						padIndex: "16",
 						padDevice: $selectedDevice,
-						padVolume: 0.978,
+						padVolume: .constant(0.978),
 						padSize: padSize
 					)
 				case .dv5:
@@ -66,7 +66,7 @@ struct BasePadsTablet: View {
 						padText: "Bongo [1]",
 						padIndex: "04",
 						padDevice: $selectedDevice,
-						padVolume: 1.1,
+						padVolume: .constant(1.1),
 						padSize: padSize
 					)
 					Pad(
@@ -74,7 +74,7 @@ struct BasePadsTablet: View {
 						padText: "Bongo [2]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: 1.1,
+						padVolume: .constant(1.1),
 						padSize: padSize
 					)
 					Pad(
@@ -82,7 +82,7 @@ struct BasePadsTablet: View {
 						padText: "Laser Gun",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 0.85,
+						padVolume: .constant(0.85),
 						padSize: padSize
 					)
 					Pad(
@@ -90,7 +90,7 @@ struct BasePadsTablet: View {
 						padText: "Lion",
 						padIndex: "16",
 						padDevice: $selectedDevice,
-						padVolume: 0.85,
+						padVolume: .constant(0.85),
 						padSize: padSize
 					)
 				case .dv55:
@@ -99,7 +99,7 @@ struct BasePadsTablet: View {
 						padText: "Timbal [2]",
 						padIndex: "04",
 						padDevice: $selectedDevice,
-						padVolume: 0.975,
+						padVolume: .constant(0.975),
 						padSize: padSize
 					)
 					Pad(
@@ -107,7 +107,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [1]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 					Pad(
@@ -115,7 +115,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [2]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 0.975,
+						padVolume: .constant(0.975),
 						padSize: padSize
 					)
 					Pad(
@@ -123,7 +123,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [6]",
 						padIndex: "16",
 						padDevice: $selectedDevice,
-						padVolume: 0.985,
+						padVolume: .constant(0.985),
 						padSize: padSize
 					)
 				default:
@@ -132,7 +132,7 @@ struct BasePadsTablet: View {
 						padText: "Tom [2]",
 						padIndex: "04",
 						padDevice: $selectedDevice,
-						padVolume: 0.92,
+						padVolume: .constant(0.92),
 						padSize: padSize
 					)
 					Pad(
@@ -140,7 +140,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [3]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: 0.995,
+						padVolume: .constant(0.995),
 						padSize: padSize
 					)
 					Pad(
@@ -148,7 +148,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [7]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: 1.1,
+						padVolume: .constant(1.1),
 						padSize: padSize
 					)
 					Pad(
@@ -156,7 +156,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [1]",
 						padIndex: "16",
 						padDevice: $selectedDevice,
-						padVolume: 1.1,
+						padVolume: .constant(1.1),
 						padSize: padSize
 					)
 				}

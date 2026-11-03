@@ -24,7 +24,7 @@ struct AuxiliariesPads: View {
 
 	var body: some View {
 		VStack (spacing: isTablet ? 10 : 4) {
-			BlockTitle()
+			BlockTitle(text: "Auxiliaries")
 
 			LazyVGrid(
 				columns: Array(
@@ -41,14 +41,14 @@ struct AuxiliariesPads: View {
 					PadCounter(
 						padIndex: "13",
 						padSize: padSize,
-						showDeviceName: false
+						padVolume: .constant(1.0)
 					)
 					Pad(
 						trackName: "dv14_conga_reverb_1",
 						padText: "Conga Reverb",
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 					Pad(
@@ -56,7 +56,7 @@ struct AuxiliariesPads: View {
 						padText: "Jungle",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.98,
+						padVolume: .constant(0.98),
 						padSize: padSize
 					)
 				case .dv5:
@@ -65,7 +65,7 @@ struct AuxiliariesPads: View {
 						padText: "Dog [1]",
 						padIndex: "13",
 						padDevice: $selectedDevice,
-						padVolume: 0.975,
+						padVolume: .constant(0.975),
 						padSize: padSize
 					)
 					Pad(
@@ -73,7 +73,7 @@ struct AuxiliariesPads: View {
 						padText: "¡Ahh! [4]",
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 0.955,
+						padVolume: .constant(0.955),
 						padSize: padSize
 					)
 					Pad(
@@ -81,7 +81,7 @@ struct AuxiliariesPads: View {
 						padText: "Dog [10]",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.9,
+						padVolume: .constant(0.9),
 						padSize: padSize
 					)
 				case .dv55:
@@ -89,15 +89,15 @@ struct AuxiliariesPads: View {
 						padIndex: "13",
 						padSize: padSize,
 						padDevice: .dv55,
-						padVolume: 0.89,
-						showDeviceName: false
+						showDeviceName: false,
+						padVolume: .constant(0.89)
 					)
 					Pad(
 						trackName: "dv55_cuica_2",
 						padText: "Cuica [2]",
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 0.8,
+						padVolume: .constant(0.8),
 						padSize: padSize
 					)
 					Pad(
@@ -105,7 +105,7 @@ struct AuxiliariesPads: View {
 						padText: "Siren Stab [2]",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.82,
+						padVolume: .constant(0.82),
 						padSize: padSize
 					)
 				case .dvj:
@@ -113,15 +113,15 @@ struct AuxiliariesPads: View {
 						padIndex: "13",
 						padSize: padSize,
 						padDevice: .dvj,
-						padVolume: 0.975,
-						showDeviceName: false
+						showDeviceName: false,
+						padVolume: .constant(0.975)
 					)
 					Pad(
 						trackName: "dvj_vocal_ahh_1",
 						padText: "¡Ahh! [1]",
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 0.82,
+						padVolume: .constant(0.82),
 						padSize: padSize
 					)
 					Pad(
@@ -129,7 +129,7 @@ struct AuxiliariesPads: View {
 						padText: "Cowboy [3]",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.97,
+						padVolume: .constant(0.97),
 						padSize: padSize
 					)
 				default:

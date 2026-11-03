@@ -24,7 +24,7 @@ struct AuxiliariesPadsTablet: View {
 
 	var body: some View {
 		VStack (spacing: isTablet ? 10 : 4) {
-			BlockTitle()
+			BlockTitle(text: "Auxiliaries")
 			
 			HStack(spacing: 20) {
 				switch selectedDevice {
@@ -32,14 +32,15 @@ struct AuxiliariesPadsTablet: View {
 					PadCounter(
 						padIndex: "17",
 						padSize: padSize,
-						showDeviceName: false
+						showDeviceName: false,
+						padVolume: .constant(1.0)
 					)
 					Pad(
 						trackName: "dv14_applause",
 						padText: "Applause",
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: 0.97,
+						padVolume: .constant(0.97),
 						padSize: padSize
 					)
 					Pad(
@@ -47,7 +48,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Conga Reverb",
 						padIndex: "19",
 						padDevice: $selectedDevice,
-						padVolume: 1.0,
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 					Pad(
@@ -55,7 +56,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Jungle",
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: 0.98,
+						padVolume: .constant(0.98),
 						padSize: padSize
 					)
 				case .dv5:
@@ -64,7 +65,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Dog [1]",
 						padIndex: "17",
 						padDevice: $selectedDevice,
-						padVolume: 0.975,
+						padVolume: .constant(0.975),
 						padSize: padSize
 					)
 					Pad(
@@ -72,7 +73,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Dog_x2 [1]",
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: 0.945,
+						padVolume: .constant(0.945),
 						padSize: padSize
 					)
 					Pad(
@@ -80,7 +81,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "¡Ahh! [4]",
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 0.955,
+						padVolume: .constant(0.955),
 						padSize: padSize
 					)
 					Pad(
@@ -88,7 +89,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Dog [10]",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: 0.9,
+						padVolume: .constant(0.9),
 						padSize: padSize
 					)
 				case .dv55:
@@ -96,15 +97,15 @@ struct AuxiliariesPadsTablet: View {
 						padIndex: "17",
 						padSize: padSize,
 						padDevice: .dv55,
-						padVolume: 0.89,
-						showDeviceName: false
+						showDeviceName: false,
+						padVolume: .constant(0.89)
 					)
 					Pad(
 						trackName: "dv55_vocal_11",
 						padText: "Vocal [11]",
 						padIndex: "19",
 						padDevice: $selectedDevice,
-						padVolume: 0.96,
+						padVolume: .constant(0.96),
 						padSize: padSize
 					)
 					Pad(
@@ -112,7 +113,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Cuica [2]",
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: 0.8,
+						padVolume: .constant(0.8),
 						padSize: padSize
 					)
 					Pad(
@@ -120,7 +121,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Siren Stab [2]",
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: 0.82,
+						padVolume: .constant(0.82),
 						padSize: padSize
 					)
 				case .dvj:
@@ -128,15 +129,15 @@ struct AuxiliariesPadsTablet: View {
 						padIndex: "17",
 						padSize: padSize,
 						padDevice: .dvj,
-						padVolume: 0.975,
-						showDeviceName: false
+						showDeviceName: false,
+						padVolume: .constant(0.975)
 					)
 					Pad(
 						trackName: "dvj_eagle_2",
 						padText: "Eagle [2]",
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: 0.98,
+						padVolume: .constant(0.98),
 						padSize: padSize
 					)
 					Pad(
@@ -144,7 +145,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "¡Ahh! [1]",
 						padIndex: "19",
 						padDevice: $selectedDevice,
-						padVolume: 0.82,
+						padVolume: .constant(0.82),
 						padSize: padSize
 					)
 					Pad(
@@ -152,7 +153,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Cowboy [3]",
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: 0.97,
+						padVolume: .constant(0.97),
 						padSize: padSize
 					)
 				default:
