@@ -13,8 +13,9 @@ struct PadCounter: View {
 	var padIndex: String
 	var padSize: CGFloat
 	var padDevice: DeviceModel = .dv14
-	var padVolume: Float = 1.0
 	var showDeviceName: Bool = true
+	
+	@Binding var padVolume: Float
 	
 	@State private var counter: Int = 1
 	@State private var isPressed: Bool = false
