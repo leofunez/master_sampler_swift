@@ -39,7 +39,7 @@ struct SettingsDonateView: View {
 			.multilineTextAlignment(.leading) // Centers or aligns your paragraph
 			.fixedSize(horizontal: false, vertical: true)
 			
-			Text("Hola! Como desarrollador independiente, creé esta app en mi tiempo libre porque amo la música y nuestra hermosa cultura champetera 🎹 \n\nTu donación me ayuda a pagar para mantener activa esta app, comprar café para las noches de programación y mantener la app 100% libre de anuncios molestos 😌 \n\nSi no puedes donar, no te preocupes. Con solo usar la app y dejar una reseña de 5⭐️ en la tienda me ayudas muchísimo 🙏🏻 \n\n Síguenos en TikTok!"
+			Text("Hola! Como desarrollador independiente, creé esta app en mi tiempo libre porque amo la música y nuestra hermosa cultura champetera 🎹\n\nTu donación me ayuda a pagar para mantener activa esta app, comprar café para las noches de programación y mantener la app 100% libre de anuncios molestos 😌\n\nSi no puedes donar, no te preocupes. Con solo usar la app y dejar una reseña de 5⭐️ en la tienda me ayudas muchísimo 🙏🏻\n\n@MasterSampler en TikTok."
 			)
 			.font(.custom("KodeMono-Medium", size: 12))
 			.textCase(.none)
