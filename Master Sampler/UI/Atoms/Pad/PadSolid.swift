@@ -19,65 +19,69 @@ struct PadSolid: View {
 	var colorBorder: Color
 	var isPressed: Bool
 	
+	private let darkColor: Color = AppColors.DARK
+	private let darkerColor: Color = AppColors.DARKER
+	private let padRadius: CGFloat = 6
+	private let innerBgSize: CGFloat = 90
+	
 	var body: some View {
 		ZStack {
-			// Outer Border
-			VStack {}
-				.frame(maxWidth: padSize, maxHeight: padSize)
-				.background(colorBorder)
-			// .Outer Border
+			// 1. Device Border
+			RoundedRectangle(cornerRadius: padRadius - 2)
+				.fill(isPressed ? colorLight : colorBorder)
+				.shadow(
+					color: .black.opacity(
+						isPressed ? 0 : 1
+					),
+					radius: 4,
+					x: isPressed ? 0 : 4,
+					y: isPressed ? 0 : 4
+				)
 			
-			// Gradient
-			VStack {}
-				.frame(maxWidth: padSize, maxHeight: padSize)
-				.background(
-					//isPressed ? colorLight : colorRegular
+			// 3. Center BG
+			RoundedRectangle(cornerRadius: padRadius - (isPressed ? 4 : 2))
+				.fill(
 					RadialGradient(
 						gradient: Gradient(colors: [
 							colorLight,
 							isPressed ? colorLight : colorRegular
 						]),
 						center: .center,
-						startRadius: 10,
-						endRadius: 70
+						startRadius: isPressed ? 15 : 10,
+						endRadius: isPressed ? 60 : 70
 					)
 				)
-				.cornerRadius(6)
-				.padding(4)
-			// .Gradient
+				.frame(
+					width: padSize - (isPressed ? 14 : 10),
+					height: padSize - (isPressed ? 14 : 10)
+				)
 			
-			// Text
-			VStack(alignment: .leading) {
-				// Index
+			// 4. Text
+			VStack {
 				CText(
 					text: ".\(padIndex)",
 					size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
-					color: colorText.opacity(0.4),
+					color: colorText,
 					weight: .bold
 				)
 				.frame(maxWidth: padSize, alignment: .leading)
-				.foregroundColor(.black)
-				// .Index
 				
 				Spacer()
-				
-				// Sound name
-				CText(
-					text: padText,
-					size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
-					color: colorText.opacity(isPressed ? 0.6 : 1),
-					weight: .bold
-				)
-				.frame(maxWidth: padSize, alignment: .leading)
-				.foregroundColor(.black)
-				// .Sound name
+
+				HStack {
+					CText(
+						text: padText,
+						size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+						color: colorText,
+						weight: .bold
+					)
+
+					Spacer()
+				}
 			}
-			.padding(10)
-			// .Text
+			.padding(.vertical, 10)
+			.padding(.horizontal, 12)
 		}
-		.cornerRadius(8)
-		.frame(maxWidth: padSize, maxHeight: padSize)
-		.buttonStyle(.plain)
-		.aspectRatio(1, contentMode: .fit)
+		.frame(width: padSize - 2, height: padSize - 2)
 	}
 }

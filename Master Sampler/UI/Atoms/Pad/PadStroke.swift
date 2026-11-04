@@ -22,14 +22,22 @@ struct PadStroke: View {
 	
 	private let darkColor: Color = AppColors.DARK
 	private let darkerColor: Color = AppColors.DARKER
-	private let padRadius: CGFloat = 8
+	private let padRadius: CGFloat = 6
 	private let innerBgSize: CGFloat = 90
 	
 	var body: some View {
 		ZStack {
 			// 1. Device Border
 			RoundedRectangle(cornerRadius: padRadius - 2)
-				.fill(colorBorder)
+				.fill(isPressed ? colorLight : colorRegular)
+				.shadow(
+					color: .black.opacity(
+						isPressed ? 0 : 1
+					),
+					radius: 4,
+					x: isPressed ? 0 : 4,
+					y: isPressed ? 0 : 4
+				)
 			
 			// 2. Cross
 			if(!isStroke) {
@@ -47,7 +55,7 @@ struct PadStroke: View {
 			}
 			
 			// 3. Center BG
-			RoundedRectangle(cornerRadius: padRadius - (isPressed ? 3 : 4))
+			RoundedRectangle(cornerRadius: padRadius - (isPressed ? 2 : 1))
 				.fill(
 					RadialGradient(
 						colors: [darkColor, darkerColor],
@@ -57,15 +65,23 @@ struct PadStroke: View {
 					)
 				)
 				.frame(
-					width: padSize - (isPressed ? 12 : 10),
-					height: padSize - (isPressed ? 12 : 10)
+					width: padSize - (
+						isPressed
+						? (!isStroke ? 14 : 12)
+						: (!isStroke ? 10 : 6)
+					),
+					height: padSize - (
+						isPressed
+						? (!isStroke ? 14 : 12)
+						: (!isStroke ? 10 : 6)
+					)
 				)
 			
 			// 4. Text
 			VStack {
 				CText(
 					text: ".\(padIndex)",
-					size: UIDevice.current.userInterfaceIdiom == .pad ? 10 : 8,
+					size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
 					color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 					weight: .bold
 				)
@@ -77,7 +93,7 @@ struct PadStroke: View {
 				HStack {
 					CText(
 						text: padText,
-						size: 8,
+						size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
 						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 						weight: .bold
 					)
@@ -86,7 +102,7 @@ struct PadStroke: View {
 					Spacer()
 				}
 			}
-			.padding(14) // Adjust the text inside the pad
+			.padding(!isStroke ? 14 : 12) // Adjust the text inside the pad
 		}
 		.frame(width: padSize - 2, height: padSize - 2)
 	}

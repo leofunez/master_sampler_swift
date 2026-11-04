@@ -70,14 +70,6 @@ struct PadButton: View {
 					showDeviceName: showDeviceName,
 					isPressed:      isPressed
 				)
-				.shadow(
-					color: .black.opacity(
-						isPressed ? 0 : 1
-					),
-					radius: 4,
-					x: isPressed ? 0 : 4,
-					y: isPressed ? 0 : 4
-				)
 			} else {
 				switch padThemeState.theme {
 				case .solid:
@@ -92,10 +84,6 @@ struct PadButton: View {
 						colorLight:     colorLight,
 						colorBorder:    colorBorder,
 						isPressed:      isPressed
-					)
-					.shadow(
-						color: .black.opacity(isPressed ? 0 : 0.6),
-						radius: 4, x: isPressed ? 0 : 4, y: isPressed ? 0 : 4
 					)
 				case .stencil:
 					PadStroke(
@@ -131,7 +119,7 @@ struct PadButton: View {
 		.padding(2)
 		.overlay(
 			// White corners bright
-			RoundedRectangle(cornerRadius: 10)
+			RoundedRectangle(cornerRadius: 8)
 				.strokeBorder(
 					AppColors.WHITE,
 					lineWidth: 2
@@ -139,7 +127,7 @@ struct PadButton: View {
 		)
 		.overlay(
 			// Inner border
-			RoundedRectangle(cornerRadius: 9)
+			RoundedRectangle(cornerRadius: 7)
 				.strokeBorder(
 					AppColors.DARKEST,
 					lineWidth: 2
@@ -148,7 +136,7 @@ struct PadButton: View {
 		.padding(1)
 		.overlay(
 			// Outer border
-			RoundedRectangle(cornerRadius: 10)
+			RoundedRectangle(cornerRadius: 8)
 				.strokeBorder(
 					AppColors.DARKEST,
  					lineWidth: 1

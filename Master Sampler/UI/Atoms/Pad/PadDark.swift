@@ -38,7 +38,6 @@ struct PadDark: View {
 			ZStack {
 				// Main BG Color
 				HStack {
-					
 				}
 				.frame(width: padSize - 4, height: padSize - 4)
 				.background(
@@ -52,9 +51,9 @@ struct PadDark: View {
 						endRadius: 70
 					)
 				)
-				.cornerRadius(8)
+				.cornerRadius(0)
 				.overlay(
-					RoundedRectangle(cornerRadius: 8)
+					RoundedRectangle(cornerRadius: 6)
 						.strokeBorder(
 							LinearGradient(
 								colors: [
@@ -73,7 +72,7 @@ struct PadDark: View {
 				VStack(alignment: .leading) {
 					CText(
 						text: ".\(padIndex)",
-						size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+						size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
 						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 						weight: .bold
 					)
@@ -95,8 +94,17 @@ struct PadDark: View {
 				.padding(10)
 				// .Pad Text
 			}
-			.cornerRadius(8)
+			.cornerRadius(0)
 			.frame(maxWidth: padSize, maxHeight: padSize)
+			// Shadow
+			.shadow(
+				color: .black.opacity(
+					isPressed ? 0 : 1
+				),
+				radius: 4,
+				x: isPressed ? 0 : 4,
+				y: isPressed ? 0 : 4
+			)
 		}
 	}
 }
