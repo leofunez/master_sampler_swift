@@ -58,7 +58,7 @@ struct VolumeSlider: View {
 					
 					// Active Progress Bar
 					Capsule()
-						.fill(AppColors.GREEN)
+						.fill(AppColors.WHITE_LIGHT)
 						.frame(
 							width: max(0, totalWidth * CGFloat(percentage)) + 12,
 							height: 3
@@ -68,7 +68,11 @@ struct VolumeSlider: View {
 				
 				// Handle Control
 				Circle()
-					.fill(Color.white)
+					.fill(AppColors.WHITE_LIGHT)
+					.overlay(
+						Circle()
+							.stroke(AppColors.DARKEST, lineWidth: 4)
+					)
 					.frame(width: 20, height: 20)
 					.shadow(radius: 2)
 					.offset(x: totalWidth * CGFloat(percentage))

@@ -25,7 +25,7 @@ struct RepeatLevelSlider: View {
 			let percentage = initValue / 10 // 0...10 level mapping
 			
 			ZStack(alignment: .leading) {
-				// 1. Native Slider (invisible, driving the touch gestures)
+				// Native Slider
 				Slider(value: $initValue, in: 0...10, step: 1.0)
 					.tint(.clear) // Hides native bar track
 					.opacity(0.03) // Keeps it alive for gestures
@@ -51,7 +51,7 @@ struct RepeatLevelSlider: View {
 						self.lastProcessedStep = Int(repeatState.level)
 					}
 				
-				// 2. Your Custom Height Progress Track
+				// Progress Track
 				Group {
 					// Background
 					Capsule()
@@ -60,7 +60,7 @@ struct RepeatLevelSlider: View {
 					
 					// Active Progress Bar
 					Capsule()
-						.fill(AppColors.GREEN)
+						.fill(AppColors.WHITE_LIGHT)
 						.frame(
 							width: max(0, totalWidth * CGFloat(percentage)) + 12,
 							height: 3
@@ -68,9 +68,13 @@ struct RepeatLevelSlider: View {
 				}
 				.allowsHitTesting(false) // Passes all touches down to the slider layer
 				
-				// 3. Custom Uniform Handle (Thumb)
+				// Handle Control
 				Circle()
-					.fill(Color.white)
+					.fill(AppColors.WHITE_LIGHT)
+					.overlay(
+						Circle()
+							.stroke(AppColors.DARKEST, lineWidth: 4)
+					)
 					.frame(width: 20, height: 20)
 					.shadow(radius: 2)
 					.offset(x: totalWidth * CGFloat(percentage))
