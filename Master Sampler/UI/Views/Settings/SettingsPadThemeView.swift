@@ -18,7 +18,9 @@ struct SettingsPadThemeView: View {
 	@ObservedObject private var padThemeState = PadThemeState.shared
 	// .CORE DATA
 	
-	private var padSize: CGFloat = 110
+	private var padSize: CGFloat {
+		return isTablet ? 150 : 110
+	}
 	
 	private func handleSelectedPad(_ newPad: PadThemeEnum) {
 		guard newPad != padThemeState.theme else { return }
