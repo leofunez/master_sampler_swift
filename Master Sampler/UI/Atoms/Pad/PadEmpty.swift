@@ -11,21 +11,20 @@ struct PadEmpty: View {
 	var padSize: CGFloat = 100
 	var index: Int = 1
 	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
 	var body: some View {
 		HStack {
 			VStack {
 				CText(
 					text: "Pad \(index)",
-					size: isTablet ? 12 : 10,
+					size: DeviceState.shared.isiPad ? 12 : 10,
 					color: AppColors.GRAY_LIGHT,
 					weight: .bold
 				)
 				
 				CText(
 					text: "Press to add",
-					size: isTablet ? 10 : 8,
+					size: DeviceState.shared.isiPad ? 10 : 8,
 					color: AppColors.GRAY_LIGHT,
 					weight: .bold
 				)

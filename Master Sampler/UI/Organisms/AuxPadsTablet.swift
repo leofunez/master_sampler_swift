@@ -12,7 +12,9 @@ struct AuxiliariesPadsTablet: View {
 
 	@Binding var selectedDevice: DeviceModel
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
 
 	init(
 		padSize: CGFloat = 100,
@@ -23,9 +25,9 @@ struct AuxiliariesPadsTablet: View {
 	}
 
 	var body: some View {
-		VStack (spacing: isTablet ? 10 : 4) {
+		VStack (spacing: isiPad ? 10 : 4) {
 			BlockTitle(text: "Auxiliaries")
-			
+
 			HStack(spacing: 20) {
 				switch selectedDevice {
 				case .dv14:

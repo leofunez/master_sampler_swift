@@ -16,9 +16,10 @@ struct BankButton: View {
 	var color: Color = .gray
 	var symbol: String?
 
-	// Tablet
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	var body: some View {
 		// Button
 		VStack {
@@ -27,12 +28,12 @@ struct BankButton: View {
 				ZStack {
 					if (symbol != nil) {
 						Image(systemName: symbol ?? "")
-							.font(.system(size: isTablet ? 20 : 15))
+							.font(.system(size: isiPad ? 20 : 15))
 							.foregroundStyle(isActive ? AppColors.MINI_TEXT_ON : AppColors.MINI_TEXT_OFF)
 					} else {
 						CText(
 							text: text,
-							size: isTablet ? 14 : 12,
+							size: isiPad ? 14 : 12,
 							color: isActive ? AppColors.MINI_TEXT_ON : AppColors.MINI_TEXT_OFF,
 							weight: .bold
 						)

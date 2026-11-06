@@ -22,9 +22,9 @@ struct DeviceButton: View {
 	@State private var colorBorderTop: Color = .white.opacity(0.2)
 	@State private var colorBorderBottom: Color = AppColors.DARK
 	@State private var colorText: Color = .white
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
+	var isiPad: Bool { DeviceState.shared.isiPad }
+
 	let deviceAlias: [String: String] = [
 		"dv14": "Dev_1",
 		"dv5" : "Dev_2",
@@ -98,7 +98,7 @@ struct DeviceButton: View {
 			)
 			.disabled(isDisabled)
 			.frame(width: width)
-			.frame(maxWidth: width, maxHeight: isTablet ? height : 30)
+			.frame(maxWidth: width, maxHeight: isiPad ? height : 30)
 			.buttonStyle(.plain)
 			.background(
 				// BG
@@ -113,7 +113,7 @@ struct DeviceButton: View {
 						),
 						center: .center,
 						startRadius: 10,
-						endRadius: isTablet ? 85 : 60
+						endRadius: isiPad ? 85 : 60
 					))
 			)
 			.overlay(

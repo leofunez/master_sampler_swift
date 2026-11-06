@@ -88,9 +88,11 @@ struct RepeatLevelSlider: View {
 
 struct SettingsRepeatLevelView: View {
 	@ObservedObject private var repeatState = RepeatState.shared
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	var currentLabel: String {
 		switch Int(repeatState.level) {
 		case 0...3: return "Low"
@@ -106,14 +108,14 @@ struct SettingsRepeatLevelView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isTablet ? 16 : 14,
+							size: isiPad ? 16 : 14,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Repeat Level",
-					size: isTablet ? 14 : 12,
+					size: isiPad ? 14 : 12,
 					color: AppColors.WHITE
 				)
 			}
@@ -123,21 +125,21 @@ struct SettingsRepeatLevelView: View {
 			HStack {
 				CText(
 					text: "Low",
-					size: isTablet ? 12 : 10,
+					size: isiPad ? 12 : 10,
 					color: AppColors.WHITE,
 					weight: .medium
 				)
 				Spacer()
 				CText(
 					text: "Mid",
-					size: isTablet ? 12 : 10,
+					size: isiPad ? 12 : 10,
 					color: AppColors.WHITE,
 					weight: .medium
 				)
 				Spacer()
 				CText(
 					text: "High",
-					size: isTablet ? 12 : 10,
+					size: isiPad ? 12 : 10,
 					color: AppColors.WHITE,
 					weight: .medium
 				)

@@ -14,7 +14,11 @@ struct PadDark: View {
 	var padDevice: DeviceModel
 	var showDeviceName: Bool = false
 	var isPressed: Bool
-	
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	// Pad visual theme (Solid / Stroke / Stencil), persisted via CoreData-PadThemeEnt.
 	@ObservedObject private var padThemeState = PadThemeState.shared
 	
@@ -72,7 +76,7 @@ struct PadDark: View {
 				VStack(alignment: .leading) {
 					CText(
 						text: ".\(padIndex)",
-						size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
+						size: isiPad ? 11 : 9,
 						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 						weight: .bold
 					)
@@ -83,7 +87,7 @@ struct PadDark: View {
 					
 					CText(
 						text: padText,
-						size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+						size: isiPad ? 12 : 9,
 						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 						weight: .bold
 					)

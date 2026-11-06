@@ -9,9 +9,7 @@ import SwiftUI
 
 struct SettingsButton: View {
 	@State var isOpen: Bool = false
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
 	// Background visual theme (Dark / White / Gray / Silver / Golden / Red / Army),
 	// persisted via CoreData-BackgroundEnt.
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
@@ -21,6 +19,14 @@ struct SettingsButton: View {
 
 	var appHasWallpaper: Bool {
 		backgroundImageState.imageName != nil
+	}
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
+	var isiPhoneX: Bool {
+		DeviceState.shared.isiPhoneX
 	}
 
 	private var TextColor: Color {
@@ -38,7 +44,7 @@ struct SettingsButton: View {
 		VStack(spacing: 4) {
 			CText(
 				text: "Settings",
-				size: isTablet ? 14 : 10,
+				size: isiPad ? 14 : 10,
 				color: appHasWallpaper ? AppColors.WHITE : TextColor,
 				weight: .bold
 			)
@@ -52,8 +58,8 @@ struct SettingsButton: View {
 			
 			BankButton(
 				isActive: isOpen,
-				width: isTablet ? 70 : 50,
-				height: isTablet ? 40 : 30,
+				width: isiPad ? 70 : (isiPhoneX ? 44 : 50),
+				height: isiPad ? 40 : 30,
 				symbol: "ellipsis"
 			)
 			.simultaneousGesture(

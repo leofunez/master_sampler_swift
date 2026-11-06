@@ -15,8 +15,10 @@ struct DevicesButtons: View {
 
 	var buttonWidth: CGFloat = 0
 	var buttonHeight: CGFloat = 0
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
 
 	// MARK: CORE DATA - Devices
 	// MARK: This view has access to MOC to Save, Update and Delete
@@ -75,12 +77,12 @@ struct DevicesButtons: View {
 	}
 	
 	var body: some View {
-		HStack(spacing: isTablet ? 20 : 5) {
+		HStack(spacing: isiPad ? 20 : 5) {
 			// Maker
 			VStack(alignment: .center, spacing: 4) {
 				CText(
 					text: "Customize",
-					size: isTablet ? 14 : 10,
+					size: isiPad ? 14 : 10,
 					color: appHasWallpaper ? AppColors.WHITE : TextColor,
 					weight: .bold
 				)
@@ -94,7 +96,7 @@ struct DevicesButtons: View {
 
 				DeviceButton(
 					text: "Maker",
-					size: isTablet ? 14 : 12,
+					size: isiPad ? 14 : 12,
 					color: $deviceButtonColor,
 					isOn: selectedDevice == .maker,
 					width: buttonWidth,
@@ -119,16 +121,16 @@ struct DevicesButtons: View {
 			// Preset Devices
 			VStack(alignment: .center, spacing: 4) {
 				BlockTitle(text: "Preset Devices")
-					.frame(width: (buttonWidth * 4) + (isTablet ? 40 : 20))
+					.frame(width: (buttonWidth * 4) + (isiPad ? 40 : 20))
 				
-				HStack(spacing: isTablet ? 12 : 5) {
+				HStack(spacing: isiPad ? 12 : 5) {
 					ForEach(Array(devices.enumerated()), id: \.element) { index, device in
 						let isSelected = selectedDevice.rawValue == device.rawValue
 						
 						// Button
 						DeviceButton(
 							text: device.rawValue,
-							size: isTablet ? 14 : 12,
+							size: isiPad ? 14 : 12,
 							color: $deviceButtonColor,
 							isOn: isSelected,
 							width: buttonWidth,

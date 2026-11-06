@@ -9,7 +9,6 @@ import SwiftUI
 import CoreData
 
 struct SettingsBackgroundImageView: View {
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	// MARK: CORE DATA - BackgroundImageEnt via BackgroundImageState (single source of truth)
 	@Environment(\.managedObjectContext) private var viewContext

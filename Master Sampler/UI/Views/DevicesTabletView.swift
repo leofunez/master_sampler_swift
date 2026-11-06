@@ -12,8 +12,10 @@ struct DevicesTabletView: View {
 	
 	@State private var buttonDeviceHeight: CGFloat = 0
 	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	init(
 		selectedDevice: Binding<DeviceModel>
 	) {
@@ -34,15 +36,15 @@ struct DevicesTabletView: View {
 					HStack(spacing: 5) {
 						DevicesButtons(
 							selectedDevice: $selectedDevice,
-							buttonWidth: isTablet ? 70 : mobileButtonWidth,
-							buttonHeight: isTablet ? 50 : buttonDeviceHeight
+							buttonWidth: isiPad ? 70 : mobileButtonWidth,
+							buttonHeight: isiPad ? 50 : buttonDeviceHeight
 						)
 					}
 					.onAppear() {
 						buttonDeviceHeight = mobileButtonWidth / 1.7
 					}
 				}
-				.frame(maxWidth: .infinity, maxHeight: isTablet ? 50 : buttonDeviceHeight)
+				.frame(maxWidth: .infinity, maxHeight: isiPad ? 50 : buttonDeviceHeight)
 				// .Devices
 			}
 		}

@@ -9,7 +9,6 @@ import SwiftUI
 import CoreData
 
 struct SettingsPadThemeView: View {
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	
 	@State private var isPressed: Bool = false
 	
@@ -17,11 +16,15 @@ struct SettingsPadThemeView: View {
 	@Environment(\.managedObjectContext) private var viewContext
 	@ObservedObject private var padThemeState = PadThemeState.shared
 	// .CORE DATA
-	
-	private var padSize: CGFloat {
-		return isTablet ? 150 : 110
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
 	}
-	
+
+	private var padSize: CGFloat {
+		return isiPad ? 150 : 110
+	}
+
 	private func handleSelectedPad(_ newPad: PadThemeEnum) {
 		guard newPad != padThemeState.theme else { return }
 		
@@ -38,14 +41,14 @@ struct SettingsPadThemeView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isTablet ? 17 : 15,
+							size: isiPad ? 17 : 15,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Pad Theme",
-					size: isTablet ? 14 : 12,
+					size: isiPad ? 14 : 12,
 					color: AppColors.WHITE,
 				)
 			}

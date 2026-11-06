@@ -13,9 +13,11 @@ struct BanksButtons: View {
 
 	@Binding var selectedDevice: DeviceModel
 	@Binding var selectedOption: String
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	@State var widthView: CGFloat = 0
 	@State var heightButton: CGFloat = 0
 	
@@ -37,7 +39,7 @@ struct BanksButtons: View {
 	}
 	
 	func setWith() {
-		heightButton = isTablet ? 40 : 30
+		heightButton = isiPad ? 40 : 30
 		
 		let totalSpacing: CGFloat = 5 * (selectedDevice == .maker ? 4 : 5)
 		widthView = buttonWidth * (selectedDevice == .maker ? 4 : 5) - totalSpacing
@@ -49,7 +51,7 @@ struct BanksButtons: View {
 			
 			// Preset Banks
 			if (selectedDevice != .maker) {
-				HStack(spacing: isTablet ? 12 : 5) {
+				HStack(spacing: isiPad ? 12 : 5) {
 					ForEach(options, id: \.self) { option in
 						let isActive = selectedOption == option
 
@@ -71,7 +73,7 @@ struct BanksButtons: View {
 			// .Preset Banks
 			} else {
 			// Maker Banks
-				HStack(spacing: isTablet ? 12 : 5) {
+				HStack(spacing: isiPad ? 12 : 5) {
 					BankDoubleButton(
 						textA: "A",
 						textB: "E",

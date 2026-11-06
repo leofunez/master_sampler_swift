@@ -86,8 +86,11 @@ struct VolumeSlider: View {
 
 struct SettingsVolumeView: View {
 	@State private var sliderValue: Double = 2.0
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	var body: some View {
 		VStack(alignment: .leading) {
 			HStack {
@@ -95,14 +98,14 @@ struct SettingsVolumeView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isTablet ? 16 : 14,
+							size: isiPad ? 16 : 14,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Master Volume",
-					size: isTablet ? 14 : 12,
+					size: isiPad ? 14 : 12,
 					color: AppColors.WHITE
 				)
 			}
@@ -112,21 +115,21 @@ struct SettingsVolumeView: View {
 			HStack {
 				CText(
 					text: "0%",
-					size: isTablet ? 12 : 10,
+					size: isiPad ? 12 : 10,
 					color: AppColors.WHITE,
 					weight: .medium
 				)
 				Spacer()
 				CText(
 					text: "50%",
-					size: isTablet ? 12 : 10,
+					size: isiPad ? 12 : 10,
 					color: AppColors.WHITE,
 					weight: .medium
 				)
 				Spacer()
 				CText(
 					text: "100%",
-					size: isTablet ? 12 : 10,
+					size: isiPad ? 12 : 10,
 					color: AppColors.WHITE,
 					weight: .medium
 				)

@@ -36,6 +36,10 @@ struct MakerView: View {
 
 	@Binding var isEditable: Bool
 
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	@State private var selectedSound: SoundModel = SoundModel(
 		name: "", text: "", device: .dv14, volume: 1.0
 	)
@@ -45,7 +49,7 @@ struct MakerView: View {
 		let emptySound = SoundModel(name: "", text: "", device: .dv14, volume: 0.0)
 
 		// Set 15 pads for iPhone and 20 for iPad
-		let totalPads: Int = UIDevice.current.userInterfaceIdiom == .pad ? 20 : 15
+		let totalPads: Int = DeviceState.shared.isiPad ? 20 : 15
 
 		// Creates an empty grid with sound model
 		let emptyArray = (0..<totalPads).map { _ in
@@ -79,8 +83,6 @@ struct MakerView: View {
 			makerSounds[setName] = setSounds
 		}
 	}
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	// App background (Dark / White / Gray), persisted via BackgroundEnt.
 	@ObservedObject private var backgroundState = BackgroundColorState.shared
@@ -189,10 +191,10 @@ struct MakerView: View {
 
 			GeometryReader { geometry in
 				let screenWidth = geometry.size.width
-				let cols = isTablet ? 4 : 3
+				let cols = isiPad ? 4 : 3
 				let padSize: CGFloat = (screenWidth / CGFloat(cols)) - 6
-				let gridSpacing: CGFloat = isTablet ? 20 : 16
-				let totalPads: Int = isTablet ? 20 : 15
+				let gridSpacing: CGFloat = isiPad ? 20 : 16
+				let totalPads: Int = isiPad ? 20 : 15
 
 				LazyVGrid(
 					columns: Array(
@@ -305,7 +307,7 @@ struct MakerView: View {
 			}
 			// .Geometry
 		}
-		.padding(.horizontal, isTablet ? 0 : 10)
+		.padding(.horizontal, isiPad ? 0 : 10)
 		.sheet(isPresented: $makerAddSound, content: {
 			MakerAddView(
 				isPresented: $makerAddSound,

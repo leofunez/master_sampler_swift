@@ -10,13 +10,15 @@ import SwiftUI
 struct BlockTitle: View {
 	var text: String = ""
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-
 	// App background image, persisted via BackgroundImageEnt.
 	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
 
 	var appHasWallpaper: Bool {
 		backgroundImageState.imageName != nil
+	}
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
 	}
 
 	var body: some View {
@@ -28,7 +30,7 @@ struct BlockTitle: View {
 			
 			CText(
 				text: text,
-				size: isTablet ? 14 : 10,
+				size: isiPad ? 14 : 10,
 				color: appHasWallpaper ? AppColors.WHITE : AppColors.BLOCK_TEXT_DARK,
 				weight: .bold
 			)

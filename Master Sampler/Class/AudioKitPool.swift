@@ -25,8 +25,7 @@ final class AudioKitPlayerPool {
 
 	private init() {}
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	private var effectiveCap: Int { isTablet ? 120 : 60 }
+	private var effectiveCap: Int { DeviceState.shared.isiPad ? 120 : 60 }
 
 	func player(for trackName: String, volume: Float) -> AudioKitPlayer {
 		if let existing = voicesByTrack[trackName] {

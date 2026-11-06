@@ -8,8 +8,10 @@
 import SwiftUI
 
 struct SettingsDonateView: View {
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	var body: some View {
 		VStack(alignment: .leading, spacing: 10) {
 			HStack (alignment: .center) {
@@ -17,14 +19,14 @@ struct SettingsDonateView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isTablet ? 19 : 17,
+							size: isiPad ? 19 : 17,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Donate",
-					size: isTablet ? 14 : 12,
+					size: isiPad ? 14 : 12,
 					color: AppColors.WHITE,
 				)
 			}

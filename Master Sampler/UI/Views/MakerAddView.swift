@@ -23,8 +23,11 @@ struct MakerAddView: View {
 	@State private var searchText: String = ""
 	@FocusState private var isSearchFocused: Bool
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 	let options: [DeviceModel] = DeviceModel.allCases
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
 
 	let selectedBankOptions: [String: String] = [
 		"Set 1": "A",
@@ -104,13 +107,13 @@ struct MakerAddView: View {
 				HStack(spacing: 5) {
 					CText(
 						text: "Add New Sound →",
-						size: isTablet ? 16 : 14,
+						size: isiPad ? 16 : 14,
 						color: .white,
 						weight: .bold
 					)
 					CText(
 						text: "[Bank \(selectedBankOptions[selectedBank] ?? "A") - Pad \(selectedPad + 1)]",
-						size: isTablet ? 16 : 14,
+						size: isiPad ? 16 : 14,
 						color: AppColors.DARK_TEXT,
 						weight: .regular
 					)
@@ -123,7 +126,7 @@ struct MakerAddView: View {
 				}, label: {
 					Image(systemName: "xmark")
 						.foregroundColor(.white)
-						.font(.system(size: isTablet ? 17 : 15, weight: .medium))
+						.font(.system(size: isiPad ? 17 : 15, weight: .medium))
 				})
 				.padding(10)
 			}
@@ -136,7 +139,7 @@ struct MakerAddView: View {
 					if searchText.isEmpty {
 						CText(
 							text: "_Search: snare, kick, tom, laser...",
-							size: isTablet ? 14 : 12,
+							size: isiPad ? 14 : 12,
 							color: AppColors.DARK_TEXT,
 							weight: .regular
 						)
@@ -180,7 +183,7 @@ struct MakerAddView: View {
 				VStack(alignment: .leading, spacing: 10) {
 					CText(
 						text: "_\(searchResults.count) sounds",
-						size: isTablet ? 12 : 10,
+						size: isiPad ? 12 : 10,
 						color: .white,
 						weight: .regular
 					)
@@ -198,7 +201,6 @@ struct MakerAddView: View {
 									rowNumber: rowNumber,
 									showDevice: true,
 									deviceColor: getDeviceColor[currentSound.device] ?? AppColors.WHITE,
-									isTablet: isTablet,
 									onPlay: { playSound(sound: currentSound) },
 									onAdd: {
 										isPresented.toggle()
@@ -225,7 +227,7 @@ struct MakerAddView: View {
 									VStack {
 										CText(
 											text: "\(deviceName)",
-											size: isTablet ? 14 : 12,
+											size: isiPad ? 14 : 12,
 											color: isTabActive ? AppColors.WHITE : AppColors.DARK_TEXT,
 											weight: .regular
 										)
@@ -262,7 +264,7 @@ struct MakerAddView: View {
 							// keep the tab buttons visible.
 							CText(
 								text: "_No sounds found",
-								size: isTablet ? 14 : 12,
+								size: isiPad ? 14 : 12,
 								color: AppColors.DARK_TEXT,
 								weight: .regular
 							)
@@ -273,7 +275,7 @@ struct MakerAddView: View {
 
 							CText(
 								text: "_\(currentSounds.count) sounds",
-								size: isTablet ? 12 : 10,
+								size: isiPad ? 12 : 10,
 								color: .white,
 								weight: .regular
 							)
@@ -291,7 +293,6 @@ struct MakerAddView: View {
 											rowNumber: rowNumber,
 											showDevice: false,
 											deviceColor: getDeviceColor[currentSound.device] ?? AppColors.WHITE,
-											isTablet: isTablet,
 											onPlay: { playSound(sound: currentSound) },
 											onAdd: {
 												isPresented.toggle()

@@ -17,18 +17,21 @@ struct RepeatEditButtons: View {
 	// The owner/writer of the global repeat state — see RepeatState.swift.
 	@ObservedObject private var repeatState = RepeatState.shared
 
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	@State var editButtonColor: Color = .green
 	@State var textLabel: String = "Repeat"
 	@State var widthLabel: CGFloat = 0
 	@State var widthView: CGFloat = 0
 	@State var heightView: CGFloat = 0
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	func setWidth() {
 		textLabel = selectedDevice == .maker ? "Edit / Loop" : "Loop"
 		widthView = (selectedDevice == .maker ? (buttonWidth * 2) : buttonWidth) - 5
-		heightView = isTablet ? 40 : 30
+		heightView = isiPad ? 40 : 30
 	}
 
 	var body: some View {
@@ -36,7 +39,7 @@ struct RepeatEditButtons: View {
 			BlockTitle(text: textLabel)
 				.frame(width: widthView)
 
-			HStack(spacing: isTablet ? 12 : 5) {
+			HStack(spacing: isiPad ? 12 : 5) {
 				if (selectedDevice == .maker) {
 					BankButton(
 						text: !isEditDisabled && isEditing ? "Save" : "Edit",

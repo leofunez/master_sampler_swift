@@ -38,7 +38,9 @@ struct PadsView: View {
 	@State private var makerEditMode: Bool = false
 	@State private var makerIsEditable: Bool = false
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
 
 	init(
 		selectedDevice: Binding<DeviceModel>
@@ -49,15 +51,15 @@ struct PadsView: View {
 	func setSetFileByDevice(device: DeviceModel = .dv14) {
 		switch device {
 		case .dv14:
-			dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
+			dataSetsFile = isiPad ? .dv14_t_data_sets : .dv14_data_sets
 		case .dv55:
-			dataSetsFile = isTablet ? .dv55_t_data_sets : .dv55_data_sets
+			dataSetsFile = isiPad ? .dv55_t_data_sets : .dv55_data_sets
 		case .dvj:
-			dataSetsFile = isTablet ? .dvj_t_data_sets  : .dvj_data_sets
+			dataSetsFile = isiPad ? .dvj_t_data_sets  : .dvj_data_sets
 		case .dv5:
-			dataSetsFile = isTablet ? .dv5_t_data_sets  : .dv5_data_sets
+			dataSetsFile = isiPad ? .dv5_t_data_sets  : .dv5_data_sets
 		default:
-			dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
+			dataSetsFile = isiPad ? .dv14_t_data_sets : .dv14_data_sets
 		}
 	}
 
@@ -110,7 +112,7 @@ struct PadsView: View {
 	var body: some View {
 		GeometryReader { geometry in
 			let screenWidth = geometry.size.width
-			let buttonWidth = screenWidth / (isTablet ? 7 : 6)
+			let buttonWidth = screenWidth / (isiPad ? 7 : 6)
 
 			// Pad Bank
 			HStack(alignment: .top) {
@@ -137,7 +139,7 @@ struct PadsView: View {
 					selectedDevice: $selectedDevice
 				)
 			}
-			.padding(.horizontal, isTablet ? 0 : 10)
+			.padding(.horizontal, isiPad ? 0 : 10)
 			.frame(maxWidth: .infinity)
 			// When device changed
 			.onChange(of: selectedDevice) { _ in
@@ -168,7 +170,7 @@ struct PadsView: View {
 			}
 			// Init
 			.onAppear() {
-				dataSetsFile = isTablet ? .dv14_t_data_sets : .dv14_data_sets
+				dataSetsFile = isiPad ? .dv14_t_data_sets : .dv14_data_sets
 				setSetListButtons()
 
 				// Prewarm the initial device's sounds so the first tap is instant.
@@ -177,12 +179,12 @@ struct PadsView: View {
 			// .Pad Bank
 		}
 		.frame(maxHeight: 50)
-		.padding(.bottom, isTablet ? 6 : 0)
+		.padding(.bottom, isiPad ? 6 : 0)
 		.allowsHitTesting(isBankReady)
 
 		// Pads Grid
 		if selectedDevice != .maker {
-			if (!isTablet) {
+			if (!isiPad) {
 				PadGrid(
 					selectedDevice: $selectedDevice,
 					selectedSet: $selectedSet,
@@ -194,7 +196,7 @@ struct PadsView: View {
 					selectedSet: $selectedSet,
 					sounds: $soundsByDevice
 				)
-				.padding(.top, isTablet ? 10 : 0)
+				.padding(.top, isiPad ? 10 : 0)
 			}
 		} else {
 			MakerView(
@@ -202,7 +204,7 @@ struct PadsView: View {
 				isEditing: makerEditMode,
 				isEditable: $makerIsEditable
 			)
-			.padding(.top, isTablet ? 10 : 0)
+			.padding(.top, isiPad ? 10 : 0)
 		}
 		// .Pads Grid
 	}

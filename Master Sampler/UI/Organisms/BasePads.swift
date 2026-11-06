@@ -12,7 +12,9 @@ struct BasePads: View {
 
 	@Binding var selectedDevice: DeviceModel
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
 
 	init(
 		padSize: CGFloat = 100,
@@ -23,7 +25,7 @@ struct BasePads: View {
 	}
 
 	var body: some View {
-		return VStack(spacing: isTablet ? 10 : 4) {
+		return VStack(spacing: isiPad ? 10 : 4) {
 			BlockTitle(text: "Base")
 
 			LazyVGrid(

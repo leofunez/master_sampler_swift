@@ -15,9 +15,11 @@ struct BankDoubleButton: View {
 	@State var isDisabled: Bool = false
 
 	@Binding var selectedBankOption: String
-	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	var width: CGFloat = 50
 	var height: CGFloat = 30
 	var hPadding: CGFloat = 12
@@ -63,7 +65,7 @@ struct BankDoubleButton: View {
 				HStack(spacing: 2) {
 					CText(
 						text: textA,
-						size: isTablet ? 14 : 12,
+						size: isiPad ? 14 : 12,
 						color: .white,
 						weight: .bold
 					)
@@ -72,7 +74,7 @@ struct BankDoubleButton: View {
 
 					CText(
 						text: "-",
-						size: isTablet ? 12 : 10,
+						size: isiPad ? 12 : 10,
 						color: .white,
 						weight: .bold
 					)
@@ -80,7 +82,7 @@ struct BankDoubleButton: View {
 
 					CText(
 						text: textB,
-						size: isTablet ? 14 : 12,
+						size: isiPad ? 14 : 12,
 						color: .white,
 						weight: .bold
 					)

@@ -11,8 +11,14 @@ import CoreData
 struct ModalSettingsView: View {
 	@Binding var isPresented: Bool
 	
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
+	var isiPhoneX: Bool {
+		DeviceState.shared.isiPhoneX
+	}
+
 	var body: some View {
 		NavigationStack {
 			ScrollView(showsIndicators: false) {
@@ -24,14 +30,14 @@ struct ModalSettingsView: View {
 								.foregroundColor(.white)
 								.font(
 									.system(
-										size: isTablet ? 18 : 16,
+										size: isiPad ? 18 : 16,
 										weight: .medium
 									)
 								)
 							
 							CText(
 								text: "Settings",
-								size: isTablet ? 16 : 14,
+								size: isiPad ? 16 : 14,
 								color: AppColors.WHITE
 							)
 						}
@@ -46,7 +52,7 @@ struct ModalSettingsView: View {
 								.foregroundColor(.white)
 								.font(
 									.system(
-										size: isTablet ? 17 : 15,
+										size: isiPad ? 17 : 15,
 										weight: .medium
 									)
 								)
@@ -81,6 +87,6 @@ struct ModalSettingsView: View {
 		.presentationDetents([.large])
 		.presentationContentInteraction(.scrolls)
 		.presentationBackground(AppColors.DARKEST)
-		.padding(.horizontal, 20)
+		.padding(.horizontal, isiPhoneX ? 10 : 20)
 	}
 }

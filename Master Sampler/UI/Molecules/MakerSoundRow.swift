@@ -12,9 +12,12 @@ struct MakerSoundRow: View {
 	let rowNumber: String
 	let showDevice: Bool
 	let deviceColor: Color
-	let isTablet: Bool
 	let onPlay: () -> Void
 	let onAdd: () -> Void
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
 	
 	@State private var isPressed: Bool = false
 	
@@ -25,7 +28,7 @@ struct MakerSoundRow: View {
 			
 			CText(
 				text: rowNumber,
-				size: isTablet ? 12 : 10,
+				size: isiPad ? 12 : 10,
 				color: .white,
 				weight: .regular
 			)
@@ -40,7 +43,7 @@ struct MakerSoundRow: View {
 				if showDevice {
 					CText(
 						text: "\(sound.device.rawValue)",
-						size: isTablet ? 12 : 10,
+						size: isiPad ? 12 : 10,
 						color: deviceColor,
 						weight: .regular
 					)
@@ -48,7 +51,7 @@ struct MakerSoundRow: View {
 				
 				CText(
 					text: "\(sound.text)",
-					size: isTablet ? 13 : 11,
+					size: isiPad ? 13 : 11,
 					color: .white,
 					weight: .regular
 				)
@@ -73,7 +76,7 @@ struct MakerSoundRow: View {
 			HStack(spacing: 5) {
 				CText(
 					text: "Add",
-					size: isTablet ? 13 : 11,
+					size: isiPad ? 13 : 11,
 					color: .white,
 					weight: .bold
 				)

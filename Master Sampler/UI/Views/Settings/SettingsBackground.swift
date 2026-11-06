@@ -9,8 +9,10 @@ import SwiftUI
 import CoreData
 
 struct SettingsBackgroundView: View {
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
-	
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	@State private var selectedTab: BackgroundTabsEnum = .darkPad
 
 	// MARK: CORE DATA - BackgroundEnt via BackgroundColorState (single source of truth)
@@ -32,14 +34,14 @@ struct SettingsBackgroundView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isTablet ? 17 : 15,
+							size: isiPad ? 17 : 15,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Background",
-					size: isTablet ? 14 : 12,
+					size: isiPad ? 14 : 12,
 					color: AppColors.WHITE,
 				)
 			}

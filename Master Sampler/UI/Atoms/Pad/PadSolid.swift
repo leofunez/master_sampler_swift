@@ -23,7 +23,11 @@ struct PadSolid: View {
 	private let darkerColor: Color = AppColors.DARKER
 	private let padRadius: CGFloat = 6
 	private let innerBgSize: CGFloat = 90
-	
+
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	var body: some View {
 		ZStack {
 			// 1. Device Border
@@ -60,7 +64,7 @@ struct PadSolid: View {
 			VStack {
 				CText(
 					text: ".\(padIndex)",
-					size: UIDevice.current.userInterfaceIdiom == .pad ? 11 : 9,
+					size: isiPad ? 11 : 9,
 					color: colorText,
 					weight: .bold
 				)
@@ -71,7 +75,7 @@ struct PadSolid: View {
 				HStack {
 					CText(
 						text: padText,
-						size: UIDevice.current.userInterfaceIdiom == .pad ? 12 : 9,
+						size: isiPad ? 12 : 9,
 						color: colorText,
 						weight: .bold
 					)

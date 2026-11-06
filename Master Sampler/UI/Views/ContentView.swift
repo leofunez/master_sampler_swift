@@ -34,7 +34,6 @@ struct ContentView: View {
 	// App background image, persisted via BackgroundImageEnt.
 	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
 
-	let isTablet: Bool = UIDevice.current.userInterfaceIdiom == .pad
 
 	// Keeps the audio engine alive when connected via USB-C — without this,
 	// iOS drops the audio session after ~3s of silence.
@@ -82,15 +81,15 @@ struct ContentView: View {
 			DevicesView(
 				selectedDevice: $selectedDevice
 			)
-			.frame(maxWidth: isTablet ? (180 * 4) : .infinity)
+			.frame(maxWidth: DeviceState.shared.isiPad ? (180 * 4) : .infinity)
 
 			PadsView(
 				selectedDevice: $selectedDevice
 			)
-			.frame(maxWidth: isTablet ? (180 * 4) : .infinity)
+			.frame(maxWidth: DeviceState.shared.isiPad ? (180 * 4) : .infinity)
 		}
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
-		.padding(.horizontal, isTablet ? 20 : 0)
+		.padding(.horizontal, DeviceState.shared.isiPad ? 20 : 0)
 		.defersSystemGestures(on: .bottom)
 		.background {
 			if let wallpaper = backgroundImageState.imageName {
