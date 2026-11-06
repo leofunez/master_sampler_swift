@@ -122,18 +122,18 @@
 			"volume": 1.0
 		},
 		{
+			"name": "dv14_buzzer_1",
+			"text": "Buzzer [1]",
+			"device": "dv14",
+			"volume": 0.985
+		},
+		{
 			"name": "dv14_cuica_3",
 			"text": "Cuica [3]",
 			"device": "dv14",
 			"volume": 0.91
 		},
-		{
-			"name": "dv14_cuica_4",
-			"text": "Cuica [4]",
-			"device": "dv14",
-			"volume": 0.93
-		},
-		
+
 		{
 			"name": "dv14_hihat_open_3",
 			"text": "Hi-Hat Op.[3]",
@@ -147,10 +147,10 @@
 			"volume": 0.985
 		},
 		{
-			"name": "dv14_buzzer_1",
-			"text": "Buzzer [1]",
+			"name": "dv14_cuica_4",
+			"text": "Cuica [4]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.93
 		}
 	],
 	"set_3": [

@@ -54,13 +54,13 @@
 			"name": "dv14_tom_elect_4",
 			"text": "Tom Elect.[4]",
 			"device": "dv14",
-			"volume": 0.90
+			"volume": 0.92
 		},
 		{
 			"name": "dv14_tom_elect_2",
 			"text": "Tom Elect.[2]",
 			"device": "dv14",
-			"volume": 0.90
+			"volume": 0.92
 		},
 		{
 			"name": "dv14_wood_1",
@@ -75,14 +75,14 @@
 			"volume": 1.2
 		},
 		{
-			"name": "dv14_cuica_3",
-			"text": "Cuica [3]",
+			"name": "dv14_buzzer_1",
+			"text": "Buzzer [1]",
 			"device": "dv14",
-			"volume": 0.90
+			"volume": 0.985
 		},
 		{
-			"name": "dv14_cuica_4",
-			"text": "Cuica [4]",
+			"name": "dv14_cuica_3",
+			"text": "Cuica [3]",
 			"device": "dv14",
 			"volume": 0.90
 		},
@@ -93,10 +93,10 @@
 			"volume": 1.0
 		},
 		{
-			"name": "dv14_buzzer_1",
-			"text": "Buzzer [1]",
+			"name": "dv14_cuica_4",
+			"text": "Cuica [4]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.90
 		}
 	],
 	"set_3": [
