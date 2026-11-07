@@ -76,20 +76,24 @@ struct ContentView: View {
 		keepAliveTimer = nil
 	}
 
+	var isiPad: Bool {
+		DeviceState.shared.isiPad
+	}
+
 	var body: some View {
 		VStack(spacing: 6) {
 			DevicesView(
 				selectedDevice: $selectedDevice
 			)
-			.frame(maxWidth: DeviceState.shared.isiPad ? (180 * 4) : .infinity)
+			.frame(maxWidth: isiPad ? (180 * 4) : .infinity)
 
 			PadsView(
 				selectedDevice: $selectedDevice
 			)
-			.frame(maxWidth: DeviceState.shared.isiPad ? (180 * 4) : .infinity)
+			.frame(maxWidth: isiPad ? (180 * 4) : .infinity)
 		}
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
-		.padding(.horizontal, DeviceState.shared.isiPad ? 20 : 0)
+		.padding(.horizontal, isiPad ? 20 : 0)
 		.defersSystemGestures(on: .bottom)
 		.background {
 			if let wallpaper = backgroundImageState.imageName {
