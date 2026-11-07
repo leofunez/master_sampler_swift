@@ -15,6 +15,13 @@ final class AudioKitPlayerPool {
 	private var lastUsedTick: [String: UInt64] = [:]
 	private var tick: UInt64 = 0
 	
+	// Dedicated serial queue for prewarm work — keeps file I/O and voice
+	// creation off the main thread so UI layout and pad taps stay smooth.
+	private static let prewarmQueue = DispatchQueue(
+		label: "com.mastersampler.prewarm",
+		qos: .userInitiated
+	)
+
 	// Master multiplier from VolumeState (DB 1...11 → 0...1).
 	// Default 0.4 matches VolumeState.defaultDbValue 5.0.
 	private(set) var globalVolume: Float = 0.4
@@ -66,11 +73,23 @@ final class AudioKitPlayerPool {
 		let group = DispatchGroup()
 		for track in pending {
 			group.enter()
-			DispatchQueue.main.async { [weak self] in
+			Self.prewarmQueue.async { [weak self] in
 				if let self, self.voicesByTrack[track.name] == nil {
-					_ = self.player(for: track.name, volume: track.volume)
+					// Voice creation must happen on the main thread for AudioKit
+					// node safety, so dispatch the actual load back to main.
+					DispatchQueue.main.async { [weak self] in
+						guard let self else {
+							group.leave()
+							return
+						}
+						if self.voicesByTrack[track.name] == nil {
+							_ = self.player(for: track.name, volume: track.volume)
+						}
+						group.leave()
+					}
+				} else {
+					group.leave()
 				}
-				group.leave()
 			}
 		}
 
