@@ -16,7 +16,7 @@ import SwiftUI
 final class BackgroundColorState: ObservableObject {
 	static let shared = BackgroundColorState()
 
-	static let defaultBackground: BackgroundColorEnum = .dark
+	static let defaultBackground: BackgroundColorEnum = .white
 
 	@Published var background: BackgroundColorEnum = defaultBackground
 

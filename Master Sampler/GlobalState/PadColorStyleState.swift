@@ -15,7 +15,7 @@ import Foundation
 final class PadColorStyleState: ObservableObject {
 	static let shared = PadColorStyleState()
 
-	static let defaultColorStyle: PadColorStyleEnum = .original
+	static let defaultColorStyle: PadColorStyleEnum = .dark
 
 	@Published var colorStyle: PadColorStyleEnum = defaultColorStyle
 
