@@ -191,9 +191,14 @@ struct MakerView: View {
 
 			GeometryReader { geometry in
 				let screenWidth = geometry.size.width
+
+				let padSizeiPhone: CGFloat = (screenWidth - 20) / 3
+				let padSizeiPad: CGFloat = (screenWidth - 60) / 4
+				let padSize: CGFloat = isiPad ? padSizeiPad : padSizeiPhone
+
 				let cols = isiPad ? 4 : 3
-				let padSize: CGFloat = (screenWidth / CGFloat(cols)) - 6
-				let gridSpacing: CGFloat = isiPad ? 20 : 16
+				let gridSpacing: CGFloat = isiPad ? 20 : 10
+
 				let totalPads: Int = isiPad ? 20 : 15
 
 				LazyVGrid(
