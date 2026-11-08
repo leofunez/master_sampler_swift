@@ -78,9 +78,9 @@ struct MakerAddView: View {
 		searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
 	}
 
-	// True while the user is actively searching (query is not empty)
+	// True while the user is actively searching (query has at least 3 chars)
 	var isSearchQueryActive: Bool {
-		!trimmedQuery.isEmpty
+		trimmedQuery.count >= 3
 	}
 
 	// Sounds from every device whose name or display text matches the search key
