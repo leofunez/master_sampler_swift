@@ -28,7 +28,7 @@ struct PadEmpty: View {
 				CText(
 					text: "Press to add",
 					size: isiPad ? 10 : 8,
-					color: AppColors.GRAY_LIGHT,
+					color: AppColors.GRAY_LIGHTER,
 					weight: .bold
 				)
 			}
@@ -36,13 +36,13 @@ struct PadEmpty: View {
 		.frame(minWidth: padSize - 4, minHeight: padSize - 4)
 		.background(
 			RoundedRectangle(cornerRadius: 6)
-				.fill(AppColors.DARK)
+				.fill(AppColors.DARK.opacity(0.99))
 		)
 		.overlay(
 			RoundedRectangle(cornerRadius: 6)
 				.stroke(
-					AppColors.GRAY_LIGHT,
-					lineWidth: 2
+					AppColors.GRAY_LIGHTER,
+					style: StrokeStyle(lineWidth: 1, dash: [4, 4])
 				)
 		)
 	}
