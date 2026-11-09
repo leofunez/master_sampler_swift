@@ -8,8 +8,8 @@
 import Foundation
 
 enum DeviceModel: String, Codable, CaseIterable {
-	case dv5   = "dv5"   // SK-5
 	case dv14  = "dv14"  // DD-14
+	case dv5   = "dv5"   // SK-5
 	case dv55  = "dv55"  // DD-55
 	case dvj   = "dvj"   // DJX
 	case dv21  = "dv21"  // SA-21
