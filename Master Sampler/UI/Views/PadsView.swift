@@ -132,12 +132,14 @@ struct PadsView: View {
 
 				Spacer()
 
+				// Edit / Loop
 				RepeatEditButtons(
 					isEditDisabled: selectedDevice != .maker,
 					buttonWidth: buttonWidth,
 					isEditing: $makerEditMode,
 					selectedDevice: $selectedDevice
 				)
+				// .Edit / Loop
 			}
 			.padding(.horizontal, isiPad ? 0 : 10)
 			.frame(maxWidth: .infinity)
