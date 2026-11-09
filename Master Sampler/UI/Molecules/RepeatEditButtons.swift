@@ -64,7 +64,7 @@ struct RepeatEditButtons: View {
 					isActive: repeatState.isRepeating,
 					width: buttonWidth,
 					height: heightView,
-					color: repeatState.isRepeating ? .green : .gray,
+					color: .gray,
 					symbol: "repeat"
 				)
 				.simultaneousGesture(
