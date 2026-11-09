@@ -498,6 +498,12 @@
 		"volume": 0.95
 	},
 	{
+		"name": "dv14_dog_7",
+		"text": "Dog [1]",
+		"device": "dv14",
+		"volume": 1.0
+	},
+	{
 		"name": "dv14_finger_snap_1",
 		"text": "Finger Snap [1]",
 		"device": "dv14",

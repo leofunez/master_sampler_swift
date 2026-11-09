@@ -64,10 +64,10 @@
 			"volume": 0.98
 		},
 		{
-			"name": "dv14_dog_1",
+			"name": "dv14_dog_7",
 			"text": "Dog [1]",
 			"device": "dv14",
-			"volume": 0.962
+			"volume": 1.0
 		},
 		{
 			"name": "dv14_cuica_1",
@@ -277,16 +277,16 @@
 			"volume": 0.75
 		},
 		{
+			"name": "dv14_dog_1",
+			"text": "Dog [1]",
+			"device": "dv14",
+			"volume": 0.962
+		},
+		{
 			"name": "dv14_cuica_5",
 			"text": "Cuica [5]",
 			"device": "dv14",
 			"volume": 0.90
-		},
-		{
-			"name": "dv14_laser_4",
-			"text": "Laser Gun [4]",
-			"device": "dv14",
-			"volume": 0.955
 		},
 
 		{
