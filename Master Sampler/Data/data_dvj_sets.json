@@ -20,10 +20,10 @@
 			"volume": 0.84
 		},
 		{
-			"name": "dvj_handclap_2",
-			"text": "Hand Clap [2]",
+			"name": "dvj_handclap_5",
+			"text": "Hand Clap [5]",
 			"device": "dvj",
-			"volume": 0.84
+			"volume": 0.94
 		},
 
 		{
@@ -87,7 +87,7 @@
 			"name": "dvj_cowbell_1",
 			"text": "Cowbell [1]",
 			"device": "dvj",
-			"volume": 2.0
+			"volume": 1.0
 		},
 		{
 			"name": "dvj_vocal_uhh_2",
@@ -104,10 +104,10 @@
 	],
 	"set_3": [
 		{
-			"name": "dvj_vocal_come_on_5",
-			"text": "¡Come On! [5]",
+			"name": "dvj_vocal_go_3",
+			"text": "¡Go! [3]",
 			"device": "dvj",
-			"volume": 0.91
+			"volume": 0.96
 		},
 		{
 			"name": "dvj_synth_7",
@@ -123,10 +123,10 @@
 			"volume": 0.92
 		},
 		{
-			"name": "dvj_handclap_5",
-			"text": "Hand Clap [5]",
+			"name": "dvj_handclap_2",
+			"text": "Hand Clap [2]",
 			"device": "dvj",
-			"volume": 0.94
+			"volume": 0.84
 		},
 
 		{
@@ -152,15 +152,15 @@
 			"name": "dvj_reverb_1",
 			"text": "Perc Reverb [1]",
 			"device": "dvj",
-			"volume": 1.7
+			"volume": 1.0
 		}
 	],
 	"set_4": [
 		{
-			"name": "dvj_vocal_lets_go_2",
-			"text": "¡Let's Go! [2]",
+			"name": "dvj_vocal_come_on_5",
+			"text": "¡Come On! [5]",
 			"device": "dvj",
-			"volume": 1.0
+			"volume": 0.91
 		},
 		{
 			"name": "dvj_vocal_huh_1",
@@ -172,7 +172,7 @@
 			"name": "dvj_vocal_hah_1",
 			"text": "¡Hah!",
 			"device": "dvj",
-			"volume": 1.0
+			"volume": 0.985
 		},
 		{
 			"name": "dvj_handclap_3",
@@ -234,7 +234,7 @@
 			"name": "dvj_vocal_hit_it",
 			"text": "¡Hit It!",
 			"device": "dvj",
-			"volume": 1.4
+			"volume": 1.0
 		},
 		{
 			"name": "dvj_finger_snap_1",

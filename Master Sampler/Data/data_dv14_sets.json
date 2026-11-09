@@ -128,7 +128,7 @@
 			"name": "dv14_cuica_2",
 			"text": "Cuica [2]",
 			"device": "dv14",
-			"volume": 0.95
+			"volume": 0.8
 		},
 		{
 			"name": "dv14_vocal_yeah_2",
@@ -151,16 +151,16 @@
 	],
 	"set_4": [
 		{
+			"name": "dv14_tom_elect_7",
+			"text": "Tom Elec.[7]",
+			"device": "dv14",
+			"volume": 0.985
+		},
+		{
 			"name": "dv14_tom_elect_5",
 			"text": "Tom Elec.[5]",
 			"device": "dv14",
-			"volume": 0.98
-		},
-		{
-			"name": "dv14_tom_elect_4",
-			"text": "Tom Elec.[4]",
-			"device": "dv14",
-			"volume": 0.98
+			"volume": 0.985
 		},
 		{
 			"name": "dv14_handclap_2",
@@ -210,7 +210,7 @@
 			"name": "dv14_steel_drum_1",
 			"text": "Steel Drum [1]",
 			"device": "dv14",
-			"volume": 0.65
+			"volume": 0.75
 		},
 		{
 			"name": "dv14_wood_2",
@@ -246,7 +246,7 @@
 			"name": "dv14_dog_6",
 			"text": "Dog [6]",
 			"device": "dv14",
-			"volume": 0.96
+			"volume": 0.95
 		}
 	]
 }

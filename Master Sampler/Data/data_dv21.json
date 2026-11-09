@@ -45,7 +45,7 @@
 		"name": "dv21_conga_low",
 		"text": "Conga Low",
 		"device": "dv21",
-		"volume": 2.0
+		"volume": 1.4
 	},
 	{
 		"name": "dv21_cowbell_hi",

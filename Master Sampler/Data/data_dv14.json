@@ -6,20 +6,8 @@
 		"volume": 1.0
 	},
 	{
-		"name": "dv9_count_1",
-		"text": "¡One! [2]",
-		"device": "dv14",
-		"volume": 1.0
-	},
-	{
 		"name": "dv14_count_2",
 		"text": "¡Two! [1]",
-		"device": "dv14",
-		"volume": 1.0
-	},
-	{
-		"name": "dv9_count_2",
-		"text": "¡Two! [2]",
 		"device": "dv14",
 		"volume": 1.0
 	},
@@ -30,32 +18,14 @@
 		"volume": 1.0
 	},
 	{
-		"name": "dv9_count_3",
-		"text": "¡Three! [2]",
-		"device": "dv14",
-		"volume": 1.0
-	},
-	{
 		"name": "dv14_count_4",
 		"text": "¡Four! [1]",
 		"device": "dv14",
 		"volume": 1.0
 	},
 	{
-		"name": "dv9_count_4",
-		"text": "¡Four! [2]",
-		"device": "dv14",
-		"volume": 1.0
-	},
-	{
 		"name": "dv14_counter",
 		"text": "Counter [1]",
-		"device": "dv14",
-		"volume": 1.0
-	},
-	{
-		"name": "dv9_counter",
-		"text": "Counter [2]",
 		"device": "dv14",
 		"volume": 1.0
 	},
@@ -513,19 +483,19 @@
 		"name": "dv14_dog_4",
 		"text": "Dog [4]",
 		"device": "dv14",
-		"volume": 0.96
+		"volume": 0.95
 	},
 	{
 		"name": "dv14_dog_5",
 		"text": "Dog [5]",
 		"device": "dv14",
-		"volume": 0.96
+		"volume": 0.95
 	},
 	{
 		"name": "dv14_dog_6",
 		"text": "Dog [6]",
 		"device": "dv14",
-		"volume": 0.96
+		"volume": 0.95
 	},
 	{
 		"name": "dv14_finger_snap_1",
@@ -735,7 +705,7 @@
 		"name": "dv14_kick_2",
 		"text": "Kick [2]",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.4
 	},
 	{
 		"name": "dv14_kick_3",
@@ -1005,49 +975,49 @@
 		"name": "dv14_steel_drum_1",
 		"text": "Steel Drum [1]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_steel_drum_2",
 		"text": "Steel Drum [2]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_steel_drum_3",
 		"text": "Steel Drum [3]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_steel_drum_4",
 		"text": "Steel Drum [4]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_steel_drum_5",
 		"text": "Steel Drum [5]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_steel_drum_6",
 		"text": "Steel Drum [6]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_steel_drum_7",
 		"text": "Steel Drum [7]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_steel_drum_8",
 		"text": "Steel Drum [8]",
 		"device": "dv14",
-		"volume": 0.65
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_stick_1",
@@ -1191,19 +1161,19 @@
 		"name": "dv14_tom_elect_5",
 		"text": "Tom Elec.[5]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_tom_elect_6",
 		"text": "Tom Elec.[6]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_tom_elect_7",
 		"text": "Tom Elec.[7]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_vibras_1",

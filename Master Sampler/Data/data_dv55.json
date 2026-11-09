@@ -33,7 +33,7 @@
 		"name": "dv55_agogo_1",
 		"text": "Agogo [1]",
 		"device": "dv55",
-		"volume": 1.7
+		"volume": 1.2
 	},
 	{
 		"name": "dv55_agogo_2",
@@ -63,7 +63,7 @@
 		"name": "dv55_agogo_6",
 		"text": "Agogo [6]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_agogo_7",
@@ -111,7 +111,7 @@
 		"name": "dv55_bongo_4",
 		"text": "Bongo [4]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv55_car_horn_1",
@@ -321,7 +321,7 @@
 		"name": "dv55_dog_4",
 		"text": "Dog [4]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv55_dog_5",
@@ -357,7 +357,7 @@
 		"name": "dv55_handclap_1",
 		"text": "Hand Clap [1]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.99
 	},
 	{
 		"name": "dv55_handclap_2",
@@ -507,7 +507,7 @@
 		"name": "dv55_laser_1",
 		"text": "Laser [1]",
 		"device": "dv55",
-		"volume": 1.5
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_laser_2",
@@ -933,19 +933,19 @@
 		"name": "dv55_tom_8",
 		"text": "Tom [8]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_tom_9",
 		"text": "Tom [9]",
 		"device": "dv55",
-		"volume": 1.4
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_tom_10",
 		"text": "Tom [10]",
 		"device": "dv55",
-		"volume": 1.6
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_tom_11",
