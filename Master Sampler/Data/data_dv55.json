@@ -273,7 +273,7 @@
 		"name": "dv55_cuica_9",
 		"text": "Cuica [9]",
 		"device": "dv55",
-		"volume": 0.9
+		"volume": 0.8
 	},
 	{
 		"name": "dv55_cymbal_1",
@@ -1065,13 +1065,13 @@
 		"name": "dv55_vocal_hit_1",
 		"text": "Hit [1]",
 		"device": "dv55",
-		"volume": 0.8
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_vocal_hit_2",
 		"text": "Hit [2]",
 		"device": "dv55",
-		"volume": 0.8
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_vocal_hit_3",
