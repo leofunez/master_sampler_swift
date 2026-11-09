@@ -20,6 +20,24 @@ struct BankButton: View {
 		DeviceState.shared.isiPad
 	}
 
+	var activeBorderColor: Color {
+		switch (color) {
+		case .green:
+			return AppColors.MINI_GREEN_ON
+		default:
+			return AppColors.MINI_BORDER_ON
+		}
+	}
+
+	var activeTextColor: Color {
+		switch (color) {
+		case .green:
+			return AppColors.MINI_GREEN_ON
+		default:
+			return AppColors.MINI_TEXT_ON
+		}
+	}
+
 	var body: some View {
 		// Button
 		VStack {
@@ -29,12 +47,12 @@ struct BankButton: View {
 					if (symbol != nil) {
 						Image(systemName: symbol ?? "")
 							.font(.system(size: isiPad ? 20 : 15))
-							.foregroundStyle(isActive ? AppColors.MINI_TEXT_ON : AppColors.MINI_TEXT_OFF)
+							.foregroundStyle(isActive ? activeTextColor : AppColors.MINI_TEXT_OFF)
 					} else {
 						CText(
 							text: text,
 							size: isiPad ? 14 : 12,
-							color: isActive ? AppColors.MINI_TEXT_ON : AppColors.MINI_TEXT_OFF,
+							color: isActive ? activeTextColor : AppColors.MINI_TEXT_OFF,
 							weight: .bold
 						)
 					}
@@ -64,8 +82,8 @@ struct BankButton: View {
 					.stroke(
 						LinearGradient(
 							colors: [
-								isActive ? AppColors.MINI_BORDER_ON : AppColors.MINI_BORDER_OFF,
-								isActive ? AppColors.MINI_BORDER_ON : AppColors.MINI_BORDER_OFF,
+								isActive ? activeBorderColor : AppColors.MINI_BORDER_OFF,
+								isActive ? activeBorderColor : AppColors.MINI_BORDER_OFF,
 							],
 							startPoint: .topLeading,
 							endPoint: .bottomTrailing

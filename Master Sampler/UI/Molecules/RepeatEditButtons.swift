@@ -43,7 +43,8 @@ struct RepeatEditButtons: View {
 				if (selectedDevice == .maker) {
 					BankButton(
 						text: !isEditDisabled && isEditing ? "Save" : "Edit",
-						isActive: isEditDisabled,
+						//isActive: isEditDisabled,
+						isActive: isEditing,
 						width: buttonWidth,
 						height: heightView,
 						color: isEditing ? .green : .gray
