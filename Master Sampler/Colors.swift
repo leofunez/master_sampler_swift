@@ -90,6 +90,10 @@ struct AppColors {
 	static let MINI_BORDER_OFF   = Color(hex: "#546166")
 	static let MINI_TEXT_OFF     = Color(hex: "#546166")
 	/// .Off
+
+	/// Green On
+	static let MINI_GREEN_ON = Color(hex: "#00ff04")
+	/// .Green On
 	// .Mini Buttons
 	
 	// Pad Dark
