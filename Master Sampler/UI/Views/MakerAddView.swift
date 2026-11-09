@@ -17,7 +17,7 @@ struct MakerAddView: View {
 
 	@StateObject private var loader = SoundsLoader()
 
-	@State var selectedOption: DeviceModel = .dv5
+	@State var selectedOption: DeviceModel = .dv14
 	@State var allSounds: [String: [SoundModel]] = [:]
 
 	@State private var searchText: String = ""
@@ -99,6 +99,16 @@ struct MakerAddView: View {
 	var showSearchResults: Bool {
 		isSearchQueryActive && !searchResults.isEmpty
 	}
+	
+	let deviceAlias: [String: String] = [
+		"dv14": "Device 1",
+		"dv5" : "Device 2",
+		"dv55": "Device 3",
+		"dvj" : "Device 4",
+		"dv21": "Device 5",
+		"dvcl": "Device 6",
+		"dvcz": "Device 7",
+	]
 
 	var body: some View {
 		VStack(spacing: 20) {
@@ -224,9 +234,10 @@ struct MakerAddView: View {
 								if device.rawValue != "maker" {
 									let deviceName = device.rawValue
 									let isTabActive = selectedOption == device
+
 									VStack {
 										CText(
-											text: "\(deviceName)",
+											text: deviceAlias[String(deviceName)] ?? "\(deviceName)",
 											size: isiPad ? 14 : 12,
 											color: isTabActive ? AppColors.WHITE : AppColors.DARK_TEXT,
 											weight: .regular
