@@ -33,23 +33,23 @@ struct BasePadsTablet: View {
 						padText: "Tom [2]",
 						padIndex: "04",
 						padDevice: $selectedDevice,
-						padVolume: .constant(1.0),
-						padSize: padSize
-					)
-					Pad(
-						trackName: "dv14_snare_1",
-						padText: "Snare [1]",
-						padIndex: "08",
-						padDevice: $selectedDevice,
-						padVolume: .constant(0.99),
+						padVolume: .constant(1),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv14_snare_2",
 						padText: "Snare [2]",
-						padIndex: "12",
+						padIndex: "08",
 						padDevice: $selectedDevice,
 						padVolume: .constant(1.2),
+						padSize: padSize
+					)
+					Pad(
+						trackName: "dv14_snare_1",
+						padText: "Snare [1]",
+						padIndex: "12",
+						padDevice: $selectedDevice,
+						padVolume: .constant(0.99),
 						padSize: padSize
 					)
 					Pad(
@@ -107,15 +107,15 @@ struct BasePadsTablet: View {
 						padText: "Snare [1]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: .constant(1.0),
+						padVolume: .constant(1.2),
 						padSize: padSize
 					)
 					Pad(
-						trackName: "dv55_snare_2",
-						padText: "Snare [2]",
+						trackName: "dv55_snare_3",
+						padText: "Snare [3]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.975),
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 					Pad(
@@ -136,11 +136,11 @@ struct BasePadsTablet: View {
 						padSize: padSize
 					)
 					Pad(
-						trackName: "dvj_snare_3",
-						padText: "Snare [3]",
+						trackName: "dvj_snare_1",
+						padText: "Snare [1]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.995),
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 					Pad(
@@ -152,8 +152,8 @@ struct BasePadsTablet: View {
 						padSize: padSize
 					)
 					Pad(
-						trackName: "dvj_snare_1",
-						padText: "Snare [1]",
+						trackName: "dvj_snare_4",
+						padText: "Snare [4]",
 						padIndex: "16",
 						padDevice: $selectedDevice,
 						padVolume: .constant(1.1),

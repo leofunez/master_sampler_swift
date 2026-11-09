@@ -1059,7 +1059,7 @@
 		"name": "dvj_snare_1",
 		"text": "Snare [1]",
 		"device": "dvj",
-		"volume": 1.1
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_snare_2",
@@ -1077,7 +1077,7 @@
 		"name": "dvj_snare_4",
 		"text": "Snare [4]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dvj_snare_5",
