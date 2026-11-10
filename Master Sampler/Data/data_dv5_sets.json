@@ -7,10 +7,10 @@
 			"volume": 0.95
 		},
 		{
-			"name": "dv5_bark_4",
-			"text": "Bark [4]",
+			"name": "dv5_dog_roll_1",
+			"text": "Dog Roll [1]",
 			"device": "dv5",
-			"volume": 0.955
+			"volume": 0.985
 		},
 		{
 			"name": "dv5_dog_4",
@@ -19,10 +19,10 @@
 			"volume": 0.95
 		},
 		{
-			"name": "dv5_bark_3",
-			"text": "Bark [3]",
+			"name": "dv5_snare_1",
+			"text": "Snare [1]",
 			"device": "dv5",
-			"volume": 0.955
+			"volume": 1.0
 		},
 		{
 			"name": "dv5_dog_3",
@@ -31,10 +31,10 @@
 			"volume": 0.95
 		},
 		{
-			"name": "dv5_bark_2",
-			"text": "Bark [2]",
+			"name": "dv5_gliss_1",
+			"text": "Gliss [1]",
 			"device": "dv5",
-			"volume": 0.955
+			"volume": 0.94
 		},
 		{
 			"name": "dv5_dog_2",
@@ -43,10 +43,10 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dv5_bark_1",
-			"text": "Bark [1]",
+			"name": "dv5_gliss_3",
+			"text": "Gliss [3]",
 			"device": "dv5",
-			"volume": 0.955
+			"volume": 0.94
 		}
 	],
 	"set_2": [
@@ -57,10 +57,10 @@
 			"volume": 0.975
 		},
 		{
-			"name": "dv5_dog_roll_1",
-			"text": "Dog Roll [1]",
+			"name": "dv5_bark_4",
+			"text": "Bark [4]",
 			"device": "dv5",
-			"volume": 0.985
+			"volume": 0.92
 		},
 		{
 			"name": "dv5_vocal_canary_5",
@@ -69,10 +69,10 @@
 			"volume": 0.975
 		},
 		{
-			"name": "dv5_snare_1",
-			"text": "Snare [1]",
+			"name": "dv5_bark_3",
+			"text": "Bark [3]",
 			"device": "dv5",
-			"volume": 1.2
+			"volume": 0.92
 		},
 		{
 			"name": "dv5_vocal_canary_2",
@@ -81,10 +81,10 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dv5_gliss_1",
-			"text": "Gliss [1]",
+			"name": "dv5_bark_2",
+			"text": "Bark [2]",
 			"device": "dv5",
-			"volume": 0.94
+			"volume": 0.92
 		},
 		{
 			"name": "dv5_vocal_canary_1",
@@ -93,10 +93,10 @@
 			"volume": 0.97
 		},
 		{
-			"name": "dv5_gliss_3",
-			"text": "Gliss [3]",
+			"name": "dv5_bark_1",
+			"text": "Bark [1]",
 			"device": "dv5",
-			"volume": 0.94
+			"volume": 0.92
 		}
 	],
 	"set_3": [

@@ -91,7 +91,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Dog [10]",
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.9),
+						padVolume: .constant(0.8),
 						padSize: padSize
 					)
 				case .dv55:

@@ -38,7 +38,7 @@
 		},
 		{
 			"name": "dv14_dog_7",
-			"text": "Dog [1]",
+			"text": "Dog [7]",
 			"device": "dv14",
 			"volume": 1.0
 		},
@@ -128,7 +128,7 @@
 			"name": "dv14_cuica_2",
 			"text": "Cuica [2]",
 			"device": "dv14",
-			"volume": 0.8
+			"volume": 0.78
 		},
 		{
 			"name": "dv14_vocal_yeah_2",
@@ -143,10 +143,10 @@
 			"volume": 0.75
 		},
 		{
-			"name": "dv14_car_horn_3",
-			"text": "Car Horn [3]",
+			"name": "dv14_car_horn_2",
+			"text": "Car Horn [2]",
 			"device": "dv14",
-			"volume": 0.90
+			"volume": 0.80
 		}
 	],
 	"set_4": [

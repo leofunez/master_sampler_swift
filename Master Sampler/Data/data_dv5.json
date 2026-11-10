@@ -324,6 +324,30 @@
 		"volume": 0.95
 	},
 	{
+		"name": "dv5_bark_1",
+		"text": "Bark [1]",
+		"device": "dv5",
+		"volume": 0.92
+	},
+	{
+		"name": "dv5_bark_2",
+		"text": "Bark [2]",
+		"device": "dv5",
+		"volume": 0.92
+	},
+	{
+		"name": "dv5_bark_3",
+		"text": "Bark [3]",
+		"device": "dv5",
+		"volume": 0.92
+	},
+	{
+		"name": "dv5_bark_4",
+		"text": "Bark [4]",
+		"device": "dv5",
+		"volume": 0.92
+	},
+	{
 		"name": "dv5_beep_1",
 		"text": "Beep [1]",
 		"device": "dv5",
@@ -477,7 +501,7 @@
 		"name": "dv5_snare_1",
 		"text": "Snare [1]",
 		"device": "dv5",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv5_snare_2",
@@ -591,7 +615,7 @@
 		"name": "dv5_dog_10",
 		"text": "Dog [10]",
 		"device": "dv5",
-		"volume": 0.94
+		"volume": 0.8
 	},
 	{
 		"name": "dv5_dog_1_x2",

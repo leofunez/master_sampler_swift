@@ -4,7 +4,7 @@
 			"name": "dvj_chiptune_1",
 			"text": "Chiptune [1]",
 			"device": "dvj",
-			"volume": 0.84
+			"volume": 0.72
 		},
 		{
 			"name": "dvj_timbal_1",
@@ -57,7 +57,7 @@
 			"name": "dvj_chiptune_4",
 			"text": "Chiptune [2]",
 			"device": "dvj",
-			"volume": 0.9
+			"volume": 0.7
 		},
 		{
 			"name": "dvj_synth_17",
@@ -136,10 +136,10 @@
 			"volume": 0.94
 		},
 		{
-			"name": "dvj_chiptune_5",
-			"text": "Chiptune [5]",
+			"name": "dvj_chiptune_3",
+			"text": "Chiptune [3]",
 			"device": "dvj",
-			"volume": 0.94
+			"volume": 0.8
 		},
 
 		{
@@ -187,10 +187,10 @@
 			"volume": 0.91
 		},
 		{
-			"name": "dvj_chiptune_3",
-			"text": "Chiptune [3]",
+			"name": "dvj_chiptune_2",
+			"text": "Chiptune [2]",
 			"device": "dvj",
-			"volume": 0.92
+			"volume": 0.7
 		},
 		{
 			"name": "dvj_vocal_wow_6",
