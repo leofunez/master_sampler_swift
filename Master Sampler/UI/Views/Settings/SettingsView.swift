@@ -85,8 +85,26 @@ struct ModalSettingsView: View {
 			.navigationBarTitleDisplayMode(.inline)
 		}
 		.presentationDetents([.large])
-		.presentationContentInteraction(.scrolls)
-		.presentationBackground(AppColors.DARKEST)
+		.modifier(PresentationContentModifier())
 		.padding(.horizontal, isiPhoneX ? 10 : 20)
+	}
+}
+
+// MARK: - iOS 16.4+ presentation modifiers
+//
+// presentationContentInteraction and presentationBackground are only
+// available in iOS 16.4+. This modifier applies them conditionally so the
+// app can keep iOS 16.0 as its deployment target.
+private struct PresentationContentModifier: ViewModifier {
+	func body(content: Content) -> some View {
+		Group {
+			if #available(iOS 16.4, *) {
+				content
+					.presentationContentInteraction(.scrolls)
+					.presentationBackground(AppColors.DARKEST)
+			} else {
+				content
+			}
+		}
 	}
 }

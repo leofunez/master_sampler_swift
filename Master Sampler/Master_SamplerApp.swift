@@ -12,6 +12,9 @@ struct Master_SamplerApp: App {
 	// MARK: CORE DATA -> Init Stack
 	let persistenceController = PersistenceController.shared
 	
+	// Force portrait orientation on all devices including iPad.
+	@UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+	
 	@State private var showSplash = true
 
     var body: some Scene {
@@ -30,6 +33,20 @@ struct Master_SamplerApp: App {
 			}
         }
     }
+}
+
+// MARK: - AppDelegate (Portrait-only orientation)
+
+// Forces the app to stay in portrait orientation on iPhone and iPad,
+// regardless of device rotation. Satisfies App Store Connect's requirement
+// to declare all iPad orientations while keeping the UI locked to portrait.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+	func application(
+		_ application: UIApplication,
+		supportedInterfaceOrientationsFor window: UIWindow?
+	) -> UIInterfaceOrientationMask {
+		return .portrait
+	}
 }
 
 

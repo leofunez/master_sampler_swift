@@ -1,0 +1,9 @@
+{
+  "id" : "16371d25-ab8a-4832-bb80-b0cdeeb31ee5",
+  "targets" : [
+    {
+      "id" : "cd4dc41f-bb6f-446e-877b-529f6962a073",
+      "name" : "Master Sampler"
+    }
+  ]
+}
