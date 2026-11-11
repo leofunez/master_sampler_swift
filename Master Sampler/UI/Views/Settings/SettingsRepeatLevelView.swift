@@ -118,35 +118,18 @@ struct SettingsRepeatLevelView: View {
 					size: isiPad ? 14 : 12,
 					color: AppColors.WHITE
 				)
+
+				Spacer()
+
+				CText(
+					text: "\(Int(repeatState.level / 10 * 100))%",
+					size: isiPad ? 12 : 10,
+					color: AppColors.WHITE,
+					weight: .medium
+				)
 			}
-			
+
 			RepeatLevelSlider()
-			
-			HStack {
-				CText(
-					text: "Low",
-					size: isiPad ? 12 : 10,
-					color: AppColors.WHITE,
-					weight: .medium
-				)
-				Spacer()
-				CText(
-					text: "Mid",
-					size: isiPad ? 12 : 10,
-					color: AppColors.WHITE,
-					weight: .medium
-				)
-				Spacer()
-				CText(
-					text: "High",
-					size: isiPad ? 12 : 10,
-					color: AppColors.WHITE,
-					weight: .medium
-				)
-			}
-			.foregroundColor(.gray)
-			.padding(.horizontal, 5)
-			.padding(.top, 5)
 		}
 	}
 }

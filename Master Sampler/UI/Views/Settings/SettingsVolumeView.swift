@@ -87,6 +87,8 @@ struct VolumeSlider: View {
 struct SettingsVolumeView: View {
 	@State private var sliderValue: Double = 2.0
 
+	@ObservedObject private var volumeState = VolumeState.shared
+
 	var isiPad: Bool {
 		DeviceState.shared.isiPad
 	}
@@ -108,33 +110,18 @@ struct SettingsVolumeView: View {
 					size: isiPad ? 14 : 12,
 					color: AppColors.WHITE
 				)
+
+				Spacer()
+
+				CText(
+					text: "\(Int((volumeState.dbValue - 1) / 10 * 100))%",
+					size: isiPad ? 12 : 10,
+					color: AppColors.WHITE,
+					weight: .medium
+				)
 			}
-			
+
 			VolumeSlider()
-			
-			HStack {
-				CText(
-					text: "0%",
-					size: isiPad ? 12 : 10,
-					color: AppColors.WHITE,
-					weight: .medium
-				)
-				Spacer()
-				CText(
-					text: "50%",
-					size: isiPad ? 12 : 10,
-					color: AppColors.WHITE,
-					weight: .medium
-				)
-				Spacer()
-				CText(
-					text: "100%",
-					size: isiPad ? 12 : 10,
-					color: AppColors.WHITE,
-					weight: .medium
-				)
-			}
-			.padding(.top, 5)
 		}
 	}
 }
