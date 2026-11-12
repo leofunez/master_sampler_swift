@@ -675,7 +675,7 @@
 		"name": "dv55_snare_1",
 		"text": "Snare [1]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_snare_2",
@@ -687,7 +687,7 @@
 		"name": "dv55_snare_3",
 		"text": "Snare [3]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_snare_4",
@@ -705,7 +705,7 @@
 		"name": "dv55_snare_6",
 		"text": "Snare [6]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.965
 	},
 	{
 		"name": "dv55_snare_7",

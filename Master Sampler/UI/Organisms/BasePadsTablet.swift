@@ -107,7 +107,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [1]",
 						padIndex: "08",
 						padDevice: $selectedDevice,
-						padVolume: .constant(1.2),
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 					Pad(
@@ -115,7 +115,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [3]",
 						padIndex: "12",
 						padDevice: $selectedDevice,
-						padVolume: .constant(1.0),
+						padVolume: .constant(0.965),
 						padSize: padSize
 					)
 					Pad(
@@ -123,7 +123,7 @@ struct BasePadsTablet: View {
 						padText: "Snare [6]",
 						padIndex: "16",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.985),
+						padVolume: .constant(0.965),
 						padSize: padSize
 					)
 				default:
