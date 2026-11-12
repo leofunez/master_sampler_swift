@@ -154,13 +154,13 @@
 			"name": "dv14_tom_elect_7",
 			"text": "Tom Elec.[7]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.98
 		},
 		{
 			"name": "dv14_tom_elect_5",
 			"text": "Tom Elec.[5]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 1.0
 		},
 		{
 			"name": "dv14_handclap_2",
@@ -190,7 +190,7 @@
 			"name": "dv14_dog_1",
 			"text": "Dog [1]",
 			"device": "dv14",
-			"volume": 0.962
+			"volume": 0.94
 		},
 		{
 			"name": "dv14_cuica_5",

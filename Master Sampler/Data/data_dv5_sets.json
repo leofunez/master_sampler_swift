@@ -60,7 +60,7 @@
 			"name": "dv5_bark_4",
 			"text": "Bark [4]",
 			"device": "dv5",
-			"volume": 0.92
+			"volume": 0.9
 		},
 		{
 			"name": "dv5_vocal_canary_5",
@@ -72,7 +72,7 @@
 			"name": "dv5_bark_3",
 			"text": "Bark [3]",
 			"device": "dv5",
-			"volume": 0.92
+			"volume": 0.9
 		},
 		{
 			"name": "dv5_vocal_canary_2",
@@ -84,7 +84,7 @@
 			"name": "dv5_bark_2",
 			"text": "Bark [2]",
 			"device": "dv5",
-			"volume": 0.92
+			"volume": 0.9
 		},
 		{
 			"name": "dv5_vocal_canary_1",
@@ -96,7 +96,7 @@
 			"name": "dv5_bark_1",
 			"text": "Bark [1]",
 			"device": "dv5",
-			"volume": 0.92
+			"volume": 0.9
 		}
 	],
 	"set_3": [
@@ -104,26 +104,26 @@
 			"name": "dv5_vocal_bumb_5",
 			"text": "¡Ping! [5]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.925
 		},
 		{
 			"name": "dv5_vocal_pong_4",
 			"text": "¡Pong! [4]",
 			"device": "dv5",
-			"volume": 0.9
+			"volume": 0.8
 		},
 		
 		{
 			"name": "dv5_vocal_bumb_3",
 			"text": "¡Ping! [3]",
 			"device": "dv5",
-			"volume": 0.945
+			"volume": 0.925
 		},
 		{
 			"name": "dv5_vocal_pong_3",
 			"text": "¡Pong! [3]",
 			"device": "dv5",
-			"volume": 0.9
+			"volume": 0.8
 		},
 		
 		{

@@ -33,7 +33,7 @@
 		"name": "dv55_agogo_1",
 		"text": "Agogo [1]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.4
 	},
 	{
 		"name": "dv55_agogo_2",
@@ -243,7 +243,7 @@
 		"name": "dv55_cuica_4",
 		"text": "Cuica [4]",
 		"device": "dv55",
-		"volume": 0.975
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_cuica_5",
@@ -273,7 +273,7 @@
 		"name": "dv55_cuica_9",
 		"text": "Cuica [9]",
 		"device": "dv55",
-		"volume": 0.8
+		"volume": 0.75
 	},
 	{
 		"name": "dv55_cymbal_1",
@@ -315,13 +315,13 @@
 		"name": "dv55_dog_3",
 		"text": "Dog [3]",
 		"device": "dv55",
-		"volume": 0.88
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_dog_4",
 		"text": "Dog [4]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_dog_5",
@@ -951,19 +951,19 @@
 		"name": "dv55_tom_11",
 		"text": "Tom [11]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.925
 	},
 	{
 		"name": "dv55_tom_12",
 		"text": "Tom [12]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.925
 	},
 	{
 		"name": "dv55_tom_13",
 		"text": "Tom [13]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.925
 	},
 	{
 		"name": "dv55_vibras_1",
@@ -975,7 +975,7 @@
 		"name": "dv55_vibras_2",
 		"text": "Vibras [2]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dv55_vibras_3",
@@ -987,7 +987,7 @@
 		"name": "dv55_vocal_hee_1",
 		"text": "¡Hee! [1]",
 		"device": "dv55",
-		"volume": 0.9
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_vocal_hee_2",
@@ -999,7 +999,7 @@
 		"name": "dv55_vocal_1",
 		"text": "Vocal [1]",
 		"device": "dv55",
-		"volume": 0.82
+		"volume": 0.78
 	},
 	{
 		"name": "dv55_vocal_2",
@@ -1047,7 +1047,7 @@
 		"name": "dv55_vocal_9",
 		"text": "Vocal [9]",
 		"device": "dv55",
-		"volume": 0.99
+		"volume": 0.985
 	},
 	{
 		"name": "dv55_vocal_10",
@@ -1065,7 +1065,7 @@
 		"name": "dv55_vocal_hit_1",
 		"text": "Hit [1]",
 		"device": "dv55",
-		"volume": 0.85
+		"volume": 0.75
 	},
 	{
 		"name": "dv55_vocal_hit_2",
@@ -1089,7 +1089,7 @@
 		"name": "dv55_vocal_hit_5",
 		"text": "Hit [5]",
 		"device": "dv55",
-		"volume": 0.98
+		"volume": 0.83
 	},
 	{
 		"name": "dv55_vocal_hit_6",

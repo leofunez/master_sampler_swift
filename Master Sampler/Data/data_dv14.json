@@ -465,19 +465,19 @@
 		"name": "dv14_dog_1",
 		"text": "Dog [1]",
 		"device": "dv14",
-		"volume": 0.962
+		"volume": 0.94
 	},
 	{
 		"name": "dv14_dog_2",
 		"text": "Dog [2]",
 		"device": "dv14",
-		"volume": 0.962
+		"volume": 0.94
 	},
 	{
 		"name": "dv14_dog_3",
 		"text": "Dog [3]",
 		"device": "dv14",
-		"volume": 0.962
+		"volume": 0.94
 	},
 	{
 		"name": "dv14_dog_4",
@@ -1167,19 +1167,19 @@
 		"name": "dv14_tom_elect_5",
 		"text": "Tom Elec.[5]",
 		"device": "dv14",
-		"volume": 0.985
+		"volume": 1.0
 	},
 	{
 		"name": "dv14_tom_elect_6",
 		"text": "Tom Elec.[6]",
 		"device": "dv14",
-		"volume": 0.985
+		"volume": 0.98
 	},
 	{
 		"name": "dv14_tom_elect_7",
 		"text": "Tom Elec.[7]",
 		"device": "dv14",
-		"volume": 0.985
+		"volume": 0.98
 	},
 	{
 		"name": "dv14_vibras_1",

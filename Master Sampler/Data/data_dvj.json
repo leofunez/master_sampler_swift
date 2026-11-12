@@ -73,7 +73,7 @@
 	},
 	{
 		"name": "dvj_vocal_come_on_1",
-		"text": "¡Come on! [1]",
+		"text": "¡Come! [1]",
 		"device": "dvj",
 		"volume": 1.2
 	},
@@ -141,7 +141,7 @@
 		"name": "dvj_vocal_go_3",
 		"text": "¡Go! [3]",
 		"device": "dvj",
-		"volume": 0.96
+		"volume": 0.9
 	},
 	{
 		"name": "dvj_vocal_go_4",
@@ -351,7 +351,7 @@
 		"name": "dvj_vocal_uhh_1",
 		"text": "¡Uhh! [1]",
 		"device": "dvj",
-		"volume": 0.91
+		"volume": 0.8
 	},
 	{
 		"name": "dvj_vocal_uhh_2",
@@ -1341,25 +1341,25 @@
 		"name": "dvj_tom_1",
 		"text": "Tom [1]",
 		"device": "dvj",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_tom_2",
 		"text": "Tom [2]",
 		"device": "dvj",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_tom_3",
 		"text": "Tom [3]",
 		"device": "dvj",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_tom_4",
 		"text": "Tom [4]",
 		"device": "dvj",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_tom_5",
