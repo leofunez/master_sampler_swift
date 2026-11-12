@@ -47,10 +47,22 @@ final class AudioKitPlayerPool {
 
 		let voice = AudioKitPlayer()
 		voice.noteRepeatInterval = globalRepeatInterval
-		voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
-		voicesByTrack[trackName] = voice
-		markUsed(trackName)
-		return voice
+		let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
+		
+		if loaded {
+			voicesByTrack[trackName] = voice
+			markUsed(trackName)
+			return voice
+		} else {
+			// Failed to load — destroy immediately. Do NOT cache: the next tap
+			// will not find this track in voicesByTrack, so it will create a
+			// fresh voice and try reload() again instead of getting stuck on
+			// a permanently broken player.
+			voice.destroy()
+			let emptyVoice = AudioKitPlayer()
+			emptyVoice.noteRepeatInterval = globalRepeatInterval
+			return emptyVoice
+		}
 	}
 	
 	/// Warm up voices with their own per-track volume.
@@ -162,10 +174,18 @@ final class AudioKitPlayerPool {
 		print("🧹 Reassigned voice: '\(oldKey)' → '\(trackName)'")
 
 		voice.noteRepeatInterval = globalRepeatInterval
-		voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
-		voicesByTrack[trackName] = voice
-		markUsed(trackName)
-
-		return voice
+		let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
+		
+		if loaded {
+			voicesByTrack[trackName] = voice
+			markUsed(trackName)
+			return voice
+		} else {
+			// Failed to reload — destroy and do not cache. Next tap creates fresh.
+			voice.destroy()
+			let emptyVoice = AudioKitPlayer()
+			emptyVoice.noteRepeatInterval = globalRepeatInterval
+			return emptyVoice
+		}
 	}
 }

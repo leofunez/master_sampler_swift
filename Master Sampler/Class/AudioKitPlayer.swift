@@ -13,6 +13,7 @@ final class AudioKitPlayer {
 	private var noteRepeatTimer: Timer?
 	
 	private(set) var trackName: String = ""
+	private(set) var isLoaded: Bool = false
 	
 	// Per-sound base from JSON/pad, vs. effective after master multiplier.
 	// `volume` is what `play()` uses (via cachedVelocity): base * master.
@@ -37,7 +38,7 @@ final class AudioKitPlayer {
 		sampler.volume = Self.neutralSamplerVolume
 	}
 	
-	func reload(trackName: String, volume: Float, masterVolume: Float = 1.0) {
+	func reload(trackName: String, volume: Float, masterVolume: Float = 1.0) -> Bool {
 		stopNoteRepeat()
 		
 		self.trackName = trackName
@@ -49,8 +50,12 @@ final class AudioKitPlayer {
 			try sampler.loadAudioFile(loadAudioFile(named: trackName))
 			sampler.volume = Self.neutralSamplerVolume
 			primeAfterLoad()
+			isLoaded = true
+			return true
 		} catch {
 			print("❌ Failed to load \(trackName): \(error)")
+			isLoaded = false
+			return false
 		}
 	}
 	
@@ -107,7 +112,24 @@ final class AudioKitPlayer {
 	
 	// Hot path: one sampler call, no allocation, no recomputation.
 	func play() {
-		try? sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
+		guard isLoaded else {
+			print("🔇 Play blocked: \(trackName) not loaded")
+			return
+		}
+		
+		do {
+			try sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
+		} catch {
+			print("🔇 Play failed: \(trackName) — \(error.localizedDescription)")
+			// Retry once: reload the audio file and play again
+			if reload(trackName: trackName, volume: baseVolume, masterVolume: masterVolume) {
+				do {
+					try sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
+				} catch {
+					print("🔇 Play retry failed: \(trackName) — \(error.localizedDescription)")
+				}
+			}
+		}
 	}
 	
 	func startNoteRepeat(interval: TimeInterval? = nil) {
