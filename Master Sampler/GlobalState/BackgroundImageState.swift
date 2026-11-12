@@ -15,7 +15,7 @@ import Foundation
 final class BackgroundImageState: ObservableObject {
 	static let shared = BackgroundImageState()
 
-	static let allImages: [String] = (1...40).map { "bg_\($0)" }
+	static let allImages: [String] = (1...48).map { "bg_\($0)" }
 
 	@Published var imageName: String? = nil
 
