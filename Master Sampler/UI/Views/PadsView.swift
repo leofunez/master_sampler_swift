@@ -147,6 +147,12 @@ struct PadsView: View {
 			.onChange(of: selectedDevice) { _ in
 				AudioKitPlayerPool.shared.stopAllNoteRepeats()
 
+				// Clear the entire audio pool so no stale voices from the
+				// previous device linger. This prevents cap exhaustion and
+				// stale voice reuse that caused dropped first/second taps
+				// after switching devices.
+				AudioKitPlayerPool.shared.clearAll()
+
 				isBankReady = false
 
 				setSetListButtons(device: selectedDevice)
