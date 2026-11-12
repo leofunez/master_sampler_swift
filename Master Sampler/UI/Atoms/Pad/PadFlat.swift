@@ -87,6 +87,14 @@ struct PadFlat: View {
 						endRadius: 70
 					)
 				)
+				.overlay(
+					// Border stroke — gives the pad a physical, mounted-on-surface look
+					FlatPadShape(cornerRadius: 4, cutSize: 16)
+						.stroke(
+							AppColors.DARKEST,
+							lineWidth: 2
+						)
+				)
 			
 			VStack {
 				HStack {
