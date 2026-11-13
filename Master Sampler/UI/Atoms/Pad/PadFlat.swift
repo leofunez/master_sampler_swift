@@ -19,16 +19,16 @@ struct PadFlat: View {
 		DeviceState.shared.isiPad
 	}
 
-	// Corner dot color by device
-	private var cornerDotColor: Color {
+	// Device pill color by device
+	private var deviceDotColor: Color {
 		switch padDevice {
-		case .dv14: return AppColors.GREEN
-		case .dv5:  return AppColors.ORANGE
-		case .dv55: return AppColors.WHITE
-		case .dvj:  return AppColors.BLUE
-		case .dvcl: return AppColors.PURPLE
-		case .dv21: return AppColors.YELLOW
-		case .dvcz: return AppColors.RED
+		case .dv14:  return AppColors.GREEN
+		case .dv5:   return AppColors.ORANGE
+		case .dv55:  return AppColors.WHITE
+		case .dvj:   return AppColors.BLUE
+		case .dvcl:  return AppColors.PURPLE
+		case .dv21:  return AppColors.YELLOW
+		case .dvcz:  return AppColors.RED
 		case .maker: return AppColors.GRAY
 		}
 	}
@@ -77,33 +77,34 @@ struct PadFlat: View {
 			// Main background with cut corner
 			FlatPadShape(cornerRadius: 4, cutSize: 16)
 				.fill(
-					RadialGradient(
-						gradient: Gradient(colors: [
-							isPressed ? AppColors.PAD_DARK_LIGHT : AppColors.PAD_DARK,
-							isPressed ? AppColors.PAD_DARK : AppColors.DARKER
-						]),
-						center: .center,
-						startRadius: 10,
-						endRadius: 70
+					LinearGradient(
+						colors: [
+							isPressed ? AppColors.PAD_DARK : AppColors.DARKER,
+							isPressed ? AppColors.PAD_DARK_LIGHT : AppColors.PAD_DARK
+						],
+						startPoint: .top,
+						endPoint: .bottom
 					)
 				)
-				// Inner shine border (gray) — wider stroke so its edges show
-				// around the dark border, creating a beveled/shine effect.
-				.overlay(
-					FlatPadShape(cornerRadius: 4, cutSize: 16)
-						.stroke(
-							AppColors.GRAY,
-							lineWidth: 3
-						)
-				)
-				// Outer dark border — drawn last so it sits on top,
-				// covering the middle of the gray stroke and leaving thin
-				// gray rims on both outside and inside edges.
+				// Inner shine border
 				.overlay(
 					FlatPadShape(cornerRadius: 2, cutSize: 16)
 						.stroke(
+							LinearGradient(
+								colors: [AppColors.GRAY, AppColors.DARK],
+								startPoint: .topLeading,
+								endPoint: .bottomTrailing
+							),
+							lineWidth: 2
+						)
+				)
+				.padding(1)
+				// Outer dark border
+				.overlay(
+					FlatPadShape(cornerRadius: 1, cutSize: 16)
+						.stroke(
 							AppColors.DARKEST,
-							lineWidth: 1
+							lineWidth: 2
 						)
 				)
 			
@@ -119,13 +120,15 @@ struct PadFlat: View {
 					
 					Spacer()
 
-					// Corner dot
-					Circle()
-						.fill(cornerDotColor)
-						.frame(width: 3, height: 3)
-						.shadow(color: cornerDotColor, radius: isPressed ? 18 : 3)
-						.offset(x: -15, y: 0)
-						.opacity(isPressed ? 1 : 0.6)
+					// Led pill device
+					RoundedRectangle(cornerRadius: 8)
+						.fill(deviceDotColor)
+						.frame(width: 8, height: 3)
+						.shadow(color: isPressed ? deviceDotColor : .clear, radius: isPressed ? 2 : 3)
+						.shadow(color: isPressed ? deviceDotColor.opacity(0.7) : .clear, radius: isPressed ? 2 : 3)
+						.shadow(color: isPressed ? deviceDotColor.opacity(0.4) : .clear, radius: isPressed ? 6 : 8)
+						.offset(x: -10, y: 8)
+						.rotationEffect(.degrees(45))
 				}
 				.frame(maxWidth: .infinity, alignment: .leading)
 				.padding(.top, 10)
