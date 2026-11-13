@@ -10,10 +10,6 @@ SIZE=320
 for set_dir in "$SRC"/bg_*.imageset; do
 	name=$(basename "$set_dir" .imageset)
 
-	if [ "$name" = "bg_41" ]; then
-		continue
-	fi
-
 	src="$set_dir/$name.jpg"
 
 	if [ ! -f "$src" ]; then
