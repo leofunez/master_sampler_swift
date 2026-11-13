@@ -61,6 +61,16 @@ struct PadButton: View {
 	
 	var body: some View {
 		HStack {
+			PadFlat(
+				padSize:        padSize,
+				padText:        padText,
+				padIndex:       padIndex,
+				padDevice:      padDevice,
+				showDeviceName: showDeviceName,
+				isPressed:      isPressed
+			)
+		}
+			/*
 			if (colorStyleState.colorStyle == .dark) {
 				PadDark(
 					padSize:        padSize,
@@ -117,11 +127,12 @@ struct PadButton: View {
 			}
 		}
 		.padding(2)
+		
 		.overlay(
 			// White corners bright
 			RoundedRectangle(cornerRadius: 8)
 				.strokeBorder(
-					AppColors.WHITE,
+					AppColors.GRAY_LIGHT,
 					lineWidth: 2
 				)
 		)
@@ -142,6 +153,7 @@ struct PadButton: View {
  					lineWidth: 1
 				)
 		)
+		*/
 		.frame(width: padSize - 4, height: padSize - 4)
 
 		.onAppear() {
