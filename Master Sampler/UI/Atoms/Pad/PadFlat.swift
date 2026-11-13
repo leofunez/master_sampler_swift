@@ -87,12 +87,23 @@ struct PadFlat: View {
 						endRadius: 70
 					)
 				)
+				// Inner shine border (gray) — wider stroke so its edges show
+				// around the dark border, creating a beveled/shine effect.
 				.overlay(
-					// Border stroke — gives the pad a physical, mounted-on-surface look
 					FlatPadShape(cornerRadius: 4, cutSize: 16)
 						.stroke(
+							AppColors.GRAY,
+							lineWidth: 3
+						)
+				)
+				// Outer dark border — drawn last so it sits on top,
+				// covering the middle of the gray stroke and leaving thin
+				// gray rims on both outside and inside edges.
+				.overlay(
+					FlatPadShape(cornerRadius: 2, cutSize: 16)
+						.stroke(
 							AppColors.DARKEST,
-							lineWidth: 2
+							lineWidth: 1
 						)
 				)
 			
