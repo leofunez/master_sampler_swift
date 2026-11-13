@@ -22,7 +22,7 @@ struct SettingsDonateView: View {
 				)
 			}
 
-			Text("¡Hola! Como desarrollador independiente, creé esta app en mi tiempo libre porque amo la música y nuestra hermosa cultura 🎹\n\nMi objetivo es mantener esta herramienta gratuita y 100% libre de anuncios molestos para todos los productores 😌\n\nLa mejor forma de apoyar este proyecto es dejándonos una reseña de 5⭐️ en la tienda y siguiéndonos en TikTok @MasterSampler.\n¡Allí subimos tutoriales, beats y novedades de la app! 🚀. \n\nWith 🧡 LeoFunez"
+			Text("Nuestro objetivo es mantener esta herramienta gratuita y 100% libre de anuncios molestos para todos los productores 😌\n\nLa mejor forma de apoyar este proyecto es dejándonos una reseña de 5⭐️ en la tienda y siguiéndonos en TikTok @MasterSampler, \nallí subimos tutoriales, beats y novedades de la app 🚀. \n\nWith 🧡 LeoFunez"
 			)
 			.font(.custom("KodeMono-Medium", size: 12))
 			.textCase(.none)
