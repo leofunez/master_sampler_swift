@@ -15,11 +15,6 @@ struct SettingsBackgroundImageView: View {
 	@ObservedObject private var imageState = BackgroundImageState.shared
 	// .CORE DATA
 
-	private let columns = Array(
-		repeating: GridItem(.flexible(), spacing: 12),
-		count: 4
-	)
-
 	private func handleSelectedImage(_ name: String) {
 		if imageState.imageName == name {
 			imageState.clear(context: viewContext)
@@ -36,37 +31,51 @@ struct SettingsBackgroundImageView: View {
 				color: AppColors.WHITE
 			)
 
-			LazyVGrid(columns: columns, spacing: 10) {
-				ForEach(BackgroundImageState.allImages, id: \.self) { name in
-					let isSelected = imageState.imageName == name
+			// 4 rows x 4 columns per screen, scroll horizontally
+			let itemsPerRow = (BackgroundImageState.allImages.count + 3) / 4
 
-					ZStack {
-						// Image
-						Color.clear
-							.aspectRatio(1, contentMode: .fit)
-							.overlay(
-								Image("\(name)_thumb")
-									.resizable()
-									.scaledToFill()
-							)
-							.clipped()
-							.cornerRadius(12)
+			VStack(spacing: 10) {
+				ForEach(0..<4, id: \.self) { rowIdx in
+					let start = rowIdx * itemsPerRow
+					let end = min(start + itemsPerRow, BackgroundImageState.allImages.count)
+					if start < end {
+						ScrollView(.horizontal, showsIndicators: false) {
+							HStack(spacing: 10) {
+								ForEach(start..<end, id: \.self) { idx in
+									let name = BackgroundImageState.allImages[idx]
+									let isSelected = imageState.imageName == name
 
-						// Inner border
-						RoundedRectangle(cornerRadius: 10)
-							.stroke(AppColors.DARKEST, lineWidth: 2)
-							.padding(1)
+									ZStack {
+										// Image
+										Color.clear
+											.aspectRatio(1, contentMode: .fit)
+											.overlay(
+												Image("\(name)_thumb")
+													.resizable()
+													.scaledToFill()
+											)
+											.clipped()
+											.cornerRadius(12)
 
-						// Selected border
-						RoundedRectangle(cornerRadius: 12)
-							.stroke(
-								isSelected ? AppColors.WHITE_LIGHT : AppColors.GRAY.opacity(0.6),
-								lineWidth: isSelected ? 3 : 2
-							)
-					}
-					.contentShape(Rectangle())
-					.onTapGesture {
-						handleSelectedImage(name)
+										// Inner border
+										RoundedRectangle(cornerRadius: 10)
+											.stroke(AppColors.DARKEST, lineWidth: 2)
+											.padding(1)
+
+										// Selected border
+										RoundedRectangle(cornerRadius: 12)
+											.stroke(
+												isSelected ? AppColors.WHITE_LIGHT : AppColors.GRAY.opacity(0.6),
+												lineWidth: isSelected ? 3 : 2
+											)
+									}
+									.contentShape(Rectangle())
+									.onTapGesture {
+										handleSelectedImage(name)
+									}
+								}
+							}
+						}
 					}
 				}
 			}
