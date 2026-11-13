@@ -22,10 +22,9 @@ struct Master_SamplerApp: App {
 			if showSplash {
 				SplashView()
 					.onAppear {
-						// No fixed 2 s delay: hand off to ContentView as soon as
-						// the window is ready; audio init runs async in the
-						// background (ContentView.onAppear).
-						showSplash = false
+						DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+							showSplash = false
+						}
 					}
 			} else {
 				ContentView()
