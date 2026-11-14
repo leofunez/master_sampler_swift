@@ -32,6 +32,18 @@ struct PadFlat: View {
 		case .maker: return AppColors.GRAY
 		}
 	}
+	private var deviceDotLightColor: Color {
+		switch padDevice {
+		case .dv14:  return AppColors.GREEN_LIGHT
+		case .dv5:   return AppColors.ORANGE_LIGHT
+		case .dv55:  return AppColors.WHITE_LIGHT
+		case .dvj:   return AppColors.BLUE_LIGHT
+		case .dvcl:  return AppColors.PURPLE_LIGHT
+		case .dv21:  return AppColors.YELLOW_LIGHT
+		case .dvcz:  return AppColors.RED_LIGHT
+		case .maker: return AppColors.GRAY_LIGHT
+		}
+	}
 
 	// Custom shape: rounded rectangle with top-right corner diagonally cut
 	struct FlatPadShape: Shape {
@@ -122,11 +134,12 @@ struct PadFlat: View {
 
 					// Led pill device
 					RoundedRectangle(cornerRadius: 8)
-						.fill(deviceDotColor)
+						.fill(deviceDotLightColor)
 						.frame(width: 8, height: 3)
-						.shadow(color: isPressed ? deviceDotColor : .clear, radius: isPressed ? 2 : 3)
-						.shadow(color: isPressed ? deviceDotColor.opacity(0.7) : .clear, radius: isPressed ? 2 : 3)
-						.shadow(color: isPressed ? deviceDotColor.opacity(0.4) : .clear, radius: isPressed ? 6 : 8)
+						.shadow(color: deviceDotColor, radius: isPressed ? 2 : 3)
+						.shadow(color: deviceDotColor.opacity(isPressed ? 1 : 0.6), radius: isPressed ? 4 : 6)
+						.shadow(color: deviceDotColor.opacity(isPressed ? 1 : 0.4), radius: isPressed ? 8 : 9)
+						.shadow(color: deviceDotColor.opacity(isPressed ? 0.6 : 0.3), radius: isPressed ? 10 : 12)
 						.offset(x: -10, y: 8)
 						.rotationEffect(.degrees(45))
 				}
