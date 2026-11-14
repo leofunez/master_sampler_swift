@@ -87,13 +87,13 @@
 			"name": "dv14_tom_elect_3",
 			"text": "Tom Elect.[3]",
 			"device": "dv14",
-			"volume": 0.90
+			"volume": 0.92
 		},
 		{
 			"name": "dv14_tom_elect_2",
 			"text": "Tom Elect.[2]",
 			"device": "dv14",
-			"volume": 0.90
+			"volume": 0.96
 		},
 		
 		{
@@ -293,7 +293,7 @@
 			"name": "dv14_ice_cubes_2",
 			"text": "Ice Cubes [2]",
 			"device": "dv14",
-			"volume": 0.7
+			"volume": 0.6
 		},
 		{
 			"name": "dv14_wood_2",

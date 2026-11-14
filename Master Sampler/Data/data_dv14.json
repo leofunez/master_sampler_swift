@@ -153,7 +153,7 @@
 		"name": "dv14_vocal_hoo_9",
 		"text": "¡Hoo! [9]",
 		"device": "dv14",
-		"volume": 0.85
+		"volume": 0.9
 	},
 	{
 		"name": "dv14_vocal_hoo_10",
@@ -687,13 +687,13 @@
 		"name": "dv14_ice_cubes_1",
 		"text": "Ice Cubes [1]",
 		"device": "dv14",
-		"volume": 0.9
+		"volume": 0.95
 	},
 	{
 		"name": "dv14_ice_cubes_2",
 		"text": "Ice Cubes [2]",
 		"device": "dv14",
-		"volume": 0.7
+		"volume": 0.6
 	},
 	{
 		"name": "dv14_jungle_1",
@@ -897,7 +897,7 @@
 		"name": "dv14_snare_2",
 		"text": "Snare [2]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv14_snare_3",
@@ -1143,19 +1143,19 @@
 		"name": "dv14_tom_elect_1",
 		"text": "Tom Elec.[1]",
 		"device": "dv14",
-		"volume": 0.90
+		"volume": 0.96
 	},
 	{
 		"name": "dv14_tom_elect_2",
 		"text": "Tom Elec.[2]",
 		"device": "dv14",
-		"volume": 0.90
+		"volume": 0.96
 	},
 	{
 		"name": "dv14_tom_elect_3",
 		"text": "Tom Elec.[3]",
 		"device": "dv14",
-		"volume": 0.90
+		"volume": 0.92
 	},
 	{
 		"name": "dv14_tom_elect_4",
