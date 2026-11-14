@@ -687,19 +687,19 @@
 		"name": "dvj_cowboy_1",
 		"text": "Cowboy [1]",
 		"device": "dvj",
-		"volume": 0.97
+		"volume": 0.99
 	},
 	{
 		"name": "dvj_cowboy_2",
 		"text": "Cowboy [2]",
 		"device": "dvj",
-		"volume": 0.97
+		"volume": 0.99
 	},
 	{
 		"name": "dvj_cowboy_3",
 		"text": "Cowboy [3]",
 		"device": "dvj",
-		"volume": 0.97
+		"volume": 0.99
 	},
 	{
 		"name": "dvj_cowboy_4",
@@ -867,7 +867,7 @@
 		"name": "dvj_handclap_5",
 		"text": "Hand Clap [5]",
 		"device": "dvj",
-		"volume": 0.94
+		"volume": 0.85
 	},
 	{
 		"name": "dvj_handclap_6",
@@ -879,7 +879,7 @@
 		"name": "dvj_handclap_7",
 		"text": "Hand Clap [7]",
 		"device": "dvj",
-		"volume": 1.4
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_hihat_1",
@@ -1341,19 +1341,19 @@
 		"name": "dvj_tom_1",
 		"text": "Tom [1]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 0.97
 	},
 	{
 		"name": "dvj_tom_2",
 		"text": "Tom [2]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 0.97
 	},
 	{
 		"name": "dvj_tom_3",
 		"text": "Tom [3]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 0.97
 	},
 	{
 		"name": "dvj_tom_4",

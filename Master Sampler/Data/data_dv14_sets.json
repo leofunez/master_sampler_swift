@@ -72,7 +72,7 @@
 			"name": "dv14_agogo_1",
 			"text": "Agogo [1]",
 			"device": "dv14",
-			"volume": 1.2
+			"volume": 1.0
 		},
 		{
 			"name": "dv14_buzzer_1",

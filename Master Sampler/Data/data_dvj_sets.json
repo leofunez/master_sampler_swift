@@ -4,7 +4,7 @@
 			"name": "dvj_chiptune_1",
 			"text": "Chiptune [1]",
 			"device": "dvj",
-			"volume": 0.72
+			"volume": 0.9
 		},
 		{
 			"name": "dvj_timbal_1",
@@ -23,7 +23,7 @@
 			"name": "dvj_handclap_5",
 			"text": "Hand Clap [5]",
 			"device": "dvj",
-			"volume": 0.94
+			"volume": 0.85
 		},
 
 		{
@@ -36,7 +36,7 @@
 			"name": "dvj_vocal_whip_3",
 			"text": "¡Whip! [3]",
 			"device": "dvj",
-			"volume": 0.96
+			"volume": 0.9
 		},
 
 		{
@@ -49,7 +49,7 @@
 			"name": "dvj_cuica_1",
 			"text": "Cuica [1]",
 			"device": "dvj",
-			"volume": 0.965
+			"volume": 0.85
 		}
 	],
 	"set_2": [
@@ -57,7 +57,7 @@
 			"name": "dvj_chiptune_4",
 			"text": "Chiptune [2]",
 			"device": "dvj",
-			"volume": 0.7
+			"volume": 0.8
 		},
 		{
 			"name": "dvj_synth_17",
@@ -99,7 +99,7 @@
 			"name": "dvj_cuica_2",
 			"text": "Cuica [2]",
 			"device": "dvj",
-			"volume": 0.965
+			"volume": 0.85
 		}
 	],
 	"set_3": [
@@ -202,7 +202,7 @@
 			"name": "dvj_dog_5",
 			"text": "Dog [5]",
 			"device": "dvj",
-			"volume": 1.0
+			"volume": 0.985
 		}
 	],
 	"set_5": [
@@ -216,19 +216,19 @@
 			"name": "dvj_vocal_come_on_1",
 			"text": "¡Come! [1]",
 			"device": "dvj",
-			"volume": 1.2
+			"volume": 0.985
 		},
 		{
 			"name": "dvj_vocal_hoo_2",
 			"text": "¡Hoo! [2]",
 			"device": "dvj",
-			"volume": 0.99
+			"volume": 0.9
 		},
 		{
 			"name": "dvj_vocal_vap",
 			"text": "¡Vap! [1]",
 			"device": "dvj",
-			"volume": 1.1
+			"volume": 0.985
 		},
 		{
 			"name": "dvj_vocal_hit_it",
