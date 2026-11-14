@@ -155,7 +155,7 @@ struct AuxiliariesPadsTablet: View {
 						padText: "Cowboy [3]",
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.97),
+						padVolume: .constant(0.99),
 						padSize: padSize
 					)
 				default:

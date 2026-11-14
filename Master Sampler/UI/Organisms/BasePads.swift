@@ -144,15 +144,7 @@ struct BasePads: View {
 						padText: "Tom [1]",
 						padIndex: "03",
 						padDevice: $selectedDevice,
-						padVolume: .constant(1.0),
-						padSize: padSize
-					)
-					Pad(
-						trackName: "dvj_snare_1",
-						padText: "Snare [1]",
-						padIndex: "06",
-						padDevice: $selectedDevice,
-						padVolume: .constant(1.0),
+						padVolume: .constant(0.97),
 						padSize: padSize
 					)
 					Pad(
@@ -169,6 +161,14 @@ struct BasePads: View {
 						padIndex: "12",
 						padDevice: $selectedDevice,
 						padVolume: .constant(1.1),
+						padSize: padSize
+					)
+					Pad(
+						trackName: "dvj_snare_1",
+						padText: "Snare [1]",
+						padIndex: "06",
+						padDevice: $selectedDevice,
+						padVolume: .constant(1.0),
 						padSize: padSize
 					)
 				}
