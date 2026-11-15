@@ -35,7 +35,7 @@ struct AuxiliariesPadsTablet: View {
 						padIndex: "17",
 						padSize: padSize,
 						showDeviceName: false,
-						padVolume: .constant(1.0)
+						padVolume: .constant(1.1)
 					)
 					Pad(
 						trackName: "dv14_applause",

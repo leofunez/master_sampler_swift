@@ -226,7 +226,7 @@ struct MakerView: View {
 										PadCounter(
 											padIndex: padIndex,
 											padSize: padSize,
-											padVolume: .constant(1.0)
+											padVolume: .constant(1.1)
 										)
 										.id(device)
 									} else if sound.name == "dv9_counter" {

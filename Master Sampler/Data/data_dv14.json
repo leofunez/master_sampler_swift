@@ -1,33 +1,33 @@
 [
 	{
 		"name": "dv14_count_1",
-		"text": "¡One! [1]",
+		"text": "¡One!",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_count_2",
-		"text": "¡Two! [1]",
+		"text": "¡Two!",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_count_3",
-		"text": "!Three! [1]",
+		"text": "!Three!",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_count_4",
-		"text": "¡Four! [1]",
+		"text": "¡Four!",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_counter",
-		"text": "Counter [1]",
+		"text": "Counter",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_vocal_ahh_1",
@@ -435,7 +435,7 @@
 		"name": "dv14_cuica_5",
 		"text": "Cuica [5]",
 		"device": "dv14",
-		"volume": 0.90
+		"volume": 0.83
 	},
 	{
 		"name": "dv14_cymbal_1",
@@ -1089,13 +1089,13 @@
 		"name": "dv14_timbal_1",
 		"text": "Timbale [1]",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dv14_timbal_2",
 		"text": "Timbale [2]",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dv14_timbal_3",
@@ -1173,13 +1173,13 @@
 		"name": "dv14_tom_elect_6",
 		"text": "Tom Elec.[6]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 0.99
 	},
 	{
 		"name": "dv14_tom_elect_7",
 		"text": "Tom Elec.[7]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 0.99
 	},
 	{
 		"name": "dv14_vibras_1",

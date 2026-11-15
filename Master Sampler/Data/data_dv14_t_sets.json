@@ -164,13 +164,13 @@
 			"name": "dv14_timbal_2",
 			"text": "Timbale [2]",
 			"device": "dv14",
-			"volume": 1.0
+			"volume": 1.2
 		},
 		{
 			"name": "dv14_timbal_1",
 			"text": "Timbale [1]",
 			"device": "dv14",
-			"volume": 0.99
+			"volume": 1.2
 		},
 		
 		{
@@ -236,19 +236,19 @@
 			"name": "dv14_tom_elect_7",
 			"text": "Tom Elec.[7]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.99
 		},
 		{
 			"name": "dv14_tom_elect_6",
 			"text": "Tom Elec.[6]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 0.99
 		},
 		{
 			"name": "dv14_tom_elect_5",
 			"text": "Tom Elec.[5]",
 			"device": "dv14",
-			"volume": 0.985
+			"volume": 1.0
 		},
 
 		{
@@ -286,7 +286,7 @@
 			"name": "dv14_cuica_5",
 			"text": "Cuica [5]",
 			"device": "dv14",
-			"volume": 0.90
+			"volume": 0.83
 		},
 
 		{
