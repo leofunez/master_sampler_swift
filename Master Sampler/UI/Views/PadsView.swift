@@ -92,7 +92,7 @@ struct PadsView: View {
 	}
 
 	func loadSounds(newSet: String = "Set 1") {
-		let allSounds = loader.loadSets(filename: dataSetsFile)
+		let allSounds = loader.loadSets(filename: dataSetsFile, device: selectedDevice)
 		soundsByDevice = []
 		soundsByDevice = allSounds[formatSet(setName: newSet)] ?? []
 	}
