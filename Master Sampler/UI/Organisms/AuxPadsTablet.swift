@@ -24,6 +24,16 @@ struct AuxiliariesPadsTablet: View {
 		self._selectedDevice = selectedDevice
 	}
 
+	/// Looks up the pad label from SoundRepository (single source of truth).
+	private func padText(for trackName: String) -> String {
+		SoundRepository.shared.text(for: selectedDevice, name: trackName)
+	}
+
+	/// Looks up the volume from SoundRepository (single source of truth).
+	private func padVolume(for trackName: String) -> Float {
+		SoundRepository.shared.volume(for: selectedDevice, name: trackName)
+	}
+
 	var body: some View {
 		VStack (spacing: isiPad ? 10 : 4) {
 			BlockTitle(text: "Auxiliaries")
@@ -39,59 +49,59 @@ struct AuxiliariesPadsTablet: View {
 					)
 					Pad(
 						trackName: "dv14_applause",
-						padText: "Applause",
+						padText: padText(for: "dv14_applause"),
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.97),
+						padVolume: .constant(padVolume(for: "dv14_applause")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv14_conga_reverb_1",
-						padText: "Conga Reverb",
+						padText: padText(for: "dv14_conga_reverb_1"),
 						padIndex: "19",
 						padDevice: $selectedDevice,
-						padVolume: .constant(1.0),
+						padVolume: .constant(padVolume(for: "dv14_conga_reverb_1")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv14_jungle_1",
-						padText: "Jungle",
+						padText: padText(for: "dv14_jungle_1"),
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.98),
+						padVolume: .constant(padVolume(for: "dv14_jungle_1")),
 						padSize: padSize
 					)
 				case .dv5:
 					Pad(
 						trackName: "dv5_dog_1",
-						padText: "Dog [1]",
+						padText: padText(for: "dv5_dog_1"),
 						padIndex: "17",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.975),
+						padVolume: .constant(padVolume(for: "dv5_dog_1")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_dog_1_x2",
-						padText: "Dog_x2 [1]",
+						padText: padText(for: "dv5_dog_1_x2"),
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.945),
+						padVolume: .constant(padVolume(for: "dv5_dog_1_x2")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_vocal_ahh_4",
-						padText: "¡Ahh! [4]",
+						padText: padText(for: "dv5_vocal_ahh_4"),
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.955),
+						padVolume: .constant(padVolume(for: "dv5_vocal_ahh_4")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv5_dog_10",
-						padText: "Dog [10]",
+						padText: padText(for: "dv5_dog_10"),
 						padIndex: "15",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.8),
+						padVolume: .constant(padVolume(for: "dv5_dog_10")),
 						padSize: padSize
 					)
 				case .dv55:
@@ -104,26 +114,26 @@ struct AuxiliariesPadsTablet: View {
 					)
 					Pad(
 						trackName: "dv55_vocal_11",
-						padText: "Vocal [11]",
+						padText: padText(for: "dv55_vocal_11"),
 						padIndex: "19",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.96),
+						padVolume: .constant(padVolume(for: "dv55_vocal_11")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv55_cuica_2",
-						padText: "Cuica [2]",
+						padText: padText(for: "dv55_cuica_2"),
 						padIndex: "14",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.8),
+						padVolume: .constant(padVolume(for: "dv55_cuica_2")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dv55_siren_stab_2",
-						padText: "Siren Stab [2]",
+						padText: padText(for: "dv55_siren_stab_2"),
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.82),
+						padVolume: .constant(padVolume(for: "dv55_siren_stab_2")),
 						padSize: padSize
 					)
 				case .dvj:
@@ -136,26 +146,26 @@ struct AuxiliariesPadsTablet: View {
 					)
 					Pad(
 						trackName: "dvj_eagle_2",
-						padText: "Eagle [2]",
+						padText: padText(for: "dvj_eagle_2"),
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.98),
+						padVolume: .constant(padVolume(for: "dvj_eagle_2")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dvj_vocal_ahh_1",
-						padText: "¡Ahh! [1]",
+						padText: padText(for: "dvj_vocal_ahh_1"),
 						padIndex: "19",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.82),
+						padVolume: .constant(padVolume(for: "dvj_vocal_ahh_1")),
 						padSize: padSize
 					)
 					Pad(
 						trackName: "dvj_cowboy_3",
-						padText: "Cowboy [3]",
+						padText: padText(for: "dvj_cowboy_3"),
 						padIndex: "20",
 						padDevice: $selectedDevice,
-						padVolume: .constant(0.99),
+						padVolume: .constant(padVolume(for: "dvj_cowboy_3")),
 						padSize: padSize
 					)
 				default:
