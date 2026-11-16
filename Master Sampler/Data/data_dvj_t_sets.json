@@ -1,387 +1,72 @@
 {
-	"set_1": [
-		{
-			"name": "dvj_timbal_3",
-			"text": "Timbal [3]",
-			"device": "dvj",
-			"volume": 1.3
-		},
-		{
-			"name": "dvj_timbal_2",
-			"text": "Timbal [2]",
-			"device": "dvj",
-			"volume": 1.1
-		},
-		{
-			"name": "dvj_timbal_1",
-			"text": "Timbal [1]",
-			"device": "dvj",
-			"volume": 1.0
-		},
-
-		{
-			"name": "dvj_cymbal_2",
-			"text": "Cymbal [2]",
-			"device": "dv55",
-			"volume": 0.965
-		},
-		{
-			"name": "dvj_vocal_hee_1",
-			"text": "¡Hee! [1]",
-			"device": "dvj",
-			"volume": 0.84
-		},
-		{
-			"name": "dvj_handclap_2",
-			"text": "Hand Clap [2]",
-			"device": "dvj",
-			"volume": 0.84
-		},
-
-		{
-			"name": "dvj_chiptune_1",
-			"text": "Chiptune [1]",
-			"device": "dvj",
-			"volume": 0.72
-		},
-		{
-			"name": "dvj_vocal_wow_1",
-			"text": "¡Wow! [1]",
-			"device": "dvj",
-			"volume": 0.9
-		},
-		{
-			"name": "dvj_blip_8",
-			"text": "Blip [8]",
-			"device": "dvj",
-			"volume": 1.0
-		},
-
-		{
-			"name": "dvj_applause_1",
-			"text": "Applause",
-			"device": "dvj",
-			"volume": 0.985
-		},
-		{
-			"name": "dvj_vocal_waw",
-			"text": "¡Waw!",
-			"device": "dvj",
-			"volume": 1.0
-		},
-		{
-			"name": "dvj_cuica_1",
-			"text": "Cuica [1]",
-			"device": "dvj",
-			"volume": 0.965
-		}
-	],
-	"set_2": [
-		{
-			"name": "dvj_tom_4",
-			"text": "Tom [4]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-		{
-			"name": "dvj_tom_3",
-			"text": "Tom [3]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-		{
-			"name": "dvj_tom_2",
-			"text": "Tom [2]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-
-		{
-			"name": "dvj_cymbal_1",
-			"text": "Cymbal [1]",
-			"device": "dv55",
-			"volume": 0.995
-		},
-		{
-			"name": "dvj_chiptune_4",
-			"text": "Chiptune [2]",
-			"device": "dvj",
-			"volume": 0.7
-		},
-		{
-			"name": "dvj_synth_17",
-			"text": "Synth [17]",
-			"device": "dvj",
-			"volume": 1.0
-		},
-
-		{
-			"name": "dvj_vocal_go_1",
-			"text": "¡Go! [1]",
-			"device": "dvj",
-			"volume": 1.0
-		},
-		{
-			"name": "dvj_vocal_hee_4",
-			"text": "¡Hee! [4]",
-			"device": "dvj",
-			"volume": 0.92
-		},
-		{
-			"name": "dvj_vocal_hoo_1",
-			"text": "¡Hoo! [1]",
-			"device": "dvj",
-			"volume": 1.0
-		},
-
-		{
-			"name": "dvj_vocal_go_3",
-			"text": "¡Go! [3]",
-			"device": "dvj",
-			"volume": 0.9
-		},
-		{
-			"name": "dvj_vocal_uhh_2",
-			"text": "¡Uhh! [2]",
-			"device": "dvj",
-			"volume": 1.0
-		},
-		{
-			"name": "dvj_cuica_2",
-			"text": "Cuica [2]",
-			"device": "dvj",
-			"volume": 0.965
-		}
-	],
-	"set_3": [
-		{
-			"name": "dvj_timbal_6",
-			"text": "Timbal [6]",
-			"device": "dvj",
-			"volume": 1.1
-		},
-		{
-			"name": "dvj_timbal_5",
-			"text": "Timbal [5]",
-			"device": "dvj",
-			"volume": 1.1
-		},
-		{
-			"name": "dvj_timbal_4",
-			"text": "Timbal [4]",
-			"device": "dvj",
-			"volume": 1.1
-		},
-
-		{
-			"name": "dvj_cymbal_3",
-			"text": "Cymbal [3]",
-			"device": "dv55",
-			"volume": 0.965
-		},
-		{
-			"name": "dvj_synth_7",
-			"text": "Synth [7]",
-			"device": "dvj",
-			"volume": 0.985
-		},
-		{
-			"name": "dvj_handclap_5",
-			"text": "Hand Clap [5]",
-			"device": "dvj",
-			"volume": 0.85
-		},
-
-		{
-			"name": "dvj_vocal_come_on_5",
-			"text": "¡Come On! [5]",
-			"device": "dvj",
-			"volume": 0.91
-		},
-		{
-			"name": "dvj_vocal_hey_3",
-			"text": "¡Hey! [3]",
-			"device": "dvj",
-			"volume": 0.92
-		},
-		{
-			"name": "dvj_chiptune_3",
-			"text": "Chiptune [3]",
-			"device": "dvj",
-			"volume": 0.8
-		},
-
-		{
-			"name": "dvj_vocal_get_up",
-			"text": "¡Get up!",
-			"device": "dvj",
-			"volume": 0.94
-		},
-		{
-			"name": "dvj_vocal_hoo_3",
-			"text": "¡Hoo! [3]",
-			"device": "dvj",
-			"volume": 0.75
-		},
-		{
-			"name": "dvj_reverb_1",
-			"text": "Perc Reverb [1]",
-			"device": "dvj",
-			"volume": 1.0
-		}
-	],
-	"set_4": [
-		{
-			"name": "dvj_tom_8",
-			"text": "Tom [8]",
-			"device": "dvj",
-			"volume": 1.1
-		},
-		{
-			"name": "dvj_tom_7",
-			"text": "Tom [7]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-		{
-			"name": "dvj_tom_5",
-			"text": "Tom [5]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-
-		{
-			"name": "dvj_cymbal_4",
-			"text": "Cymbal [4]",
-			"device": "dv55",
-			"volume": 0.965
-		},
-		{
-			"name": "dvj_vocal_hah_1",
-			"text": "¡Hah!",
-			"device": "dvj",
-			"volume": 0.985
-		},
-		{
-			"name": "dvj_handclap_3",
-			"text": "Hand Clap [3]",
-			"device": "dvj",
-			"volume": 0.98
-		},
-
-		{
-			"name": "dvj_vocal_uhh_1",
-			"text": "¡Uhh! [1]",
-			"device": "dvj",
-			"volume": 0.8
-		},
-		{
-			"name": "dvj_synth_3",
-			"text": "Synth [3]",
-			"device": "dvj",
-			"volume": 0.995
-		},
-		{
-			"name": "dvj_chiptune_2",
-			"text": "Chiptune [2]",
-			"device": "dvj",
-			"volume": 0.7
-		},
-
-		{
-			"name": "dvj_vocal_wow_6",
-			"text": "¡Wow! [6]",
-			"device": "dvj",
-			"volume": 0.8
-		},
-		{
-			"name": "dvj_eagle_2",
-			"text": "Eagle [2]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-		{
-			"name": "dvj_dog_5",
-			"text": "Dog [5]",
-			"device": "dvj",
-			"volume": 1.0
-		}
-	],
-	"set_5": [
-		{
-			"name": "dvj_alarm_1",
-			"text": "Alarm [1]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-		{
-			"name": "dvj_big_band_1",
-			"text": "Big Band [1]",
-			"device": "dvj",
-			"volume": 0.97
-		},
-		{
-			"name": "dvj_vocal_come_on_1",
-			"text": "¡Come! [1]",
-			"device": "dvj",
-			"volume": 1.2
-		},
-
-		{
-			"name": "dvj_vocal_hoo_2",
-			"text": "¡Hoo! [2]",
-			"device": "dvj",
-			"volume": 0.99
-		},
-		{
-			"name": "dvj_buzzer_2",
-			"text": "Buzzer [2]",
-			"device": "dvj",
-			"volume": 0.975
-		},
-		{
-			"name": "dvj_vocal_vap",
-			"text": "¡Vap! [1]",
-			"device": "dvj",
-			"volume": 1.1
-		},
-
-		{
-			"name": "dvj_vocal_hit_it",
-			"text": "¡Hit It!",
-			"device": "dvj",
-			"volume": 1.0
-		},
-		{
-			"name": "dvj_reverb_2",
-			"text": "Perc Reverb [2]",
-			"device": "dvj",
-			"volume": 1.0
-		},
-		{
-			"name": "dvj_finger_snap_1",
-			"text": "Finger Snap [1]",
-			"device": "dvj",
-			"volume": 0.97
-		},
-
-		{
-			"name": "dvj_kick_1",
-			"text": "Kick [1]",
-			"device": "dvj",
-			"volume": 0.98
-		},
-		{
-			"name": "dvj_vocal_1234",
-			"text": "¡1234!",
-			"device": "dvj",
-			"volume": 1.2
-		},
-		{
-			"name": "dvj_bark_1",
-			"text": "Bark [1]",
-			"device": "dvj",
-			"volume": 0.88
-		}
-	]
+  "set_1": [
+    "dvj_timbal_3",
+    "dvj_timbal_2",
+    "dvj_timbal_1",
+    "dvj_cymbal_2",
+    "dvj_vocal_hee_1",
+    "dvj_handclap_2",
+    "dvj_chiptune_1",
+    "dvj_vocal_wow_1",
+    "dvj_blip_8",
+    "dvj_applause_1",
+    "dvj_vocal_waw",
+    "dvj_cuica_1"
+  ],
+  "set_2": [
+    "dvj_tom_4",
+    "dvj_tom_3",
+    "dvj_tom_2",
+    "dvj_cymbal_1",
+    "dvj_chiptune_4",
+    "dvj_synth_17",
+    "dvj_vocal_go_1",
+    "dvj_vocal_hee_4",
+    "dvj_vocal_hoo_1",
+    "dvj_vocal_go_3",
+    "dvj_vocal_uhh_2",
+    "dvj_cuica_2"
+  ],
+  "set_3": [
+    "dvj_timbal_6",
+    "dvj_timbal_5",
+    "dvj_timbal_4",
+    "dvj_cymbal_3",
+    "dvj_synth_7",
+    "dvj_handclap_5",
+    "dvj_vocal_come_on_5",
+    "dvj_vocal_hey_3",
+    "dvj_chiptune_3",
+    "dvj_vocal_get_up",
+    "dvj_vocal_hoo_3",
+    "dvj_reverb_1"
+  ],
+  "set_4": [
+    "dvj_tom_8",
+    "dvj_tom_7",
+    "dvj_tom_5",
+    "dvj_cymbal_4",
+    "dvj_vocal_hah_1",
+    "dvj_handclap_3",
+    "dvj_vocal_uhh_1",
+    "dvj_synth_3",
+    "dvj_chiptune_2",
+    "dvj_vocal_wow_6",
+    "dvj_eagle_2",
+    "dvj_dog_5"
+  ],
+  "set_5": [
+    "dvj_alarm_1",
+    "dvj_big_band_1",
+    "dvj_vocal_come_on_1",
+    "dvj_vocal_hoo_2",
+    "dvj_buzzer_2",
+    "dvj_vocal_vap",
+    "dvj_vocal_hit_it",
+    "dvj_reverb_2",
+    "dvj_finger_snap_1",
+    "dvj_kick_1",
+    "dvj_vocal_1234",
+    "dvj_bark_1"
+  ]
 }
