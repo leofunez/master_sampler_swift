@@ -78,18 +78,22 @@ class SoundsLoader: ObservableObject {
 		return allSounds
 	}
 	
-	func loadSets(filename: DEVICE_SETS_FILES_ENUM = .dv14_data_sets) -> [String: [SoundModel]] {
+	func loadSets(
+		filename: DEVICE_SETS_FILES_ENUM = .dv14_data_sets,
+		device: DeviceModel = .dv14
+	) -> [String: [SoundModel]] {
 		guard let url = Bundle.main.url(
 			forResource: filename.rawValue,
 			withExtension: "json"
 		) else {
-			print("File \(self.fileNameBySet.rawValue).json not found in bundle")
+			print("File \(filename.rawValue).json not found in bundle")
 			return [:]
 		}
 
-		// Return cached decode if we already parsed this file.
+		// Return cached decode if we already parsed this file for this device.
+		let cacheKey = "\(filename.rawValue)|\(device.rawValue)"
 		Self.cacheLock.lock()
-		if let cached = Self.decodedSets[filename.rawValue] {
+		if let cached = Self.decodedSets[cacheKey] {
 			Self.cacheLock.unlock()
 			return cached
 		}
@@ -97,10 +101,17 @@ class SoundsLoader: ObservableObject {
 
 		do {
 			let data = try Data(contentsOf: url)
-			let decodedSounds = try JSONDecoder().decode([String: [SoundModel]].self, from: data)
+			// Sets files now contain name-only arrays: ["set_1": ["dv14_tom_5", ...]]
+			let decodedNames = try JSONDecoder().decode([String: [String]].self, from: data)
+
+			// Resolve each name to a full SoundModel via SoundRepository (single source of truth).
+			let repo = SoundRepository.shared
+			let decodedSounds: [String: [SoundModel]] = decodedNames.mapValues { names in
+				names.compactMap { repo.sound(for: device, name: $0) }
+			}
 
 			Self.cacheLock.lock()
-			Self.decodedSets[filename.rawValue] = decodedSounds
+			Self.decodedSets[cacheKey] = decodedSounds
 			Self.cacheLock.unlock()
 
 			soundsSets = decodedSounds
