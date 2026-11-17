@@ -187,7 +187,7 @@ struct MakerView: View {
 
 	var body: some View {
 		VStack(spacing: 5) {
-			BlockTitle(text: "Custom Sampler")
+			BlockTitle(text: "Maker Pads")
 
 			GeometryReader { geometry in
 				let screenWidth = geometry.size.width
