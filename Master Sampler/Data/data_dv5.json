@@ -291,37 +291,37 @@
 		"name": "dv5_vocal_woof_1",
 		"text": "¡Woof! [1]",
 		"device": "dv5",
-		"volume": 0.95
+		"volume": 0.85
 	},
 	{
 		"name": "dv5_vocal_woof_2",
 		"text": "¡Woof! [2]",
 		"device": "dv5",
-		"volume": 0.95
+		"volume": 0.85
 	},
 	{
 		"name": "dv5_vocal_woof_3",
 		"text": "¡Woof! [3]",
 		"device": "dv5",
-		"volume": 0.95
+		"volume": 0.85
 	},
 	{
 		"name": "dv5_vocal_woof_4",
 		"text": "¡Woof! [4]",
 		"device": "dv5",
-		"volume": 0.95
+		"volume": 0.85
 	},
 	{
 		"name": "dv5_vocal_woof_5",
 		"text": "¡Woof! [5]",
 		"device": "dv5",
-		"volume": 0.95
+		"volume": 0.85
 	},
 	{
 		"name": "dv5_vocal_woof_6",
 		"text": "¡Woof! [6]",
 		"device": "dv5",
-		"volume": 0.95
+		"volume": 0.85
 	},
 	{
 		"name": "dv5_bark_1",
