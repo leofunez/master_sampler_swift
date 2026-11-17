@@ -1,5 +1,35 @@
 [
 	{
+		"name": "dvcz_count_1",
+		"text": "¡One!",
+		"device": "dvcz",
+		"volume": 1.0
+	},
+	{
+		"name": "dvcz_count_2",
+		"text": "¡Two!",
+		"device": "dvcz",
+		"volume": 1.0
+	},
+	{
+		"name": "dvcz_count_3",
+		"text": "!Three!",
+		"device": "dvcz",
+		"volume": 1.0
+	},
+	{
+		"name": "dvcz_count_4",
+		"text": "¡Four!",
+		"device": "dvcz",
+		"volume": 1.0
+	},
+	{
+		"name": "dvcz_counter",
+		"text": "Counter",
+		"device": "dvcz",
+		"volume": 1.0
+	},
+	{
 		"name": "dvcz_tom_digi_1",
 		"text": "Digi-Tom [1]",
 		"device": "dvcz",
