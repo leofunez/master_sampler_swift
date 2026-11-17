@@ -37,7 +37,7 @@
 	},
 	{
 		"name": "dv9_clap",
-		"text": "Hand Claps",
+		"text": "Handclap",
 		"device": "dv14",
 		"volume": 1.0
 	},

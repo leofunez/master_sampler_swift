@@ -231,7 +231,7 @@
 		"name": "dv14_car_horn_1",
 		"text": "Car Horn [1]",
 		"device": "dv14",
-		"volume": 0.80
+		"volume": 0.85
 	},
 	{
 		"name": "dv14_car_horn_2",
@@ -577,55 +577,55 @@
 	},
 	{
 		"name": "dv14_handclap_1",
-		"text": "Hand Clap [1]",
+		"text": "Handclap [1]",
 		"device": "dv14",
 		"volume": 1.2
 	},
 	{
 		"name": "dv14_handclap_2",
-		"text": "Hand Clap [2]",
+		"text": "Handclap [2]",
 		"device": "dv14",
 		"volume": 0.9
 	},
 	{
 		"name": "dv14_handclap_3",
-		"text": "Hand Clap [3]",
+		"text": "Handclap [3]",
 		"device": "dv14",
 		"volume": 0.9
 	},
 	{
 		"name": "dv14_handclap_4",
-		"text": "Hand Clap [4]",
+		"text": "Handclap [4]",
 		"device": "dv14",
 		"volume": 1.2
 	},
 	{
 		"name": "dv14_handclap_5",
-		"text": "Hand Clap [5]",
+		"text": "Handclap [5]",
 		"device": "dv14",
 		"volume": 1.0
 	},
 	{
 		"name": "dv14_handclap_6",
-		"text": "Hand Clap [6]",
+		"text": "Handclap [6]",
 		"device": "dv14",
 		"volume": 0.97
 	},
 	{
 		"name": "dv14_handclap_7",
-		"text": "Hand Clap [7]",
+		"text": "Handclap [7]",
 		"device": "dv14",
 		"volume": 0.97
 	},
 	{
 		"name": "dv14_handclap_8",
-		"text": "Hand Clap [8]",
+		"text": "Handclap [8]",
 		"device": "dv14",
 		"volume": 0.85
 	},
 	{
 		"name": "dv14_handclap_9",
-		"text": "Hand Clap [9]",
+		"text": "Handclap [9]",
 		"device": "dv14",
 		"volume": 0.85
 	},

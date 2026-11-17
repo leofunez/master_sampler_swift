@@ -255,37 +255,37 @@
 		"name": "dv5_vocal_pong_1",
 		"text": "¡Pong! [1]",
 		"device": "dv5",
-		"volume": 0.9
+		"volume": 0.8
 	},
 	{
 		"name": "dv5_vocal_pong_2",
 		"text": "¡Pong! [2]",
 		"device": "dv5",
-		"volume": 0.9
+		"volume": 0.8
 	},
 	{
 		"name": "dv5_vocal_pong_3",
 		"text": "¡Pong! [3]",
 		"device": "dv5",
-		"volume": 0.9
+		"volume": 0.8
 	},
 	{
 		"name": "dv5_vocal_pong_4",
 		"text": "¡Pong! [4]",
 		"device": "dv5",
-		"volume": 0.9
+		"volume": 0.8
 	},
 	{
 		"name": "dv5_vocal_pong_5",
 		"text": "¡Pong! [5]",
 		"device": "dv5",
-		"volume": 0.9
+		"volume": 0.8
 	},
 	{
 		"name": "dv5_vocal_pong_6",
 		"text": "¡Pong! [6]",
 		"device": "dv5",
-		"volume": 0.9
+		"volume": 0.8
 	},
 	{
 		"name": "dv5_vocal_woof_1",

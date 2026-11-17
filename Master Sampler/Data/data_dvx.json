@@ -271,61 +271,61 @@
 	},
 	{
 		"name": "dvx_clap_1",
-		"text": "Hand Clap [1]",
+		"text": "Handclap [1]",
 		"device": "dvx",
 		"volume": 0.97
 	},
 	{
 		"name": "dvx_clap_2",
-		"text": "Hand Clap [2]",
+		"text": "Handclap [2]",
 		"device": "dvx",
 		"volume": 0.99
 	},
 	{
 		"name": "dvx_clap_3",
-		"text": "Hand Clap [3]",
+		"text": "Handclap [3]",
 		"device": "dvx",
 		"volume": 1.0
 	},
 	{
 		"name": "dvx_clap_4",
-		"text": "Hand Clap [4]",
+		"text": "Handclap [4]",
 		"device": "dvx",
 		"volume": 1.0
 	},
 	{
 		"name": "dvx_clap_5",
-		"text": "Hand Clap [5]",
+		"text": "Handclap [5]",
 		"device": "dvx",
 		"volume": 0.97
 	},
 	{
 		"name": "dvx_clap_6",
-		"text": "Hand Clap [6]",
+		"text": "Handclap [6]",
 		"device": "dvx",
 		"volume": 0.97
 	},
 	{
 		"name": "dvx_clap_7",
-		"text": "Hand Clap [7]",
+		"text": "Handclap [7]",
 		"device": "dvx",
 		"volume": 0.97
 	},
 	{
 		"name": "dvx_clap_8",
-		"text": "Hand Clap [8]",
+		"text": "Handclap [8]",
 		"device": "dvx",
 		"volume": 0.98
 	},
 	{
 		"name": "dvx_clap_9",
-		"text": "Hand Clap [9]",
+		"text": "Handclap [9]",
 		"device": "dvx",
 		"volume": 0.98
 	},
 	{
 		"name": "dvx_clap_10",
-		"text": "Hand Clap [10]",
+		"text": "Handclap [10]",
 		"device": "dvx",
 		"volume": 1.0
 	},

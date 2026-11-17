@@ -375,19 +375,19 @@
 		"name": "dvj_vocal_whip_1",
 		"text": "¡Whip! [1]",
 		"device": "dvj",
-		"volume": 0.96
+		"volume": 0.92
 	},
 	{
 		"name": "dvj_vocal_whip_2",
 		"text": "¡Whip! [2]",
 		"device": "dvj",
-		"volume": 0.96
+		"volume": 0.92
 	},
 	{
 		"name": "dvj_vocal_whip_3",
 		"text": "¡Whip! [3]",
 		"device": "dvj",
-		"volume": 0.96
+		"volume": 0.92
 	},
 	{
 		"name": "dvj_vocal_wow_1",
@@ -687,13 +687,13 @@
 		"name": "dvj_cowbell_1",
 		"text": "Cowbell [1]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_cowbell_2",
 		"text": "Cowbell [2]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_cowbell_3",
@@ -705,7 +705,7 @@
 		"name": "dvj_cowbell_4",
 		"text": "Cowbell [4]",
 		"device": "dvj",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dvj_cowboy_1",
@@ -865,43 +865,43 @@
 	},
 	{
 		"name": "dvj_handclap_1",
-		"text": "Hand Clap [1]",
+		"text": "Handclap [1]",
 		"device": "dvj",
 		"volume": 0.92
 	},
 	{
 		"name": "dvj_handclap_2",
-		"text": "Hand Clap [2]",
+		"text": "Handclap [2]",
 		"device": "dvj",
 		"volume": 0.84
 	},
 	{
 		"name": "dvj_handclap_3",
-		"text": "Hand Clap [3]",
+		"text": "Handclap [3]",
 		"device": "dvj",
 		"volume": 0.98
 	},
 	{
 		"name": "dvj_handclap_4",
-		"text": "Hand Clap [4]",
+		"text": "Handclap [4]",
 		"device": "dvj",
 		"volume": 1.0
 	},
 	{
 		"name": "dvj_handclap_5",
-		"text": "Hand Clap [5]",
+		"text": "Handclap [5]",
 		"device": "dvj",
 		"volume": 0.85
 	},
 	{
 		"name": "dvj_handclap_6",
-		"text": "Hand Clap [6]",
+		"text": "Handclap [6]",
 		"device": "dvj",
 		"volume": 1.0
 	},
 	{
 		"name": "dvj_handclap_7",
-		"text": "Hand Clap [7]",
+		"text": "Handclap [7]",
 		"device": "dvj",
 		"volume": 1.0
 	},
@@ -1179,19 +1179,19 @@
 		"name": "dvj_stick_1",
 		"text": "Stick [1]",
 		"device": "dvj",
-		"volume": 2.2
+		"volume": 1.5
 	},
 	{
 		"name": "dvj_stick_2",
 		"text": "Stick [2]",
 		"device": "dvj",
-		"volume": 2.0
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_stick_3",
 		"text": "Stick [3]",
 		"device": "dvj",
-		"volume": 2.0
+		"volume": 1.5
 	},
 	{
 		"name": "dvj_synth_1",

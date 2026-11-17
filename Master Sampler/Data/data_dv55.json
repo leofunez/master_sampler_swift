@@ -75,19 +75,19 @@
 		"name": "dv55_bamboo_1",
 		"text": "Bamboo [1]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv55_bamboo_2",
 		"text": "Bamboo [2]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv55_bamboo_3",
 		"text": "Bamboo [3]",
 		"device": "dv55",
-		"volume": 1.0
+		"volume": 0.985
 	},
 	{
 		"name": "dv55_bongo_1",
@@ -201,7 +201,7 @@
 		"name": "dv55_cowbell_3",
 		"text": "Cowbell [3]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_cowbell_4",
@@ -355,55 +355,55 @@
 	},
 	{
 		"name": "dv55_handclap_1",
-		"text": "Hand Clap [1]",
+		"text": "Handclap [1]",
 		"device": "dv55",
 		"volume": 0.99
 	},
 	{
 		"name": "dv55_handclap_2",
-		"text": "Hand Clap [2]",
+		"text": "Handclap [2]",
 		"device": "dv55",
 		"volume": 1.0
 	},
 	{
 		"name": "dv55_handclap_3",
-		"text": "Hand Clap [3]",
+		"text": "Handclap [3]",
 		"device": "dv55",
 		"volume": 1.0
 	},
 	{
 		"name": "dv55_handclap_4",
-		"text": "Hand Clap [4]",
+		"text": "Handclap [4]",
 		"device": "dv55",
 		"volume": 0.94
 	},
 	{
 		"name": "dv55_handclap_5",
-		"text": "Hand Clap [5]",
+		"text": "Handclap [5]",
 		"device": "dv55",
 		"volume": 1.3
 	},
 	{
 		"name": "dv55_handclap_6",
-		"text": "Hand Clap [6]",
+		"text": "Handclap [6]",
 		"device": "dv55",
 		"volume": 0.92
 	},
 	{
 		"name": "dv55_handclap_7",
-		"text": "Hand Clap [7]",
+		"text": "Handclap [7]",
 		"device": "dv55",
 		"volume": 0.98
 	},
 	{
 		"name": "dv55_handclap_8",
-		"text": "Hand Clap [8]",
+		"text": "Handclap [8]",
 		"device": "dv55",
 		"volume": 0.92
 	},
 	{
 		"name": "dv55_handclap_10",
-		"text": "Hand Clap [9]",
+		"text": "Handclap [9]",
 		"device": "dv55",
 		"volume": 1.2
 	},
