@@ -255,7 +255,7 @@
 		"name": "dvj_vocal_hoo_3",
 		"text": "¡Hoo! [3]",
 		"device": "dvj",
-		"volume": 0.975
+		"volume": 0.8
 	},
 	{
 		"name": "dvj_vocal_hoo_4",
@@ -426,6 +426,24 @@
 		"volume": 0.8
 	},
 	{
+		"name": "dvj_vocal_wow_7",
+		"text": "¡Wow! [7]",
+		"device": "dvj",
+		"volume": 0.7
+	},
+	{
+		"name": "dvj_vocal_wow_8",
+		"text": "¡Wow! [8]",
+		"device": "dvj",
+		"volume": 0.7
+	},
+	{
+		"name": "dvj_vocal_wow_9",
+		"text": "¡Wow! [9]",
+		"device": "dvj",
+		"volume": 0.7
+	},
+	{
 		"name": "dvj_vocal_yeah_1",
 		"text": "¡Yeah! [1]",
 		"device": "dvj",
@@ -442,6 +460,12 @@
 		"text": "¡Yeah! [3]",
 		"device": "dvj",
 		"volume": 0.98
+	},
+	{
+		"name": "dvj_vocal_yeah_4",
+		"text": "¡Yeah! [4]",
+		"device": "dvj",
+		"volume": 0.8
 	},
 	{
 		"name": "dvj_agogo_1",
@@ -735,7 +759,7 @@
 		"name": "dvj_cuica_2",
 		"text": "Cuica [2]",
 		"device": "dvj",
-		"volume": 0.965
+		"volume": 0.94
 	},
 	{
 		"name": "dvj_cuica_3",

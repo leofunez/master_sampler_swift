@@ -3,27 +3,33 @@
     "dvj_timbal_3",
     "dvj_timbal_2",
     "dvj_timbal_1",
+
     "dvj_cymbal_2",
     "dvj_vocal_hee_1",
     "dvj_handclap_2",
-    "dvj_chiptune_1",
-    "dvj_vocal_wow_1",
-    "dvj_blip_8",
-    "dvj_applause_1",
-    "dvj_vocal_waw",
-    "dvj_cuica_1"
+
+	"dvj_chiptune_1",
+	"dvj_vocal_wow_9",
+	"dvj_vocal_whip_3",
+
+	"dvj_applause_1",
+	"dvj_vocal_waw",
+	"dvj_cuica_1"
   ],
   "set_2": [
     "dvj_tom_4",
     "dvj_tom_3",
     "dvj_tom_2",
+
     "dvj_cymbal_1",
     "dvj_chiptune_4",
     "dvj_synth_17",
-    "dvj_vocal_go_1",
+
+	"dvj_vocal_go_1",
     "dvj_vocal_hee_4",
     "dvj_vocal_hoo_1",
-    "dvj_vocal_go_3",
+    
+	"dvj_vocal_hoo_3",
     "dvj_vocal_uhh_2",
     "dvj_cuica_2"
   ],
@@ -31,41 +37,50 @@
     "dvj_timbal_6",
     "dvj_timbal_5",
     "dvj_timbal_4",
+
     "dvj_cymbal_3",
-    "dvj_synth_7",
-    "dvj_handclap_5",
-    "dvj_vocal_come_on_5",
-    "dvj_vocal_hey_3",
-    "dvj_chiptune_3",
-    "dvj_vocal_get_up",
-    "dvj_vocal_hoo_3",
-    "dvj_reverb_1"
+	"dvj_vocal_yeah_4",
+	"dvj_synth_7",
+
+	"dvj_vocal_come_on_5",
+	"dvj_vocal_hey_3",
+	"dvj_handclap_2",
+
+	"dvj_reverb_1",
+	"dvj_vocal_get_up",
+	"dvj_chiptune_3"
   ],
   "set_4": [
     "dvj_tom_8",
     "dvj_tom_7",
     "dvj_tom_5",
-    "dvj_cymbal_4",
+
+    "dvj_cymbal_1",
     "dvj_vocal_hah_1",
-    "dvj_handclap_3",
-    "dvj_vocal_uhh_1",
+	"dvj_handclap_3",
+
+	"dvj_vocal_uhh_1",
     "dvj_synth_3",
     "dvj_chiptune_2",
-    "dvj_vocal_wow_6",
-    "dvj_eagle_2",
-    "dvj_dog_5"
+    
+	"dvj_vocal_wow_6",
+    "dvj_dog_5",
+	"dvj_laser_3",
   ],
   "set_5": [
     "dvj_alarm_1",
     "dvj_big_band_1",
     "dvj_vocal_come_on_1",
+
     "dvj_vocal_hoo_2",
     "dvj_buzzer_2",
     "dvj_vocal_vap",
-    "dvj_vocal_hit_it",
+
+	"dvj_vocal_hit_it",
     "dvj_reverb_2",
     "dvj_finger_snap_1",
-    "dvj_kick_1",
+
+	"dvj_kick_1",
     "dvj_vocal_1234",
     "dvj_bark_1"
   ]
