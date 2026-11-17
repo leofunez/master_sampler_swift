@@ -609,7 +609,7 @@
 		"name": "dv55_reverb_3",
 		"text": "Reverb [3]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv55_rimshot_1",
