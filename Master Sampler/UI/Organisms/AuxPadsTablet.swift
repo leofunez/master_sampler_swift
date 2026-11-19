@@ -50,7 +50,7 @@ struct AuxiliariesPadsTablet: View {
 					Pad(
 						trackName: "dv14_applause",
 						padText: padText(for: "dv14_applause"),
-						padIndex: "20",
+						padIndex: "18",
 						padDevice: $selectedDevice,
 						padVolume: .constant(padVolume(for: "dv14_applause")),
 						padSize: padSize
@@ -66,7 +66,7 @@ struct AuxiliariesPadsTablet: View {
 					Pad(
 						trackName: "dv14_jungle_1",
 						padText: padText(for: "dv14_jungle_1"),
-						padIndex: "18",
+						padIndex: "20",
 						padDevice: $selectedDevice,
 						padVolume: .constant(padVolume(for: "dv14_jungle_1")),
 						padSize: padSize
@@ -91,7 +91,7 @@ struct AuxiliariesPadsTablet: View {
 					Pad(
 						trackName: "dv5_vocal_ahh_4",
 						padText: padText(for: "dv5_vocal_ahh_4"),
-						padIndex: "14",
+						padIndex: "19",
 						padDevice: $selectedDevice,
 						padVolume: .constant(padVolume(for: "dv5_vocal_ahh_4")),
 						padSize: padSize
@@ -99,7 +99,7 @@ struct AuxiliariesPadsTablet: View {
 					Pad(
 						trackName: "dv5_dog_10",
 						padText: padText(for: "dv5_dog_10"),
-						padIndex: "15",
+						padIndex: "20",
 						padDevice: $selectedDevice,
 						padVolume: .constant(padVolume(for: "dv5_dog_10")),
 						padSize: padSize
@@ -115,7 +115,7 @@ struct AuxiliariesPadsTablet: View {
 					Pad(
 						trackName: "dv55_vocal_11",
 						padText: padText(for: "dv55_vocal_11"),
-						padIndex: "19",
+						padIndex: "18",
 						padDevice: $selectedDevice,
 						padVolume: .constant(padVolume(for: "dv55_vocal_11")),
 						padSize: padSize
@@ -123,7 +123,7 @@ struct AuxiliariesPadsTablet: View {
 					Pad(
 						trackName: "dv55_cuica_2",
 						padText: padText(for: "dv55_cuica_2"),
-						padIndex: "14",
+						padIndex: "19",
 						padDevice: $selectedDevice,
 						padVolume: .constant(padVolume(for: "dv55_cuica_2")),
 						padSize: padSize
