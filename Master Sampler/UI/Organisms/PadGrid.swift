@@ -96,7 +96,7 @@ struct PadGrid: View {
 										padText: trackText,
 										padIndex: getPadIndex(index: index), //"\(index)"
 										padDevice: $selectedDevice,
-										padVolume: $sounds[index].volume,
+										padVolume: .constant(trackVolume),
 										padSize: padSize
 									)
 								}

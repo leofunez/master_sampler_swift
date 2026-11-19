@@ -90,21 +90,20 @@ struct PadGridTablet: View {
 								spacing: gridSpacing // Vertical
 							) {
 								if sounds.count > 0 {
-									ForEach(0..<20) { index in
-										if let soundFile = sounds[safe: index] {
-											let trackName = "\(soundFile.name)"
-											let trackText = "\(soundFile.text)"
-											//let trackVolume = Float(soundFile.volume)
+									ForEach(0..<min(20, sounds.count)) { index in
+										let soundFile = sounds[index]
+										let trackName = "\(soundFile.name)"
+										let trackText = "\(soundFile.text)"
+										let trackVolume = Float(soundFile.volume)
 
-											Pad(
-												trackName: trackName,
-												padText: trackText,
-												padIndex: getPadIndex(index: index),
-												padDevice: $selectedDevice,
-												padVolume: $sounds[index].volume,
-												padSize: padSize
-											)
-										}
+										Pad(
+											trackName: trackName,
+											padText: trackText,
+											padIndex: getPadIndex(index: index),
+											padDevice: $selectedDevice,
+											padVolume: .constant(trackVolume),
+											padSize: padSize
+										)
 									}
 								}
 							}
