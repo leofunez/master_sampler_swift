@@ -297,7 +297,7 @@
 		"name": "dv14_cat_6",
 		"text": "Cat [6]",
 		"device": "dv14",
-		"volume": 0.935
+		"volume": 0.94
 	},
 	{
 		"name": "dv14_cat_7",
@@ -693,7 +693,7 @@
 		"name": "dv14_ice_cubes_2",
 		"text": "Ice Cubes [2]",
 		"device": "dv14",
-		"volume": 0.6
+		"volume": 0.64
 	},
 	{
 		"name": "dv14_jungle_1",
@@ -759,61 +759,61 @@
 		"name": "dv14_monkey_1",
 		"text": "Monkey [1]",
 		"device": "dv14",
-		"volume": 0.8
+		"volume": 0.75
 	},
 	{
 		"name": "dv14_monkey_2",
 		"text": "Monkey [2]",
 		"device": "dv14",
-		"volume": 0.95
+		"volume": 0.8
 	},
 	{
 		"name": "dv14_orchestra_1",
 		"text": "Orchestral [1]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_orchestra_2",
 		"text": "Orchestral [2]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_orchestra_3",
 		"text": "Orchestral [3]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_orchestra_4",
 		"text": "Orchestral [4]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_orchestra_5",
 		"text": "Orchestral [5]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_orchestra_6",
 		"text": "Orchestral [6]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_orchestra_7",
 		"text": "Orchestral [7]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_orchestra_8",
 		"text": "Orchestral [8]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_perc_1",
@@ -981,49 +981,49 @@
 		"name": "dv14_steel_drum_1",
 		"text": "Steel Drum [1]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_steel_drum_2",
 		"text": "Steel Drum [2]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_steel_drum_3",
 		"text": "Steel Drum [3]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_steel_drum_4",
 		"text": "Steel Drum [4]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_steel_drum_5",
 		"text": "Steel Drum [5]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_steel_drum_6",
 		"text": "Steel Drum [6]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_steel_drum_7",
 		"text": "Steel Drum [7]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_steel_drum_8",
 		"text": "Steel Drum [8]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.72
 	},
 	{
 		"name": "dv14_stick_1",

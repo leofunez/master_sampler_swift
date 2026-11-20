@@ -93,7 +93,7 @@
 		"name": "dv55_bongo_1",
 		"text": "Bongo [1]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv55_bongo_2",
@@ -111,7 +111,7 @@
 		"name": "dv55_bongo_4",
 		"text": "Bongo [4]",
 		"device": "dv55",
-		"volume": 0.985
+		"volume": 0.975
 	},
 	{
 		"name": "dv55_car_horn_1",

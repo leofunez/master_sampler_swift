@@ -30,177 +30,231 @@
 		"volume": 1.0
 	},
 	{
+		"name": "dvcl_excecutor_1",
+		"text": "Executor [1]",
+		"device": "dvcz",
+		"volume": 0.76
+	},
+	{
+		"name": "dvcl_excecutor_2",
+		"text": "Executor [2]",
+		"device": "dvcz",
+		"volume": 0.76
+	},
+	{
+		"name": "dvcl_excecutor_3",
+		"text": "Executor [3]",
+		"device": "dvcz",
+		"volume": 0.76
+	},
+	{
+		"name": "dvcl_excecutor_4",
+		"text": "Executor [4]",
+		"device": "dvcz",
+		"volume": 0.8
+	},
+	{
+		"name": "dvcl_excecutor_5",
+		"text": "Executor [5]",
+		"device": "dvcz",
+		"volume": 0.76
+	},
+	{
+		"name": "dvcl_excecutor_6",
+		"text": "Executor [6]",
+		"device": "dvcz",
+		"volume": 0.76
+	},
+	{
+		"name": "dvcl_excecutor_7",
+		"text": "Executor [7]",
+		"device": "dvcz",
+		"volume": 0.76
+	},
+	{
+		"name": "dvcl_laser_gun_1",
+		"text": "Laser Gun [1]",
+		"device": "dvcz",
+		"volume": 0.75
+	},
+	{
+		"name": "dvcl_laser_gun_2",
+		"text": "Laser Gun [2]",
+		"device": "dvcz",
+		"volume": 0.92
+	},
+	{
 		"name": "dvcz_tom_digi_1",
 		"text": "Digi-Tom [1]",
 		"device": "dvcz",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_2",
 		"text": "Digi-Tom [2]",
 		"device": "dvcz",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_3",
 		"text": "Digi-Tom [3]",
 		"device": "dvcz",
-		"volume": 0.955
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_4",
 		"text": "Digi-Tom [4]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_5",
 		"text": "Digi-Tom [5]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_6",
 		"text": "Digi-Tom [6]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_7",
 		"text": "Digi-Tom [7]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_8",
 		"text": "Digi-Tom [8]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_x2_1",
 		"text": "Digi-Tom x2 [1]",
 		"device": "dvcz",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_x2_2",
 		"text": "Digi-Tom x2 [2]",
 		"device": "dvcz",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_x2_3",
 		"text": "Digi-Tom x2 [3]",
 		"device": "dvcz",
-		"volume": 0.955
+		"volume": 0.94
 	},
 	{
 		"name": "dvcz_tom_digi_x2_4",
 		"text": "Digi-Tom x2 [4]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x2_5",
 		"text": "Digi-Tom x2 [5]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x2_6",
 		"text": "Digi-Tom x2 [6]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x2_7",
 		"text": "Digi-Tom x2 [7]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x2_8",
 		"text": "Digi-Tom x2 [8]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x3_1",
 		"text": "Digi-Tom x3 [1]",
 		"device": "dvcz",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_x3_2",
 		"text": "Digi-Tom x3 [2]",
 		"device": "dvcz",
-		"volume": 0.965
+		"volume": 0.95
 	},
 	{
 		"name": "dvcz_tom_digi_x3_3",
 		"text": "Digi-Tom x3 [3]",
 		"device": "dvcz",
-		"volume": 0.955
+		"volume": 0.94
 	},
 	{
 		"name": "dvcz_tom_digi_x3_4",
 		"text": "Digi-Tom x3 [4]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x3_5",
 		"text": "Digi-Tom x3 [5]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x3_6",
 		"text": "Digi-Tom x3 [6]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x3_7",
 		"text": "Digi-Tom x3 [7]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_x3_8",
 		"text": "Digi-Tom x3 [8]",
 		"device": "dvcz",
-		"volume": 0.945
+		"volume": 0.93
 	},
 	{
 		"name": "dvcz_tom_digi_gliss_1",
 		"text": "Digi Gliss [1]",
 		"device": "dvcz",
-		"volume": 0.96
+		"volume": 0.945
 	},
 	{
 		"name": "dvcz_tom_digi_gliss_2",
 		"text": "Digi Gliss [2]",
 		"device": "dvcz",
-		"volume": 0.96
+		"volume": 0.945
 	},
 	{
 		"name": "dvcz_tom_digi_gliss_3",
 		"text": "Digi Gliss [3]",
 		"device": "dvcz",
-		"volume": 0.96
+		"volume": 0.945
 	},
 	{
 		"name": "dvcz_tom_digi_roll_1",
 		"text": "Digi Roll [1]",
 		"device": "dvcz",
-		"volume": 0.96
+		"volume": 0.945
 	},
 	{
 		"name": "dvcz_tom_digi_roll_2",
 		"text": "Digi Roll [2]",
 		"device": "dvcz",
-		"volume": 0.96
+		"volume": 0.945
 	}
 ]
