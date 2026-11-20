@@ -17,7 +17,7 @@ struct MakerAddView: View {
 
 	@StateObject private var loader = SoundsLoader()
 
-	@State var selectedOption: DeviceModel = .dv14
+	@Binding var selectedTab: DeviceModel
 	@State var allSounds: [String: [SoundModel]] = [:]
 
 	@State private var searchText: String = ""
@@ -101,13 +101,13 @@ struct MakerAddView: View {
 	}
 	
 	let deviceAlias: [String: String] = [
-		"dv14": "Device 1",
-		"dv5" : "Device 2",
-		"dv55": "Device 3",
-		"dvj" : "Device 4",
-		"dv21": "Device 5",
-		"dvcl": "Device 6",
-		"dvcz": "Device 7",
+		"dv14": "Bank 1",
+		"dv5" : "Bank 2",
+		"dv55": "Bank 3",
+		"dvj" : "Bank 4",
+		"dv21": "Bank 5",
+		"dvcl": "Bank 6",
+		"dvcz": "Bank 7",
 	]
 
 	var body: some View {
@@ -158,7 +158,7 @@ struct MakerAddView: View {
 					TextField("", text: $searchText)
 						.textFieldStyle(.plain)
 						.foregroundColor(.white)
-						.tint(getDeviceColor[selectedOption] ?? AppColors.WHITE)
+						.tint(getDeviceColor[selectedTab] ?? AppColors.WHITE)
 						.autocorrectionDisabled()
 						.textInputAutocapitalization(.never)
 						.submitLabel(.search)
@@ -233,7 +233,7 @@ struct MakerAddView: View {
 							ForEach(options, id: \.self) { device in
 								if device.rawValue != "maker" {
 									let deviceName = device.rawValue
-									let isTabActive = selectedOption == device
+									let isTabActive = selectedTab == device
 
 									VStack {
 										CText(
@@ -249,11 +249,11 @@ struct MakerAddView: View {
 									.overlay(
 										Rectangle()
 											.frame(height: isTabActive ? 3 : 0)
-											.foregroundStyle(getDeviceColor[selectedOption] ?? AppColors.WHITE),
+											.foregroundStyle(getDeviceColor[selectedTab] ?? AppColors.WHITE),
 										alignment: .bottom
 									)
 									.onTapGesture {
-										selectedOption = device
+										selectedTab = device
 									}
 								}
 							}
@@ -282,7 +282,7 @@ struct MakerAddView: View {
 							.frame(maxWidth: .infinity, alignment: .center)
 							.padding(.top, 40)
 						} else {
-							let currentSounds = allSounds[selectedOption.rawValue] ?? []
+							let currentSounds = allSounds[selectedTab.rawValue] ?? []
 
 							CText(
 								text: "_\(currentSounds.count) sounds",

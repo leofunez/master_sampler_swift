@@ -45,6 +45,7 @@ struct MakerView: View {
 	)
 	@State private var selectedIndex: Int = 0
 	@State private var makerAddSound: Bool = false
+	@State private var selectedMakerTab: DeviceModel = .dv14
 	@State private var makerSounds: [String: [SoundModel]] = {
 		let emptySound = SoundModel(name: "", text: "", device: .dv14, volume: 0.0)
 
@@ -326,7 +327,8 @@ struct MakerView: View {
 				isPresented: $makerAddSound,
 				selectedSound: $selectedSound,
 				selectedPad: $selectedIndex,
-				selectedBank: makerSelectedSet
+				selectedBank: makerSelectedSet,
+				selectedTab: $selectedMakerTab
 			)
 			.presentationDetents([.large])
 		})
