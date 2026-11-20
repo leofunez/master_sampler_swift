@@ -50,7 +50,7 @@ struct PadMaker: View {
 			padText: padText,
 			padIndex: padIndex,
 			padDevice: .constant(padDevice),
-			padVolume: .constant(1.2),
+			padVolume: .constant(padVolume),
 			padSize: padSize
 		)
 		.onDisappear() {
