@@ -90,8 +90,7 @@ struct PadGridTablet: View {
 								spacing: gridSpacing // Vertical
 							) {
 								if sounds.count > 0 {
-									ForEach(0..<min(20, sounds.count)) { index in
-										let soundFile = sounds[index]
+									ForEach(Array(sounds.prefix(20).enumerated()), id: \.element.id) { index, soundFile in
 										let trackName = "\(soundFile.name)"
 										let trackText = "\(soundFile.text)"
 										let trackVolume = Float(soundFile.volume)
