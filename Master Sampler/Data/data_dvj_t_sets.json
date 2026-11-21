@@ -6,7 +6,7 @@
 
     "dvj_cymbal_2",
     "dvj_vocal_hee_1",
-    "dvj_handclap_2",
+    "dvj_handclap_5",
 
 	"dvj_chiptune_1",
 	"dvj_vocal_wow_9",
@@ -56,32 +56,32 @@
     "dvj_tom_5",
 
     "dvj_cymbal_1",
-    "dvj_vocal_hah_1",
-	"dvj_handclap_3",
+	"dvj_vocal_go_3",
+	"dvj_vocal_huh_1",
 
 	"dvj_vocal_uhh_1",
-    "dvj_synth_3",
-    "dvj_chiptune_2",
-    
-	"dvj_vocal_wow_6",
+	"dvj_vocal_hah_1",
+	"dvj_handclap_3",
+
+	"dvj_vocal_wow_1",
     "dvj_dog_5",
-	"dvj_laser_3",
+	"dvj_chiptune_2",
   ],
   "set_5": [
     "dvj_alarm_1",
-    "dvj_big_band_1",
-    "dvj_vocal_come_on_1",
+	"dvj_vocal_come_on_1",
+	"dvj_perc_1",
 
-    "dvj_vocal_hoo_2",
     "dvj_buzzer_2",
-    "dvj_vocal_vap",
+	"dvj_vocal_vap",
+	"dvj_handclap_1",
 
+	"dvj_vocal_hoo_2",
 	"dvj_vocal_hit_it",
-    "dvj_reverb_2",
-    "dvj_finger_snap_1",
+	"dvj_cowbell_2",
 
 	"dvj_kick_1",
-    "dvj_vocal_1234",
-    "dvj_bark_1"
+	"dvj_finger_snap_1",
+	"dvj_clave_1"
   ]
 }

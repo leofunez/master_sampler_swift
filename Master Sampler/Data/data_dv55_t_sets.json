@@ -25,7 +25,7 @@
     "dv55_agogo_1",
     "dv55_vocal_2",
     "dv55_rimshot_2",
-    "dv55_laser_1"
+	"dv55_vocal_9"
   ],
   "set_3": [
     "dv55_tom_13",
@@ -34,10 +34,10 @@
     "dv55_cymbal_3",
     "dv55_vocal_hit_5",
     "dv55_handclap_1",
-    "dv55_stab_1",
     "dv55_dog_4",
-    "dv55_timbal_5",
-    "dv55_cuica_3",
+	"dv55_snare_roll_1",
+    "dv55_car_horn_3",
+	"dv55_cuica_3",
     "dv55_vocal_hee_1",
     "dv55_agogo_6"
   ],
@@ -45,28 +45,28 @@
     "dv55_bongo_4",
     "dv55_bongo_2",
     "dv55_bongo_1",
-    "dv55_vibras_3",
-    "dv55_vocal_9",
+    "dv55_stab_1",
+	"dv55_vocal_1",
     "dv55_handclap_2",
     "dv55_hihat_1",
     "dv55_cuica_4",
     "dv55_cowbell_1",
     "dv55_hihat_open_1",
     "dv55_reverb_3",
-    "dv55_bamboo_1"
+	"dv55_vocal_hit_1"
   ],
   "set_5": [
     "dv55_tom_10",
     "dv55_tom_9",
     "dv55_tom_8",
     "dv55_cymbal_4",
-    "dv55_vocal_1",
+	"dv55_agogo_5",
     "dv55_handclap_8",
     "dv55_stab_5",
     "dv55_perc_3",
     "dv55_cowbell_3",
     "dv55_shaker_3",
     "dv55_cuica_9",
-    "dv55_vocal_hit_1"
+	"dv55_bamboo_1"
   ]
 }
