@@ -44,7 +44,7 @@ struct SettingsButton: View {
 		VStack(spacing: 4) {
 			CText(
 				text: "Settings",
-				size: isiPad ? 14 : 10,
+				size: isiPad ? 11 : 10,
 				color: appHasWallpaper ? AppColors.WHITE : TextColor,
 				weight: .bold
 			)

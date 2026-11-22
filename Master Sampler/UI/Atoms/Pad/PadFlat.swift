@@ -125,7 +125,7 @@ struct PadFlat: View {
 					// Index
 					CText(
 						text: ".\(padIndex)",
-						size: isiPad ? 11 : 9,
+						size: isiPad ? 10 : 9,
 						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 						weight: .bold
 					)
@@ -152,7 +152,7 @@ struct PadFlat: View {
 				HStack {
 					CText(
 						text: padText,
-						size: isiPad ? 12 : 9,
+						size: isiPad ? 10 : 9,
 						color: isPressed ? AppColors.PAD_DARK_TEXT_ON : AppColors.PAD_DARK_TEXT_OFF,
 						weight: .bold
 					)

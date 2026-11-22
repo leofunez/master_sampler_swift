@@ -30,7 +30,7 @@ struct BlockTitle: View {
 			
 			CText(
 				text: text,
-				size: isiPad ? 14 : 10,
+				size: isiPad ? 11 : 10,
 				color: appHasWallpaper ? AppColors.WHITE : AppColors.BLOCK_TEXT_DARK,
 				weight: .bold
 			)
