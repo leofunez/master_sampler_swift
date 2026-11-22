@@ -73,12 +73,11 @@ struct MakerView: View {
 
 	func insertSound(_ sound: SoundModel, into setName: String, at index: Int) {
 		if var setSounds = makerSounds[setName] {
-			if index <= setSounds.count {
-				setSounds.insert(sound, at: index)
-				setSounds.remove(at: index+1)
-			} else {
-				// Optional: append if index is out of bounds
-				setSounds.append(sound)
+			guard index >= 0, index <= setSounds.count else { return }
+			setSounds.insert(sound, at: index)
+			// Keep the pad count fixed: drop the element that shifted past index.
+			if index + 1 < setSounds.count {
+				setSounds.remove(at: index + 1)
 			}
 			// Re-assign to trigger UI update
 			makerSounds[setName] = setSounds
@@ -131,22 +130,40 @@ struct MakerView: View {
 	}
 
 	func saveMakerSounds() {
-		let entityName = "MakerBanksEnt"
+		// Encode off the main thread so pad taps never block on JSON serialization.
+		let soundsSnapshot = makerSounds
+		DispatchQueue.global(qos: .userInitiated).async {
+			guard let encodedData = try? JSONEncoder().encode(soundsSnapshot) else {
+				print("❌ Failed to encode maker sounds")
+				return
+			}
 
-		guard let entity = NSEntityDescription.insertNewObject(
-			forEntityName: entityName, into: viewContext
-		) as? NSManagedObject else {
-			print("❌ Failed to create entity \(entityName)")
-			return
-		}
+			// Core Data mutations must run on the context's queue (main).
+			self.viewContext.perform {
+				let entityName = "MakerBanksEnt"
 
-		do {
-			let encoded = try JSONEncoder().encode(makerSounds)
-			entity.setValue(encoded, forKey: "sounds")
-			try viewContext.save()
-			print("✅ Maker sounds saved successfully to \(entityName)")
-		} catch {
-			print("❌ Failed to save maker sounds to \(entityName): \(error)")
+				// Remove any stale entities so only ONE row ever exists —
+				// prevents unbounded growth and last-one-wins data conflicts.
+				let fetchRequest: NSFetchRequest<NSFetchRequestResult> = MakerBanksEnt.fetchRequest()
+				do {
+					let existing = try self.viewContext.fetch(fetchRequest)
+					for case let object as NSManagedObject in existing {
+						self.viewContext.delete(object)
+					}
+
+					guard let entity = NSEntityDescription.insertNewObject(
+						forEntityName: entityName, into: self.viewContext
+					) as? NSManagedObject else {
+						print("❌ Failed to create entity \(entityName)")
+						return
+					}
+					entity.setValue(encodedData, forKey: "sounds")
+					try self.viewContext.save()
+					print("✅ Maker sounds saved successfully to \(entityName)")
+				} catch {
+					print("❌ Failed to save maker sounds: \(error)")
+				}
+			}
 		}
 	}
 
@@ -219,7 +236,7 @@ struct MakerView: View {
 							// With sound
 							if setSounds?.indices.contains(index) == true,
 							   let sound = setSounds?[index], !sound.name.isEmpty {
-								let device = DeviceModel(rawValue: sound.device.rawValue)
+								let device = DeviceModel(rawValue: sound.device.rawValue) ?? .dv14
 								let padIndex = index < 9 ? "0\(index+1)" : "\(index+1)"
 								
 								ZStack {
@@ -276,7 +293,7 @@ struct MakerView: View {
 											trackName: sound.name,
 											padText: sound.text,
 											padIndex: padIndex,
-											padDevice: device!,
+											padDevice: device,
 											padVolume: Float(sound.volume),
 											padSize: padSize
 										)

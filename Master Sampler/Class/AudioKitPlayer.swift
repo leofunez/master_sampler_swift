@@ -80,15 +80,15 @@ final class AudioKitPlayer {
 	}
 	
 	private func loadAudioFile(named name: String) throws -> AVAudioFile {
-		if let url = Bundle.main.url(forResource: name, withExtension: "wav") {
-			return try AVAudioFile(forReading: url)
-		} else {
-			print("⚠️ Missing file: \(name).wav — fallback to dv14_kick_1")
-			guard let fallback = Bundle.main.url(forResource: "dv14_kick_1", withExtension: "wav") else {
-				fatalError("❌ Fallback file missing!")
-			}
-			return try AVAudioFile(forReading: fallback)
+		guard let url = Bundle.main.url(forResource: name, withExtension: "wav") else {
+			print("⚠️ Missing file: \(name).wav — play will be silent for this track")
+			throw NSError(
+				domain: "AudioKitPlayer",
+				code: -1,
+				userInfo: [NSLocalizedDescriptionKey: "Missing audio file: \(name).wav"]
+			)
 		}
+		return try AVAudioFile(forReading: url)
 	}
 	
 	private func primeAfterLoad() {

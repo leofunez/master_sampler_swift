@@ -14,7 +14,12 @@ final class AudioKitPlayerPool {
 	private var voicesByTrack: [String: AudioKitPlayer] = [:]
 	private var lastUsedTick: [String: UInt64] = [:]
 	private var tick: UInt64 = 0
-	
+
+	// Serializes all access to voicesByTrack / lastUsedTick / tick so the
+	// main queue (player, setGlobalVolume, clearAll) and the background
+	// prewarm queue never mutate the dictionary concurrently.
+	private let poolLock = NSLock()
+
 	// Dedicated serial queue for prewarm work — keeps file I/O and voice
 	// creation off the main thread so UI layout and pad taps stay smooth.
 	private static let prewarmQueue = DispatchQueue(
@@ -35,36 +40,49 @@ final class AudioKitPlayerPool {
 	private var effectiveCap: Int { DeviceState.shared.isiPad ? 120 : 60 }
 
 	func player(for trackName: String, volume: Float) -> AudioKitPlayer {
+		poolLock.lock()
 		if let existing = voicesByTrack[trackName] {
 			existing.applyTrackVolume(volume)
-			markUsed(trackName)
+			markUsedLocked(trackName)
+			poolLock.unlock()
 			return existing
 		}
 
-		if voicesByTrack.count >= effectiveCap {
-			return reuseLeastRecentlyUsedVoice(for: trackName, volume: volume)
+		let atCap = voicesByTrack.count >= effectiveCap
+		if atCap, let voice = popLeastRecentlyUsedLocked() {
+			poolLock.unlock()
+			// Reload happens OUTSIDE the lock (file I/O) so we never block
+			// other threads while decoding a wav.
+			voice.noteRepeatInterval = globalRepeatInterval
+			let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
+			poolLock.lock()
+			if loaded {
+				voicesByTrack[trackName] = voice
+				markUsedLocked(trackName)
+			} else {
+				voice.destroy()
+			}
+			poolLock.unlock()
+			return loaded ? voice : AudioKitPlayer()
 		}
+		poolLock.unlock()
 
+		// Not at cap — create a fresh voice.
 		let voice = AudioKitPlayer()
 		voice.noteRepeatInterval = globalRepeatInterval
 		let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
-		
+
+		poolLock.lock()
 		if loaded {
 			voicesByTrack[trackName] = voice
-			markUsed(trackName)
-			return voice
+			markUsedLocked(trackName)
 		} else {
-			// Failed to load — destroy immediately. Do NOT cache: the next tap
-			// will not find this track in voicesByTrack, so it will create a
-			// fresh voice and try reload() again instead of getting stuck on
-			// a permanently broken player.
 			voice.destroy()
-			let emptyVoice = AudioKitPlayer()
-			emptyVoice.noteRepeatInterval = globalRepeatInterval
-			return emptyVoice
 		}
+		poolLock.unlock()
+		return loaded ? voice : AudioKitPlayer()
 	}
-	
+
 	/// Warm up voices with their own per-track volume.
 	/// Dispatches async to main so it doesn't block the layout pass, and
 	/// node creation stays on the correct thread. `completion` (optional)
@@ -72,13 +90,12 @@ final class AudioKitPlayerPool {
 	/// used by PadsView to gate pad visibility so the first tap never
 	/// blocks on file I/O.
 	func prewarm(tracks: [(name: String, volume: Float)], completion: (() -> Void)? = nil) {
-		let pending = tracks.filter { voicesByTrack[$0.name] == nil }
+		let pending = tracks.filter { voiceExists($0.name) == false }
 
 		guard !pending.isEmpty else {
 			if let completion {
 				DispatchQueue.main.async { completion() }
 			}
-
 			return
 		}
 
@@ -86,15 +103,19 @@ final class AudioKitPlayerPool {
 		for track in pending {
 			group.enter()
 			Self.prewarmQueue.async { [weak self] in
-				if let self, self.voicesByTrack[track.name] == nil {
-					// Voice creation must happen on the main thread for AudioKit
-					// node safety, so dispatch the actual load back to main.
+				guard let self else {
+					group.leave()
+					return
+				}
+				// Re-check under lock on the background queue so we don't
+				// double-create a voice that another thread just added.
+				if self.voiceExists(track.name) == false {
 					DispatchQueue.main.async { [weak self] in
 						guard let self else {
 							group.leave()
 							return
 						}
-						if self.voicesByTrack[track.name] == nil {
+						if self.voiceExists(track.name) == false {
 							_ = self.player(for: track.name, volume: track.volume)
 						}
 						group.leave()
@@ -112,28 +133,41 @@ final class AudioKitPlayerPool {
 
 	func setGlobalVolume(_ master: Float) {
 		globalVolume = min(max(master, 0), 1)
-		for voice in voicesByTrack.values {
+		poolLock.lock()
+		let voices = Array(voicesByTrack.values)
+		poolLock.unlock()
+		// applyMaster is cheap (float stores); do it outside the lock.
+		for voice in voices {
 			voice.applyMaster(globalVolume)
 		}
 	}
 
 	/// Update the repeat interval used by future `startNoteRepeat()` calls.
-	/// Cheap fan-out (one Double store per cached voice); never called per tick.
+	/// Cheap fan-out; never called per tick.
 	func setGlobalRepeatInterval(_ interval: TimeInterval) {
 		globalRepeatInterval = min(max(interval, 0.03), 0.09)
-		for voice in voicesByTrack.values {
+		poolLock.lock()
+		let voices = Array(voicesByTrack.values)
+		poolLock.unlock()
+		for voice in voices {
 			voice.noteRepeatInterval = globalRepeatInterval
 		}
 	}
 
 	var count: Int {
-		return voicesByTrack.count
+		poolLock.lock()
+		let c = voicesByTrack.count
+		poolLock.unlock()
+		return c
 	}
 
 	/// Stop any runaway note-repeat timers (e.g. device/set switch,
 	/// backgrounding, or gesture cancelled while repeating).
 	func stopAllNoteRepeats() {
-		for voice in voicesByTrack.values {
+		poolLock.lock()
+		let voices = Array(voicesByTrack.values)
+		poolLock.unlock()
+		for voice in voices {
 			voice.stopNoteRepeat()
 		}
 	}
@@ -141,51 +175,41 @@ final class AudioKitPlayerPool {
 	/// Disconnect every cached voice and empty the pool.
 	/// Callers must re-fetch players afterwards (pool warms up again on demand).
 	func clearAll() {
+		poolLock.lock()
 		let voices = Array(voicesByTrack.values)
 		voicesByTrack.removeAll()
 		lastUsedTick.removeAll()
+		poolLock.unlock()
 		for voice in voices {
 			voice.destroy()
 		}
 	}
 
 	// MARK: - Private
-	private func markUsed(_ trackName: String) {
+
+	/// Thread-safe read of whether a voice exists for a track.
+	private func voiceExists(_ trackName: String) -> Bool {
+		poolLock.lock()
+		let exists = voicesByTrack[trackName] != nil
+		poolLock.unlock()
+		return exists
+	}
+
+	private func markUsedLocked(_ trackName: String) {
 		tick &+= 1
 		lastUsedTick[trackName] = tick
 	}
 
-	private func reuseLeastRecentlyUsedVoice(for trackName: String, volume: Float) -> AudioKitPlayer {
+	/// Removes and returns the least-recently-used voice, or nil if empty.
+	/// Caller must reload the returned voice OUTSIDE the lock.
+	private func popLeastRecentlyUsedLocked() -> AudioKitPlayer? {
 		guard let oldest = lastUsedTick.min(by: { $0.value < $1.value }),
 			  let voice = voicesByTrack.removeValue(forKey: oldest.key) else {
-			// Shouldn't happen once count >= cap, but don't leave the
-			// caller without a voice if it somehow does.
-			let voice = AudioKitPlayer()
-			voice.noteRepeatInterval = globalRepeatInterval
-			voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
-			voicesByTrack[trackName] = voice
-			markUsed(trackName)
-			return voice
+			return nil
 		}
+		lastUsedTick.removeValue(forKey: oldest.key)
 
-		let oldKey = oldest.key
-		lastUsedTick.removeValue(forKey: oldKey)
-
-		print("🧹 Reassigned voice: '\(oldKey)' → '\(trackName)'")
-
-		voice.noteRepeatInterval = globalRepeatInterval
-		let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
-		
-		if loaded {
-			voicesByTrack[trackName] = voice
-			markUsed(trackName)
-			return voice
-		} else {
-			// Failed to reload — destroy and do not cache. Next tap creates fresh.
-			voice.destroy()
-			let emptyVoice = AudioKitPlayer()
-			emptyVoice.noteRepeatInterval = globalRepeatInterval
-			return emptyVoice
-		}
+		print("🧹 Reassigned voice: '\(oldest.key)' → (reload pending)")
+		return voice
 	}
 }
