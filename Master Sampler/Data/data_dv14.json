@@ -1087,19 +1087,19 @@
 	},
 	{
 		"name": "dv14_timbal_1",
-		"text": "Timbale [1]",
+		"text": "Timbal [1]",
 		"device": "dv14",
 		"volume": 1.2
 	},
 	{
 		"name": "dv14_timbal_2",
-		"text": "Timbale [2]",
+		"text": "Timbal [2]",
 		"device": "dv14",
 		"volume": 1.2
 	},
 	{
 		"name": "dv14_timbal_3",
-		"text": "Timbale [3]",
+		"text": "Timbal [3]",
 		"device": "dv14",
 		"volume": 1.0
 	},
