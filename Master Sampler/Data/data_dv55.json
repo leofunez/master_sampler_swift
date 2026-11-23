@@ -303,19 +303,19 @@
 		"name": "dv55_children_1",
 		"text": "Children [1]",
 		"device": "dv55",
-		"volume": 0.9
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_children_2",
 		"text": "Children [2]",
 		"device": "dv55",
-		"volume": 0.9
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_children_3",
 		"text": "Children [3]",
 		"device": "dv55",
-		"volume": 0.9
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_conga_1",
@@ -561,7 +561,7 @@
 		"name": "dv55_handclap_8",
 		"text": "Handclap [8]",
 		"device": "dv55",
-		"volume": 0.85
+		"volume": 0.8
 	},
 	{
 		"name": "dv55_handclap_10",
