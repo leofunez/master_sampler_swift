@@ -22,7 +22,7 @@ struct SettingsDonateView: View {
 				)
 			}
 
-			Text("Esta es una herramienta inspirada en los sonidos retro que marcaron una historia increible en nuestra hermosa cultura.\n\nNuestro objetivo es mantener esta aplicación gratuita y 100% libre de anuncios molestos para todos los productores 😌\n\nLa mejor forma de apoyar este proyecto es dejándonos una reseña de 5⭐️ en la tienda y siguiéndonos en TikTok @MasterSampler, \nallí subimos tutoriales, beats y novedades de la app 🚀. \n\nGracias 🧡!"
+			Text("Esta es una herramienta inspirada en los dispositivos retro que marcaron una historia increible en nuestra hermosa cultura en los 80s, 90s y principio de los 2000.\n\nNuestro objetivo es mantener esta aplicación gratuita y 100% libre de anuncios molestos para todos los productores y DJs 😌\n\nLa mejor forma de apoyar este proyecto es dejándonos una reseña de 5⭐️ y buenos comentarios en la tienda y siguiéndonos en TikTok @MasterSampler, allí subimos tutoriales, beats y novedades de la app 🚀. \n\nGracias 🧡!"
 			)
 			.font(.custom("KodeMono-Medium", size: 12))
 			.textCase(.none)
