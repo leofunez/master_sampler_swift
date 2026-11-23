@@ -21,6 +21,16 @@ struct MakerSoundRow: View {
 	
 	@State private var isPressed: Bool = false
 	
+	let deviceAlias: [String: String] = [
+		"dv14": "Bank 1",
+		"dv5" : "Bank 2",
+		"dv55": "Bank 3",
+		"dvj" : "Bank 4",
+		"dv21": "Bank 5",
+		"dvcl": "Bank 6",
+		"dvcz": "Bank 7",
+	]
+
 	var body: some View {
 		HStack(spacing: 15) {
 			VStack {}
@@ -42,7 +52,7 @@ struct MakerSoundRow: View {
 				
 				if showDevice {
 					CText(
-						text: "\(sound.device.rawValue)",
+						text: deviceAlias[sound.device.rawValue] ?? sound.device.rawValue,
 						size: isiPad ? 12 : 10,
 						color: deviceColor,
 						weight: .regular
