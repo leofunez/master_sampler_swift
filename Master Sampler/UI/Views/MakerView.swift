@@ -352,6 +352,19 @@ struct MakerView: View {
 		.onAppear() {
 			loadMakerSounds()
 		}
+		.onChange(of: makerAddSound) { isPresented in
+			if !isPresented {
+				let tracks = makerSounds[makerSelectedSet] ?? []
+				AudioKitPlayerPool.shared.prewarm(
+					tracks: tracks.map {
+						(
+							name: $0.name,
+							volume: Float($0.volume)
+						)
+					}
+				)
+			}
+		}
 		.onChange(of: selectedSound) { _ in
 			if !makerAddSound {
 				insertSound(
