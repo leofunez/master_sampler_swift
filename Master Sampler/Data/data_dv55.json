@@ -114,6 +114,24 @@
 		"volume": 0.975
 	},
 	{
+		"name": "dv55_bubble_1",
+		"text": "Bubble [1]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_bubble_2",
+		"text": "Bubble [2]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_bubble_3",
+		"text": "Bubble [3]",
+		"device": "dv5",
+		"volume": 0.985
+	},
+	{
 		"name": "dv55_car_horn_1",
 		"text": "Car Horn [1]",
 		"device": "dv55",
@@ -399,7 +417,7 @@
 		"name": "dv55_handclap_8",
 		"text": "Handclap [8]",
 		"device": "dv55",
-		"volume": 0.92
+		"volume": 0.85
 	},
 	{
 		"name": "dv55_handclap_10",

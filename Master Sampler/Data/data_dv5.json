@@ -417,7 +417,7 @@
 		"name": "dv5_clap_1",
 		"text": "Clap [1]",
 		"device": "dv5",
-		"volume": 0.98
+		"volume": 0.95
 	},
 	{
 		"name": "dv5_clap_2",
@@ -490,6 +490,18 @@
 		"text": "Laser Gun [2]",
 		"device": "dv5",
 		"volume": 1.0
+	},
+	{
+		"name": "dv5_laser_gun_3",
+		"text": "Laser Gun [3]",
+		"device": "dv5",
+		"volume": 1.0
+	},
+	{
+		"name": "dv5_laser_gun_4",
+		"text": "Laser Gun [4]",
+		"device": "dv5",
+		"volume": 0.85
 	},
 	{
 		"name": "dv5_lion",

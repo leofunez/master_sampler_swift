@@ -498,6 +498,60 @@
 		"volume": 1.2
 	},
 	{
+		"name": "dvj_alarm_3",
+		"text": "Alarm [3]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_4",
+		"text": "Alarm [4]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_5",
+		"text": "Alarm [5]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_6",
+		"text": "Alarm [6]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_7",
+		"text": "Alarm [7]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_8",
+		"text": "Alarm [8]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_9",
+		"text": "Alarm [9]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_10",
+		"text": "Alarm [10]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
+		"name": "dvj_alarm_11",
+		"text": "Alarm [11]",
+		"device": "dvj",
+		"volume": 1.2
+	},
+	{
 		"name": "dvj_applause_1",
 		"text": "Applause",
 		"device": "dvj",
