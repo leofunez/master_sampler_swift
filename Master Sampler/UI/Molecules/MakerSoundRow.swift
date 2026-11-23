@@ -22,8 +22,8 @@ struct MakerSoundRow: View {
 	@State private var isPressed: Bool = false
 	
 	let deviceAlias: [String: String] = [
-		"dv14": "Bank 1",
-		"dv5" : "Bank 2",
+		"dv5" : "Bank 1",
+		"dv14": "Bank 2",
 		"dv55": "Bank 3",
 		"dvj" : "Bank 4",
 		"dv21": "Bank 5",
