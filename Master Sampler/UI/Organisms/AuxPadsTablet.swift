@@ -113,11 +113,11 @@ struct AuxiliariesPadsTablet: View {
 						padVolume: .constant(0.89)
 					)
 					Pad(
-						trackName: "dv55_vocal_11",
-						padText: padText(for: "dv55_vocal_11"),
+						trackName: "dv55_rimshot_2",
+						padText: padText(for: "dv55_rimshot_2"),
 						padIndex: "18",
 						padDevice: $selectedDevice,
-						padVolume: .constant(padVolume(for: "dv55_vocal_11")),
+						padVolume: .constant(padVolume(for: "dv55_rimshot_2")),
 						padSize: padSize
 					)
 					Pad(

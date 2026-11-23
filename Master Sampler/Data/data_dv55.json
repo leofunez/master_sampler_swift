@@ -33,7 +33,7 @@
 		"name": "dv55_agogo_1",
 		"text": "Agogo [1]",
 		"device": "dv55",
-		"volume": 1.4
+		"volume": 1.2
 	},
 	{
 		"name": "dv55_agogo_2",
@@ -621,7 +621,7 @@
 		"name": "dv55_rimshot_2",
 		"text": "Rimshot [2]",
 		"device": "dv55",
-		"volume": 1.2
+		"volume": 1.1
 	},
 	{
 		"name": "dv55_rimshot_3",
@@ -1059,7 +1059,7 @@
 		"name": "dv55_vocal_11",
 		"text": "Vocal [11]",
 		"device": "dv55",
-		"volume": 0.96
+		"volume": 0.90
 	},
 	{
 		"name": "dv55_vocal_hit_1",
