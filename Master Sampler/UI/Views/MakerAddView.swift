@@ -330,6 +330,12 @@ struct MakerAddView: View {
 		.background(AppColors.DARKEST)
 		.onAppear {
 			loadAllSounds()
+
+			// Auto-focus the search field so the keyboard appears immediately
+			// when the modal opens no extra tap needed to start searching.
+			DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+				isSearchFocused = true
+			}
 		}
 	}
 }
