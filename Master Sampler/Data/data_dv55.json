@@ -24,6 +24,150 @@
 		"volume": 0.89
 	},
 	{
+		"name": "dv55_vocal_ahh_1",
+		"text": "¡Ahh! [1]",
+		"device": "dv55",
+		"volume": 0.90
+	},
+	{
+		"name": "dv55_vocal_ahh_2",
+		"text": "¡Ahh! [2]",
+		"device": "dv55",
+		"volume": 0.90
+	},
+	{
+		"name": "dv55_vocal_ahh_3",
+		"text": "¡Ahh! [3]",
+		"device": "dv55",
+		"volume": 0.90
+	},
+	{
+		"name": "dv55_vocal_ahh_4",
+		"text": "¡Ahh! [4]",
+		"device": "dv55",
+		"volume": 0.85
+	},
+	{
+		"name": "dv55_vocal_did_it",
+		"text": "¡Did it!",
+		"device": "dv55",
+		"volume": 0.975
+	},
+	{
+		"name": "dv55_vocal_dont",
+		"text": "¡Don't!",
+		"device": "dv55",
+		"volume": 0.985
+	},
+	{
+		"name": "dv55_vocal_down",
+		"text": "¡Down!",
+		"device": "dv55",
+		"volume": 0.78
+	},
+	{
+		"name": "dv55_vocal_hee_1",
+		"text": "¡Hee! [1]",
+		"device": "dv55",
+		"volume": 0.85
+	},
+	{
+		"name": "dv55_vocal_hee_2",
+		"text": "¡Hee! [2]",
+		"device": "dv55",
+		"volume": 0.9
+	},
+	{
+		"name": "dv55_vocal_hee_3",
+		"text": "¡Hee! [3]",
+		"device": "dv55",
+		"volume": 0.96
+	},
+	{
+		"name": "dv55_vocal_hoo_1",
+		"text": "¡Hoo! [1]",
+		"device": "dv55",
+		"volume": 0.965
+	},
+	{
+		"name": "dv55_vocal_hoo_2",
+		"text": "¡Hoo! [2]",
+		"device": "dv55",
+		"volume": 0.953
+	},
+	{
+		"name": "dv55_vocal_ehh",
+		"text": "¡Ehh!",
+		"device": "dv55",
+		"volume": 0.96
+	},
+	{
+		"name": "dv55_vocal_that",
+		"text": "¡That!",
+		"device": "dv55",
+		"volume": 1.1
+	},
+	{
+		"name": "dv55_vocal_vap",
+		"text": "¡Vap!",
+		"device": "dv55",
+		"volume": 1.0
+	},
+	{
+		"name": "dv55_vocal_hit_1",
+		"text": "Hit [1]",
+		"device": "dv55",
+		"volume": 0.75
+	},
+	{
+		"name": "dv55_vocal_hit_2",
+		"text": "Hit [2]",
+		"device": "dv55",
+		"volume": 0.85
+	},
+	{
+		"name": "dv55_vocal_hit_3",
+		"text": "Hit [3]",
+		"device": "dv55",
+		"volume": 0.85
+	},
+	{
+		"name": "dv55_vocal_hit_4",
+		"text": "Hit [4]",
+		"device": "dv55",
+		"volume": 0.9
+	},
+	{
+		"name": "dv55_vocal_hit_5",
+		"text": "Hit [5]",
+		"device": "dv55",
+		"volume": 0.83
+	},
+	{
+		"name": "dv55_vocal_hit_6",
+		"text": "Hit [6]",
+		"device": "dv55",
+		"volume": 0.9
+	},
+	{
+		"name": "dv55_vocal_hit_7",
+		"text": "Hit [7]",
+		"device": "dv55",
+		"volume": 0.9
+	},
+	{
+		"name": "dv55_vocal_hit_8",
+		"text": "Hit [8]",
+		"device": "dv55",
+		"volume": 0.9
+	},
+	{
+		"name": "dv55_vocal_hit_9",
+		"text": "Hit [9]",
+		"device": "dv55",
+		"volume": 0.9
+	},
+	{
 		"name": "dv55_counter",
 		"text": "Counter",
 		"device": "dv55",
@@ -159,19 +303,19 @@
 		"name": "dv55_children_1",
 		"text": "Children [1]",
 		"device": "dv55",
-		"volume": 0.92
+		"volume": 0.9
 	},
 	{
 		"name": "dv55_children_2",
 		"text": "Children [2]",
 		"device": "dv55",
-		"volume": 0.92
+		"volume": 0.9
 	},
 	{
 		"name": "dv55_children_3",
 		"text": "Children [3]",
 		"device": "dv55",
-		"volume": 0.92
+		"volume": 0.9
 	},
 	{
 		"name": "dv55_conga_1",
@@ -1000,137 +1144,5 @@
 		"text": "Vibras [3]",
 		"device": "dv55",
 		"volume": 1.0
-	},
-	{
-		"name": "dv55_vocal_hee_1",
-		"text": "¡Hee! [1]",
-		"device": "dv55",
-		"volume": 0.85
-	},
-	{
-		"name": "dv55_vocal_hee_2",
-		"text": "¡Hee! [2]",
-		"device": "dv55",
-		"volume": 0.9
-	},
-	{
-		"name": "dv55_vocal_1",
-		"text": "Vocal [1]",
-		"device": "dv55",
-		"volume": 0.78
-	},
-	{
-		"name": "dv55_vocal_2",
-		"text": "Vocal [2]",
-		"device": "dv55",
-		"volume": 1.0
-	},
-	{
-		"name": "dv55_vocal_3",
-		"text": "Vocal [3]",
-		"device": "dv55",
-		"volume": 1.0
-	},
-	{
-		"name": "dv55_vocal_4",
-		"text": "Vocal [4]",
-		"device": "dv55",
-		"volume": 0.975
-	},
-	{
-		"name": "dv55_vocal_5",
-		"text": "Vocal [5]",
-		"device": "dv55",
-		"volume": 0.965
-	},
-	{
-		"name": "dv55_vocal_6",
-		"text": "Vocal [6]",
-		"device": "dv55",
-		"volume": 0.953
-	},
-	{
-		"name": "dv55_vocal_7",
-		"text": "Vocal [7]",
-		"device": "dv55",
-		"volume": 0.96
-	},
-	{
-		"name": "dv55_vocal_8",
-		"text": "Vocal [8]",
-		"device": "dv55",
-		"volume": 0.94
-	},
-	{
-		"name": "dv55_vocal_9",
-		"text": "Vocal [9]",
-		"device": "dv55",
-		"volume": 0.985
-	},
-	{
-		"name": "dv55_vocal_10",
-		"text": "Vocal [10]",
-		"device": "dv55",
-		"volume": 0.96
-	},
-	{
-		"name": "dv55_vocal_11",
-		"text": "Vocal [11]",
-		"device": "dv55",
-		"volume": 0.90
-	},
-	{
-		"name": "dv55_vocal_hit_1",
-		"text": "Hit [1]",
-		"device": "dv55",
-		"volume": 0.75
-	},
-	{
-		"name": "dv55_vocal_hit_2",
-		"text": "Hit [2]",
-		"device": "dv55",
-		"volume": 0.85
-	},
-	{
-		"name": "dv55_vocal_hit_3",
-		"text": "Hit [3]",
-		"device": "dv55",
-		"volume": 0.85
-	},
-	{
-		"name": "dv55_vocal_hit_4",
-		"text": "Hit [4]",
-		"device": "dv55",
-		"volume": 0.9
-	},
-	{
-		"name": "dv55_vocal_hit_5",
-		"text": "Hit [5]",
-		"device": "dv55",
-		"volume": 0.83
-	},
-	{
-		"name": "dv55_vocal_hit_6",
-		"text": "Hit [6]",
-		"device": "dv55",
-		"volume": 0.9
-	},
-	{
-		"name": "dv55_vocal_hit_7",
-		"text": "Hit [7]",
-		"device": "dv55",
-		"volume": 0.9
-	},
-	{
-		"name": "dv55_vocal_hit_8",
-		"text": "Hit [8]",
-		"device": "dv55",
-		"volume": 0.9
-	},
-	{
-		"name": "dv55_vocal_hit_9",
-		"text": "Hit [9]",
-		"device": "dv55",
-		"volume": 0.9
 	}
 ]
