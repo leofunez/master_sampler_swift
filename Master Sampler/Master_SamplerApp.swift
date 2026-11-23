@@ -52,13 +52,28 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 
 
 struct SplashView: View {
+	var appVersion: String {
+		Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+	}
+
 	var body: some View {
 		ZStack {
 			Image("Splash1")
 				.resizable()
 				.aspectRatio(contentMode: .fit)
 				.frame(maxWidth: .infinity, maxHeight: .infinity)
-				//.padding()
+			
+			VStack {
+				Spacer()
+				CText(
+					text: "v.\(appVersion)",
+					size: 10,
+					color: .white,
+					weight: .regular
+				)
+			}
+			.frame(maxWidth: .infinity, maxHeight: .infinity)
+			.padding()
 		}
 		.background(
 			AppColors.DARKEST
