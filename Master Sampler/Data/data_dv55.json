@@ -25,7 +25,7 @@
 	},
 	{
 		"name": "dv55_counter",
-		"text": "Counter [1, 2, 3, 4]",
+		"text": "Counter",
 		"device": "dv55",
 		"volume": 0.89
 	},

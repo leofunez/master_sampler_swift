@@ -25,7 +25,7 @@
 	},
 	{
 		"name": "dvcl_counter",
-		"text": "Counter [1, 2, 3, 4]",
+		"text": "Counter",
 		"device": "dvcl",
 		"volume": 0.98
 	},
