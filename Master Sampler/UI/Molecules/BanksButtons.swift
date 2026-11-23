@@ -39,7 +39,7 @@ struct BanksButtons: View {
 	}
 	
 	func setWith() {
-		heightButton = isiPad ? 40 : 30
+		heightButton = isiPad ? 35 : 30
 		
 		let totalSpacing: CGFloat = 5 * (selectedDevice == .maker ? 4 : 5)
 		widthView = buttonWidth * (selectedDevice == .maker ? 4 : 5) - totalSpacing

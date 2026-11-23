@@ -98,7 +98,7 @@ struct DeviceButton: View {
 			)
 			.disabled(isDisabled)
 			.frame(width: width)
-			.frame(maxWidth: width, maxHeight: isiPad ? height : 30)
+			.frame(maxWidth: width, maxHeight: isiPad ? 35 : 30)
 			.buttonStyle(.plain)
 			.background(
 				// BG
