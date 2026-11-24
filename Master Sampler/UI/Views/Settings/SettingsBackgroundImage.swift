@@ -16,8 +16,6 @@ struct SettingsBackgroundImageView: View {
 	@ObservedObject private var imageState = BackgroundImageState.shared
 	// .CORE DATA
 
-	@State private var thumbnailsPreloaded: Bool = false
-
 	private let columns = Array(
 		repeating: GridItem(.flexible(), spacing: 12),
 		count: 4
@@ -77,21 +75,6 @@ struct SettingsBackgroundImageView: View {
 		.onAppear {
 			// Restore persisted value so the selection ring reflects the stored image.
 			imageState.loadFromStore(context: viewContext)
-
-			// Decode all wallpaper thumbnails on a background queue so they’re
-			// cached by UIImage(named:) before the user scrolls to them. This
-			// avoids main-thread image decode during scroll and keeps the first
-			// Settings open fast without paying the cost at app launch (only
-			// paid when the user actually opens Settings).
-			guard !thumbnailsPreloaded else { return }
-			DispatchQueue.global(qos: .userInitiated).async {
-				for i in 1...48 {
-					let _ = UIImage(named: "bg_\(i)_thumb")
-				}
-				DispatchQueue.main.async {
-					self.thumbnailsPreloaded = true
-				}
-			}
 		}
 	}
 }

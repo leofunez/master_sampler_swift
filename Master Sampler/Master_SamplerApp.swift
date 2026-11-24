@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 @main
 struct Master_SamplerApp: App {
@@ -22,6 +23,14 @@ struct Master_SamplerApp: App {
 			if showSplash {
 				SplashView()
 					.onAppear {
+						// Preload all 48 wallpaper thumbnails on a background queue
+						// so they're cached before the user ever opens Settings.
+						DispatchQueue.global(qos: .userInitiated).async {
+							for i in 1...48 {
+								let _ = UIImage(named: "bg_\(i)_thumb")
+							}
+						}
+
 						// Show splash for 4 seconds before handing off to ContentView.
 						// Audio init runs async in the background (ContentView.onAppear).
 						DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
