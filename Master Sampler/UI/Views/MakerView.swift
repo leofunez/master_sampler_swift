@@ -228,8 +228,7 @@ struct MakerView: View {
 
 				let totalPads: Int = isiPad ? 20 : 15
 
-				ZStack(alignment: .topLeading) {
-					LazyVGrid(
+				LazyVGrid(
 					columns: Array(
 						repeating: GridItem(
 							.flexible(),
@@ -305,7 +304,41 @@ struct MakerView: View {
 											padIndex: padIndex,
 											padDevice: device,
 											padVolume: Float(sound.volume),
-											padSize: padSize
+											padSize: padSize,
+											// Gliss
+											onTouchBegan: {
+												glissActivePad = index
+											},
+											onMoved: { location in
+												// Gliss: the finger slid off this pad onto
+												// another one — play the pad being entered.
+												guard !isEditing, !makerAddSound else { return }
+
+												let pitch = padSize + gridSpacing
+												guard pitch > 0 else { return }
+
+												let originCol = index % cols
+												let originRow = index / cols
+												let targetCol = originCol + Int(floor(location.x / pitch))
+												let targetRow = originRow + Int(floor(location.y / pitch))
+												let target = targetRow * cols + targetCol
+
+												guard targetCol >= 0, targetCol < cols,
+													  target >= 0, target < totalPads,
+													  target != glissActivePad,
+													  let setSounds = makerSounds[makerSelectedSet],
+													  target < setSounds.count else { return }
+
+												let targetSound = setSounds[target]
+
+												// Only PadMaker cells take part in gliss:
+												// PadCounter and PadEmpty stay excluded.
+												guard !targetSound.name.isEmpty,
+													  !targetSound.name.hasSuffix("_counter") else { return }
+
+												glissActivePad = target
+												playMakerSound(targetSound)
+											}
 										)
 										.id(device)
 									}
@@ -323,7 +356,6 @@ struct MakerView: View {
 											)
 									}
 								}
-								.allowsHitTesting(!isEditing)
 								// .With sound
 
 							// No sound
@@ -345,34 +377,6 @@ struct MakerView: View {
 							// .No sound
 						}
 					}
-				}
-
-				Color.clear
-					.contentShape(Rectangle())
-					.frame(maxWidth: .infinity, maxHeight: .infinity)
-					.gesture(
-						DragGesture(minimumDistance: 0)
-							.onChanged { value in
-								guard !isEditing else { return }
-								let location = value.location
-								let col = Int(location.x / (padSize + gridSpacing))
-								let row = Int(location.y / (padSize + gridSpacing))
-								let padIndex = row * cols + col
-								if padIndex >= 0, padIndex < totalPads,
-								   glissActivePad != padIndex,
-								   let setSounds = makerSounds[makerSelectedSet],
-								   padIndex < setSounds.count {
-									let sound = setSounds[padIndex]
-									if !sound.name.isEmpty {
-										glissActivePad = padIndex
-										playMakerSound(sound)
-									}
-								}
-							}
-							.onEnded { _ in
-								glissActivePad = nil
-							}
-					)
 				}
 			}
 			// .Geometry

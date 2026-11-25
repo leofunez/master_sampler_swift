@@ -22,13 +22,23 @@ struct Pad: View {
 
 	@State private var activePlayer: AudioKitPlayer?
 
+	// GLISS
+	// Optional touch hooks forwarded to instantTouch. Used by MakerView's
+	// gliss: onTouchBegan records which pad the touch started on, onMoved
+	// reports every movement with the location inside this pad.
+	var onTouchBegan: (() -> Void)? = nil
+	var onMoved: ((CGPoint) -> Void)? = nil
+
 	init(
 		trackName: String,
 		padText: String,
 		padIndex: String,
 		padDevice: Binding<DeviceModel>,
 		padVolume: Binding<Float>,
-		padSize: CGFloat = 100
+		padSize: CGFloat = 100,
+		// Gliss
+		onTouchBegan: (() -> Void)? = nil,
+		onMoved: ((CGPoint) -> Void)? = nil
 	) {
 		self.trackName = trackName
 		self.padText = padText
@@ -36,6 +46,9 @@ struct Pad: View {
 		self._padDevice = padDevice
 		self._padVolume = padVolume
 		self.padSize = padSize
+		// Gliss
+		self.onTouchBegan = onTouchBegan
+		self.onMoved = onMoved
 	}
 
 	var body: some View {
@@ -70,7 +83,10 @@ struct Pad: View {
 				isPressed = false
 				activePlayer?.stopNoteRepeat()
 				activePlayer = nil
-			}
+			},
+			// Gliss
+			onTouchBegan: onTouchBegan,
+			onMoved: onMoved
 		)
 		.onAppear() {
 			AudioKitPlayerPool.shared.prewarm(tracks: [
