@@ -46,6 +46,7 @@ struct MakerView: View {
 	@State private var selectedIndex: Int = 0
 	@State private var makerAddSound: Bool = false
 	@State private var selectedMakerTab: DeviceModel = .dv5
+	@State private var glissActivePad: Int? = nil
 	@State private var makerSounds: [String: [SoundModel]] = {
 		let emptySound = SoundModel(name: "", text: "", device: .dv14, volume: 0.0)
 
@@ -186,6 +187,14 @@ struct MakerView: View {
 		}
 	}
 
+	func playMakerSound(_ sound: SoundModel) {
+		let player = AudioKitPlayerPool.shared.player(
+			for: sound.name,
+			volume: sound.volume
+		)
+		player.play()
+	}
+
 	func cleanEntity(_ entityName: String, context: NSManagedObjectContext) {
 		let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
 
@@ -219,7 +228,8 @@ struct MakerView: View {
 
 				let totalPads: Int = isiPad ? 20 : 15
 
-				LazyVGrid(
+				ZStack(alignment: .topLeading) {
+					LazyVGrid(
 					columns: Array(
 						repeating: GridItem(
 							.flexible(),
@@ -313,7 +323,8 @@ struct MakerView: View {
 											)
 									}
 								}
-							// .With sound
+								.allowsHitTesting(!isEditing)
+								// .With sound
 
 							// No sound
 							} else {
@@ -334,6 +345,34 @@ struct MakerView: View {
 							// .No sound
 						}
 					}
+				}
+
+				Color.clear
+					.contentShape(Rectangle())
+					.frame(maxWidth: .infinity, maxHeight: .infinity)
+					.gesture(
+						DragGesture(minimumDistance: 0)
+							.onChanged { value in
+								guard !isEditing else { return }
+								let location = value.location
+								let col = Int(location.x / (padSize + gridSpacing))
+								let row = Int(location.y / (padSize + gridSpacing))
+								let padIndex = row * cols + col
+								if padIndex >= 0, padIndex < totalPads,
+								   glissActivePad != padIndex,
+								   let setSounds = makerSounds[makerSelectedSet],
+								   padIndex < setSounds.count {
+									let sound = setSounds[padIndex]
+									if !sound.name.isEmpty {
+										glissActivePad = padIndex
+										playMakerSound(sound)
+									}
+								}
+							}
+							.onEnded { _ in
+								glissActivePad = nil
+							}
+					)
 				}
 			}
 			// .Geometry
