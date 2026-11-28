@@ -1,52 +1,52 @@
 {
-  "set_1": [
-    "dv14_tom_5",
-    "dv14_tom_4",
-    "dv14_handclap_8",
-    "dv14_snare_whip_1",
-    "dv14_ice_cubes_1",
-    "dv14_vocal_hoo_2",
-    "dv14_dog_7",
-    "dv14_cuica_1"
-  ],
-  "set_2": [
-    "dv14_tom_elect_4",
-    "dv14_tom_elect_2",
-    "dv14_wood_1",
-    "dv14_agogo_1",
-    "dv14_buzzer_1",
-    "dv14_cuica_3",
-    "dv14_vocal_now_1",
-    "dv14_cuica_4"
-  ],
-  "set_3": [
-    "dv14_timbal_2",
-    "dv14_timbal_1",
-    "dv14_conga_3",
-    "dv14_conga_1",
-    "dv14_cuica_2",
-    "dv14_vocal_yeah_2",
-    "dv14_vocal_ahh_5",
-    "dv14_car_horn_1"
-  ],
-  "set_4": [
-    "dv14_tom_elect_7",
-    "dv14_tom_elect_5",
-    "dv14_handclap_2",
-    "dv14_monkey_1",
-    "dv14_ice_cubes_2",
-    "dv14_vocal_hoo_9",
-    "dv14_cat_6",
-    "dv14_cuica_5"
-  ],
-  "set_5": [
-    "dv14_orchestra_1",
-    "dv14_orchestra_2",
-    "dv14_orchestra_3",
-    "dv14_orchestra_4",
-    "dv14_steel_drum_1",
-    "dv14_steel_drum_2",
-    "dv14_steel_drum_3",
-    "dv14_steel_drum_4"
-  ]
+	"set_1": [
+		"dv14_tom_5",
+		"dv14_tom_4",
+		"dv14_handclap_8",
+		"dv14_snare_whip_1",
+		"dv14_ice_cubes_1",
+		"dv14_vocal_hoo_2",
+		"dv14_dog_7",
+		"dv14_cuica_1"
+	],
+	"set_2": [
+		"dv14_tom_elect_4",
+		"dv14_tom_elect_2",
+		"dv14_wood_1",
+		"dv14_agogo_1",
+		"dv14_buzzer_1",
+		"dv14_cuica_3",
+		"dv14_vocal_now_1",
+		"dv14_cuica_4"
+	],
+	"set_3": [
+		"dv14_timbal_2",
+		"dv14_timbal_1",
+		"dv14_conga_3",
+		"dv14_conga_1",
+		"dv14_cuica_2",
+		"dv14_vocal_yeah_2",
+		"dv14_vocal_ahh_5",
+		"dv14_car_horn_1"
+	],
+	"set_4": [
+		"dv14_tom_elect_7",
+		"dv14_tom_elect_5",
+		"dv14_handclap_2",
+		"dv14_monkey_1",
+		"dv14_ice_cubes_2",
+		"dv14_vocal_hoo_9",
+		"dv14_cat_6",
+		"dv14_cuica_5"
+	],
+	"set_5": [
+		"dv14_orchestra_1",
+		"dv14_orchestra_2",
+		"dv14_orchestra_3",
+		"dv14_orchestra_4",
+		"dv14_steel_drum_1",
+		"dv14_steel_drum_2",
+		"dv14_steel_drum_3",
+		"dv14_steel_drum_4"
+	]
 }

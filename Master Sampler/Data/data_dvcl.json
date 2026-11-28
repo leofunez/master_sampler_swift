@@ -417,25 +417,25 @@
 		"name": "dvcl_vocal_uhh_reverb_1",
 		"text": "¡Uhh! Rvrb.[1]",
 		"device": "dvcl",
-		"volume": 0.92
+		"volume": 0.9
 	},
 	{
 		"name": "dvcl_vocal_uhh_reverb_2",
 		"text": "¡Uhh! Rvrb.[2]",
 		"device": "dvcl",
-		"volume": 0.92
+		"volume": 0.9
 	},
 	{
 		"name": "dvcl_vocal_uhh_reverb_3",
 		"text": "¡Uhh! Rvrb.[3]",
 		"device": "dvcl",
-		"volume": 0.92
+		"volume": 0.9
 	},
 	{
 		"name": "dvcl_vocal_uhh_reverb_4",
 		"text": "¡Uhh! Rvrb.[4]",
 		"device": "dvcl",
-		"volume": 0.92
+		"volume": 0.9
 	},
 	{
 		"name": "dvcl_vocal_up_1",
@@ -459,13 +459,13 @@
 		"name": "dvcl_vocal_up_4",
 		"text": "¡Up! [4]",
 		"device": "dvcl",
-		"volume": 0.93
+		"volume": 0.9
 	},
 	{
 		"name": "dvcl_vocal_up_5",
 		"text": "¡Up! [5]",
 		"device": "dvcl",
-		"volume": 0.93
+		"volume": 0.9
 	},
 	{
 		"name": "dvcl_vocal_upalepa",
