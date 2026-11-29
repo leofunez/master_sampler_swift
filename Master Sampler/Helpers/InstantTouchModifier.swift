@@ -15,7 +15,10 @@
 //
 //  Usage:
 //    .instantTouch(onBegan: { ... }, onEnded: { ... },
-//                  onTouchBegan: { ... }, onMoved: { location in ... })
+//                  onTouchBegan: { ... }, onTouchEnded: { ... },
+//                  onMoved: { location in ... })
+//  The three onTouch*/onMoved hooks are optional and only attached when
+//  provided — they exist for MakerView's gliss feature.
 
 import SwiftUI
 import UIKit
@@ -58,6 +61,9 @@ private final class TouchTrackRecognizer: UIGestureRecognizer {
 
 	override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {
 		super.touchesCancelled(touches, with: event)
+		// Only end the sequence if the tracked touch itself was cancelled —
+		// a second finger's cancellation must not tear down the first.
+		guard touches.contains(where: { $0 === trackedTouch }) else { return }
 		if state == .began || state == .changed {
 			state = .cancelled
 		}
@@ -80,17 +86,20 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 	var onBegan: () -> Void
 	var onEnded: () -> Void
 	var onTouchBegan: (() -> Void)?
+	var onTouchEnded: (() -> Void)?
 	var onMoved: ((CGPoint) -> Void)?
 
 	init(
 		onBegan: @escaping () -> Void,
 		onEnded: @escaping () -> Void,
 		onTouchBegan: (() -> Void)? = nil,
+		onTouchEnded: (() -> Void)? = nil,
 		onMoved: ((CGPoint) -> Void)? = nil
 	) {
 		self.onBegan = onBegan
 		self.onEnded = onEnded
 		self.onTouchBegan = onTouchBegan
+		self.onTouchEnded = onTouchEnded
 		self.onMoved = onMoved
 	}
 
@@ -105,8 +114,12 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 		}
 	}
 
-	// Gliss tracking: records the pad the touch started on (onTouchBegan)
-	// and reports every movement with the location in the pad's coordinates.
+	// Gliss tracking: records the pad the touch started on (onTouchBegan),
+	// reports every movement with the location inside this pad (onMoved),
+	// and fires onTouchEnded when the touch terminates — .ended when the
+	// finger lifts, .cancelled when the system takes the touch away. Both
+	// must clean up: without .cancelled a pad could stay stuck "pressed"
+	// forever after an interrupted touch.
 	@objc func handleTrack(_ recognizer: TouchTrackRecognizer) {
 		switch recognizer.state {
 		case .began:
@@ -115,6 +128,8 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 			if let location = recognizer.trackedLocation(in: recognizer.view) {
 				onMoved?(location)
 			}
+		case .ended, .cancelled:
+			onTouchEnded?()
 		default:
 			break
 		}
@@ -122,6 +137,9 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 
 	// Allow this recognizer to fire simultaneously with SwiftUI's own
 	// gesture recognizers (e.g. scroll, drag) so nothing is blocked.
+	// This also covers the two recognizers installed on the same overlay
+	// (UILongPress for tap/repeat + TouchTrack for gliss): without it,
+	// whichever recognized first could silently fail the other.
 	func gestureRecognizer(
 		_ gestureRecognizer: UIGestureRecognizer,
 		shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
@@ -140,6 +158,7 @@ private struct InstantTouchOverlay: UIViewRepresentable {
 	var onBegan: () -> Void
 	var onEnded: () -> Void
 	var onTouchBegan: (() -> Void)?
+	var onTouchEnded: (() -> Void)?
 	var onMoved: ((CGPoint) -> Void)?
 
 	func makeCoordinator() -> InstantTouchCoordinator {
@@ -147,6 +166,7 @@ private struct InstantTouchOverlay: UIViewRepresentable {
 			onBegan: onBegan,
 			onEnded: onEnded,
 			onTouchBegan: onTouchBegan,
+			onTouchEnded: onTouchEnded,
 			onMoved: onMoved
 		)
 	}
@@ -169,15 +189,21 @@ private struct InstantTouchOverlay: UIViewRepresentable {
 
 		view.addGestureRecognizer(recognizer)
 
-		// Gliss path — deterministic began/changed tracking with locations.
-		let track = TouchTrackRecognizer(
-			target: context.coordinator,
-			action: #selector(InstantTouchCoordinator.handleTrack(_:))
-		)
-		track.cancelsTouchesInView = false
-		track.delegate = context.coordinator
+		// Gliss path — deterministic began/changed/ended tracking with
+		// locations. Only attached when a gliss hook is actually provided
+		// (MakerView's sound pads). PadCounter, MakerSoundRow and the main
+		// grids' pads pass no gliss closures and stay on the plain
+		// tap/repeat path with zero extra recognizers.
+		if onTouchBegan != nil || onTouchEnded != nil || onMoved != nil {
+			let track = TouchTrackRecognizer(
+				target: context.coordinator,
+				action: #selector(InstantTouchCoordinator.handleTrack(_:))
+			)
+			track.cancelsTouchesInView = false
+			track.delegate = context.coordinator
 
-		view.addGestureRecognizer(track)
+			view.addGestureRecognizer(track)
+		}
 		return view
 	}
 
@@ -185,6 +211,7 @@ private struct InstantTouchOverlay: UIViewRepresentable {
 		context.coordinator.onBegan = onBegan
 		context.coordinator.onEnded = onEnded
 		context.coordinator.onTouchBegan = onTouchBegan
+		context.coordinator.onTouchEnded = onTouchEnded
 		context.coordinator.onMoved = onMoved
 	}
 }
@@ -195,6 +222,7 @@ struct InstantTouchModifier: ViewModifier {
 	var onBegan: () -> Void
 	var onEnded: () -> Void
 	var onTouchBegan: (() -> Void)?
+	var onTouchEnded: (() -> Void)?
 	var onMoved: ((CGPoint) -> Void)?
 
 	func body(content: Content) -> some View {
@@ -203,6 +231,7 @@ struct InstantTouchModifier: ViewModifier {
 				onBegan: onBegan,
 				onEnded: onEnded,
 				onTouchBegan: onTouchBegan,
+				onTouchEnded: onTouchEnded,
 				onMoved: onMoved
 			)
 		)
@@ -214,6 +243,7 @@ extension View {
 		onBegan: @escaping () -> Void,
 		onEnded: @escaping () -> Void,
 		onTouchBegan: (() -> Void)? = nil,
+		onTouchEnded: (() -> Void)? = nil,
 		onMoved: ((CGPoint) -> Void)? = nil
 	) -> some View {
 		modifier(
@@ -221,6 +251,7 @@ extension View {
 				onBegan: onBegan,
 				onEnded: onEnded,
 				onTouchBegan: onTouchBegan,
+				onTouchEnded: onTouchEnded,
 				onMoved: onMoved
 			)
 		)

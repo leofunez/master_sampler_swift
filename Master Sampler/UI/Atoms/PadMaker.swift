@@ -19,6 +19,7 @@ struct PadMaker: View {
 	// Gliss touch hooks forwarded to Pad's instantTouch. Only MakerView's
 	// PadMaker cells pass these; PadCounter and PadEmpty stay excluded.
 	var onTouchBegan: (() -> Void)? = nil
+	var onGlissEnded: (() -> Void)? = nil
 	var onMoved: ((CGPoint) -> Void)? = nil
 
 	@State private var activePlayer: AudioKitPlayer?
@@ -35,6 +36,7 @@ struct PadMaker: View {
 		padSize: CGFloat = 100,
 		// Gliss
 		onTouchBegan: (() -> Void)? = nil,
+		onGlissEnded: (() -> Void)? = nil,
 		onMoved: ((CGPoint) -> Void)? = nil
 	) {
 		self.trackName = trackName
@@ -45,6 +47,7 @@ struct PadMaker: View {
 		self.padSize = padSize
 		// Gliss
 		self.onTouchBegan = onTouchBegan
+		self.onGlissEnded = onGlissEnded
 		self.onMoved = onMoved
 		
 		let computedVolume = Float(padVolume)
@@ -65,6 +68,7 @@ struct PadMaker: View {
 			padSize: padSize,
 			// Gliss
 			onTouchBegan: onTouchBegan,
+			onGlissEnded: onGlissEnded,
 			onMoved: onMoved
 		)
 		.onDisappear() {

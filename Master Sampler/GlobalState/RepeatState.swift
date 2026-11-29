@@ -125,3 +125,41 @@ final class RepeatState: ObservableObject {
 		setLevel(Float(newLevel), context: context)
 	}
 }
+
+// HeldPadsState tracks which Maker pads currently have a finger holding
+// them, keyed by the pad's unique index string ("01"..."15"). Only
+// gliss-enabled Pad instances mark themselves (MakerView's sound pads);
+// they insert on touch-down and remove on every end/cancel path plus
+// onDisappear, so a pad can never stay registered as held.
+//
+// MakerView's gliss consults it before playing a target pad: a pad that
+// another finger already holds must not re-trigger — it already sounded
+// exactly once on touch-down (or loops, in repeat mode) until released.
+// Read on the touch hot path: plain Set + NSLock, nothing publishes from
+// it (no views render from it), so no main-thread hop is needed.
+final class HeldPadsState {
+	static let shared = HeldPadsState()
+
+	private let lock = NSLock()
+	private var held: Set<String> = []
+
+	private init() {}
+
+	func markHeld(_ id: String) {
+		lock.lock()
+		held.insert(id)
+		lock.unlock()
+	}
+
+	func markReleased(_ id: String) {
+		lock.lock()
+		held.remove(id)
+		lock.unlock()
+	}
+
+	func isHeld(_ id: String) -> Bool {
+		lock.lock()
+		defer { lock.unlock() }
+		return held.contains(id)
+	}
+}

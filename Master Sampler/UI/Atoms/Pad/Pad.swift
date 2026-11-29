@@ -24,9 +24,11 @@ struct Pad: View {
 
 	// GLISS
 	// Optional touch hooks forwarded to instantTouch. Used by MakerView's
-	// gliss: onTouchBegan records which pad the touch started on, onMoved
-	// reports every movement with the location inside this pad.
+	// gliss: onTouchBegan records which pad the touch started on, onGlissEnded
+	// clears the gliss state when this pad's finger lifts, onMoved reports
+	// every movement with the location inside this pad.
 	var onTouchBegan: (() -> Void)? = nil
+	var onGlissEnded: (() -> Void)? = nil
 	var onMoved: ((CGPoint) -> Void)? = nil
 
 	init(
@@ -38,6 +40,7 @@ struct Pad: View {
 		padSize: CGFloat = 100,
 		// Gliss
 		onTouchBegan: (() -> Void)? = nil,
+		onGlissEnded: (() -> Void)? = nil,
 		onMoved: ((CGPoint) -> Void)? = nil
 	) {
 		self.trackName = trackName
@@ -48,11 +51,17 @@ struct Pad: View {
 		self.padSize = padSize
 		// Gliss
 		self.onTouchBegan = onTouchBegan
+		self.onGlissEnded = onGlissEnded
 		self.onMoved = onMoved
 	}
 
 	var body: some View {
-		PadButton(
+		// Gliss is opt-in: only MakerView's sound pads pass the touch hooks.
+		// Pads without them (main grids, counters, rows) never attach the
+		// TouchTrack recognizer and keep the original tap/repeat behavior.
+		let glissEnabled = onTouchBegan != nil || onGlissEnded != nil || onMoved != nil
+
+		return PadButton(
 			padSize: padSize,
 			padText: padText,
 			padIndex: padIndex,
@@ -78,14 +87,36 @@ struct Pad: View {
 					player.play()
 				}
 				isPressed = true
+				// Register as held so a gliss from another finger can't
+				// re-trigger this pad while it's down (it already sounded
+				// once — or is looping, in repeat mode — until released).
+				if glissEnabled {
+					HeldPadsState.shared.markHeld(padIndex)
+				}
 			},
+			// Fires on .ended/.cancelled/.failed — the proven recognizer's
+			// guaranteed cleanup: stop repeat and release the pressed state
+			// even if the touch tracker never delivered its end event, so a
+			// pad can never stay dead. Idempotent with onTouchEnded below.
 			onEnded: {
-				isPressed = false
 				activePlayer?.stopNoteRepeat()
 				activePlayer = nil
+				if isPressed {
+					isPressed = false
+					if glissEnabled {
+						HeldPadsState.shared.markReleased(padIndex)
+					}
+				}
 			},
-			// Gliss
+			// Gliss — onTouchEnded only exists on gliss-enabled pads; it
+			// fires when the finger actually lifts (.ended) or the touch is
+			// taken away (.cancelled), whichever path gets there first.
 			onTouchBegan: onTouchBegan,
+			onTouchEnded: glissEnabled ? {
+				isPressed = false
+				HeldPadsState.shared.markReleased(padIndex)
+				onGlissEnded?()
+			} : nil,
 			onMoved: onMoved
 		)
 		.onAppear() {
@@ -96,6 +127,16 @@ struct Pad: View {
 		.onDisappear() {
 			activePlayer?.stopNoteRepeat()
 			activePlayer = nil
+			// The cell is going away (set/bank switch, grid rebuild) while
+			// possibly held — release everything so no state leaks into the
+			// next layout.
+			if isPressed {
+				isPressed = false
+				if glissEnabled {
+					HeldPadsState.shared.markReleased(padIndex)
+				}
+			}
+			onGlissEnded?()
 		}
 	}
 }
