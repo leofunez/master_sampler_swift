@@ -61,18 +61,34 @@ struct PadButton: View {
 	
 	var body: some View {
 		HStack {
-			PadFlat(
-				padSize:        padSize,
-				padText:        padText,
-				padIndex:       padIndex,
-				padDevice:      padDevice,
-				showDeviceName: showDeviceName,
-				isPressed:      isPressed
-			)
-		}
-			/*
-			if (colorStyleState.colorStyle == .dark) {
-				PadDark(
+			switch padThemeState.theme {
+			case .stroke:
+				PadFlatStroke(
+					padSize:        padSize,
+					padText:        padText,
+					padIndex:       padIndex,
+					padDevice:      padDevice,
+					showDeviceName: showDeviceName,
+					isPressed:      isPressed,
+					colorText:      colorText,
+					colorRegular:   colorRegular,
+					colorLight:     colorLight,
+					colorBorder:    colorBorder
+				)
+			case .stencil:
+				PadFlatStencil(
+					padSize:        padSize,
+					padText:        padText,
+					padIndex:       padIndex,
+					padDevice:      padDevice,
+					showDeviceName: showDeviceName,
+					colorRegular:   colorRegular,
+					colorLight:     colorLight,
+					colorBorder:    colorBorder,
+					isPressed:      isPressed,
+				)
+			default:
+				PadFlat(
 					padSize:        padSize,
 					padText:        padText,
 					padIndex:       padIndex,
@@ -80,98 +96,23 @@ struct PadButton: View {
 					showDeviceName: showDeviceName,
 					isPressed:      isPressed
 				)
-			} else {
-				switch padThemeState.theme {
-				case .solid:
-					PadSolid(
-						padSize:        padSize,
-						padText:        padText,
-						padIndex:       padIndex,
-						padDevice:      padDevice,
-						showDeviceName: showDeviceName,
-						colorText:      colorText,
-						colorRegular:   colorRegular,
-						colorLight:     colorLight,
-						colorBorder:    colorBorder,
-						isPressed:      isPressed
-					)
-				case .stencil:
-					PadStroke(
-						padSize:        padSize,
-						padText:        padText,
-						padIndex:       padIndex,
-						padDevice:      padDevice,
-						padColor:       isPressed ? colorLight : colorRegular,
-						showDeviceName: showDeviceName,
-						colorRegular:   colorRegular,
-						colorLight:     colorLight,
-						colorBorder:    colorBorder,
-						isPressed:      isPressed,
-						isStroke:       false
-					)
-				case .stroke:
-					PadStroke(
-						padSize:        padSize,
-						padText:        padText,
-						padIndex:       padIndex,
-						padDevice:      padDevice,
-						padColor:       isPressed ? colorLight : colorRegular,
-						showDeviceName: showDeviceName,
-						colorRegular:   colorRegular,
-						colorLight:     colorLight,
-						colorBorder:    colorBorder,
-						isPressed:      isPressed,
-						isStroke:       true
-					)
-				}
 			}
 		}
-		.padding(2)
-		
-		.overlay(
-			// White corners bright
-			RoundedRectangle(cornerRadius: 8)
-				.strokeBorder(
-					AppColors.GRAY_LIGHT,
-					lineWidth: 2
-				)
-		)
-		.overlay(
-			// Inner border
-			RoundedRectangle(cornerRadius: 7)
-				.strokeBorder(
-					AppColors.DARKEST,
-					lineWidth: 2
-				)
-		)
-		.padding(1)
-		.overlay(
-			// Outer border
-			RoundedRectangle(cornerRadius: 8)
-				.strokeBorder(
-					AppColors.DARKEST,
- 					lineWidth: 1
-				)
-		)
-		*/
 		.frame(width: padSize - 4, height: padSize - 4)
 
 		.onAppear() {
 			setColors(
-				device: padDevice,
-				colorStyle: colorStyleState.colorStyle
+				device: padDevice
 			)
 		}
 		.onChange(of: padDevice) { _ in
 			setColors(
-				device: padDevice,
-				colorStyle: colorStyleState.colorStyle
+				device: padDevice
 			)
 		}
 		.onChange(of: colorStyleState.colorStyle) { _ in
 			setColors(
-				device: padDevice,
-				colorStyle: colorStyleState.colorStyle
+				device: padDevice
 			)
 		}
 		.onChange(of: isPressed) { pressed in

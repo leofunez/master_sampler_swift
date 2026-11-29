@@ -115,7 +115,7 @@ struct PadFlatStroke: View {
 								startPoint: .topLeading,
 								endPoint: .bottomTrailing
 							),
-							lineWidth: 3
+							lineWidth: isPressed ? 6 : 4
 						)
 				)
 				.padding(2)
