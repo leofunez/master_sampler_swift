@@ -108,14 +108,14 @@ struct SettingsRepeatLevelView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isiPad ? 16 : 14,
+							size: isiPad ? 15 : 14,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Loop Level",
-					size: isiPad ? 14 : 12,
+					size: isiPad ? 13 : 12,
 					color: AppColors.WHITE
 				)
 

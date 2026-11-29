@@ -34,14 +34,14 @@ struct SettingsBackgroundView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isiPad ? 17 : 15,
+							size: isiPad ? 16 : 15,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Background",
-					size: isiPad ? 14 : 12,
+					size: isiPad ? 13 : 12,
 					color: AppColors.WHITE,
 				)
 			}
