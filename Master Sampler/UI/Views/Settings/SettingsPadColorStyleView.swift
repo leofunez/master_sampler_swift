@@ -26,12 +26,15 @@ struct SettingsPadColorStyleView: View {
 	}
 	
 	private func setDefaultPadColor(bgColorSelected: BackgroundColorEnum) {
+		/*
 		switch bgColorSelected {
 		case .dark, .gray:
 			handleSelectedPadColor(newColor: .original)
 		default:
 			handleSelectedPadColor(newColor: .dark)
 		}
+		*/
+		handleSelectedPadColor(newColor: .original)
 	}
 	
 	var body: some View {
