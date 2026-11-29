@@ -70,12 +70,10 @@ struct ModalSettingsView: View {
 					Divider()
 					SettingsRepeatLevelView()
 					Divider()
-					/*
-					SettingsPadColorStyleView()
-					Divider()
+					//SettingsPadColorStyleView()
+					//Divider()
 					SettingsPadThemeView()
 					Divider()
-					*/
 					SettingsBackgroundView()
 					SettingsBackgroundImageView()
 					Divider()
