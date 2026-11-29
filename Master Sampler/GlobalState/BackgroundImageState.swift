@@ -17,7 +17,10 @@ final class BackgroundImageState: ObservableObject {
 
 	static let allImages: [String] = (1...48).map { "bg_\($0)" }
 
-	@Published var imageName: String? = nil
+	// Shown on a genuine first install (no persisted selection yet).
+	static let defaultImage: String = "bg_1"
+
+	@Published var imageName: String? = defaultImage
 
 	private init() {}
 
@@ -46,9 +49,17 @@ final class BackgroundImageState: ObservableObject {
 		var loaded: String? = nil
 
 		ctx.performAndWait {
-			if let raw = fetchImage(context: ctx)?.value,
-				!raw.isEmpty {
-				loaded = raw
+			if let entity = fetchImage(context: ctx) {
+				// Persisted selection (or explicit clear) — only override
+				// the in-memory value when an actual image name is stored.
+				if let raw = entity.value, !raw.isEmpty {
+					loaded = raw
+				} else {
+					loaded = nil
+				}
+			} else {
+				// No persisted selection at all: first install.
+				loaded = Self.defaultImage
 			}
 		}
 
