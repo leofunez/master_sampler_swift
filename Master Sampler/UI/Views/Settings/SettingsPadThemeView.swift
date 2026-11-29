@@ -56,16 +56,12 @@ struct SettingsPadThemeView: View {
 			HStack (spacing: 10) {
 				// Solid
 				VStack {
-					PadSolid(
+					PadFlat(
 						padSize: padSize,
 						padText: "Snare [1]",
 						padIndex: "01",
 						padDevice: .dv14,
 						showDeviceName: true,
-						colorText: AppColors.DARK,
-						colorRegular: AppColors.GREEN,
-						colorLight: AppColors.GREEN_LIGHT,
-						colorBorder: AppColors.GREEN_BORDER,
 						isPressed: false
 					)
 					
@@ -81,17 +77,17 @@ struct SettingsPadThemeView: View {
 				
 				// Stroke
 				VStack {
-					PadStroke(
+					PadFlatStroke(
 						padSize: padSize,
 						padText: "Snare [1]",
 						padIndex: "02",
 						padDevice: .dv14,
 						showDeviceName: true,
+						isPressed: false,
+						colorText: AppColors.WHITE,
 						colorRegular: AppColors.GREEN,
 						colorLight: AppColors.GREEN_LIGHT,
-						colorBorder: AppColors.GREEN_BORDER,
-						isPressed: false,
-						isStroke: true
+						colorBorder: AppColors.GREEN_BORDER
 					)
 					
 					Checkbox(
@@ -106,16 +102,17 @@ struct SettingsPadThemeView: View {
 				
 				// Stencil
 				VStack {
-					PadStroke(
+					PadFlatStencil(
 						padSize: padSize,
 						padText: "Snare [1]",
 						padIndex: "03",
 						padDevice: .dv14,
+						padColor: AppColors.GREEN,
 						showDeviceName: true,
 						colorRegular: AppColors.GREEN,
 						colorLight: AppColors.GREEN_LIGHT,
 						colorBorder: AppColors.GREEN_BORDER,
-						isPressed: false
+						isPressed: false,
 					)
 					
 					Checkbox(
