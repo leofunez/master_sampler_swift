@@ -111,6 +111,9 @@ final class AudioKitPlayer {
 	}
 	
 	// Hot path: one sampler call, no allocation, no recomputation.
+	// Stop any currently playing note first so a shared player (same track
+	// name on two pads) never layers/doubles — pad A won't re-trigger just
+	// because pad B is pressed. This also gives clean retrigger on rapid taps.
 	func play() {
 		guard isLoaded else {
 			print("🔇 Play blocked: \(trackName) not loaded")
@@ -118,12 +121,14 @@ final class AudioKitPlayer {
 		}
 		
 		do {
+			try sampler.stop(noteNumber: 60, channel: 0)
 			try sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
 		} catch {
 			print("🔇 Play failed: \(trackName) — \(error.localizedDescription)")
 			// Retry once: reload the audio file and play again
 			if reload(trackName: trackName, volume: baseVolume, masterVolume: masterVolume) {
 				do {
+					try sampler.stop(noteNumber: 60, channel: 0)
 					try sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
 				} catch {
 					print("🔇 Play retry failed: \(trackName) — \(error.localizedDescription)")
