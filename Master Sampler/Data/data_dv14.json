@@ -189,7 +189,13 @@
 		"name": "dv14_agogo_1",
 		"text": "Agogo [1]",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.1
+	},
+	{
+		"name": "dv14_agogo_1_x2",
+		"text": "Agogo [1] x2",
+		"device": "dv14",
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_agogo_2",
@@ -360,6 +366,12 @@
 		"volume": 1.0
 	},
 	{
+		"name": "dv14_conga_reverb_1_x2",
+		"text": "Conga Rvb.[1] x2",
+		"device": "dv14",
+		"volume": 0.985
+	},
+	{
 		"name": "dv14_conga_reverb_2",
 		"text": "Conga Rvrb. [2]",
 		"device": "dv14",
@@ -414,16 +426,34 @@
 		"volume": 0.96
 	},
 	{
+		"name": "dv14_cuica_1_x2",
+		"text": "Cuica[1] x2",
+		"device": "dv14",
+		"volume": 0.931
+	},
+	{
 		"name": "dv14_cuica_2",
 		"text": "Cuica [2]",
 		"device": "dv14",
 		"volume": 0.78
 	},
 	{
+		"name": "dv14_cuica_2_x2",
+		"text": "Cuica[2] x2",
+		"device": "dv14",
+		"volume": 0.72
+	},
+	{
 		"name": "dv14_cuica_3",
 		"text": "Cuica [3]",
 		"device": "dv14",
 		"volume": 0.9
+	},
+	{
+		"name": "dv14_cuica_3_x2",
+		"text": "Cuica[3] x2",
+		"device": "dv14",
+		"volume": 0.85
 	},
 	{
 		"name": "dv14_cuica_4",

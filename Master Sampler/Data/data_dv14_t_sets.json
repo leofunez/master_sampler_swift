@@ -9,7 +9,7 @@
 		"dv14_wood_3",
 		"dv14_ice_cubes_1",
 		"dv14_vocal_hoo_2",
-		"dv14_agogo_2",
+		"dv14_agogo_1_x2",
 		"dv14_dog_7",
 		"dv14_cuica_1"
 	],
@@ -20,10 +20,10 @@
 		"dv14_cymbal_2",
 		"dv14_wood_1",
 		"dv14_agogo_1",
-		"dv14_hihat_closed_5",
+		"dv14_cuica_1_x2",
 		"dv14_buzzer_1",
 		"dv14_cuica_3",
-		"dv14_hihat_open_3",
+		"dv14_conga_reverb_1_x2",
 		"dv14_vocal_now_1",
 		"dv14_cuica_4"
 	],
@@ -48,11 +48,11 @@
 		"dv14_vibras_2",
 		"dv14_handclap_2",
 		"dv14_snare_whip_2",
-		"dv14_whistle_1",
+		"dv14_ice_cubes_2",
 		"dv14_dog_1",
 		"dv14_cuica_5",
-		"dv14_ice_cubes_2",
-		"dv14_cat_6",
+		"dv14_hihat_closed_5",
+		"dv14_hihat_open_3",
 		"dv14_vocal_hoo_9"
 	],
 	"set_5": [
