@@ -57,7 +57,7 @@
 		"name": "dv14_vocal_ahh_5",
 		"text": "¡Ahh! [5]",
 		"device": "dv14",
-		"volume": 0.75
+		"volume": 0.8
 	},
 	{
 		"name": "dv14_vocal_ahh_6",
@@ -183,7 +183,7 @@
 		"name": "dv14_vocal_yeah_2",
 		"text": "¡Yeah! [2]",
 		"device": "dv14",
-		"volume": 0.975
+		"volume": 0.98
 	},
 	{
 		"name": "dv14_agogo_1",
@@ -195,7 +195,7 @@
 		"name": "dv14_agogo_2",
 		"text": "Agogo [2]",
 		"device": "dv14",
-		"volume": 1.0
+		"volume": 1.2
 	},
 	{
 		"name": "dv14_agogo_3",
@@ -231,7 +231,7 @@
 		"name": "dv14_car_horn_1",
 		"text": "Car Horn [1]",
 		"device": "dv14",
-		"volume": 0.85
+		"volume": 0.9
 	},
 	{
 		"name": "dv14_car_horn_2",
@@ -321,7 +321,7 @@
 		"name": "dv14_conga_1",
 		"text": "Conga [1]",
 		"device": "dv14",
-		"volume": 0.985
+		"volume": 1.1
 	},
 	{
 		"name": "dv14_conga_2",
@@ -399,7 +399,7 @@
 		"name": "dv14_cowbell_3",
 		"text": "Cowbell [3]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv14_cowbell_4",
@@ -429,7 +429,7 @@
 		"name": "dv14_cuica_4",
 		"text": "Cuica [4]",
 		"device": "dv14",
-		"volume": 0.90
+		"volume": 0.92
 	},
 	{
 		"name": "dv14_cuica_5",
@@ -837,7 +837,7 @@
 		"name": "dv14_perc_4",
 		"text": "Perc. [4]",
 		"device": "dv14",
-		"volume": 0.945
+		"volume": 0.85
 	},
 	{
 		"name": "dv14_rimshot_1",
@@ -921,7 +921,7 @@
 		"name": "dv14_snare_6",
 		"text": "Snare [6]",
 		"device": "dv14",
-		"volume": 0.978
+		"volume": 0.94
 	},
 	{
 		"name": "dv14_snare_7",
@@ -1089,7 +1089,7 @@
 		"name": "dv14_timbal_1",
 		"text": "Timbal [1]",
 		"device": "dv14",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dv14_timbal_2",

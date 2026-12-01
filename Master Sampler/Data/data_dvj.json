@@ -885,13 +885,13 @@
 		"name": "dvj_eagle_1",
 		"text": "Eagle [1]",
 		"device": "dvj",
-		"volume": 1.3
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_eagle_2",
 		"text": "Eagle [2]",
 		"device": "dvj",
-		"volume": 1.2
+		"volume": 1.0
 	},
 	{
 		"name": "dvj_finger_snap_1",
