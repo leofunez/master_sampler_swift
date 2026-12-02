@@ -54,7 +54,13 @@ struct PadGridTablet: View {
 			return "15"
 		// _
 		default:
-			return "01"
+			// Unreachable with current data: the grid renders at most 12
+			// pads (12 sounds per tablet set, prefix(20)), fully covered
+			// by the cases above. Defensive: a letter-prefixed key can
+			// never collide with the digit-only mapped pad keys
+			// ("01"–"20"), so a future set with 13+ sounds can't make two
+			// pads share one HeldPadsState key and block each other.
+			return "g\(index)"
 		}
 	}
 

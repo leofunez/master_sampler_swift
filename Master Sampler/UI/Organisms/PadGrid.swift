@@ -50,7 +50,13 @@ struct PadGrid: View {
 			return "11"
 		// _
 		default:
-			return "01"
+			// Unreachable with current data: the grid renders at most 8
+			// pads (prefix(8)), fully covered by the cases above.
+			// Defensive: a letter-prefixed key can never collide with the
+			// digit-only mapped pad keys ("01"–"15"), so a future set with
+			// 9+ sounds can't make two pads share one HeldPadsState key
+			// and block each other. Also visibly distinct if ever shown.
+			return "g\(index)"
 		}
 	}
 
