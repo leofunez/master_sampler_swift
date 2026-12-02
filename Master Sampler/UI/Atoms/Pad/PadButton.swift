@@ -115,12 +115,5 @@ struct PadButton: View {
 				device: padDevice
 			)
 		}
-		.onChange(of: isPressed) { pressed in
-			if pressed {
-				let workItem = DispatchWorkItem {
-					isPressed = false
-				}
-			}
-		}
 	}
 }

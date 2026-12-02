@@ -56,11 +56,6 @@ struct Pad: View {
 	}
 
 	var body: some View {
-		// Gliss is opt-in: only MakerView's sound pads pass the touch hooks.
-		// Pads without them (main grids, counters, rows) never attach the
-		// TouchTrack recognizer and keep the original tap/repeat behavior.
-		let glissEnabled = onTouchBegan != nil || onGlissEnded != nil || onMoved != nil
-
 		return PadButton(
 			padSize: padSize,
 			padText: padText,
@@ -75,7 +70,15 @@ struct Pad: View {
 		// This is why repeat feels instant: it uses a Timer. Now single taps do too.
 		.instantTouch(
 			onBegan: {
+				// Two-layer guard against double-sound:
+				// 1. isPressed — blocks a second .began for the SAME touch.
+				// 2. HeldPadsState — global, view-identity-independent.
+				//    Blocks a replay even when isPressed was reset by a
+				//    spurious UILongPress .cancelled while the finger is
+				//    still down (the remaining PadGrid double-sound case).
 				guard !isPressed else { return }
+				guard !HeldPadsState.shared.isHeld(padIndex) else { return }
+
 				let player = AudioKitPlayerPool.shared.player(
 					for: trackName,
 					volume: Float(padVolume)
@@ -87,36 +90,29 @@ struct Pad: View {
 					player.play()
 				}
 				isPressed = true
-				// Register as held so a gliss from another finger can't
-				// re-trigger this pad while it's down (it already sounded
-				// once — or is looping, in repeat mode — until released).
-				if glissEnabled {
-					HeldPadsState.shared.markHeld(padIndex)
-				}
+				HeldPadsState.shared.markHeld(padIndex)
 			},
-			// Fires on .ended/.cancelled/.failed — the proven recognizer's
-			// guaranteed cleanup: stop repeat and release the pressed state
-			// even if the touch tracker never delivered its end event, so a
-			// pad can never stay dead. Idempotent with onTouchEnded below.
+			// Fires on .ended/.cancelled/.failed — guaranteed cleanup for the
+			// proven recognizer: stop repeat and release the pressed state so a
+			// pad can never stay dead. Deliberately does NOT release
+			// HeldPadsState: a spurious .cancelled (touch not actually lifted)
+			// must leave the pad marked held so onBegan's second guard keeps
+			// blocking replays. HeldPadsState is released ONLY by
+			// onTouchEnded, which fires on the touch tracker's .ended/.cancelled.
 			onEnded: {
 				activePlayer?.stopNoteRepeat()
 				activePlayer = nil
-				if isPressed {
-					isPressed = false
-					if glissEnabled {
-						HeldPadsState.shared.markReleased(padIndex)
-					}
-				}
+				isPressed = false
 			},
-			// Gliss — onTouchEnded only exists on gliss-enabled pads; it
-			// fires when the finger actually lifts (.ended) or the touch is
-			// taken away (.cancelled), whichever path gets there first.
+			// Fires when the touch truly terminates (.ended finger lift, or
+			// .cancelled by the system) — the single, authoritative release
+			// point for HeldPadsState.
 			onTouchBegan: onTouchBegan,
-			onTouchEnded: glissEnabled ? {
+			onTouchEnded: {
 				isPressed = false
 				HeldPadsState.shared.markReleased(padIndex)
 				onGlissEnded?()
-			} : nil,
+			},
 			onMoved: onMoved
 		)
 		.onAppear() {
@@ -130,12 +126,8 @@ struct Pad: View {
 			// The cell is going away (set/bank switch, grid rebuild) while
 			// possibly held — release everything so no state leaks into the
 			// next layout.
-			if isPressed {
-				isPressed = false
-				if glissEnabled {
-					HeldPadsState.shared.markReleased(padIndex)
-				}
-			}
+			isPressed = false
+			HeldPadsState.shared.markReleased(padIndex)
 			onGlissEnded?()
 		}
 	}

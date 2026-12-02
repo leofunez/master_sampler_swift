@@ -189,21 +189,19 @@ private struct InstantTouchOverlay: UIViewRepresentable {
 
 		view.addGestureRecognizer(recognizer)
 
-		// Gliss path — deterministic began/changed/ended tracking with
-		// locations. Only attached when a gliss hook is actually provided
-		// (MakerView's sound pads). PadCounter, MakerSoundRow and the main
-		// grids' pads pass no gliss closures and stay on the plain
-		// tap/repeat path with zero extra recognizers.
-		if onTouchBegan != nil || onTouchEnded != nil || onMoved != nil {
-			let track = TouchTrackRecognizer(
-				target: context.coordinator,
-				action: #selector(InstantTouchCoordinator.handleTrack(_:))
-			)
-			track.cancelsTouchesInView = false
-			track.delegate = context.coordinator
+		// Touch tracking — deterministic began/changed/ended events with
+		// locations. Attached to EVERY pad: the .ended/.cancelled signal is
+		// what reliably releases HeldPadsState, so a spurious UILongPress
+		// .cancelled can never leave a pad half-released and let a second
+		// touch replay it. Lightweight: it only tracks the first touch.
+		let track = TouchTrackRecognizer(
+			target: context.coordinator,
+			action: #selector(InstantTouchCoordinator.handleTrack(_:))
+		)
+		track.cancelsTouchesInView = false
+		track.delegate = context.coordinator
 
-			view.addGestureRecognizer(track)
-		}
+		view.addGestureRecognizer(track)
 		return view
 	}
 
