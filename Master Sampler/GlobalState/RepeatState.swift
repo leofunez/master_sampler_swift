@@ -126,15 +126,14 @@ final class RepeatState: ObservableObject {
 	}
 }
 
-// HeldPadsState tracks which Maker pads currently have a finger holding
-// them, keyed by the pad's unique index string ("01"..."15"). Only
-// gliss-enabled Pad instances mark themselves (MakerView's sound pads);
-// they insert on touch-down and remove on every end/cancel path plus
-// onDisappear, so a pad can never stay registered as held.
+// HeldPadsState tracks which pads currently have a finger holding them,
+// keyed by the pad's unique index string ("01"..."20"). Every Pad marks
+// itself on touch-down and removes itself on the true end/cancel path
+// plus onDisappear, so a pad can never stay registered as held.
 //
-// MakerView's gliss consults it before playing a target pad: a pad that
-// another finger already holds must not re-trigger — it already sounded
-// exactly once on touch-down (or loops, in repeat mode) until released.
+// Pad's onBegan consults it as the second layer of the double-sound
+// guard: a replay must be blocked even when isPressed was reset by a
+// spurious UILongPress .cancelled while the finger is still down.
 // Read on the touch hot path: plain Set + NSLock, nothing publishes from
 // it (no views render from it), so no main-thread hop is needed.
 final class HeldPadsState {

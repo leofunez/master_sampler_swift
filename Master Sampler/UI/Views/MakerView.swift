@@ -46,16 +46,6 @@ struct MakerView: View {
 	@State private var selectedIndex: Int = 0
 	@State private var makerAddSound: Bool = false
 	@State private var selectedMakerTab: DeviceModel = .dv5
-
-	// Gliss state: maps the pad a finger's touch STARTED on (origin) to the
-	// cell currently under that finger. Keyed per origin so every finger
-	// owns its own entry: two fingers glissing at once can't clobber each
-	// other, and the entry is always removed when THAT finger lifts — no
-	// matter which pad it ended on. A single global slot went stale whenever
-	// a gliss finished on a different pad than it started on, which made the
-	// next touch double-play on the slightest jitter.
-	@State private var glissLastPlayed: [Int: Int] = [:]
-
 	@State private var makerSounds: [String: [SoundModel]] = {
 		let emptySound = SoundModel(name: "", text: "", device: .dv14, volume: 0.0)
 
@@ -196,41 +186,6 @@ struct MakerView: View {
 		}
 	}
 
-	func playMakerSound(_ sound: SoundModel) {
-		let player = AudioKitPlayerPool.shared.player(
-			for: sound.name,
-			volume: sound.volume
-		)
-		player.play()
-	}
-
-	// Pure gliss math: converts a touch location (relative to the origin
-	// pad's top-left corner) into the index of the pad being entered, or
-	// nil when the location falls outside the grid. pitch is the pad size
-	// plus the grid spacing, which matches LazyVGrid's column/row stride
-	// exactly (columns are laid out at (width - spacing) / count, the same
-	// value as padSize). Kept static and side-effect free so the geometry
-	// can be reasoned about — and unit-tested — on its own.
-	static func glissTargetIndex(
-		location: CGPoint,
-		originIndex: Int,
-		pitch: CGFloat,
-		cols: Int,
-		totalPads: Int
-	) -> Int? {
-		guard pitch > 0, cols > 0, totalPads > 0 else { return nil }
-		let rows = (totalPads + cols - 1) / cols
-		let originCol = originIndex % cols
-		let originRow = originIndex / cols
-		let targetCol = originCol + Int(floor(location.x / pitch))
-		let targetRow = originRow + Int(floor(location.y / pitch))
-		guard targetCol >= 0, targetCol < cols,
-			  targetRow >= 0, targetRow < rows else { return nil }
-		let target = targetRow * cols + targetCol
-		guard target >= 0, target < totalPads else { return nil }
-		return target
-	}
-
 	func cleanEntity(_ entityName: String, context: NSManagedObjectContext) {
 		let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: entityName)
 
@@ -340,73 +295,7 @@ struct MakerView: View {
 											padIndex: padIndex,
 											padDevice: device,
 											padVolume: Float(sound.volume),
-											padSize: padSize,
-											// Gliss
-											onTouchBegan: {
-												// Unconditional, per-origin claim: this
-												// finger's touch started HERE, so it owns
-												// its own entry. Never touches the entries
-												// of other fingers — no clobbering.
-												glissLastPlayed[index] = index
-											},
-											onGlissEnded: {
-												// Remove only this origin's entry — no
-												// matter which pad the finger glissed to —
-												// so the next touch always starts from
-												// clean state.
-												glissLastPlayed.removeValue(forKey: index)
-											},
-											onMoved: { location in
-												// Gliss: the finger slid off this pad onto
-												// another one — play the pad being entered.
-												guard !isEditing, !makerAddSound else { return }
-
-												let pitch = padSize + gridSpacing
-												let target = Self.glissTargetIndex(
-													location: location,
-													originIndex: index,
-													pitch: pitch,
-													cols: cols,
-													totalPads: totalPads
-												)
-
-												// The cell currently under the finger
-												// (-1 = off-grid). Track cell CHANGES so
-												// resting on one pad never double-triggers
-												// it, while re-entering a pad after crossing
-												// another cell (or the grid edge) sounds it
-												// again — like a real gliss.
-												let cell = target ?? -1
-												guard cell != (glissLastPlayed[index] ?? index) else { return }
-												glissLastPlayed[index] = cell
-
-												// Finger went off-grid — nothing to play.
-												guard let target else { return }
-
-												// Origin pad: this finger is still holding
-												// it. It already sounded on touch-down (and
-												// loops in repeat mode) — never re-trigger.
-												guard target != index else { return }
-
-												guard let setSounds = makerSounds[makerSelectedSet],
-													  target < setSounds.count else { return }
-
-												let targetSound = setSounds[target]
-
-												// Only PadMaker cells take part in gliss:
-												// PadCounter and PadEmpty stay excluded.
-												guard !targetSound.name.isEmpty,
-													  !targetSound.name.hasSuffix("_counter") else { return }
-
-												// A pad held by ANOTHER finger must not
-												// re-trigger: it already sounded exactly
-												// once on its own touch-down (or is looping
-												// in repeat mode) until that finger lifts.
-												let targetPadIndex = target < 9 ? "0\(target + 1)" : "\(target + 1)"
-												guard !HeldPadsState.shared.isHeld(targetPadIndex) else { return }
-
-												playMakerSound(targetSound)
-											}
+											padSize: padSize
 										)
 										.id(device)
 									}
@@ -424,7 +313,7 @@ struct MakerView: View {
 											)
 									}
 								}
-								// .With sound
+							// .With sound
 
 							// No sound
 							} else {

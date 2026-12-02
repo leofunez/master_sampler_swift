@@ -22,26 +22,13 @@ struct Pad: View {
 
 	@State private var activePlayer: AudioKitPlayer?
 
-	// GLISS
-	// Optional touch hooks forwarded to instantTouch. Used by MakerView's
-	// gliss: onTouchBegan records which pad the touch started on, onGlissEnded
-	// clears the gliss state when this pad's finger lifts, onMoved reports
-	// every movement with the location inside this pad.
-	var onTouchBegan: (() -> Void)? = nil
-	var onGlissEnded: (() -> Void)? = nil
-	var onMoved: ((CGPoint) -> Void)? = nil
-
 	init(
 		trackName: String,
 		padText: String,
 		padIndex: String,
 		padDevice: Binding<DeviceModel>,
 		padVolume: Binding<Float>,
-		padSize: CGFloat = 100,
-		// Gliss
-		onTouchBegan: (() -> Void)? = nil,
-		onGlissEnded: (() -> Void)? = nil,
-		onMoved: ((CGPoint) -> Void)? = nil
+		padSize: CGFloat = 100
 	) {
 		self.trackName = trackName
 		self.padText = padText
@@ -49,10 +36,6 @@ struct Pad: View {
 		self._padDevice = padDevice
 		self._padVolume = padVolume
 		self.padSize = padSize
-		// Gliss
-		self.onTouchBegan = onTouchBegan
-		self.onGlissEnded = onGlissEnded
-		self.onMoved = onMoved
 	}
 
 	var body: some View {
@@ -108,14 +91,11 @@ struct Pad: View {
 			// Fires when the touch truly terminates (.ended finger lift, or
 			// .cancelled by the system) — the single, authoritative release
 			// point for HeldPadsState.
-			onTouchBegan: onTouchBegan,
 			onTouchEnded: {
 				NSLog("⚪️ onTouchEnded pad=%@", padIndex)
 				isPressed = false
 				HeldPadsState.shared.markReleased(padIndex)
-				onGlissEnded?()
-			},
-			onMoved: onMoved
+			}
 		)
 		.onAppear() {
 			AudioKitPlayerPool.shared.prewarm(tracks: [
@@ -130,7 +110,6 @@ struct Pad: View {
 			// next layout.
 			isPressed = false
 			HeldPadsState.shared.markReleased(padIndex)
-			onGlissEnded?()
 		}
 	}
 }
