@@ -79,6 +79,7 @@ struct Pad: View {
 				guard !isPressed else { return }
 				guard !HeldPadsState.shared.isHeld(padIndex) else { return }
 
+				NSLog("🔴 onBegan pad=%@ track=%@", padIndex, trackName)
 				let player = AudioKitPlayerPool.shared.player(
 					for: trackName,
 					volume: Float(padVolume)
@@ -92,23 +93,24 @@ struct Pad: View {
 				isPressed = true
 				HeldPadsState.shared.markHeld(padIndex)
 			},
-			// Fires on .ended/.cancelled/.failed — guaranteed cleanup for the
-			// proven recognizer: stop repeat and release the pressed state so a
-			// pad can never stay dead. Deliberately does NOT release
-			// HeldPadsState: a spurious .cancelled (touch not actually lifted)
-			// must leave the pad marked held so onBegan's second guard keeps
-			// blocking replays. HeldPadsState is released ONLY by
-			// onTouchEnded, which fires on the touch tracker's .ended/.cancelled.
+			// Fires on .ended/.cancelled/.failed — guaranteed repeat cleanup
+			// for the proven recognizer. Deliberately does NOT touch isPressed
+			// or HeldPadsState: a spurious .cancelled (finger NOT actually
+			// lifted) must not darken the pad's LED or release the held state
+			// — otherwise a multi-pad combo looks like a pad "wasn't pressed"
+			// while its sound plays. isPressed is cleared ONLY by
+			// onTouchEnded (true finger lift / system cancel) and onDisappear
+			// (grid rebuild), both guaranteed for the tracked touch.
 			onEnded: {
 				activePlayer?.stopNoteRepeat()
 				activePlayer = nil
-				isPressed = false
 			},
 			// Fires when the touch truly terminates (.ended finger lift, or
 			// .cancelled by the system) — the single, authoritative release
 			// point for HeldPadsState.
 			onTouchBegan: onTouchBegan,
 			onTouchEnded: {
+				NSLog("⚪️ onTouchEnded pad=%@", padIndex)
 				isPressed = false
 				HeldPadsState.shared.markReleased(padIndex)
 				onGlissEnded?()

@@ -123,6 +123,11 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 	@objc func handleTrack(_ recognizer: TouchTrackRecognizer) {
 		switch recognizer.state {
 		case .began:
+			if let location = recognizer.trackedLocation(in: recognizer.view) {
+				let frame = recognizer.view?.frame ?? .zero
+				NSLog("🎧 touch began at %@ in overlay %@",
+					  "\(location)", "\(frame)")
+			}
 			onTouchBegan?()
 		case .changed:
 			if let location = recognizer.trackedLocation(in: recognizer.view) {
