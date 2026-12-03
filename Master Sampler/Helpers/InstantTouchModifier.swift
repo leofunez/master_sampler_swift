@@ -84,6 +84,8 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 	var onBegan: () -> Void
 	var onEnded: () -> Void
 	var onTouchEnded: (() -> Void)?
+	var debugID: String = ""
+	var didLogFrame: Bool = false
 
 	init(
 		onBegan: @escaping () -> Void,
@@ -98,6 +100,12 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 	@objc func handleGesture(_ recognizer: UILongPressGestureRecognizer) {
 		switch recognizer.state {
 		case .began:
+			if recognizer.state == .began {
+				let loc = recognizer.location(in: nil)
+				let winFrame = recognizer.view.map { $0.convert($0.bounds, to: nil) } ?? .zero
+				NSLog("👆 [%@] longpress began win=%@ overlayWin=%@",
+					  debugID, "\(loc)", "\(winFrame)")
+			}
 			onBegan()
 		case .ended, .cancelled, .failed:
 			onEnded()
@@ -113,10 +121,10 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 	@objc func handleTrack(_ recognizer: TouchTrackRecognizer) {
 		switch recognizer.state {
 		case .began:
-			if let location = recognizer.trackedLocation(in: recognizer.view) {
-				let frame = recognizer.view?.frame ?? .zero
-				NSLog("🎧 touch began at %@ in overlay %@",
-					  "\(location)", "\(frame)")
+			if let windowLoc = recognizer.trackedLocation(in: nil) {
+				let winFrame = recognizer.view.map { $0.convert($0.bounds, to: nil) } ?? .zero
+				NSLog("🎧 [%@] began win=%@ overlayWin=%@",
+					  debugID, "\(windowLoc)", "\(winFrame)")
 			}
 		case .ended, .cancelled:
 			onTouchEnded?()
@@ -144,10 +152,33 @@ private final class InstantTouchCoordinator: NSObject, UIGestureRecognizerDelega
 
 // MARK: - UIViewRepresentable overlay
 
+private final class OverlayTouchView: UIView {
+	var debugID: String = ""
+	private var didLogFrame = false
+
+	override func layoutSubviews() {
+		super.layoutSubviews()
+		if !didLogFrame, window != nil, bounds.width > 0 {
+			didLogFrame = true
+			let winFrame = convert(bounds, to: nil)
+			NSLog("📐 [%@] overlayWin=%@", debugID, "\(winFrame)")
+			DispatchQueue.main.async { [weak self] in
+				guard let self, let window = self.window else { return }
+				let localCenter = CGPoint(x: self.bounds.midX, y: self.bounds.midY)
+				let winCenter = window.convert(localCenter, from: self)
+				let hit = window.hitTest(winCenter, with: nil)
+				let hitID = (hit as? OverlayTouchView)?.debugID ?? String(describing: type(of: hit))
+				NSLog("🎯 [%@] center %@ -> hit=%@", self.debugID, "\(winCenter)", hitID)
+			}
+		}
+	}
+}
+
 private struct InstantTouchOverlay: UIViewRepresentable {
 	var onBegan: () -> Void
 	var onEnded: () -> Void
 	var onTouchEnded: (() -> Void)?
+	var debugID: String = ""
 
 	func makeCoordinator() -> InstantTouchCoordinator {
 		InstantTouchCoordinator(
@@ -158,9 +189,11 @@ private struct InstantTouchOverlay: UIViewRepresentable {
 	}
 
 	func makeUIView(context: Context) -> UIView {
-		let view = UIView()
+		let view = OverlayTouchView()
 		view.backgroundColor = .clear
 		view.isUserInteractionEnabled = true
+		view.debugID = debugID
+		context.coordinator.debugID = debugID
 
 		// Tap / repeat path — proven UILongPress (min duration 0).
 		let recognizer = UILongPressGestureRecognizer(
@@ -195,6 +228,8 @@ private struct InstantTouchOverlay: UIViewRepresentable {
 		context.coordinator.onBegan = onBegan
 		context.coordinator.onEnded = onEnded
 		context.coordinator.onTouchEnded = onTouchEnded
+		context.coordinator.debugID = debugID
+		(uiView as? OverlayTouchView)?.debugID = debugID
 	}
 }
 
@@ -204,13 +239,15 @@ struct InstantTouchModifier: ViewModifier {
 	var onBegan: () -> Void
 	var onEnded: () -> Void
 	var onTouchEnded: (() -> Void)?
+	var debugID: String = ""
 
 	func body(content: Content) -> some View {
 		content.overlay(
 			InstantTouchOverlay(
 				onBegan: onBegan,
 				onEnded: onEnded,
-				onTouchEnded: onTouchEnded
+				onTouchEnded: onTouchEnded,
+				debugID: debugID
 			)
 		)
 	}
@@ -220,13 +257,15 @@ extension View {
 	func instantTouch(
 		onBegan: @escaping () -> Void,
 		onEnded: @escaping () -> Void,
-		onTouchEnded: (() -> Void)? = nil
+		onTouchEnded: (() -> Void)? = nil,
+		debugID: String = ""
 	) -> some View {
 		modifier(
 			InstantTouchModifier(
 				onBegan: onBegan,
 				onEnded: onEnded,
-				onTouchEnded: onTouchEnded
+				onTouchEnded: onTouchEnded,
+				debugID: debugID
 			)
 		)
 	}

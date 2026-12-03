@@ -93,9 +93,15 @@ struct Pad: View {
 			// point for HeldPadsState.
 			onTouchEnded: {
 				NSLog("⚪️ onTouchEnded pad=%@", padIndex)
+				// Always stop a stranded note-repeat timer here: onTouchEnded
+				// fires on the guaranteed true .ended/.cancelled signal,
+				// so repeat can't keep playing after the finger lifts
+				// (the "pad above plays without press event" bug).
+				activePlayer?.stopNoteRepeat()
 				isPressed = false
 				HeldPadsState.shared.markReleased(padIndex)
-			}
+			},
+			debugID: "\(padIndex)|\(trackName)"
 		)
 		.onAppear() {
 			AudioKitPlayerPool.shared.prewarm(tracks: [
