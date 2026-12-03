@@ -21,6 +21,7 @@ struct MakerAddView: View {
 	@State var allSounds: [String: [SoundModel]] = [:]
 
 	@State private var searchText: String = ""
+	@State private var hasSubmittedSearch: Bool = false
 	@FocusState private var isSearchFocused: Bool
 
 	let options: [DeviceModel] = DeviceModel.allCases
@@ -73,19 +74,36 @@ struct MakerAddView: View {
 		player.play()
 	}
 
+	// Explicitly submit the search: dismiss the keyboard and show results
+	// only when the query meets the 2-char minimum.
+	func performSearch() {
+		isSearchFocused = false
+		if trimmedQuery.count >= 2 {
+			hasSubmittedSearch = true
+		}
+	}
+
+	// Clear the search and return to the tab view.
+	func clearSearch() {
+		searchText = ""
+		hasSubmittedSearch = false
+		isSearchFocused = true
+	}
+
 	// Trimmed, lowercased search query
 	var trimmedQuery: String {
 		searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
 	}
 
-	// True while the user is actively searching (query has at least 3 chars)
-	var isSearchQueryActive: Bool {
-		trimmedQuery.count >= 3
+	// True once the user has explicitly submitted a search with 2+ chars.
+	var searchExecuted: Bool {
+		hasSubmittedSearch && trimmedQuery.count >= 2
 	}
 
-	// Sounds from every device whose name or display text matches the search key
+	// Sounds from every device whose name or display text matches the search key.
+	// Only populated after an explicit submit — no as-you-type filtering.
 	var searchResults: [SoundModel] {
-		guard isSearchQueryActive else { return [] }
+		guard searchExecuted else { return [] }
 		return allSounds
 			.sorted { $0.key < $1.key }
 			.flatMap { $0.value }
@@ -97,7 +115,11 @@ struct MakerAddView: View {
 
 	// The tabs are hidden only when the search actually has results
 	var showSearchResults: Bool {
-		isSearchQueryActive && !searchResults.isEmpty
+		searchExecuted && !searchResults.isEmpty
+	}
+	
+	var isSearchDisabled: Bool {
+		!showSearchResults && trimmedQuery.count < 2
 	}
 	
 	let deviceAlias: [String: String] = [
@@ -143,7 +165,7 @@ struct MakerAddView: View {
 			.padding(.horizontal, 20)
 			// .Header
 
-			// Search/filter form
+			// Search/submit form
 			HStack(spacing: 10) {
 				ZStack(alignment: .leading) {
 					if searchText.isEmpty {
@@ -163,29 +185,49 @@ struct MakerAddView: View {
 						.textInputAutocapitalization(.never)
 						.submitLabel(.search)
 						.focused($isSearchFocused)
-						.padding(.trailing, 28)
 						.onSubmit {
-							isSearchFocused = false
+							performSearch()
 						}
 				}
-				.frame(maxWidth: .infinity)
 				.padding(.horizontal, 15)
 				.padding(.vertical, 14)
 				.background(AppColors.DARKER)
 				.cornerRadius(4)
-				.overlay(alignment: .trailing) {
-					Button(action: {
-						isSearchFocused = false
-					}, label: {
-						Image(systemName: "magnifyingglass")
-							.foregroundColor(AppColors.DARK_TEXT)
-							.font(.system(size: 14))
-					})
-					.padding(.trailing, 15)
-				}
+
+				Button(action: {
+					if showSearchResults {
+						clearSearch()
+					} else {
+						performSearch()
+					}
+				}, label: {
+					HStack(spacing: 5) {
+						Image(systemName: showSearchResults ? "xmark" : "magnifyingglass")
+							.foregroundColor(AppColors.WHITE.opacity(isSearchDisabled ? 0.4 : 1))
+							.font(.system(size: 12))
+
+						CText(
+							text: showSearchResults ? "Clear" : "Search",
+							size: 12,
+							color: (!showSearchResults && trimmedQuery.count < 2)
+							? AppColors.WHITE.opacity(isSearchDisabled ? 0.4 : 1)
+							: Color.white,
+							weight: .bold
+						)
+					}
+				})
+				.disabled(!showSearchResults && trimmedQuery.count < 2)
+				.padding(.horizontal, 16)
+				.padding(.vertical, 14)
+				.background(
+					(!showSearchResults && trimmedQuery.count < 2)
+					? AppColors.DARK
+					: (getDeviceColor[selectedTab] ?? AppColors.WHITE)
+				)
+				.cornerRadius(4)
 			}
 			.padding(.horizontal, 20)
-			// .Search/filter form
+			// .Search/submit form
 
 			// Body
 			if showSearchResults {
@@ -270,12 +312,12 @@ struct MakerAddView: View {
 
 					// Tabs Content
 					VStack(alignment: .leading, spacing: 10) {
-						if isSearchQueryActive {
-							// Search is active but has no matches —
+						if searchExecuted {
+							// Search executed but has no matches —
 							// keep the tab buttons visible.
 							CText(
 								text: "_No sounds found",
-								size: isiPad ? 14 : 12,
+								size: 12,
 								color: AppColors.DARK_TEXT,
 								weight: .regular
 							)
