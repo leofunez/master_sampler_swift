@@ -32,8 +32,8 @@ struct DeletePadView: View {
 
 struct MakerView: View {
 	var makerSelectedSet: String = "Set 1"
-	var isEditing: Bool = false
 
+	@Binding var isEditing: Bool
 	@Binding var isEditable: Bool
 
 	var isiPad: Bool {
@@ -46,6 +46,7 @@ struct MakerView: View {
 	@State private var selectedIndex: Int = 0
 	@State private var makerAddSound: Bool = false
 	@State private var selectedMakerTab: DeviceModel = .dv5
+	@State private var hasLoadedMakerSounds: Bool = false
 	@State private var makerSounds: [String: [SoundModel]] = {
 		let emptySound = SoundModel(name: "", text: "", device: .dv14, volume: 0.0)
 
@@ -350,6 +351,8 @@ struct MakerView: View {
 			.presentationDetents([.large])
 		})
 		.onAppear() {
+			guard !hasLoadedMakerSounds else { return }
+			hasLoadedMakerSounds = true
 			loadMakerSounds()
 		}
 		.onChange(of: makerAddSound) { isPresented in
@@ -366,17 +369,22 @@ struct MakerView: View {
 			}
 		}
 		.onChange(of: selectedSound) { _ in
-			if !makerAddSound {
-				insertSound(
-					selectedSound,
-					into: makerSelectedSet,
-					at: selectedIndex
-				)
+			guard !selectedSound.name.isEmpty else { return }
 
-				makerAddSound = false
+			insertSound(
+				selectedSound,
+				into: makerSelectedSet,
+				at: selectedIndex
+			)
 
-				saveMakerSounds()
-			}
+			makerAddSound = false
+
+			// Reset so re-adding the same sound triggers this observer again.
+			selectedSound = SoundModel(
+				name: "", text: "", device: .dv14, volume: 1.0
+			)
+
+			saveMakerSounds()
 		}
 		// VStack
 	}

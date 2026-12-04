@@ -209,7 +209,7 @@ struct PadsView: View {
 		} else {
 			MakerView(
 				makerSelectedSet: selectedMakerSet,
-				isEditing: makerEditMode,
+				isEditing: $makerEditMode,
 				isEditable: $makerIsEditable
 			)
 			.padding(.top, isiPad ? 10 : 0)
