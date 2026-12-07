@@ -606,6 +606,24 @@
 		"volume": 0.92
 	},
 	{
+		"name": "dvcl_dog_4",
+		"text": "Dog [4]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
+		"name": "dvcl_dog_5",
+		"text": "Dog [5]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
+		"name": "dvcl_dog_6",
+		"text": "Dog [6]",
+		"device": "dvcl",
+		"volume": 0.95
+	},
+	{
 		"name": "dvcl_vocal_grunt_1",
 		"text": "Grunt [1]",
 		"device": "dvcl",

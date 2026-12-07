@@ -529,7 +529,7 @@
 	},
 	{
 		"name": "dv14_dog_7",
-		"text": "Dog [1]",
+		"text": "Dog [7]",
 		"device": "dv14",
 		"volume": 1.0
 	},
@@ -1208,6 +1208,12 @@
 	{
 		"name": "dv14_tom_elect_7",
 		"text": "Tom Elec.[7]",
+		"device": "dv14",
+		"volume": 0.99
+	},
+	{
+		"name": "dv14_tom_elect_8",
+		"text": "Tom Elec.[8]",
 		"device": "dv14",
 		"volume": 0.99
 	},

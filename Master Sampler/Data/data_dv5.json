@@ -1,5 +1,23 @@
 [
 	{
+		"name": "dv5_vocal_ack_1",
+		"text": "¡Ack! [1]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_ack_2",
+		"text": "¡Ack! [2]",
+		"device": "dv5",
+		"volume": 0.955
+	},
+	{
+		"name": "dv5_vocal_ack_3",
+		"text": "¡Ack! [3]",
+		"device": "dv5",
+		"volume": 0.85
+	},
+	{
 		"name": "dv5_vocal_ahh_1",
 		"text": "¡Ahh! [1]",
 		"device": "dv5",
