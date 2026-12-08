@@ -20,6 +20,18 @@ struct Pad: View {
 	@State private var isPressed: Bool = false
 	@State private var volume: Float = 5.0
 
+	/// Shared MIDI press state — drives visual feedback when a MIDI key
+	/// triggers this pad. Kept separate from local `isPressed` so finger taps
+	/// and MIDI presses don't interfere with each other.
+	@ObservedObject private var midiPressState = MIDIPadPressState.shared
+
+	/// Combined press state: true when either the user's finger is pressing
+	/// (local state, used for double-sound guard) or a MIDI note triggered
+	/// this pad (visual feedback only).
+	var isPressedVisual: Bool {
+		isPressed || midiPressState.pressedPadIndex == padIndex
+	}
+
 	@State private var activePlayer: AudioKitPlayer?
 
 	init(
@@ -39,11 +51,18 @@ struct Pad: View {
 	}
 
 	var body: some View {
+		// Combine local finger-press state with MIDI-triggered press state so
+		// a Casio/MIDI key press flashes the pad exactly like a finger tap.
+		let isPressedBinding = Binding<Bool>(
+			get: { isPressedVisual },
+			set: { _ in }
+		)
+
 		return PadButton(
 			padSize: padSize,
 			padText: padText,
 			padIndex: padIndex,
-			isPressed: $isPressed,
+			isPressed: isPressedBinding,
 			padDevice: padDevice
 		)
 		.id("\(padDevice)-\(trackName)-\(padVolume)")
