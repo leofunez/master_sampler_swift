@@ -74,6 +74,8 @@ struct ModalSettingsView: View {
 					//Divider()
 					SettingsPadThemeView()
 					Divider()
+					SettingsMIDIView()
+					Divider()
 					SettingsBackgroundView()
 					SettingsBackgroundImageView()
 					Divider()
