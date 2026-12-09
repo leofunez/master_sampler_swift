@@ -31,7 +31,7 @@ struct DeletePadView: View {
 }
 
 struct MakerView: View {
-	var makerSelectedSet: String = "Set 1"
+	@Binding var makerSelectedSet: String
 
 	@Binding var isEditing: Bool
 	@Binding var isEditable: Bool
@@ -83,6 +83,8 @@ struct MakerView: View {
 			// Re-assign to trigger UI update
 			makerSounds[setName] = setSounds
 		}
+
+		updateMIDIPositionResolver()
 	}
 
 	// App background (Dark / White / Gray), persisted via BackgroundEnt.
@@ -128,6 +130,8 @@ struct MakerView: View {
 		} catch {
 			print("❌ Failed to fetch MakerBanksEnt: \(error)")
 		}
+
+		updateMIDIPositionResolver()
 	}
 
 	func saveMakerSounds() {
@@ -185,6 +189,21 @@ struct MakerView: View {
 				saveMakerSounds()
 			}
 		}
+
+		updateMIDIPositionResolver()
+	}
+
+	/// Registers the MIDI position resolver for the current Maker bank/set.
+	/// Called whenever sounds load, change, or the user switches banks.
+	private func updateMIDIPositionResolver() {
+		MIDIMapper.shared.trackNameForPosition = { position in
+			guard position >= 1,
+				  let sounds = makerSounds[makerSelectedSet],
+				  position <= sounds.count else { return nil }
+			return sounds[position - 1].name
+		}
+		// iPad has 20 grid positions, iPhone has 16.
+		MIDIMapper.shared.maxPositions = isiPad ? 20 : 16
 	}
 
 	func cleanEntity(_ entityName: String, context: NSManagedObjectContext) {
@@ -354,6 +373,7 @@ struct MakerView: View {
 			guard !hasLoadedMakerSounds else { return }
 			hasLoadedMakerSounds = true
 			loadMakerSounds()
+			updateMIDIPositionResolver()
 		}
 		.onChange(of: makerAddSound) { isPresented in
 			if !isPresented {
@@ -385,6 +405,9 @@ struct MakerView: View {
 			)
 
 			saveMakerSounds()
+		}
+		.onChange(of: makerSelectedSet) { _ in
+			updateMIDIPositionResolver()
 		}
 		// VStack
 	}
