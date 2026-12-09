@@ -136,6 +136,33 @@ final class AudioKitPlayer {
 			}
 		}
 	}
+
+	/// Play with an explicit MIDI velocity (0–127) without mutating
+	/// `cachedVelocity`. Used by the MIDI mapper so per-hit velocity from a
+	/// controller doesn't race with the touch-based hot path. The velocity is
+	/// applied directly; master volume is already factored into the sampler's
+	/// base volume via `applyMaster`.
+	func play(velocity: UInt8) {
+		guard isLoaded else {
+			print("🔇 Play blocked: \(trackName) not loaded")
+			return
+		}
+
+		do {
+			try sampler.stop(noteNumber: 60, channel: 0)
+			try sampler.play(noteNumber: 60, velocity: velocity, channel: 0)
+		} catch {
+			print("🔇 Play failed: \(trackName) — \(error.localizedDescription)")
+			if reload(trackName: trackName, volume: baseVolume, masterVolume: masterVolume) {
+				do {
+					try sampler.stop(noteNumber: 60, channel: 0)
+					try sampler.play(noteNumber: 60, velocity: velocity, channel: 0)
+				} catch {
+					print("🔇 Play retry failed: \(trackName) — \(error.localizedDescription)")
+				}
+			}
+		}
+	}
 	
 	func startNoteRepeat(interval: TimeInterval? = nil) {
 		stopNoteRepeat()
