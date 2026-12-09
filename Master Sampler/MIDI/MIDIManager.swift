@@ -1,0 +1,204 @@
+//
+//  MIDIManager.swift
+//  Master Sampler
+//
+//  Created by Leonardo Funez on 7/12/26.
+//
+
+import Foundation
+import CoreMIDI
+
+/// CoreMIDI client that discovers MIDI sources, opens input ports, and
+/// dispatches incoming MIDI messages on the main queue.
+///
+/// All CoreMIDI work happens on a background thread (the read callback).
+/// Incoming messages are immediately dispatched to the main queue so the
+/// audio pool (which is main-queue-affine) can be touched safely.
+final class MIDIManager {
+	static let shared = MIDIManager()
+
+	private var client: MIDIClientRef = 0
+	private var inputPort: MIDIPortRef = 0
+
+	/// Currently discovered MIDI source endpoints.
+	private(set) var sources: [MIDIEndpointRef] = []
+
+	/// Callback invoked on the main queue with (status, note, velocity).
+	var onMIDIMessage: ((UInt8, UInt8, UInt8) -> Void)?
+
+	/// Track which controllers have already been auto-bound, so we don't
+	/// re-bind every time refreshSources() is called.
+	private var autoBoundControllers: Set<String> = []
+
+	/// Rate-limiting guard so a chatty USB MIDI device (e.g. a Casio sending
+	/// rapid note-on/off floods) can't swamp the main queue.
+	private let rateLimitQueue = DispatchQueue(label: "com.mastersampler.midi.ratelimit")
+	private var lastMessageTime: CFTimeInterval = 0
+	/// Allow ~60 messages per second per source; anything faster is dropped.
+	private let minMessageInterval: CFTimeInterval = 1.0 / 60.0
+
+	private init() {}
+
+	/// Start the CoreMIDI client and open an input port. Call once at launch.
+	func start() {
+		guard client == 0 else { return }
+
+		var clientRef: MIDIClientRef = 0
+		let status = MIDIClientCreate("Master Sampler" as CFString, nil, nil, &clientRef)
+		if status != noErr {
+			print("❌ MIDIManager: MIDIClientCreate failed with status \(status)")
+			return
+		}
+		client = clientRef
+
+		var portRef: MIDIPortRef = 0
+		let portStatus = MIDIInputPortCreate(
+			client,
+			"Master Sampler Input" as CFString,
+			{ (pktList: UnsafePointer<MIDIPacketList>, srcRef: UnsafeMutableRawPointer?, refCon: UnsafeMutableRawPointer?) in
+				// The 2nd parameter (srcRef) is the refCon passed to MIDIInputPortCreate.
+				// The 3rd parameter (refCon) is connRefCon from MIDIPortConnectSource (nil here).
+				guard let refCon = srcRef else {
+					print("❌ MIDIManager: read callback received nil refCon — dropping packet")
+					return
+				}
+				let manager = Unmanaged<MIDIManager>.fromOpaque(refCon).takeUnretainedValue()
+
+				var packet = pktList.pointee.packet
+				for _ in 0..<pktList.pointee.numPackets {
+					// packet.data is a fixed 256-byte tuple; bind to its buffer directly.
+					let data = Data(bytes: &packet.data, count: Int(packet.length))
+					manager.parseMIDI(data: data)
+					packet = MIDIPacketNext(&packet).pointee
+				}
+			},
+			Unmanaged.passUnretained(self).toOpaque(),
+			&portRef
+		)
+		if portStatus != noErr {
+			print("❌ MIDIManager: MIDIInputPortCreate failed with status \(portStatus)")
+			return
+		}
+		inputPort = portRef
+
+		refreshSources()
+		print("🎹 MIDIManager: started with \(sources.count) source(s)")
+	}
+
+	/// Re-scan for MIDI sources and connect each one to our input port.
+	/// Call this when devices connect/disconnect or on app foreground.
+	/// Automatically binds known controllers to grid positions.
+	func refreshSources() {
+		guard client != 0 else { return }
+
+		let count = MIDIGetNumberOfSources()
+		var newSources: [MIDIEndpointRef] = []
+		for i in 0..<count {
+			let ep = MIDIGetSource(i)
+			newSources.append(ep)
+			MIDIPortConnectSource(inputPort, ep, nil)
+
+			// Auto-bind when a new controller appears
+			let name = endpointName(ep)
+			if !autoBoundControllers.contains(name) {
+				autoBindController(name: name, endpoint: ep)
+				autoBoundControllers.insert(name)
+			}
+		}
+		sources = newSources
+		print("🎹 MIDIManager: \(sources.count) source(s) connected")
+	}
+
+	/// Close the input port and client. Call on app termination.
+	func stop() {
+		if inputPort != 0 {
+			MIDIPortDispose(inputPort)
+			inputPort = 0
+		}
+		if client != 0 {
+			MIDIClientDispose(client)
+			client = 0
+		}
+		sources.removeAll()
+		autoBoundControllers.removeAll()
+	}
+
+	// MARK: - Auto-bind
+
+	/// Automatically create MIDI → position bindings for known controllers.
+	private func autoBindController(name: String, endpoint: MIDIEndpointRef) {
+		let lowercased = name.lowercased()
+
+		if lowercased.contains("mpd") || lowercased.contains("akai") {
+			MIDIControlMap.shared.autoBind(
+				controller: "AKAI MPD218",
+				noteMap: MIDIDefaultNoteMap.mpd218
+			)
+		} else if lowercased.contains("smc") || lowercased.contains("m-wave") || lowercased.contains("mvave") {
+			MIDIControlMap.shared.autoBind(
+				controller: "M-VAVE SMC-PAD",
+				noteMap: MIDIDefaultNoteMap.smcPad
+			)
+		} else if lowercased.contains("keystation") || lowercased.contains("m-audio") || lowercased.contains("maudio") {
+			MIDIControlMap.shared.autoBind(
+				controller: "M-Audio Keystation",
+				noteMap: MIDIDefaultNoteMap.smcPad
+			)
+		} else if lowercased.contains("jamjum") || lowercased.contains("jp-1") || lowercased.contains("jp1") {
+			MIDIControlMap.shared.autoBind(
+				controller: "JAMJUM JP-1",
+				noteMap: MIDIDefaultNoteMap.jamjum
+			)
+		} else if lowercased.contains("session") || lowercased.contains("network") || lowercased.contains("rtp") {
+			MIDIControlMap.shared.autoBind(
+				controller: "Network MIDI Session",
+				noteMap: MIDIDefaultNoteMap.smcPad
+			)
+		} else {
+			print("🎹 MIDI: unknown controller '\(name)' — no auto-bind. Use Learn mode to bind manually.")
+		}
+	}
+
+	// MARK: - CoreMIDI read callback (runs on a background thread)
+	// The callback is defined inline in start() above.
+
+	/// Parse a raw MIDI byte array and dispatch channel-voice messages.
+	private func parseMIDI(data: Data) {
+		// Rate-limit: drop messages that arrive faster than minMessageInterval.
+		// Protects the main queue from being flooded by chatty USB MIDI devices.
+		var shouldProcess = false
+		rateLimitQueue.sync {
+			let now = CFAbsoluteTimeGetCurrent()
+			if now - lastMessageTime >= minMessageInterval {
+				lastMessageTime = now
+				shouldProcess = true
+			}
+		}
+		guard shouldProcess else { return }
+
+		guard data.count >= 2 else { return }
+
+		let status = data[0]
+		let note = data[1]
+		let velocity = data.count >= 3 ? data[2] : 0
+
+		// Only handle channel voice messages (0x80–0xEF). Ignore system
+		// exclusive, timing, etc. to keep the callback lean.
+		guard (0x80...0xEF).contains(status) else { return }
+
+		// Dispatch on main queue — never touch AudioKitPool from this thread.
+		DispatchQueue.main.async { [weak self] in
+			self?.onMIDIMessage?(status, note, velocity)
+		}
+	}
+
+	/// Get the human-readable name of a MIDI endpoint.
+	func endpointName(_ endpoint: MIDIEndpointRef) -> String {
+		var name: Unmanaged<CFString>?
+		let result = MIDIObjectGetStringProperty(endpoint, kMIDIPropertyName, &name)
+		if result == noErr {
+			return name?.takeRetainedValue() as String? ?? "Unknown Device"
+		}
+		return "Unknown Device"
+	}
+}
