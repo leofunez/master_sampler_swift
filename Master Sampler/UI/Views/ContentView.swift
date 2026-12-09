@@ -129,6 +129,18 @@ struct ContentView: View {
 			BackgroundImageState.shared.loadFromStore()
 			// .Load GlobalStates
 
+			/// MIDI
+			// Initialize CoreMIDI for controller support
+			MIDIManager.shared.start()
+			MIDIManager.shared.refreshSources()
+
+			// Route incoming MIDI notes to the mapper so controller keys
+			// trigger pads regardless of whether SettingsMIDIView was visited.
+			MIDIManager.shared.onMIDIMessage = { status, note, velocity in
+				MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
+			}
+			/// .MIDI
+
 			startKeepAlive()
 		}
 		.onDisappear {
@@ -144,6 +156,12 @@ struct ContentView: View {
 				AudioKitPlayerPool.shared.stopAllNoteRepeats()
 			} else if phase == .active {
 				startKeepAlive()
+				
+				/// MIDI
+				// Re-scan for MIDI devices that may have connected while
+				// the app was in the background.
+				MIDIManager.shared.refreshSources()
+				/// .MIDI
 			}
 		}
 	}
