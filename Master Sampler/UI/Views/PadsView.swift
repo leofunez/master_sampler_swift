@@ -107,6 +107,107 @@ struct PadsView: View {
 		AudioKitPlayerPool.shared.prewarm(tracks: tracks) {
 			isBankReady = true
 		}
+
+		// Register MIDI position resolver so MIDI notes map to the current
+		// grid position. Covers Dynamics (from soundsByDevice), Base pads,
+		// and Aux pads — not just the first 8 Dynamics sounds.
+		let midiPositionMap = midiTrackNameMap()
+		MIDIMapper.shared.trackNameForPosition = { position in
+			midiPositionMap[position]
+		}
+		// iPad has 20 grid positions (12 Dynamics + 4 Base + 4 Aux),
+		// iPhone has 16 (8 Dynamics + 4 Base + 4 Aux).
+		MIDIMapper.shared.maxPositions = isiPad ? 20 : 16
+	}
+
+	/// Builds a complete position → track name map for all grid positions.
+	///
+	/// iPhone layout:
+	///   Dynamics: positions 1, 2, 4, 5, 7, 8, 10, 11  → soundsByDevice[0-7]
+	///   Base:     positions 3, 6, 9, 12               → hardcoded per device
+	///   Aux:      positions 13, 14, 15                → hardcoded per device
+	///   Position 16 → unassigned
+	///
+	/// iPad layout:
+	///   Dynamics: positions 1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15 → soundsByDevice[0-11]
+	///   Base:     positions 4, 8, 12, 16                            → hardcoded per device
+	///   Aux:      positions 17, 18, 19, 20                          → hardcoded per device
+	private func midiTrackNameMap() -> [Int: String] {
+		var map: [Int: String] = [:]
+
+		if isiPad {
+			// iPad: Dynamics occupy positions 1,2,3,5,6,7,9,10,11,13,14,15
+			let dynamicsPositions = [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15]
+			for (arrayIndex, position) in dynamicsPositions.enumerated() {
+				guard arrayIndex < soundsByDevice.count else { break }
+				map[position] = soundsByDevice[arrayIndex].name
+			}
+
+			// iPad Base pads: positions 4, 8, 12, 16
+			let deviceKey = selectedDevice.rawValue
+			let baseTracks: [String: [Int: String]] = [
+				"dv14": [4: "dv14_tom_2",   8: "dv14_snare_2", 12: "dv14_snare_1", 16: "dv14_snare_6"],
+				"dv5":  [4: "dv5_bongo_1",  8: "dv5_bongo_2",  12: "dv5_laser_gun",16: "dv5_lion"],
+				"dv55": [4: "dv55_timbal_2",8: "dv55_snare_1", 12: "dv55_snare_3", 16: "dv55_snare_6"],
+				"dvj":  [4: "dvj_tom_1",    8: "dvj_snare_7",  12: "dvj_snare_4",  16: "dvj_snare_1"],
+			]
+			if let baseMap = baseTracks[deviceKey] {
+				for (position, trackName) in baseMap {
+					map[position] = trackName
+				}
+			}
+
+			// iPad Aux pads: positions 17, 18, 19, 20
+			// Note: position 17 is a PadCounter (non-playable) for dv14, dv55, dvj.
+			// dv5 starts its Aux at position 17 with a real Pad.
+			let auxTracks: [String: [Int: String]] = [
+				"dv14": [18: "dv14_applause", 19: "dv14_conga_reverb_1", 20: "dv14_jungle_1"],
+				"dv5":  [17: "dv5_dog_1",      18: "dv5_laser_gun_4",     19: "dv5_vocal_ahh_4", 20: "dv5_dog_10"],
+				"dv55": [18: "dv55_rimshot_2", 19: "dv55_cuica_2",        20: "dv55_siren_stab_2"],
+				"dvj":  [18: "dvj_eagle_2",   19: "dvj_vocal_ahh_1",     20: "dvj_cowboy_3"],
+			]
+			if let auxMap = auxTracks[deviceKey] {
+				for (position, trackName) in auxMap {
+					map[position] = trackName
+				}
+			}
+		} else {
+			// iPhone: Dynamics at positions 1, 2, 4, 5, 7, 8, 10, 11
+			let dynamicsPositions = [1, 2, 4, 5, 7, 8, 10, 11]
+			for (arrayIndex, position) in dynamicsPositions.enumerated() {
+				guard arrayIndex < soundsByDevice.count else { break }
+				map[position] = soundsByDevice[arrayIndex].name
+			}
+
+			// iPhone Base pads: positions 3, 6, 9, 12
+			let deviceKey = selectedDevice.rawValue
+			let baseTracks: [String: [Int: String]] = [
+				"dv14": [3: "dv14_tom_2",   6: "dv14_snare_2", 9: "dv14_snare_1", 12: "dv14_snare_6"],
+				"dv5":  [3: "dv5_bongo_1",  6: "dv5_bongo_2",  9: "dv5_laser_gun",12: "dv5_lion"],
+				"dv55": [3: "dv55_timbal_2",6: "dv55_snare_1", 9: "dv55_snare_3", 12: "dv55_snare_6"],
+				"dvj":  [3: "dvj_tom_1",    6: "dvj_snare_7",  9: "dvj_snare_4",  12: "dvj_snare_1"],
+			]
+			if let baseMap = baseTracks[deviceKey] {
+				for (position, trackName) in baseMap {
+					map[position] = trackName
+				}
+			}
+
+			// iPhone Aux pads: positions 13, 14, 15
+			let auxTracks: [String: [Int: String]] = [
+				"dv14": [14: "dv14_conga_reverb_1", 15: "dv14_jungle_1"],
+				"dv5":  [13: "dv5_dog_1",           14: "dv5_vocal_ahh_4", 15: "dv5_dog_10"],
+				"dv55": [14: "dv55_cuica_2",        15: "dv55_siren_stab_2"],
+				"dvj":  [14: "dvj_vocal_ahh_1",     15: "dvj_cowboy_3"],
+			]
+			if let auxMap = auxTracks[deviceKey] {
+				for (position, trackName) in auxMap {
+					map[position] = trackName
+				}
+			}
+		}
+
+		return map
 	}
 
 	var body: some View {
@@ -208,7 +309,7 @@ struct PadsView: View {
 			}
 		} else {
 			MakerView(
-				makerSelectedSet: selectedMakerSet,
+				makerSelectedSet: $selectedMakerSet,
 				isEditing: $makerEditMode,
 				isEditable: $makerIsEditable
 			)
