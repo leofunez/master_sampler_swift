@@ -7,6 +7,7 @@
 
 import Foundation
 import CoreMIDI
+import SwiftUI
 
 /// CoreMIDI client that discovers MIDI sources, opens input ports, and
 /// dispatches incoming MIDI messages on the main queue.
@@ -14,14 +15,14 @@ import CoreMIDI
 /// All CoreMIDI work happens on a background thread (the read callback).
 /// Incoming messages are immediately dispatched to the main queue so the
 /// audio pool (which is main-queue-affine) can be touched safely.
-final class MIDIManager {
+final class MIDIManager: ObservableObject {
 	static let shared = MIDIManager()
 
 	private var client: MIDIClientRef = 0
 	private var inputPort: MIDIPortRef = 0
 
 	/// Currently discovered MIDI source endpoints.
-	private(set) var sources: [MIDIEndpointRef] = []
+	@Published private(set) var sources: [MIDIEndpointRef] = []
 
 	/// Callback invoked on the main queue with (status, note, velocity).
 	var onMIDIMessage: ((UInt8, UInt8, UInt8) -> Void)?
@@ -39,12 +40,27 @@ final class MIDIManager {
 
 	private init() {}
 
+	/// CoreMIDI notification callback — fires when MIDI devices are added/removed.
+	/// This lets the app auto-detect when a Casio or other USB-C MIDI device
+	/// is plugged in after the app has already launched.
+	private static let notifyCallback: @convention(c) (UnsafePointer<MIDINotification>, UnsafeMutableRawPointer?) -> Void = { (notification, refCon) in
+		guard let refCon = refCon else { return }
+		let manager = Unmanaged<MIDIManager>.fromOpaque(refCon).takeUnretainedValue()
+
+		let msgID = notification.pointee.messageID
+		if msgID == MIDINotificationMessageID(rawValue: 1) || msgID == MIDINotificationMessageID(rawValue: 2) { // kMIDIObjectAdded, kMIDIObjectRemoved
+			DispatchQueue.main.async {
+				manager.refreshSources()
+			}
+		}
+	}
+
 	/// Start the CoreMIDI client and open an input port. Call once at launch.
 	func start() {
 		guard client == 0 else { return }
 
 		var clientRef: MIDIClientRef = 0
-		let status = MIDIClientCreate("Master Sampler" as CFString, nil, nil, &clientRef)
+		let status = MIDIClientCreate("Master Sampler" as CFString, Self.notifyCallback, Unmanaged.passUnretained(self).toOpaque(), &clientRef)
 		if status != noErr {
 			print("❌ MIDIManager: MIDIClientCreate failed with status \(status)")
 			return
