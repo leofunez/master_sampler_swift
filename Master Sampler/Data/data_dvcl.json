@@ -441,19 +441,19 @@
 		"name": "dvcl_vocal_up_1",
 		"text": "¡Up! [1]",
 		"device": "dvcl",
-		"volume": 0.975
+		"volume": 0.945
 	},
 	{
 		"name": "dvcl_vocal_up_2",
 		"text": "¡Up! [2]",
 		"device": "dvcl",
-		"volume": 0.975
+		"volume": 0.945
 	},
 	{
 		"name": "dvcl_vocal_up_3",
 		"text": "¡Up! [3]",
 		"device": "dvcl",
-		"volume": 0.975
+		"volume": 0.945
 	},
 	{
 		"name": "dvcl_vocal_up_4",

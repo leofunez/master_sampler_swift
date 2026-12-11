@@ -177,13 +177,13 @@
 		"name": "dv14_vocal_yeah_1",
 		"text": "¡Yeah! [1]",
 		"device": "dv14",
-		"volume": 0.975
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_vocal_yeah_2",
 		"text": "¡Yeah! [2]",
 		"device": "dv14",
-		"volume": 0.98
+		"volume": 0.985
 	},
 	{
 		"name": "dv14_agogo_1",
