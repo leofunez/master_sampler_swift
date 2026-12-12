@@ -726,6 +726,12 @@
 		"volume": 0.8
 	},
 	{
+		"name": "dvj_chiptune_6",
+		"text": "Chiptune [6]",
+		"device": "dvj",
+		"volume": 0.8
+	},
+	{
 		"name": "dvj_clave_1",
 		"text": "Clave [1]",
 		"device": "dvj",
