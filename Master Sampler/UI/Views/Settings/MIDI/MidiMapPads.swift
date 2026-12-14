@@ -9,9 +9,7 @@ import SwiftUI
 import CoreMIDI
 import CoreData
 
-/// Map Notes toggle + flat mini pads grid + Clear All button.
-/// Only shown when a MIDI device is connected.
-struct MidiMapPadsView: View {
+struct MidiMapPads: View {
 
 	let isConnected: Bool
 	let activeDevice: DeviceModel
@@ -25,7 +23,7 @@ struct MidiMapPadsView: View {
 	@State private var learnPendingPosition: Int? = nil
 
 	/// Whether the Clear All confirmation alert is showing.
-	@State private var showResetAlert = false
+	@State private var showPadsClearAlert = false
 
 	/// Shared bank state with PadsView so the grid shows the selected bank.
 	@AppStorage("selectedMIDISet") var selectedSet: String = "Set 1"
@@ -38,7 +36,7 @@ struct MidiMapPadsView: View {
 	private var gridSpacing: CGFloat = 8
 
 	/// Cell size — larger to make pads easier to tap.
-	private var cellSize: CGFloat { isiPad ? 80 : 66 }
+	private var cellSize: CGFloat { isiPad ? 100 : 90 }
 
 	private var gridWidth: CGFloat {
 		if isiPad {
@@ -60,7 +58,52 @@ struct MidiMapPadsView: View {
 
 				Spacer()
 				
-				// Clean pads mapping button here
+				Button(action: { showPadsClearAlert = true }) {
+					HStack(spacing: 4) {
+						Image(systemName: "trash")
+							.font(.system(size: isiPad ? 11 : 10, weight: .bold))
+						CText(
+							text: "Clear",
+							size: isiPad ? 11 : 10,
+							color: AppColors.WHITE
+						)
+					}
+				}
+				.buttonStyle(.plain)
+				.alert("Clear all pad bindings?", isPresented: $showPadsClearAlert) {
+					Button("Cancel", role: .cancel) { }
+					Button("Clear Pads", role: .destructive) {
+						MIDIControlMap.shared.removePadBindings()
+					}
+				} message: {
+					CText(
+						text: "This will remove all MIDI note bindings for pad positions.",
+						size: isiPad ? 10 : 9,
+						color: AppColors.GRAY_LIGHTER
+					)
+				}
+				.onAppear {
+					// Route incoming MIDI notes for learn mode binding.
+					MIDIManager.shared.onMIDIMessage = { status, note, velocity in
+						// If in learn mode, capture the note for binding instead of routing to MIDIMapper.
+						if let pendingPosition = learnPendingPosition {
+							let command = status & 0xF0
+							if command == 0x90, velocity > 0 { // Note On
+								let binding = MIDIBinding(
+									midiNote: note,
+									action: .playPad(position: pendingPosition)
+								)
+								MIDIControlMap.shared.set(binding)
+								print("🎹 MIDI Learn: note \(note) → Position \(pendingPosition)")
+								learnPendingPosition = nil
+							} else {
+								MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
+							}
+						} else {
+							MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
+						}
+					}
+				}
 				
 				/*
 				Toggle("", isOn: $mapNotesEnabled)
@@ -70,15 +113,15 @@ struct MidiMapPadsView: View {
 			}
 			.padding(.vertical, 4)
 
-			Divider(height: 1, paddingTop: 5, paddingBottom: 5)
-
 			// MARK: - Flat Mini Pads Grid
 			VStack(alignment: .leading, spacing: 8) {
+				/*
 				CText(
 					text: mapNotesEnabled ? "MAP NOTES" : "PAD GRID",
 					size: isiPad ? 12 : 11,
 					color: AppColors.GRAY_LIGHTER
 				)
+				*/
 
 				LazyVGrid(
 					columns: Array(
@@ -110,55 +153,6 @@ struct MidiMapPadsView: View {
 				.frame(width: gridWidth)
 			}
 			.padding(.vertical, 4)
-
-			// MARK: - Clear All button (outside the grid)
-			HStack(alignment: .center) {
-				Spacer()
-				Button(action: { showResetAlert = true }) {
-					CText(
-						text: "CLEAR ALL",
-						size: isiPad ? 11 : 10,
-						color: AppColors.RED
-					)
-				}
-				.buttonStyle(.plain)
-				.alert("Clear all MIDI bindings?", isPresented: $showResetAlert) {
-					Button("Cancel", role: .cancel) { }
-					Button("Clear All", role: .destructive) {
-						MIDIControlMap.shared.clearAll()
-					}
-				} message: {
-					CText(
-						text: "This will remove all MIDI note bindings for pads and device/bank switching.",
-						size: isiPad ? 10 : 9,
-						color: AppColors.GRAY_LIGHTER
-					)
-				}
-				Spacer()
-			}
-			.padding(.vertical, 8)
-			.onAppear {
-				// Route incoming MIDI notes for learn mode binding.
-				MIDIManager.shared.onMIDIMessage = { status, note, velocity in
-					// If in learn mode, capture the note for binding instead of routing to MIDIMapper.
-					if let pendingPosition = learnPendingPosition {
-						let command = status & 0xF0
-						if command == 0x90, velocity > 0 { // Note On
-							let binding = MIDIBinding(
-								midiNote: note,
-								action: .playPad(position: pendingPosition)
-							)
-							MIDIControlMap.shared.set(binding)
-							print("🎹 MIDI Learn: note \(note) → Position \(pendingPosition)")
-							learnPendingPosition = nil
-						} else {
-							MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
-						}
-					} else {
-						MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
-					}
-				}
-			}
 		}
 	}
 
