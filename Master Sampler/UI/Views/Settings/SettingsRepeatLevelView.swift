@@ -115,7 +115,7 @@ struct SettingsRepeatLevelView: View {
 				
 				CText(
 					text: "Loop Level",
-					size: isiPad ? 13 : 12,
+					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
 
