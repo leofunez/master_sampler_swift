@@ -11,7 +11,7 @@ import CoreData
 struct ModalSettingsView: View {
 	@Binding var isPresented: Bool
 
-	@State private var selectedSettingsTab: SettingsTab = .volumeRepeat
+	@State private var selectedSettingsTab: SettingsTab = .themeWallpaper
 
 	var isiPad: Bool {
 		DeviceState.shared.isiPad
@@ -32,14 +32,14 @@ struct ModalSettingsView: View {
 								.foregroundColor(.white)
 								.font(
 									.system(
-										size: isiPad ? 18 : 16,
+										size: 16,
 										weight: .medium
 									)
 								)
 
 							CText(
 								text: "Settings",
-								size: isiPad ? 16 : 14,
+								size: 14,
 								color: AppColors.WHITE
 							)
 						}
@@ -54,7 +54,7 @@ struct ModalSettingsView: View {
 								.foregroundColor(.white)
 								.font(
 									.system(
-										size: isiPad ? 17 : 15,
+										size: 15,
 										weight: .medium
 									)
 								)
@@ -62,44 +62,69 @@ struct ModalSettingsView: View {
 						.padding(10)
 						// .Close
 					}
-					.padding(.top, 20)
-
-					Divider(height: 2, paddingTop: 20)
+					.padding(.vertical, 20)
 					// .Header
 
-					// MARK: - Tab Selector
-					Picker("", selection: $selectedSettingsTab) {
-						ForEach(SettingsTab.allCases) { tab in
-							CText(text: tab.title, size: isiPad ? 11 : 10)
-								.tag(tab)
+					// Tab Buttons
+					HStack(spacing: 0) {
+						ForEach(Array(SettingsTab.allCases.enumerated()), id: \.element) { index, tab in
+							let lastIndex = index == SettingsTab.allCases.count - 1
+
+							Button(action: {
+								selectedSettingsTab = tab
+							}) {
+								CText(
+									text: tab.title,
+									size: isiPad ? 13 : 10,
+									color: selectedSettingsTab == tab ? AppColors.DARKEST : AppColors.GRAY_LIGHTER,
+									weight: .bold
+								)
+								.padding(.vertical, 10)
+								.frame(maxWidth: .infinity)
+								.background(
+									selectedSettingsTab == tab ? AppColors.WHITE_LIGHT : Color.clear
+								)
+								.cornerRadius(
+									index == 0 || lastIndex
+									? 4
+									: 0
+								)
+								.overlay(
+									Rectangle()
+										.frame(width: lastIndex ? 0 : 2)
+										.foregroundColor(AppColors.DARK),
+									alignment: .trailing
+								)
+							}
+							.buttonStyle(.plain)
 						}
 					}
-					.pickerStyle(.segmented)
-					.padding(.bottom, 16)
+					.overlay(
+						RoundedRectangle(cornerRadius: 6)
+							.stroke(AppColors.DARK, lineWidth: 2)
+					)
+					.padding(.bottom, 30)
+					// .Tab Buttons
 
-					// MARK: - Tab Content
+					// Tab Content
 					Group {
 						switch selectedSettingsTab {
+						case .themeWallpaper:
+							SettingsPadThemeView()
+							Divider()
+							SettingsBackgroundView()
+							SettingsBackgroundImageView()
 						case .volumeRepeat:
 							SettingsVolumeView()
 							Divider()
 							SettingsRepeatLevelView()
 						case .midi:
 							SettingsMIDIView()
-						case .themeWallpaper:
-							SettingsPadThemeView()
-							Divider()
-							SettingsBackgroundView()
-							SettingsBackgroundImageView()
+						case .info:
+							SettingsDonateView()
 						}
 					}
-
-					Divider()
-
-					// MARK: - Donate (outside tabs)
-					SettingsDonateView()
-					Divider()
-					// .Body
+					// .Tab Content
 				}
 			}
 			.navigationBarTitleDisplayMode(.inline)
@@ -113,20 +138,23 @@ struct ModalSettingsView: View {
 // MARK: - Settings Tab Enum
 
 enum SettingsTab: String, CaseIterable, Identifiable {
+	case themeWallpaper
 	case volumeRepeat
 	case midi
-	case themeWallpaper
+	case info
 
 	var id: String { rawValue }
 
 	var title: String {
 		switch self {
+		case .themeWallpaper:
+			return "THEMING"
 		case .volumeRepeat:
-			return "VOLUME / LOOP"
+			return "AUDIO"
 		case .midi:
 			return "MIDI"
-		case .themeWallpaper:
-			return "THEME / COVERS"
+		case .info:
+			return "INFO"
 		}
 	}
 }
