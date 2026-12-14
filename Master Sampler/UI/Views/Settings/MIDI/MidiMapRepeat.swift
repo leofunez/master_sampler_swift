@@ -20,11 +20,14 @@ struct MidiMapRepeat: View {
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
-			CText(
-				text: "MIDI → Repeat",
-				size: isiPad ? 12 : 11,
-				color: AppColors.WHITE
-			)
+			HStack {
+				CText(
+					text: "MIDI → Repeat",
+					size: isiPad ? 12 : 11,
+					color: AppColors.WHITE
+				)
+			}
+			.padding(.bottom, 5)
 
 			Button(action: {
 				isLearning.toggle()
@@ -38,13 +41,13 @@ struct MidiMapRepeat: View {
 					if let note = boundNote {
 						CText(
 							text: "[\(note)]",
-							size: isiPad ? 8 : 7,
+							size: 8,
 							color: AppColors.GRAY_LIGHTER
 						)
 					} else if !isLearning {
 						CText(
 							text: "tap to add",
-							size: isiPad ? 7 : 6,
+							size: 7,
 							color: AppColors.GRAY_LIGHTER.opacity(0.6)
 						)
 					}
@@ -54,7 +57,7 @@ struct MidiMapRepeat: View {
 				.background(
 					isLearning
 						? AppColors.MINI_GREEN_ON.opacity(0.35)
-						: (isBound ? AppColors.MINI_GREEN_ON.opacity(0.15) : Color.black.opacity(0.4))
+						: (isBound ? AppColors.MINI_GREEN_ON.opacity(0.15) : Color.black)
 				)
 				.cornerRadius(6)
 				.overlay(
