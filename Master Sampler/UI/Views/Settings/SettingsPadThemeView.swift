@@ -41,14 +41,14 @@ struct SettingsPadThemeView: View {
 					.foregroundColor(.white)
 					.font(
 						.system(
-							size: isiPad ? 16 : 15,
+							size: isiPad ? 14 : 13,
 							weight: .medium
 						)
 					)
 				
 				CText(
 					text: "Pad Theme",
-					size: isiPad ? 13 : 12,
+					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE,
 				)
 			}
