@@ -17,6 +17,7 @@ struct MidiMapRepeat: View {
 
 	/// Whether learn mode is active (waiting for a MIDI note).
 	@State private var isLearning = false
+	@State private var showRepeatClearAlert = false
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
@@ -26,6 +27,33 @@ struct MidiMapRepeat: View {
 					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
+
+				Spacer()
+
+				Button(action: { showRepeatClearAlert = true }) {
+					HStack(spacing: 4) {
+						Image(systemName: "trash")
+							.font(.system(size: isiPad ? 11 : 10, weight: .bold))
+						CText(
+							text: "Clear",
+							size: isiPad ? 10 : 9,
+							color: AppColors.WHITE
+						)
+					}
+				}
+				.buttonStyle(.plain)
+				.alert("Clear repeat binding?", isPresented: $showRepeatClearAlert) {
+					Button("Cancel", role: .cancel) { }
+					Button("Clear Repeat", role: .destructive) {
+						MIDIControlMap.shared.removeRepeatBindings()
+					}
+				} message: {
+					CText(
+						text: "This will remove the MIDI note binding for repeat toggle.",
+						size: isiPad ? 10 : 9,
+						color: AppColors.GRAY_LIGHTER
+					)
+				}
 			}
 			.padding(.bottom, 5)
 
