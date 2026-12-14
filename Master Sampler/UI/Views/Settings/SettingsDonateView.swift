@@ -17,7 +17,7 @@ struct SettingsDonateView: View {
 			HStack (alignment: .center) {				
 				CText(
 					text: "¿Te gusta esta app? ❤️",
-					size: isiPad ? 14 : 12,
+					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE,
 				)
 			}
