@@ -107,7 +107,7 @@ struct SettingsVolumeView: View {
 				
 				CText(
 					text: "Master Volume",
-					size: isiPad ? 13 : 12,
+					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
 
