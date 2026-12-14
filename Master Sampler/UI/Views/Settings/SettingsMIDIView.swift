@@ -45,6 +45,7 @@ struct SettingsMIDIView: View {
 	@State private var isConnected = false
 	@State private var connectedDeviceName = ""
 	@State private var isRescanning = false
+	@State private var showClearAllAlert = false
 
 	var isiPad: Bool {
 		DeviceState.shared.isiPad
@@ -72,36 +73,50 @@ struct SettingsMIDIView: View {
 						)
 
 						Spacer()
+						
+						// CLEAR ALL button — removes all MIDI bindings (devices, banks, pads, repeat)
+						Button(action: { showClearAllAlert = true }) {
+							HStack(alignment: .center, spacing: 6) {
+								Image(systemName: "trash")
+									.font(.system(size: isiPad ? 11 : 10, weight: .bold))
+									.foregroundStyle(AppColors.WHITE)
 
-						// Rescan button — re-enumerate MIDI sources
-						/*
-						Button(action: {
-							isRescanning = true
-							MIDIManager.shared.start()
-							MIDIManager.shared.refreshSources()
-							updateConnectionStatus()
-							DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-								isRescanning = false
+								CText(
+									text: "CLEAR ALL",
+									size: isiPad ? 12 : 11,
+									color: AppColors.WHITE
+								)
 							}
-						}) {
+						}
+						//.buttonStyle(.plain)
+						.padding(.vertical, 6)
+						.padding(.horizontal, 4)
+						.background(Color.black)
+						.cornerRadius(3)
+						.alert("Clear all MIDI bindings?", isPresented: $showClearAllAlert) {
+							Button("Cancel", role: .cancel) { }
+							Button("Clear All", role: .destructive) {
+								MIDIControlMap.shared.clearAll()
+							}
+						} message: {
 							CText(
-								text: isRescanning ? "RESCANNING…" : "RESCAN",
-								size: isiPad ? 11 : 10,
-								color: isRescanning ? AppColors.MINI_GREEN_ON : AppColors.WHITE
+								text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
+								size: isiPad ? 10 : 9,
+								color: AppColors.GRAY_LIGHTER
 							)
 						}
-						.padding(.horizontal, 8)
-						.padding(.vertical, 4)
-						.background(Capsule().stroke(AppColors.MINI_TEXT_OFF, lineWidth: 1))
-						.buttonStyle(.plain)
-						.disabled(isRescanning)
-						 */
 					}
-
-					Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+					
+					MidiConnectionStatusCard(
+						isConnected: isConnected,
+						isiPad: isiPad,
+						deviceName: connectedDeviceName
+					)
 
 					// MARK: - MIDI Mapping Views (only when device is connected)
 					if isConnected {
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+
 						MidiMapDevices(
 							activeDevice: activeDevice,
 							isiPad: isiPad
@@ -127,13 +142,52 @@ struct SettingsMIDIView: View {
 							activeDevice: activeDevice,
 							isiPad: isiPad
 						)
-					}
 
-					MidiConnectionStatusCard(
-						isConnected: isConnected,
-						isiPad: isiPad,
-						deviceName: connectedDeviceName
-					)
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+						
+						// Clear All
+						VStack(alignment: .leading, spacing: 6) {
+							HStack(spacing: 6) {
+								CText(
+									text: "CLEAR ALL",
+									size: isiPad ? 11 : 10,
+									color: AppColors.WHITE
+								)
+							}
+							.frame(maxWidth: .infinity)
+							.padding(.vertical, 14)
+							.background(AppColors.RED_DARK)
+							.cornerRadius(6)
+							.overlay(
+								RoundedRectangle(cornerRadius: 4)
+									.stroke(AppColors.RED, lineWidth: 1)
+							)
+							.buttonStyle(.plain)
+							.onTapGesture {
+								showClearAllAlert = true
+							}
+							.alert("Clear all MIDI bindings?", isPresented: $showClearAllAlert) {
+								Button("Cancel", role: .cancel) { }
+								Button("Clear All", role: .destructive) {
+									MIDIControlMap.shared.clearAll()
+								}
+							} message: {
+								CText(
+									text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
+									size: isiPad ? 10 : 9,
+									color: AppColors.GRAY_LIGHTER
+								)
+							}
+							
+							CText(
+								text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
+								size: isiPad ? 11 : 10,
+								color: AppColors.GRAY_LIGHTER,
+								lineLimit: nil
+							)
+						}
+						// .Clear All
+					}
 				}
 				.frame(maxWidth: .infinity)
 			}
