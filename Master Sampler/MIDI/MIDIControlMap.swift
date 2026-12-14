@@ -105,6 +105,18 @@ final class MIDIControlMap: ObservableObject {
 		save()
 	}
 
+	/// Removes the binding for a given grid position (pad).
+	func removeBinding(for position: Int) {
+		bindings.removeAll { binding in
+			if case .playPad(let pos) = binding.action {
+				return pos == position
+			}
+			return false
+		}
+		save()
+		print("🎹 MIDI: removed binding for Position \(position)")
+	}
+
 	/// Returns all bindings sorted by MIDI note for display.
 	var sortedBindings: [MIDIBinding] {
 		bindings.sorted { $0.midiNote < $1.midiNote }

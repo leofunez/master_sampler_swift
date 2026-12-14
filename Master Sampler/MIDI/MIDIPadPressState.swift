@@ -20,14 +20,19 @@ final class MIDIPadPressState: ObservableObject {
 
 	private init() {}
 
-	/// Mark a pad as pressed via MIDI, then auto-release after ~150ms.
+	/// Mark a pad as pressed via MIDI. Stays pressed until `release(_:)`
+	/// is called (typically on MIDI Note Off) so a held key keeps the pad
+	/// lit like a held finger tap.
 	/// Safe to call from any thread (marshals to main via @MainActor behavior
 	// of @Published).
 	func press(_ padIndex: String) {
 		pressedPadIndex = padIndex
-		DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
-			guard self?.pressedPadIndex == padIndex else { return }
-			self?.pressedPadIndex = nil
-		}
+	}
+
+	/// Release the pressed pad visual state, but only if `padIndex` matches
+	/// the currently pressed pad. Safe to call from any thread.
+	func release(_ padIndex: String) {
+		guard pressedPadIndex == padIndex else { return }
+		pressedPadIndex = nil
 	}
 }

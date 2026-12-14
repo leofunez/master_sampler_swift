@@ -29,11 +29,21 @@ final class MIDIMapper {
 	/// Return nil for empty/out-of-range positions.
 	var trackNameForPosition: ((Int) -> String?)? = nil
 
+	/// Closures set by the active view so MIDI can switch devices / banks.
+	var onNextDevice: (() -> Void)?
+	var onPreviousDevice: (() -> Void)?
+	var onNextSet: (() -> Void)?
+	var onPreviousSet: (() -> Void)?
+
 	/// Maximum number of grid positions available for auto-binding.
 	/// iPad layout has 20 positions (12 Dynamics + 4 Base + 4 Aux).
 	/// iPhone layout has 16 positions (8 Dynamics + 4 Base + 4 Aux).
 	/// Defaults to 16 for controllers with 16 pads (MPX 16, M-VAVE, JAMJUM, etc.).
 	var maxPositions: Int = 16
+
+	/// Base MIDI note used when sequentially distributing all positions to
+	/// a controller that has no default note map (unknown controller).
+	private let distributeBaseNote: UInt8 = 36
 
 	private init() {}
 
@@ -73,11 +83,21 @@ final class MIDIMapper {
 			// Grid position N maps to padIndex "NN" (e.g. position 1 → "01").
 			let padIndex = String(format: "%02d", position)
 			MIDIPadPressState.shared.press(padIndex)
-			playPad(position: position, velocity: velocity)
+			playPad(position: position, noteNumber: note, velocity: velocity)
 		case .toggleRepeat:
 			RepeatState.shared.isRepeating.toggle()
-		default:
-			break
+		case .nextDevice:
+			onNextDevice?()
+		case .previousDevice:
+			onPreviousDevice?()
+		case .nextSet:
+			onNextSet?()
+		case .previousSet:
+			onPreviousSet?()
+		case .masterVolume:
+			break // CC volume nudge — not implemented yet
+		case .makerEdit:
+			break // handled by the UI layer
 		}
 	}
 
@@ -114,17 +134,49 @@ final class MIDIMapper {
 			// Trigger the press visual + sound immediately.
 			let padIndex = String(format: "%02d", position)
 			MIDIPadPressState.shared.press(padIndex)
-			playPad(position: position, velocity: velocity)
+			playPad(position: position, noteNumber: note, velocity: velocity)
 			return
 		}
 
 		print("🎹 MIDI: all \(maxPositions) positions bound — note \(note) ignored")
 	}
 
+	/// Distribute all grid positions (1…maxPositions) to sequential MIDI notes
+	/// starting at `distributeBaseNote`. Used for controllers without a known
+	/// default note map so every sound is playable immediately on connect.
+	func distributeAllPositions() {
+		let boundNotes = Set(MIDIControlMap.shared.bindings.map { $0.midiNote })
+		let boundPositions = Set(
+			MIDIControlMap.shared.bindings.compactMap { binding -> Int? in
+				if case .playPad(let position) = binding.action {
+					return position
+				}
+				return nil
+			}
+		)
+
+		var note = distributeBaseNote
+		for position in 1...maxPositions where !boundPositions.contains(position) {
+			// Skip notes already bound to something else.
+			while boundNotes.contains(note) {
+				note += 1
+			}
+			let binding = MIDIBinding(
+				midiNote: note,
+				action: .playPad(position: position)
+			)
+			MIDIControlMap.shared.set(binding)
+			print("🎹 MIDI: distributed note \(note) → Position \(position)")
+			note += 1
+		}
+	}
+
 	/// Play the sound currently at the given grid position.
-	/// Velocity (0–127) is applied directly to the sampler call without
-	/// mutating shared cached state, so rapid hits never race on volume.
-	private func playPad(position: Int, velocity: UInt8) {
+	///
+	/// Drum samples are always played at note 60 on the sampler so they sound
+	/// at their original pitch — just like touch pads. The real MIDI note
+	/// number is only used for binding/mapping, not for playback pitch.
+	private func playPad(position: Int, noteNumber: UInt8, velocity: UInt8) {
 		guard let trackName = trackNameForPosition?(position),
 			  !trackName.isEmpty else {
 			// No sound at this position — nothing to play.
@@ -138,9 +190,16 @@ final class MIDIMapper {
 		player.baseVolume = velVolume
 
 		if RepeatState.shared.isRepeating {
+			// Play immediately on first hit, then start repeating at the
+			// interval. Without the immediate play(), the very first MIDI
+			// note in repeat mode is silent until the first timer tick.
+			player.play(noteNumber: 60, velocity: velocity, stopFirst: true)
 			player.startNoteRepeat()
 		} else {
-			player.play()
+			// Always play note 60 on the sampler (original pitch, no
+			// transposition). stopFirst: true → clean retrigger per voice.
+			// Polyphony works via round-robin voice allocation in the pool.
+			player.play(noteNumber: 60, velocity: velocity, stopFirst: true)
 		}
 	}
 
@@ -149,6 +208,14 @@ final class MIDIMapper {
 	private func handleNoteOff(note: UInt8) {
 		// Stop any note-repeat that might be running when the controller pad is released.
 		AudioKitPlayerPool.shared.stopAllNoteRepeats()
+
+		// Clear the visual press state when the MIDI key is released, so a
+		// held key keeps the pad lit only while it's actually held down.
+		if let binding = MIDIControlMap.shared.binding(for: note),
+		   case .playPad(let position) = binding.action {
+			let padIndex = String(format: "%02d", position)
+			MIDIPadPressState.shared.release(padIndex)
+		}
 	}
 
 	// MARK: - Control Change

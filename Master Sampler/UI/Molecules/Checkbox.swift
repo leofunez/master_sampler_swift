@@ -28,7 +28,7 @@ struct Checkbox: View {
 			
 			CText(
 				text: text,
-				size: isiPad ? 12 : 10,
+				size: 10,
 				color: AppColors.WHITE,
 				weight: .medium
 			)

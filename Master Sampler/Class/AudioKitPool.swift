@@ -11,13 +11,21 @@ import UIKit
 final class AudioKitPlayerPool {
 	static let shared = AudioKitPlayerPool()
 
-	private var voicesByTrack: [String: AudioKitPlayer] = [:]
+	/// Number of simultaneous voices allocated per track. Four voices lets
+	/// the same pad be hit 4 times in quick succession without cutting off
+	/// earlier hits — true polyphony for both touch and MIDI input.
+	private let voicesPerTrack: Int = 4
+
+	/// voicesByTrack[trackName] = pool of voices (AudioKitPlayer instances)
+	/// for that track. Round-robin index lives in nextVoiceIndex.
+	private var voicesByTrack: [String: [AudioKitPlayer]] = [:]
+	private var nextVoiceIndex: [String: Int] = [:]
 	private var lastUsedTick: [String: UInt64] = [:]
 	private var tick: UInt64 = 0
 
-	// Serializes all access to voicesByTrack / lastUsedTick / tick so the
-	// main queue (player, setGlobalVolume, clearAll) and the background
-	// prewarm queue never mutate the dictionary concurrently.
+	// Serializes all access to voicesByTrack / nextVoiceIndex /
+	// lastUsedTick / tick so the main queue (player, setGlobalVolume,
+	// clearAll) and the background prewarm queue never mutate concurrently.
 	private let poolLock = NSLock()
 
 	// Dedicated serial queue for prewarm work — keeps file I/O and voice
@@ -37,49 +45,119 @@ final class AudioKitPlayerPool {
 
 	private init() {}
 
+	/// Hard cap on total voices across all tracks (iPhone 60, iPad 120).
 	private var effectiveCap: Int { DeviceState.shared.isiPad ? 120 : 60 }
 
+	/// Total number of allocated voices (used for cap enforcement).
+	private var totalVoiceCount: Int {
+		voicesByTrack.values.reduce(0) { $0 + $1.count }
+	}
+
+	/// Return a voice for `trackName`, allocating up to `voicesPerTrack`
+	/// voices per track and cycling round-robin so simultaneous hits don't
+	/// cut each other off. The returned voice already has its track volume
+	/// applied and is marked as recently used.
 	func player(for trackName: String, volume: Float) -> AudioKitPlayer {
 		poolLock.lock()
-		if let existing = voicesByTrack[trackName] {
-			existing.applyTrackVolume(volume)
+
+		// Existing track — return next voice in round-robin.
+		if var voices = voicesByTrack[trackName] {
+			if voices.isEmpty {
+				let voice = createVoiceLocked(trackName: trackName, volume: volume)
+				poolLock.unlock()
+				return voice
+			}
+
+			let idx = nextVoiceIndex[trackName] ?? 0
+			let voice = voices[idx % voices.count]
+
+			nextVoiceIndex[trackName] = (idx + 1) % voices.count
+			voice.applyTrackVolume(volume)
 			markUsedLocked(trackName)
 			poolLock.unlock()
-			return existing
+
+			return voice
 		}
 
-		let atCap = voicesByTrack.count >= effectiveCap
-		if atCap, let voice = popLeastRecentlyUsedLocked() {
+		// New track — enforce total voice cap before allocating.
+		if totalVoiceCount >= effectiveCap {
+			// Reclaim the least-recently-used voice from any track.
+			guard let reclaimed = popLeastRecentlyUsedLocked() else {
+				poolLock.unlock()
+				return AudioKitPlayer()
+			}
+
+			let reclaimedTrack = reclaimed.trackName
+
 			poolLock.unlock()
-			// Reload happens OUTSIDE the lock (file I/O) so we never block
-			// other threads while decoding a wav.
-			voice.noteRepeatInterval = globalRepeatInterval
-			let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
+
+			// Reload happens OUTSIDE the lock (file I/O).
+			reclaimed.noteRepeatInterval = globalRepeatInterval
+
+			let loaded = reclaimed.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
+
 			poolLock.lock()
+
 			if loaded {
-				voicesByTrack[trackName] = voice
+				voicesByTrack[trackName, default: []].append(reclaimed)
+
+				if nextVoiceIndex[trackName] == nil { nextVoiceIndex[trackName] = 0 }
+
 				markUsedLocked(trackName)
 			} else {
-				voice.destroy()
+				reclaimed.destroy()
 			}
-			poolLock.unlock()
-			return loaded ? voice : AudioKitPlayer()
-		}
-		poolLock.unlock()
 
-		// Not at cap — create a fresh voice.
+			poolLock.unlock()
+
+			return loaded ? reclaimed : AudioKitPlayer()
+		}
+
+		poolLock.unlock()
+		return createVoiceAndCache(trackName: trackName, volume: volume)
+	}
+
+	/// Create, load, and cache one voice for `trackName`. Runs the potentially
+	/// slow file I/O OUTSIDE the lock.
+	private func createVoiceAndCache(trackName: String, volume: Float) -> AudioKitPlayer {
 		let voice = AudioKitPlayer()
 		voice.noteRepeatInterval = globalRepeatInterval
+
 		let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
 
 		poolLock.lock()
 		if loaded {
-			voicesByTrack[trackName] = voice
+			voicesByTrack[trackName, default: []].append(voice)
+
+			if nextVoiceIndex[trackName] == nil { nextVoiceIndex[trackName] = 0 }
+
 			markUsedLocked(trackName)
 		} else {
 			voice.destroy()
 		}
+
 		poolLock.unlock()
+
+		return loaded ? voice : AudioKitPlayer()
+	}
+
+	/// Create and load one voice UNDER the lock (caller must hold poolLock).
+	private func createVoiceLocked(trackName: String, volume: Float) -> AudioKitPlayer {
+		let voice = AudioKitPlayer()
+		voice.noteRepeatInterval = globalRepeatInterval
+
+		let loaded = voice.reload(trackName: trackName, volume: volume, masterVolume: globalVolume)
+
+		if loaded {
+			voicesByTrack[trackName, default: []].append(voice)
+
+			if nextVoiceIndex[trackName] == nil { nextVoiceIndex[trackName] = 0 }
+
+			markUsedLocked(trackName)
+		} else {
+			voice.destroy()
+		}
+
 		return loaded ? voice : AudioKitPlayer()
 	}
 
@@ -134,8 +212,11 @@ final class AudioKitPlayerPool {
 	func setGlobalVolume(_ master: Float) {
 		globalVolume = min(max(master, 0), 1)
 		poolLock.lock()
-		let voices = Array(voicesByTrack.values)
+
+		let voices = voicesByTrack.values.flatMap { $0 }
+
 		poolLock.unlock()
+
 		// applyMaster is cheap (float stores); do it outside the lock.
 		for voice in voices {
 			voice.applyMaster(globalVolume)
@@ -147,8 +228,11 @@ final class AudioKitPlayerPool {
 	func setGlobalRepeatInterval(_ interval: TimeInterval) {
 		globalRepeatInterval = min(max(interval, 0.03), 0.09)
 		poolLock.lock()
-		let voices = Array(voicesByTrack.values)
+
+		let voices = voicesByTrack.values.flatMap { $0 }
+
 		poolLock.unlock()
+
 		for voice in voices {
 			voice.noteRepeatInterval = globalRepeatInterval
 		}
@@ -156,8 +240,11 @@ final class AudioKitPlayerPool {
 
 	var count: Int {
 		poolLock.lock()
-		let c = voicesByTrack.count
+
+		let c = voicesByTrack.values.reduce(0) { $0 + $1.count }
+
 		poolLock.unlock()
+
 		return c
 	}
 
@@ -165,8 +252,10 @@ final class AudioKitPlayerPool {
 	/// backgrounding, or gesture cancelled while repeating).
 	func stopAllNoteRepeats() {
 		poolLock.lock()
-		let voices = Array(voicesByTrack.values)
+		let voices = voicesByTrack.values.flatMap { $0 }
+
 		poolLock.unlock()
+
 		for voice in voices {
 			voice.stopNoteRepeat()
 		}
@@ -176,10 +265,12 @@ final class AudioKitPlayerPool {
 	/// Callers must re-fetch players afterwards (pool warms up again on demand).
 	func clearAll() {
 		poolLock.lock()
-		let voices = Array(voicesByTrack.values)
+		let voices = voicesByTrack.values.flatMap { $0 }
+
 		voicesByTrack.removeAll()
 		lastUsedTick.removeAll()
 		poolLock.unlock()
+
 		for voice in voices {
 			voice.destroy()
 		}
@@ -187,11 +278,13 @@ final class AudioKitPlayerPool {
 
 	// MARK: - Private
 
-	/// Thread-safe read of whether a voice exists for a track.
+	/// Thread-safe read of whether a track has at least one allocated voice.
 	private func voiceExists(_ trackName: String) -> Bool {
 		poolLock.lock()
-		let exists = voicesByTrack[trackName] != nil
+		let exists = !(voicesByTrack[trackName]?.isEmpty ?? true)
+
 		poolLock.unlock()
+
 		return exists
 	}
 
@@ -200,16 +293,26 @@ final class AudioKitPlayerPool {
 		lastUsedTick[trackName] = tick
 	}
 
-	/// Removes and returns the least-recently-used voice, or nil if empty.
-	/// Caller must reload the returned voice OUTSIDE the lock.
+	/// Removes and returns the least-recently-used voice from its track,
+	/// or nil if the pool is empty. Caller must reload the returned voice
+	/// OUTSIDE the lock.
 	private func popLeastRecentlyUsedLocked() -> AudioKitPlayer? {
-		guard let oldest = lastUsedTick.min(by: { $0.value < $1.value }),
-			  let voice = voicesByTrack.removeValue(forKey: oldest.key) else {
+		guard let oldestTrack = lastUsedTick.min(by: { $0.value < $1.value })?.key,
+		      var voices = voicesByTrack[oldestTrack],
+		      !voices.isEmpty else {
 			return nil
 		}
-		lastUsedTick.removeValue(forKey: oldest.key)
 
-		print("🧹 Reassigned voice: '\(oldest.key)' → (reload pending)")
+		let voice = voices.removeFirst()
+
+		voicesByTrack[oldestTrack] = voices
+
+		if voices.isEmpty {
+			voicesByTrack.removeValue(forKey: oldestTrack)
+			lastUsedTick.removeValue(forKey: oldestTrack)
+		}
+
+		print("🧹 Reclaimed voice: '\(oldestTrack)' → (reload pending)")
 		return voice
 	}
 }

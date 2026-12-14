@@ -374,6 +374,9 @@ struct MakerView: View {
 			hasLoadedMakerSounds = true
 			loadMakerSounds()
 			updateMIDIPositionResolver()
+
+			// Wire up MIDI set switching for Maker.
+			setupMIDIDeviceSwitching()
 		}
 		.onChange(of: makerAddSound) { isPresented in
 			if !isPresented {
@@ -410,5 +413,27 @@ struct MakerView: View {
 			updateMIDIPositionResolver()
 		}
 		// VStack
+	}
+
+	/// Wire up MIDI closures so a connected controller can switch Maker banks.
+	/// Bank letters: A E B F C G D H (8 banks → Sets 1–8)
+	private func setupMIDIDeviceSwitching() {
+		let makerBanks: [String] = ["A", "E", "B", "F", "C", "G", "D", "H"]
+
+		MIDIMapper.shared.onNextSet = {
+			guard !makerBanks.isEmpty else { return }
+			let currentSetNum = Int(makerSelectedSet.replacingOccurrences(of: "Set ", with: "")) ?? 1
+			let currentPos = max(0, min(makerBanks.count - 1, currentSetNum - 1))
+			let nextPos = (currentPos + 1) % makerBanks.count
+			makerSelectedSet = "Set \(nextPos + 1)"
+		}
+
+		MIDIMapper.shared.onPreviousSet = {
+			guard !makerBanks.isEmpty else { return }
+			let currentSetNum = Int(makerSelectedSet.replacingOccurrences(of: "Set ", with: "")) ?? 1
+			let currentPos = max(0, min(makerBanks.count - 1, currentSetNum - 1))
+			let prevPos = (currentPos - 1 + makerBanks.count) % makerBanks.count
+			makerSelectedSet = "Set \(prevPos + 1)"
+		}
 	}
 }

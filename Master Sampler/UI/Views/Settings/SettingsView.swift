@@ -10,7 +10,9 @@ import CoreData
 
 struct ModalSettingsView: View {
 	@Binding var isPresented: Bool
-	
+
+	@State private var selectedSettingsTab: SettingsTab = .volumeRepeat
+
 	var isiPad: Bool {
 		DeviceState.shared.isiPad
 	}
@@ -34,16 +36,16 @@ struct ModalSettingsView: View {
 										weight: .medium
 									)
 								)
-							
+
 							CText(
 								text: "Settings",
 								size: isiPad ? 16 : 14,
 								color: AppColors.WHITE
 							)
 						}
-						
+
 						Spacer()
-						
+
 						// Close
 						Button(action: {
 							isPresented.toggle()
@@ -61,24 +63,40 @@ struct ModalSettingsView: View {
 						// .Close
 					}
 					.padding(.top, 20)
-					
+
 					Divider(height: 2, paddingTop: 20)
 					// .Header
-					
-					// Body
-					SettingsVolumeView()
+
+					// MARK: - Tab Selector
+					Picker("", selection: $selectedSettingsTab) {
+						ForEach(SettingsTab.allCases) { tab in
+							CText(text: tab.title, size: isiPad ? 11 : 10)
+								.tag(tab)
+						}
+					}
+					.pickerStyle(.segmented)
+					.padding(.bottom, 16)
+
+					// MARK: - Tab Content
+					Group {
+						switch selectedSettingsTab {
+						case .volumeRepeat:
+							SettingsVolumeView()
+							Divider()
+							SettingsRepeatLevelView()
+						case .midi:
+							SettingsMIDIView()
+						case .themeWallpaper:
+							SettingsPadThemeView()
+							Divider()
+							SettingsBackgroundView()
+							SettingsBackgroundImageView()
+						}
+					}
+
 					Divider()
-					SettingsRepeatLevelView()
-					Divider()
-					//SettingsPadColorStyleView()
-					//Divider()
-					SettingsPadThemeView()
-					Divider()
-					SettingsMIDIView()
-					Divider()
-					SettingsBackgroundView()
-					SettingsBackgroundImageView()
-					Divider()
+
+					// MARK: - Donate (outside tabs)
 					SettingsDonateView()
 					Divider()
 					// .Body
@@ -89,6 +107,27 @@ struct ModalSettingsView: View {
 		.presentationDetents([.large])
 		.modifier(PresentationContentModifier())
 		.padding(.horizontal, isiPhoneX ? 10 : 20)
+	}
+}
+
+// MARK: - Settings Tab Enum
+
+enum SettingsTab: String, CaseIterable, Identifiable {
+	case volumeRepeat
+	case midi
+	case themeWallpaper
+
+	var id: String { rawValue }
+
+	var title: String {
+		switch self {
+		case .volumeRepeat:
+			return "VOLUME / LOOP"
+		case .midi:
+			return "MIDI"
+		case .themeWallpaper:
+			return "THEME / COVERS"
+		}
 	}
 }
 

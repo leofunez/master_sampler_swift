@@ -110,53 +110,42 @@ final class AudioKitPlayer {
 		return UInt8(max(1, (clamped * 127).rounded()))
 	}
 	
-	// Hot path: one sampler call, no allocation, no recomputation.
-	// Stop any currently playing note first so a shared player (same track
-	// name on two pads) never layers/doubles — pad A won't re-trigger just
-	// because pad B is pressed. This also gives clean retrigger on rapid taps.
-	func play() {
+	// MARK: - Play
+
+	/// Play a note on this player's sampler.
+	///
+	/// - Parameters:
+	///   - noteNumber: MIDI note number (0–127). Defaults to 60 for the
+	///     touch-pad hot path, which doesn't receive a real note number.
+	///   - velocity: MIDI velocity (0–127). When `nil` (default) falls back to
+	///     `cachedVelocity`, which is derived from the track volume set in
+	///     `reload()`. Use this for keep-alive ticks so the volume stays low.
+	///   - stopFirst: When `true` (default) any currently sounding instance of
+	///     this note on this sampler is stopped first — classic drum-pad
+	///     retrigger for touch pads. When `false`, the note simply layers,
+	///     giving true polyphony for MIDI input (3–4 pads at once, no cutoffs).
+	func play(noteNumber: UInt8 = 60, velocity: UInt8? = nil, stopFirst: Bool = true) {
 		guard isLoaded else {
 			print("🔇 Play blocked: \(trackName) not loaded")
 			return
 		}
-		
+
+		let effectiveVelocity = velocity ?? cachedVelocity
+
 		do {
-			try sampler.stop(noteNumber: 60, channel: 0)
-			try sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
+			if stopFirst {
+				try sampler.stop(noteNumber: noteNumber, channel: 0)
+			}
+			try sampler.play(noteNumber: noteNumber, velocity: effectiveVelocity, channel: 0)
 		} catch {
 			print("🔇 Play failed: \(trackName) — \(error.localizedDescription)")
 			// Retry once: reload the audio file and play again
 			if reload(trackName: trackName, volume: baseVolume, masterVolume: masterVolume) {
 				do {
-					try sampler.stop(noteNumber: 60, channel: 0)
-					try sampler.play(noteNumber: 60, velocity: cachedVelocity, channel: 0)
-				} catch {
-					print("🔇 Play retry failed: \(trackName) — \(error.localizedDescription)")
-				}
-			}
-		}
-	}
-
-	/// Play with an explicit MIDI velocity (0–127) without mutating
-	/// `cachedVelocity`. Used by the MIDI mapper so per-hit velocity from a
-	/// controller doesn't race with the touch-based hot path. The velocity is
-	/// applied directly; master volume is already factored into the sampler's
-	/// base volume via `applyMaster`.
-	func play(velocity: UInt8) {
-		guard isLoaded else {
-			print("🔇 Play blocked: \(trackName) not loaded")
-			return
-		}
-
-		do {
-			try sampler.stop(noteNumber: 60, channel: 0)
-			try sampler.play(noteNumber: 60, velocity: velocity, channel: 0)
-		} catch {
-			print("🔇 Play failed: \(trackName) — \(error.localizedDescription)")
-			if reload(trackName: trackName, volume: baseVolume, masterVolume: masterVolume) {
-				do {
-					try sampler.stop(noteNumber: 60, channel: 0)
-					try sampler.play(noteNumber: 60, velocity: velocity, channel: 0)
+					if stopFirst {
+						try sampler.stop(noteNumber: noteNumber, channel: 0)
+					}
+					try sampler.play(noteNumber: noteNumber, velocity: effectiveVelocity, channel: 0)
 				} catch {
 					print("🔇 Play retry failed: \(trackName) — \(error.localizedDescription)")
 				}

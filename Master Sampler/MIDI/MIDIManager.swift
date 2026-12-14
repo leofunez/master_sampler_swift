@@ -31,13 +31,6 @@ final class MIDIManager: ObservableObject {
 	/// re-bind every time refreshSources() is called.
 	private var autoBoundControllers: Set<String> = []
 
-	/// Rate-limiting guard so a chatty USB MIDI device (e.g. a Casio sending
-	/// rapid note-on/off floods) can't swamp the main queue.
-	private let rateLimitQueue = DispatchQueue(label: "com.mastersampler.midi.ratelimit")
-	private var lastMessageTime: CFTimeInterval = 0
-	/// Allow ~60 messages per second per source; anything faster is dropped.
-	private let minMessageInterval: CFTimeInterval = 1.0 / 60.0
-
 	private init() {}
 
 	/// CoreMIDI notification callback — fires when MIDI devices are added/removed.
@@ -171,40 +164,63 @@ final class MIDIManager: ObservableObject {
 				noteMap: MIDIDefaultNoteMap.smcPad
 			)
 		} else {
-			print("🎹 MIDI: unknown controller '\(name)' — no auto-bind. Use Learn mode to bind manually.")
+			// Unknown controller: distribute all grid positions to sequential
+			// notes so every sound is playable immediately — no Learn mode needed.
+			MIDIMapper.shared.distributeAllPositions()
+			print("🎹 MIDI: unknown controller '\(name)' — distributed all positions sequentially.")
 		}
+
+		// Fill any grid positions not covered by the default note map
+		// (e.g. iPad's 20 positions vs. the 16-pad default maps).
+		MIDIMapper.shared.distributeAllPositions()
 	}
 
 	// MARK: - CoreMIDI read callback (runs on a background thread)
 	// The callback is defined inline in start() above.
 
-	/// Parse a raw MIDI byte array and dispatch channel-voice messages.
+	/// Parse a raw MIDI byte array and dispatch Note On / Note Off messages.
+	///
+	/// A single `MIDIPacket` can contain several MIDI events packed back-to-back
+	/// (e.g. a chord of 3–4 note-ons). We walk the buffer parsing each event by
+	/// reading its status byte to determine message length.
+	///
+	/// Only Note On (0x90) and Note Off (0x80) are dispatched. Control Change,
+	/// Aftertouch, Pitch Bend, Program Change, etc. are skipped — otherwise a
+	/// controller sending CC or aftertouch would trigger spurious notes.
 	private func parseMIDI(data: Data) {
-		// Rate-limit: drop messages that arrive faster than minMessageInterval.
-		// Protects the main queue from being flooded by chatty USB MIDI devices.
-		var shouldProcess = false
-		rateLimitQueue.sync {
-			let now = CFAbsoluteTimeGetCurrent()
-			if now - lastMessageTime >= minMessageInterval {
-				lastMessageTime = now
-				shouldProcess = true
+		var offset = data.startIndex
+
+		while offset < data.endIndex {
+			guard offset + 1 < data.endIndex else { break }
+
+			let status = data[offset]
+			let command = status & 0xF0
+
+			// Only Note On / Note Off are channel voice messages we care about.
+			guard command == 0x80 || command == 0x90 else {
+				// Skip non-note messages: advance past their data bytes.
+				switch command {
+				case 0xC0, 0xD0: // 2-byte messages
+					offset += 2
+				case 0xA0, 0xB0, 0xE0: // 3-byte messages
+					guard offset + 2 < data.endIndex else { break }
+					offset += 3
+				default:
+					offset += 1
+				}
+				continue
 			}
-		}
-		guard shouldProcess else { return }
 
-		guard data.count >= 2 else { return }
+			// 3-byte message: status + note + velocity
+			guard offset + 2 < data.endIndex else { break }
+			let note = data[offset + 1]
+			let velocity = data[offset + 2]
+			offset += 3
 
-		let status = data[0]
-		let note = data[1]
-		let velocity = data.count >= 3 ? data[2] : 0
-
-		// Only handle channel voice messages (0x80–0xEF). Ignore system
-		// exclusive, timing, etc. to keep the callback lean.
-		guard (0x80...0xEF).contains(status) else { return }
-
-		// Dispatch on main queue — never touch AudioKitPool from this thread.
-		DispatchQueue.main.async { [weak self] in
-			self?.onMIDIMessage?(status, note, velocity)
+			// Dispatch on main queue — never touch AudioKitPool from this thread.
+			DispatchQueue.main.async { [weak self] in
+				self?.onMIDIMessage?(status, note, velocity)
+			}
 		}
 	}
 

@@ -13,7 +13,7 @@ struct PadsView: View {
 	// Pad Bank
 	@State private var dataSetsFile: DEVICE_SETS_FILES_ENUM = .dv14_data_sets
 	@State private var setListButtonsByDevice: [String] = ["Set 1", "Set 2", "Set 3", "Set 4"]
-	@State private var selectedSet: String = "Set 1"
+	@AppStorage("selectedMIDISet") var selectedSet: String = "Set 1"
 	@State private var setListMaker: [String] = [
 		"Set 1",
 		"Set 2",
@@ -284,6 +284,10 @@ struct PadsView: View {
 
 				// Prewarm the initial device's sounds so the first tap is instant.
 				prewarmCurrentSounds()
+
+				// Wire up MIDI device / bank switching so a controller can
+				// change device or set without touching the screen.
+				setupMIDIDeviceSwitching()
 			}
 			// .Pad Bank
 		}
@@ -316,5 +320,48 @@ struct PadsView: View {
 			.padding(.top, isiPad ? 10 : 0)
 		}
 		// .Pads Grid
+	}
+
+	/// Wire up MIDI closures so a connected controller can switch device/bank.
+	///
+	/// Device order: maker → .dv14 → .dv5 → .dv55 → .dvj → (back to maker)
+	/// Bank letters:
+	///   MAKER:   A E B F C G D H   (8 banks → Sets 1–8)
+	///   Devices: A B C D E          (5 banks → Sets 1–5)
+	private func setupMIDIDeviceSwitching() {
+		let midiDevices: [DeviceModel] = [.maker, .dv14, .dv5, .dv55, .dvj]
+
+		MIDIMapper.shared.onNextDevice = {
+			guard let idx = midiDevices.firstIndex(of: selectedDevice) else { return }
+			let next = midiDevices[(idx + 1) % midiDevices.count]
+			selectedDevice = next
+		}
+
+		MIDIMapper.shared.onPreviousDevice = {
+			guard let idx = midiDevices.firstIndex(of: selectedDevice) else { return }
+			let prev = midiDevices[(idx - 1 + midiDevices.count) % midiDevices.count]
+			selectedDevice = prev
+		}
+
+		let makerBanks: [String] = ["A", "E", "B", "F", "C", "G", "D", "H"]   // 8 banks → Sets 1–8
+		let deviceBanks: [String] = ["A", "B", "C", "D", "E"]                  // 5 banks → Sets 1–5
+
+		MIDIMapper.shared.onNextSet = {
+			let banks = selectedDevice == .maker ? makerBanks : deviceBanks
+			guard !banks.isEmpty else { return }
+			let currentSetNum = Int(selectedSet.replacingOccurrences(of: "Set ", with: "")) ?? 1
+			let currentPos = max(0, min(banks.count - 1, currentSetNum - 1))
+			let nextPos = (currentPos + 1) % banks.count
+			selectedSet = "Set \(nextPos + 1)"
+		}
+
+		MIDIMapper.shared.onPreviousSet = {
+			let banks = selectedDevice == .maker ? makerBanks : deviceBanks
+			guard !banks.isEmpty else { return }
+			let currentSetNum = Int(selectedSet.replacingOccurrences(of: "Set ", with: "")) ?? 1
+			let currentPos = max(0, min(banks.count - 1, currentSetNum - 1))
+			let prevPos = (currentPos - 1 + banks.count) % banks.count
+			selectedSet = "Set \(prevPos + 1)"
+		}
 	}
 }

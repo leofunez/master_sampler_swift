@@ -7,6 +7,7 @@
 
 import SwiftUI
 import CoreMIDI
+import CoreData
 
 /// MIDI controller settings: connection status.
 ///
@@ -17,12 +18,33 @@ import CoreMIDI
 ///
 /// The connection card below shows the connected device brand/name, or a
 /// "no device" message with instructions when nothing is plugged in.
+///
+/// A flat mini pads grid (MidiMapNotesView) shows each grid position with its
+/// index, bound MIDI note number, and mapped sound name. When "Map Notes" is
+/// ON, tapping a pad puts it in learn mode — press a key on your MIDI device
+/// to bind it. Bound pads show a small remove (x) button to clear the mapping.
 struct SettingsMIDIView: View {
+
+	@Environment(\.managedObjectContext) private var viewContext
+
+	@FetchRequest(
+		entity: DeviceEnt.entity(),
+		sortDescriptors: []
+	) private var currentDeviceDB: FetchedResults<DeviceEnt>
+
+	/// The active device, read from Core Data (the same source DevicesButtons
+	/// persists to). Falls back to .dv14 if no device is stored yet.
+	private var activeDevice: DeviceModel {
+		if let name = currentDeviceDB.first?.name,
+		   let device = DeviceModel(rawValue: name) {
+			return device
+		}
+		return .dv14
+	}
+
 	@State private var isConnected = false
 	@State private var connectedDeviceName = ""
 	@State private var isRescanning = false
-
-	@ObservedObject private var controlMap = MIDIControlMap.shared
 
 	var isiPad: Bool {
 		DeviceState.shared.isiPad
@@ -52,69 +74,47 @@ struct SettingsMIDIView: View {
 						Spacer()
 
 						// Rescan button — re-enumerate MIDI sources
+						/*
 						Button(action: {
 							isRescanning = true
 							MIDIManager.shared.start()
 							MIDIManager.shared.refreshSources()
 							updateConnectionStatus()
-							// Briefly show the rescanning state so the user gets feedback.
 							DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
 								isRescanning = false
 							}
-							}) {
-								CText(
-									text: isRescanning ? "RESCANNING…" : "RESCAN",
-									size: isiPad ? 11 : 10,
-									color: isRescanning ? AppColors.MINI_GREEN_ON : AppColors.WHITE
-								)
-							}
-							.padding(.horizontal, 8)
-							.padding(.vertical, 4)
-							.background(Capsule().stroke(AppColors.MINI_TEXT_OFF, lineWidth: 1))
-							.buttonStyle(.plain)
-							.disabled(isRescanning)
+						}) {
+							CText(
+								text: isRescanning ? "RESCANNING…" : "RESCAN",
+								size: isiPad ? 11 : 10,
+								color: isRescanning ? AppColors.MINI_GREEN_ON : AppColors.WHITE
+							)
+						}
+						.padding(.horizontal, 8)
+						.padding(.vertical, 4)
+						.background(Capsule().stroke(AppColors.MINI_TEXT_OFF, lineWidth: 1))
+						.buttonStyle(.plain)
+						.disabled(isRescanning)
+						 */
 					}
 
 					Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 
-					// MARK: - Connection Status Card
-					VStack(alignment: .leading, spacing: 8) {
-						HStack(spacing: 8) {
-							Circle()
-								.fill(isConnected ? AppColors.MINI_GREEN_ON : AppColors.MINI_TEXT_OFF)
-								.frame(width: 10, height: 10)
-							CText(
-								text: isConnected ? "Connected" : "Not Connected",
-								size: isiPad ? 14 : 13,
-								color: isConnected ? AppColors.WHITE : AppColors.GRAY_LIGHTER
-							)
-							Spacer()
-						}
+					MidiConnectionStatusCard(
+						isConnected: isConnected,
+						isiPad: isiPad,
+						deviceName: connectedDeviceName
+					)
 
-						if isConnected {
-							CText(
-								text: connectedDeviceName,
-								size: isiPad ? 13 : 12,
-								color: AppColors.GRAY_LIGHTER
-							)
-						} else {
-							CText(
-								text: "There is no MIDI device connected to this app.",
-								size: isiPad ? 11 : 10,
-								color: AppColors.GRAY_LIGHTER,
-								lineLimit: nil
-							)
-							CText(
-								text: "Connect a USB-C MIDI device (keyboard, pad controller, etc.) and it will be detected automatically.",
-								size: isiPad ? 11 : 10,
-								color: AppColors.GRAY_LIGHTER,
-								lineLimit: nil
-							)
-						}
+					if isConnected {
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+
+						MidiMapNotesView(
+							isConnected: isConnected,
+							activeDevice: activeDevice,
+							isiPad: isiPad
+						)
 					}
-					.padding(16)
-					.background(AppColors.DARKER)
-					.cornerRadius(12)
 				}
 				.frame(maxWidth: .infinity)
 			}
@@ -123,10 +123,6 @@ struct SettingsMIDIView: View {
 				MIDIManager.shared.start()
 				MIDIManager.shared.refreshSources()
 				updateConnectionStatus()
-
-				MIDIManager.shared.onMIDIMessage = { status, note, velocity in
-					MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
-				}
 			}
 			.onDisappear {
 			}
@@ -138,8 +134,6 @@ struct SettingsMIDIView: View {
 			}
 		}
 	}
-
-	// MARK: - Helpers
 
 	private func updateConnectionStatus() {
 		isConnected = !MIDIManager.shared.sources.isEmpty
