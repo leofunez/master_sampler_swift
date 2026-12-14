@@ -67,7 +67,7 @@ struct SettingsMIDIView: View {
 
 						CText(
 							text: "MIDI Controller",
-							size: isiPad ? 13 : 12,
+							size: isiPad ? 12 : 11,
 							color: AppColors.WHITE
 						)
 
@@ -100,21 +100,40 @@ struct SettingsMIDIView: View {
 
 					Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 
-					MidiConnectionStatusCard(
-						isConnected: isConnected,
-						isiPad: isiPad,
-						deviceName: connectedDeviceName
-					)
-
+					// MARK: - MIDI Mapping Views (only when device is connected)
 					if isConnected {
+						MidiMapDevices(
+							activeDevice: activeDevice,
+							isiPad: isiPad
+						)
+
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 
-						MidiMapNotesView(
+						MidiMapBanks(
+							activeDevice: activeDevice,
+							isiPad: isiPad
+						)
+
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+
+						MidiMapRepeat(
+							isiPad: isiPad
+						)
+
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+
+						MidiMapPads(
 							isConnected: isConnected,
 							activeDevice: activeDevice,
 							isiPad: isiPad
 						)
 					}
+
+					MidiConnectionStatusCard(
+						isConnected: isConnected,
+						isiPad: isiPad,
+						deviceName: connectedDeviceName
+					)
 				}
 				.frame(maxWidth: .infinity)
 			}
@@ -123,6 +142,27 @@ struct SettingsMIDIView: View {
 				MIDIManager.shared.start()
 				MIDIManager.shared.refreshSources()
 				updateConnectionStatus()
+
+				// Set up MIDI device switching closures
+				MIDIMapper.shared.onSwitchDevice = { device in
+					let context = viewContext
+					let deviceEnt: DeviceEnt
+					if let existing = currentDeviceDB.first {
+						deviceEnt = existing
+					} else {
+						deviceEnt = DeviceEnt(context: context)
+					}
+					deviceEnt.name = device.rawValue
+					try? context.save()
+					print("🎹 MIDI: Switched device to \(device.rawValue)")
+				}
+
+				// Set up MIDI bank switching closures
+				MIDIMapper.shared.onSwitchBank = { bank in
+					print("🎹 MIDI: Switched bank to \(bank)")
+					// Bank switching is handled by the active view (PadsView/MakerView)
+					// which observes its own state. The binding is saved for reference.
+				}
 			}
 			.onDisappear {
 			}
