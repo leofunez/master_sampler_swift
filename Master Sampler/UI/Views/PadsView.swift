@@ -6,9 +6,16 @@
 //
 
 import SwiftUI
+import CoreData
 
 struct PadsView: View {
 	@Binding var selectedDevice: DeviceModel
+
+	// Core Data access so MIDI device switching can persist the choice
+	// exactly like tapping DevicesButtons does (DevicesButtons.swift).
+	@Environment(\.managedObjectContext) private var viewContext
+
+	@FetchRequest(entity: DeviceEnt.entity(), sortDescriptors: []) private var currentDeviceDB: FetchedResults<DeviceEnt>
 
 	// Pad Bank
 	@State private var dataSetsFile: DEVICE_SETS_FILES_ENUM = .dv14_data_sets
@@ -362,6 +369,39 @@ struct PadsView: View {
 			let currentPos = max(0, min(banks.count - 1, currentSetNum - 1))
 			let prevPos = (currentPos - 1 + banks.count) % banks.count
 			selectedSet = "Set \(prevPos + 1)"
+		}
+
+		// Direct device switch (learned .switchDevice bindings). Persist to
+		// Core Data like DevicesButtons does on touch, then write the binding
+		// so the .onChange(of: selectedDevice) reload path runs — this is
+		// what actually swaps sounds and highlights the new device button.
+		MIDIMapper.shared.onSwitchDevice = { device in
+			let deviceEnt: DeviceEnt
+			if let existing = currentDeviceDB.first {
+				deviceEnt = existing
+			} else {
+				deviceEnt = DeviceEnt(context: viewContext)
+			}
+			deviceEnt.name = device.rawValue
+			try? viewContext.save()
+
+			selectedDevice = device
+			print("🎹 MIDI: Switched device to \(device.rawValue)")
+		}
+
+		// Direct bank switch (learned .switchBank bindings). Preset banks
+		// drive selectedSet (its .onChange reloads sounds); Maker banks
+		// drive selectedMakerSet, which is bound into MakerView.
+		MIDIMapper.shared.onSwitchBank = { bank in
+			let banks = selectedDevice == .maker ? makerBanks : deviceBanks
+			guard let index = banks.firstIndex(of: bank) else { return }
+
+			if selectedDevice == .maker {
+				selectedMakerSet = "Set \(index + 1)"
+			} else {
+				selectedSet = "Set \(index + 1)"
+			}
+			print("🎹 MIDI: Switched bank to \(bank) (Set \(index + 1))")
 		}
 	}
 }
