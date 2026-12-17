@@ -150,6 +150,8 @@ struct SettingsBackgroundView: View {
 						handleSelectedBackground(newColor: .neon6)
 					}
 				}
+				
+				SettingsPatterns()
 			}
 		}
 		.padding(.bottom, 10)
