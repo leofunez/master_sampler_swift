@@ -50,7 +50,15 @@ struct RepeatLevelSlider: View {
 						self.initValue = repeatState.level
 						self.lastProcessedStep = Int(repeatState.level)
 					}
-				
+					// Keep the thumb in sync when the level changes from
+					// elsewhere (e.g. the learned MIDI cycle binding).
+					// lastProcessedStep is updated first so the resulting
+					// initValue change is treated as already-persisted.
+					.onChange(of: repeatState.level) { newLevel in
+						initValue = newLevel
+						lastProcessedStep = Int(newLevel)
+					}
+
 				// Progress Track
 				Group {
 					// Background
