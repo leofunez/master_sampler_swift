@@ -21,6 +21,10 @@ final class PadThemeState: ObservableObject {
 
 	@Published var theme: PadThemeEnum = defaultTheme
 
+	/// Guards `loadFromStore` against redundant re-publishes on repeat
+	/// tab appearances when the stored value is unchanged.
+	private var hasLoadedFromStore = false
+
 	private init() {}
 
 	// MARK: - Persistence
@@ -53,6 +57,11 @@ final class PadThemeState: ObservableObject {
 				loaded = parsed
 			}
 		}
+
+		// Skip redundant publish when the stored value matches what is
+		// already loaded (repeat tab appearances).
+		guard !hasLoadedFromStore || loaded != theme else { return }
+		hasLoadedFromStore = true
 
 		publishTheme(loaded)
 	}
