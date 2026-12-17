@@ -12,9 +12,15 @@ struct BlockTitle: View {
 
 	// App background image, persisted via BackgroundImageEnt.
 	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
+	// App background pattern, persisted via BackgroundPatternEnt.
+	@ObservedObject private var patternState = BackgroundPatternState.shared
 
 	var appHasWallpaper: Bool {
 		backgroundImageState.imageName != nil
+	}
+
+	var appHasPattern: Bool {
+		patternState.patternName != nil
 	}
 
 	var isiPad: Bool {
@@ -31,14 +37,14 @@ struct BlockTitle: View {
 			CText(
 				text: text,
 				size: isiPad ? 11 : 10,
-				color: appHasWallpaper ? AppColors.WHITE : AppColors.BLOCK_TEXT_DARK,
+				color: (appHasWallpaper || appHasPattern) ? AppColors.WHITE : AppColors.BLOCK_TEXT_DARK,
 				weight: .bold
 			)
 			.padding(.horizontal, 2)
 			.background(
 				Rectangle()
 					.fill(
-						appHasWallpaper ? AppColors.DARKEST : Color.clear
+						(appHasWallpaper || appHasPattern) ? AppColors.DARKEST : Color.clear
 					)
 			)
 			
