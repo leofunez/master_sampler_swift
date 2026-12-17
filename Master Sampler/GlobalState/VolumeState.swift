@@ -17,6 +17,10 @@ final class VolumeState: ObservableObject {
 
 	@Published var dbValue: Float = defaultDbValue
 
+	/// Guards `loadFromStore` against redundant re-publishes on repeat
+	/// tab appearances when the stored value is unchanged.
+	private var hasLoadedFromStore = false
+
 	var master: Float {
 		Self.dbToUnit(dbValue)
 	}
@@ -61,6 +65,11 @@ final class VolumeState: ObservableObject {
 		}
 
 		let clamped = min(max(loaded, Self.dbRange.lowerBound), Self.dbRange.upperBound)
+
+		// Skip redundant publish/pool push when the stored value matches
+		// what is already loaded (repeat tab appearances).
+		guard !hasLoadedFromStore || clamped != dbValue else { return }
+		hasLoadedFromStore = true
 
 		publishDb(clamped)
 		AudioKitPlayerPool.shared.setGlobalVolume(Self.dbToUnit(clamped))
