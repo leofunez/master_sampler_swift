@@ -32,14 +32,14 @@ struct ModalSettingsView: View {
 								.foregroundColor(.white)
 								.font(
 									.system(
-										size: 16,
+										size: 14,
 										weight: .medium
 									)
 								)
 
 							CText(
 								text: "Settings",
-								size: 14,
+								size: 13,
 								color: AppColors.WHITE
 							)
 						}
@@ -75,7 +75,7 @@ struct ModalSettingsView: View {
 							}) {
 								CText(
 									text: tab.title,
-									size: isiPad ? 13 : 10,
+									size: isiPad ? 13 : 11,
 									color: selectedSettingsTab == tab ? AppColors.DARKEST : AppColors.GRAY_LIGHTER,
 									weight: .bold
 								)
