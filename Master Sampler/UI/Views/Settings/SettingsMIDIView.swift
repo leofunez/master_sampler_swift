@@ -9,36 +9,11 @@ import SwiftUI
 import CoreMIDI
 import CoreData
 
-/// MIDI controller settings: connection status.
-///
-/// Devices are detected automatically via CoreMIDI notifications — no manual
-/// connect step is required. When a known controller (AKAI MPD218, M-VAVE
-/// SMC-PAD, JAMJUM JP-1, Casio, etc.) connects via USB-C or Bluetooth, the
-/// app auto-binds its pads to grid positions automatically.
-///
-/// The connection card below shows the connected device brand/name, or a
-/// "no device" message with instructions when nothing is plugged in.
-///
-/// A flat mini pads grid (MidiMapNotesView) shows each grid position with its
-/// index, bound MIDI note number, and mapped sound name. When "Map Notes" is
-/// ON, tapping a pad puts it in learn mode — press a key on your MIDI device
-/// to bind it. Bound pads show a small remove (x) button to clear the mapping.
 struct SettingsMIDIView: View {
+	@FetchRequest(entity: DeviceEnt.entity(), sortDescriptors: []) private var currentDeviceDB: FetchedResults<DeviceEnt>
 
-	@Environment(\.managedObjectContext) private var viewContext
-
-	@FetchRequest(
-		entity: DeviceEnt.entity(),
-		sortDescriptors: []
-	) private var currentDeviceDB: FetchedResults<DeviceEnt>
-
-	/// The active device, read from Core Data (the same source DevicesButtons
-	/// persists to). Falls back to .dv14 if no device is stored yet.
 	private var activeDevice: DeviceModel {
-		if let name = currentDeviceDB.first?.name,
-		   let device = DeviceModel(rawValue: name) {
-			return device
-		}
+		if let name = currentDeviceDB.first?.name, let device = DeviceModel(rawValue: name) { return device }
 		return .dv14
 	}
 
@@ -46,93 +21,162 @@ struct SettingsMIDIView: View {
 	@State private var connectedDeviceName = ""
 	@State private var isRescanning = false
 	@State private var showClearAllAlert = false
+	@State private var isLearnMode = false
 
 	var isiPad: Bool {
 		DeviceState.shared.isiPad
+	}
+	
+	private func updateConnectionStatus() {
+		isConnected = !MIDIManager.shared.sources.isEmpty
+		if let first = MIDIManager.shared.sources.first {
+			connectedDeviceName = MIDIManager.shared.endpointName(first)
+		} else {
+			connectedDeviceName = "Disconnected"
+			// No controller to capture notes from — cancel any pending learn.
+			MIDILearnState.shared.clearAllPending()
+		}
+	}
+	
+	// Whether any MIDI binding (device, bank, pad, or repeat) currently exists.
+	private var hasAnyBoundMidiNote: Bool {
+		return !MIDIControlMap.shared.bindings.isEmpty
+	}
+	
+	private var clearAll: some View {
+		HStack(spacing: 6) {
+			CText(
+				text: "CLEAR ALL",
+				size: isiPad ? 11 : 10,
+				color: AppColors.WHITE
+			)
+		}
+		.frame(maxWidth: .infinity)
+		.padding(.vertical, 14)
+		.background(AppColors.RED_DARK)
+		.cornerRadius(6)
+		.overlay(RoundedRectangle(cornerRadius: 4).stroke(AppColors.RED, lineWidth: 1))
+		.buttonStyle(.plain)
+		.onTapGesture { showClearAllAlert = true }
+		.alert("Clear all MIDI bindings?", isPresented: $showClearAllAlert) {
+			Button("Cancel", role: .cancel) { }
+			Button("Clear All", role: .destructive) {
+				MIDIControlMap.shared.clearAll()
+			}
+		} message: {
+			CText(
+				text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
+				size: isiPad ? 10 : 9,
+				color: AppColors.GRAY_LIGHTER
+			)
+
+			CText(
+				text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
+				size: isiPad ? 11 : 10,
+				color: AppColors.GRAY_LIGHTER, lineLimit: nil
+			)
+		}
 	}
 
 	var body: some View {
 		NavigationStack {
 			ScrollView {
 				VStack(alignment: .leading, spacing: 16) {
-					// MARK: - Header Row: MIDI Controller label + Rescan
-					HStack {
-						Image(systemName: "pianokeys")
-							.foregroundColor(.white)
-							.font(
-								.system(
-									size: isiPad ? 16 : 15,
-									weight: .medium
-								)
-							)
-
-						CText(
-							text: "MIDI Controller",
-							size: isiPad ? 12 : 11,
-							color: AppColors.WHITE
-						)
-
-						Spacer()
-						
-						// CLEAR ALL button — removes all MIDI bindings (devices, banks, pads, repeat)
-						Button(action: { showClearAllAlert = true }) {
-							HStack(alignment: .center, spacing: 6) {
-								Image(systemName: "trash")
-									.font(.system(size: isiPad ? 11 : 10, weight: .bold))
-									.foregroundStyle(AppColors.WHITE)
-
-								CText(
-									text: "CLEAR ALL",
-									size: isiPad ? 12 : 11,
-									color: AppColors.WHITE
-								)
-							}
-						}
-						//.buttonStyle(.plain)
-						.padding(.vertical, 6)
-						.padding(.horizontal, 4)
-						.background(Color.black)
-						.cornerRadius(3)
-						.alert("Clear all MIDI bindings?", isPresented: $showClearAllAlert) {
-							Button("Cancel", role: .cancel) { }
-							Button("Clear All", role: .destructive) {
-								MIDIControlMap.shared.clearAll()
-							}
-						} message: {
-							CText(
-								text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
-								size: isiPad ? 10 : 9,
-								color: AppColors.GRAY_LIGHTER
-							)
-						}
-					}
-					
 					MidiConnectionStatusCard(
 						isConnected: isConnected,
 						isiPad: isiPad,
 						deviceName: connectedDeviceName
 					)
 
-					// MARK: - MIDI Mapping Views (only when device is connected)
+					// Mapping Sections (only when device is connected)
 					if isConnected {
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+
+						HStack(spacing: 10) {
+							// Learn button
+							Button(action: {
+								isLearnMode.toggle()
+								
+								if !isLearnMode {
+									MIDILearnState.shared.clearAllPending()
+								}
+							}) {
+								HStack(spacing: 6) {
+									Image(
+										systemName: isLearnMode ? "checkmark" : "pencil.line"
+									)
+									.foregroundColor(AppColors.DARKEST)
+									.font(
+										.system(
+											size: isiPad ? 13 : 12, weight: .medium
+										)
+									)
+									
+									CText(
+										text: isLearnMode ? "SAVE" : "LEARN",
+										size: isiPad ? 11 : 10,
+										color: isLearnMode ? AppColors.DARKEST : AppColors.DARKEST
+									)
+									
+									/*
+									 if hasAnyBoundMidiNote {
+									 CText(
+									 text: "[active]",
+									 size: isiPad ? 8 : 7,
+									 color: AppColors.GRAY_LIGHTER
+									 )
+									 } else if !isLearnMode {
+									 CText(
+									 text: "tap to add",
+									 size: 7,
+									 color: AppColors.GRAY_LIGHTER.opacity(0.6)
+									 )
+									 }
+									 */
+								}
+							}
+							.frame(maxWidth: .infinity)
+							.padding(.vertical, 14)
+							.background(
+								isLearnMode ? Color.green : AppColors.WHITE
+							)
+							.cornerRadius(6)
+							.overlay(
+								RoundedRectangle(cornerRadius: 6)
+									.stroke(
+										isLearnMode ? Color.green : AppColors.WHITE_LIGHT,
+										lineWidth: 1
+									)
+							)
+							.buttonStyle(.plain)
+							// .Learn button
+							
+							// Clear All
+							clearAll
+							// .Clear All
+						}
+
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 
 						MidiMapDevices(
 							activeDevice: activeDevice,
-							isiPad: isiPad
+							isiPad: isiPad,
+							isLearnMode: isLearnMode
 						)
 
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 
 						MidiMapBanks(
 							activeDevice: activeDevice,
-							isiPad: isiPad
+							isiPad: isiPad,
+							isLearnMode: isLearnMode
 						)
 
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 
 						MidiMapRepeat(
-							isiPad: isiPad
+							isiPad: isiPad,
+							isLearnMode: isLearnMode
 						)
 
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
@@ -140,54 +184,15 @@ struct SettingsMIDIView: View {
 						MidiMapPads(
 							isConnected: isConnected,
 							activeDevice: activeDevice,
-							isiPad: isiPad
+							isiPad: isiPad,
+							isLearnMode: isLearnMode
 						)
 
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 						
-						// Clear All
-						VStack(alignment: .leading, spacing: 6) {
-							HStack(spacing: 6) {
-								CText(
-									text: "CLEAR ALL",
-									size: isiPad ? 11 : 10,
-									color: AppColors.WHITE
-								)
-							}
-							.frame(maxWidth: .infinity)
-							.padding(.vertical, 14)
-							.background(AppColors.RED_DARK)
-							.cornerRadius(6)
-							.overlay(
-								RoundedRectangle(cornerRadius: 4)
-									.stroke(AppColors.RED, lineWidth: 1)
-							)
-							.buttonStyle(.plain)
-							.onTapGesture {
-								showClearAllAlert = true
-							}
-							.alert("Clear all MIDI bindings?", isPresented: $showClearAllAlert) {
-								Button("Cancel", role: .cancel) { }
-								Button("Clear All", role: .destructive) {
-									MIDIControlMap.shared.clearAll()
-								}
-							} message: {
-								CText(
-									text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
-									size: isiPad ? 10 : 9,
-									color: AppColors.GRAY_LIGHTER
-								)
-							}
-							
-							CText(
-								text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
-								size: isiPad ? 11 : 10,
-								color: AppColors.GRAY_LIGHTER,
-								lineLimit: nil
-							)
-						}
-						// .Clear All
+						//clearAll
 					}
+					// .Mapping Sections
 				}
 				.frame(maxWidth: .infinity)
 			}
@@ -197,44 +202,68 @@ struct SettingsMIDIView: View {
 				MIDIManager.shared.refreshSources()
 				updateConnectionStatus()
 
-				// Set up MIDI device switching closures
-				MIDIMapper.shared.onSwitchDevice = { device in
-					let context = viewContext
-					let deviceEnt: DeviceEnt
-					if let existing = currentDeviceDB.first {
-						deviceEnt = existing
-					} else {
-						deviceEnt = DeviceEnt(context: context)
-					}
-					deviceEnt.name = device.rawValue
-					try? context.save()
-					print("🎹 MIDI: Switched device to \(device.rawValue)")
-				}
+				// Device/bank switching closures (onSwitchDevice/onSwitchBank)
+				// are installed once by PadsView.setupMIDIDeviceSwitching(),
+				// which is always in the hierarchy — they must work whether
+				// or not this modal is open.
 
-				// Set up MIDI bank switching closures
-				MIDIMapper.shared.onSwitchBank = { bank in
-					print("🎹 MIDI: Switched bank to \(bank)")
-					// Bank switching is handled by the active view (PadsView/MakerView)
-					// which observes its own state. The binding is saved for reference.
+				// Set up the MIDI message handler — captures the next Note On
+				// for whichever control MIDILearnState marks as learning.
+				// The views store the target itself (device / bank / position),
+				// so no view-local index lookup is needed here.
+				MIDIManager.shared.onMIDIMessage = { status, note, velocity in
+					let command = status & 0xF0
+					let learnState = MIDILearnState.shared
+
+					// Capture only a Note On while a learn target is pending.
+					// Everything else — including Note Offs when no target is
+					// pending — falls through to normal pad routing, so the
+					// controller keeps sounding while this screen is open.
+					if command == 0x90, velocity > 0, learnState.hasPendingTarget { // Note On
+						if let deviceModel = learnState.pendingDevice {
+							let binding = MIDIBinding(midiNote: note, action: .switchDevice(device: deviceModel))
+
+							MIDIControlMap.shared.set(binding)
+							print("🎹 MIDI Learn: note \(note) → Device \(deviceModel.rawValue)")
+
+							learnState.pendingDevice = nil
+						} else if let bankLetter = learnState.pendingBank {
+							let binding = MIDIBinding(midiNote: note, action: .switchBank(bank: bankLetter))
+
+							MIDIControlMap.shared.set(binding)
+
+							print("🎹 MIDI Learn: note \(note) → Bank \(bankLetter)")
+							learnState.pendingBank = nil
+						} else if learnState.isLearningRepeat {
+							let binding = MIDIBinding(midiNote: note, action: .toggleRepeat)
+
+							MIDIControlMap.shared.set(binding)
+							print("🎹 MIDI Learn: note \(note) → Repeat")
+
+							learnState.isLearningRepeat = false
+						} else if let pendingPosition = learnState.pendingPadPosition {
+							let binding = MIDIBinding(midiNote: note, action: .playPad(position: pendingPosition))
+
+							MIDIControlMap.shared.set(binding)
+							print("🎹 MIDI Learn: note \(note) → Position \(pendingPosition)")
+
+							learnState.pendingPadPosition = nil
+						}
+					} else {
+						MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
+					}
 				}
 			}
 			.onDisappear {
+				// Cancel any in-flight learn and restore normal pad routing
+				// (the handler installed above would otherwise swallow notes).
+				MIDILearnState.shared.clearAllPending()
+				MIDIManager.shared.onMIDIMessage = { status, note, velocity in
+					MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
+				}
 			}
-			// React to MIDI device connect/disconnect so the connection
-			// status (green/gray dot) stays accurate even when the user
-			// plugs/unplugs a device without revisiting this view.
-			.onReceive(MIDIManager.shared.$sources) { _ in
-				updateConnectionStatus()
-			}
-		}
-	}
-
-	private func updateConnectionStatus() {
-		isConnected = !MIDIManager.shared.sources.isEmpty
-		if let first = MIDIManager.shared.sources.first {
-			connectedDeviceName = MIDIManager.shared.endpointName(first)
-		} else {
-			connectedDeviceName = "Disconnected"
+			// React to MIDI device connect/disconnect so the connection status stays accurate even when the user plugs/unplugs a device without revisiting this view.
+			.onReceive(MIDIManager.shared.$sources) { _ in updateConnectionStatus() }
 		}
 	}
 }
