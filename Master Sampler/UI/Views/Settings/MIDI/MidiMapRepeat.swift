@@ -67,42 +67,44 @@ struct MidiMapRepeat: View {
 				)
 
 				Spacer()
-
-				Button(action: { showRepeatClearAlert = true }) {
-					HStack(spacing: 4) {
-						Image(systemName: "xmark")
-							.font(
-								.system(
-									size: isiPad ? 11 : 10,
-									weight: .bold
+				
+				if isBound || isLevelBound {
+					Button(action: { showRepeatClearAlert = true }) {
+						HStack(spacing: 4) {
+							Image(systemName: "xmark")
+								.font(
+									.system(
+										size: isiPad ? 11 : 10,
+										weight: .bold
+									)
 								)
+							
+							CText(
+								text: "Clear",
+								size: isiPad ? 10 : 9,
+								color: AppColors.WHITE
 							)
-
+						}
+					}
+					.buttonStyle(.plain)
+					.alert("Clear repeat binding?", isPresented: $showRepeatClearAlert) {
+						Button("Cancel", role: .cancel) { }
+						Button("Clear Repeat", role: .destructive) {
+							MIDIControlMap.shared.removeRepeatBindings()
+							MIDIControlMap.shared.removeRepeatLevelBindings()
+						}
+					} message: {
 						CText(
-							text: "Clear",
+							text: "This will remove the MIDI note bindings for repeat toggle and repeat level.",
 							size: isiPad ? 10 : 9,
-							color: AppColors.WHITE
+							color: AppColors.GRAY_LIGHTER
 						)
 					}
-				}
-				.buttonStyle(.plain)
-				.alert("Clear repeat binding?", isPresented: $showRepeatClearAlert) {
-					Button("Cancel", role: .cancel) { }
-					Button("Clear Repeat", role: .destructive) {
-						MIDIControlMap.shared.removeRepeatBindings()
-						MIDIControlMap.shared.removeRepeatLevelBindings()
-					}
-				} message: {
-					CText(
-						text: "This will remove the MIDI note bindings for repeat toggle and repeat level.",
-						size: isiPad ? 10 : 9,
-						color: AppColors.GRAY_LIGHTER
-					)
 				}
 			}
 			.padding(.bottom, 5)
 			
-			HStack(alignment: .center, spacing: 10) {
+			HStack(alignment: .center, spacing: 8) {
 				// Loop
 				Button(
 					action: {
