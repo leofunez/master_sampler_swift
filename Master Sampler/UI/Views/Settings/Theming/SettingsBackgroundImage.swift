@@ -68,7 +68,6 @@ struct SettingsBackgroundImageView: View {
 					.onTapGesture {
 						handleSelectedImage(name)
 					}
-					.drawingGroup()
 				}
 			}
 		}
