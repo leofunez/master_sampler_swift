@@ -40,7 +40,7 @@ struct MidiMapRepeat: View {
 		VStack(alignment: .leading, spacing: 8) {
 			HStack {
 				CText(
-					text: "MIDI → Repeat",
+					text: "MIDI → Repeat Note",
 					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
@@ -92,7 +92,7 @@ struct MidiMapRepeat: View {
 						)
 					} else {
 						CText(
-							text: learnState.isLearningRepeat ? "LISTENING…" : "LOOP",
+							text: learnState.isLearningRepeat ? "Listening…" : "Loop Pad",
 							size: isiPad ? 10 : 9,
 							color: AppColors.WHITE
 						)
