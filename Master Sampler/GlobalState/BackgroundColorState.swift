@@ -20,6 +20,10 @@ final class BackgroundColorState: ObservableObject {
 
 	@Published var background: BackgroundColorEnum = defaultBackground
 
+	/// Guards `loadFromStore` against redundant re-publishes on repeat
+	/// tab appearances when the stored value is unchanged.
+	private var hasLoadedFromStore = false
+
 	private init() {}
 
 	// MARK: - Persistence
@@ -52,6 +56,11 @@ final class BackgroundColorState: ObservableObject {
 				loaded = parsed
 			}
 		}
+
+		// Skip redundant publish when the stored value matches what is
+		// already loaded (repeat tab appearances).
+		guard !hasLoadedFromStore || loaded != background else { return }
+		hasLoadedFromStore = true
 
 		publishBackground(loaded)
 	}
