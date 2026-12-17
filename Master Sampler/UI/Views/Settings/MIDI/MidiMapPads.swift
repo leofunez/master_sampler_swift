@@ -42,7 +42,7 @@ struct MidiMapPads: View {
 		VStack(alignment: .leading, spacing: 16) {
 			HStack(alignment: .center) {
 				CText(
-					text: "MIDI → Pads",
+					text: "→ Pads",
 					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)

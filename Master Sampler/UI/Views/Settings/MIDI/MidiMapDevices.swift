@@ -31,7 +31,7 @@ struct MidiMapDevices: View {
 		VStack(alignment: .leading, spacing: 8) {
 			HStack {
 				CText(
-					text: "MIDI → Maker & Preset Devices",
+					text: "→ Maker & Preset Devices",
 					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
