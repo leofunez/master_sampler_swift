@@ -9,19 +9,14 @@ import SwiftUI
 import CoreMIDI
 import CoreData
 
-/// Maps MIDI notes to device switching.
-/// Each button, when tapped in learn mode, waits for a MIDI note to bind
-/// that note to switch to the corresponding device.
 struct MidiMapDevices: View {
 	let activeDevice: DeviceModel
 	let isiPad: Bool
+	let isLearnMode: Bool
 
 	@ObservedObject private var controlMap = MIDIControlMap.shared
+	@ObservedObject private var learnState = MIDILearnState.shared
 
-	/// Which position is currently learning a MIDI note (nil = none).
-	@State private var learnPendingPosition: Int? = nil
-
-	/// Device options available for mapping.
 	private let devices: [(label: String, model: DeviceModel)] = [
 		("Maker", .maker),
 		("Dev_1", .dv14),
@@ -40,14 +35,19 @@ struct MidiMapDevices: View {
 					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
-				
+
 				Spacer()
-				
+
 				Button(action: { showDevicesClearAlert = true }) {
 					HStack(alignment: .center, spacing: 5) {
 						Image(systemName: "trash")
-							.font(.system(size: isiPad ? 11 : 10, weight: .bold))
-						
+							.font(
+								.system(
+									size: isiPad ? 11 : 10,
+									weight: .bold
+								)
+							)
+
 						CText(
 							text: "Clear",
 							size: isiPad ? 11 : 10,
@@ -73,53 +73,42 @@ struct MidiMapDevices: View {
 
 			HStack(spacing: 8) {
 				ForEach(Array(devices.enumerated()), id: \.element.model) { index, device in
+					let boundNote = boundNote(for: device.model)
+
 					MidiMapButton(
 						text: device.label,
-						isBound: boundNote(for: device.model) != nil,
-						boundNote: boundNote(for: device.model),
-						isLearning: learnPendingPosition == index,
+						isBound: boundNote != nil,
+						boundNote: boundNote,
+						isMapMode: true,
+						isLearning: learnState.pendingDevice == device.model && isLearnMode,
+						isLearnMode: isLearnMode,
+						deviceColor: .blue,
+						isiPad: isiPad,
 						onTap: {
-							guard learnPendingPosition == nil else { return }
-							learnPendingPosition = index
+							guard isLearnMode else { return }
+							if learnState.pendingDevice == device.model {
+								learnState.pendingDevice = nil
+							} else {
+								learnState.beginLearningDevice(device.model)
+							}
+						},
+						onDelete: {
+							if learnState.pendingDevice == device.model { learnState.pendingDevice = nil }
+							MIDIControlMap.shared.removeDeviceBinding(device: device.model)
 						}
 					)
 				}
 			}
 		}
-		.onAppear {
-			let previousHandler = MIDIManager.shared.onMIDIMessage
-			MIDIManager.shared.onMIDIMessage = { status, note, velocity in
-				if let pendingPosition = learnPendingPosition {
-					let command = status & 0xF0
-					if command == 0x90, velocity > 0 { // Note On
-						let deviceModel = devices[pendingPosition].model
-						let binding = MIDIBinding(
-							midiNote: note,
-							action: .switchDevice(device: deviceModel)
-						)
-						MIDIControlMap.shared.set(binding)
-						print("🎹 MIDI Learn: note \(note) → Device \(deviceModel.rawValue)")
-						learnPendingPosition = nil
-					} else {
-						previousHandler?(status, note, velocity)
-					}
-				} else {
-					previousHandler?(status, note, velocity)
-				}
-			}
-		}
 	}
 
-	/// Returns the bound MIDI note for a device, or nil if none.
 	private func boundNote(for device: DeviceModel) -> UInt8? {
-		return MIDIControlMap.shared.bindings
+		MIDIControlMap.shared.bindings
 			.compactMap { binding -> (note: UInt8, dev: DeviceModel)? in
-				if case .switchDevice(let dev) = binding.action {
-					return (binding.midiNote, dev)
-				}
+				if case .switchDevice(let dev) = binding.action { return (binding.midiNote, dev) }
 				return nil
 			}
-			.first { $0.dev == device }?
-			.note
+			.first { $0.dev == device }?.note
+		}
+
 	}
-}
