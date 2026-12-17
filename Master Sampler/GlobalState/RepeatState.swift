@@ -24,6 +24,10 @@ final class RepeatState: ObservableObject {
 
 	@Published var level: Float = defaultLevel
 
+	/// Guards `loadFromStore` against redundant re-publishes on repeat
+	/// tab appearances when the stored value is unchanged.
+	private var hasLoadedFromStore = false
+
 	var interval: TimeInterval {
 		Self.levelToInterval(level)
 	}
@@ -81,6 +85,11 @@ final class RepeatState: ObservableObject {
 		}
 
 		let clamped = min(max(loaded, Self.levelRange.lowerBound), Self.levelRange.upperBound)
+
+		// Skip redundant publish/pool push when the stored value matches
+		// what is already loaded (repeat tab appearances).
+		guard !hasLoadedFromStore || clamped != level else { return }
+		hasLoadedFromStore = true
 
 		publishLevel(clamped)
 		AudioKitPlayerPool.shared.setGlobalRepeatInterval(Self.levelToInterval(clamped))
