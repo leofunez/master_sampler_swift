@@ -9,30 +9,17 @@ import SwiftUI
 import CoreMIDI
 import CoreData
 
-/// Maps MIDI notes to bank/set switching.
-/// For Maker: 8 banks A, E, B, F, C, G, D, H.
-/// For other devices: 5 banks A, B, C, D, E.
 struct MidiMapBanks: View {
 
 	let activeDevice: DeviceModel
 	let isiPad: Bool
+	let isLearnMode: Bool
 
 	@ObservedObject private var controlMap = MIDIControlMap.shared
-
-	/// Which position is currently learning a MIDI note (nil = none).
-	@State private var learnPendingPosition: Int? = nil
-
-	/// Whether the Clear Banks confirmation alert is showing.
+	@ObservedObject private var learnState = MIDILearnState.shared
 	@State private var showBanksClearAlert = false
 
-	/// Bank letters available for the current device.
-	private var bankLetters: [String] {
-		if activeDevice == .maker {
-			return ["A", "E", "B", "F", "C", "G", "D", "H"]
-		} else {
-			return ["A", "B", "C", "D", "E"]
-		}
-	}
+	private var bankLetters: [String] = ["A", "B", "C", "D", "E"]
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
@@ -42,14 +29,22 @@ struct MidiMapBanks: View {
 					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
-				
-				Spacer()
-				
-				Button(action: { showBanksClearAlert = true }) {
-					HStack(alignment: .center, spacing: 5) {
-						Image(systemName: "trash")
-							.font(.system(size: isiPad ? 11 : 10, weight: .bold))
 
+				Spacer()
+
+				Button(
+					action: {
+						showBanksClearAlert = true
+					}
+				) {
+					HStack(spacing: 4) {
+						Image(systemName: "trash")
+							.font(
+								.system(
+									size: isiPad ? 11 : 10,
+									weight: .bold
+								)
+							)
 						CText(
 							text: "Clear",
 							size: isiPad ? 11 : 10,
@@ -75,53 +70,32 @@ struct MidiMapBanks: View {
 
 			HStack(spacing: 6) {
 				ForEach(Array(bankLetters.enumerated()), id: \.element) { index, bankletter in
+					let boundNote = boundNote(for: bankletter)
+
 					MidiMapButton(
 						text: bankletter,
-						isBound: boundNote(for: bankletter) != nil,
-						boundNote: boundNote(for: bankletter),
-						isLearning: learnPendingPosition == index,
-						onTap: {
-							guard learnPendingPosition == nil else { return }
-							learnPendingPosition = index
-						}
+						isBound: boundNote != nil,
+						boundNote: boundNote,
+						isMapMode: true,
+						isLearning: learnState.pendingBank == bankletter && isLearnMode,
+						isLearnMode: isLearnMode,
+						deviceColor: .blue,
+						isiPad: isiPad,
+						onTap: { guard isLearnMode else { return }; if learnState.pendingBank == bankletter { learnState.pendingBank = nil } else { learnState.beginLearningBank(bankletter) } },
+						onDelete: { if learnState.pendingBank == bankletter { learnState.pendingBank = nil }; MIDIControlMap.shared.removeBankBinding(bank: bankletter) }
 					)
-				}
-			}
-		}
-		.onAppear {
-			let previousHandler = MIDIManager.shared.onMIDIMessage
-			MIDIManager.shared.onMIDIMessage = { status, note, velocity in
-				if let pendingPosition = learnPendingPosition {
-					let command = status & 0xF0
-					if command == 0x90, velocity > 0 { // Note On
-						let bankLetter = bankLetters[pendingPosition]
-						let binding = MIDIBinding(
-							midiNote: note,
-							action: .switchBank(bank: bankLetter)
-						)
-						MIDIControlMap.shared.set(binding)
-						print("🎹 MIDI Learn: note \(note) → Bank \(bankLetter)")
-						learnPendingPosition = nil
-					} else {
-						previousHandler?(status, note, velocity)
-					}
-				} else {
-					previousHandler?(status, note, velocity)
 				}
 			}
 		}
 	}
 
-	/// Returns the bound MIDI note for a bank letter, or nil if none.
 	private func boundNote(for bank: String) -> UInt8? {
-		return MIDIControlMap.shared.bindings
+		MIDIControlMap.shared.bindings
 			.compactMap { binding -> (note: UInt8, bank: String)? in
-				if case .switchBank(let b) = binding.action {
-					return (binding.midiNote, b)
-				}
+				if case .switchBank(let b) = binding.action { return (binding.midiNote, b) }
 				return nil
 			}
 			.first { $0.bank == bank }?
 			.note
+		}
 	}
-}
