@@ -66,7 +66,6 @@ struct SettingsPatterns: View {
 					.onTapGesture {
 						handleSelectedPattern(name)
 					}
-					.drawingGroup()
 				}
 			}
 		}
