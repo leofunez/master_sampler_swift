@@ -32,38 +32,40 @@ struct MidiMapBanks: View {
 
 				Spacer()
 
-				Button(
-					action: {
-						showBanksClearAlert = true
-					}
-				) {
-					HStack(spacing: 4) {
-						Image(systemName: "xmark")
-							.font(
-								.system(
-									size: isiPad ? 11 : 10,
-									weight: .bold
+				if hasAnyBankBinding {
+					Button(
+							action: {
+								showBanksClearAlert = true
+						}
+					) {
+						HStack(spacing: 4) {
+							Image(systemName: "xmark")
+								.font(
+									.system(
+										size: isiPad ? 11 : 10,
+										weight: .bold
+									)
 								)
+							CText(
+								text: "Clear",
+								size: isiPad ? 11 : 10,
+								color: AppColors.WHITE
 							)
+						}
+					}
+					.buttonStyle(.plain)
+					.alert("Clear all bank bindings?", isPresented: $showBanksClearAlert) {
+						Button("Cancel", role: .cancel) { }
+						Button("Clear Banks", role: .destructive) {
+							MIDIControlMap.shared.removeBankBindings()
+						}
+					} message: {
 						CText(
-							text: "Clear",
-							size: isiPad ? 11 : 10,
-							color: AppColors.WHITE
+							text: "This will remove all MIDI note bindings for bank switching.",
+							size: isiPad ? 10 : 9,
+							color: AppColors.GRAY_LIGHTER
 						)
 					}
-				}
-				.buttonStyle(.plain)
-				.alert("Clear all bank bindings?", isPresented: $showBanksClearAlert) {
-					Button("Cancel", role: .cancel) { }
-					Button("Clear Banks", role: .destructive) {
-						MIDIControlMap.shared.removeBankBindings()
-					}
-				} message: {
-					CText(
-						text: "This will remove all MIDI note bindings for bank switching.",
-						size: isiPad ? 10 : 9,
-						color: AppColors.GRAY_LIGHTER
-					)
 				}
 			}
 			.padding(.bottom, 5)
@@ -86,6 +88,14 @@ struct MidiMapBanks: View {
 					)
 				}
 			}
+		}
+	}
+
+	/// Whether any bank-switching note is mapped (drives Clear visibility).
+	private var hasAnyBankBinding: Bool {
+		controlMap.bindings.contains { binding in
+			if case .switchBank = binding.action { return true }
+			return false
 		}
 	}
 

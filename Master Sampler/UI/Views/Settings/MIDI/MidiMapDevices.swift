@@ -38,35 +38,37 @@ struct MidiMapDevices: View {
 
 				Spacer()
 
-				Button(action: { showDevicesClearAlert = true }) {
-					HStack(alignment: .center, spacing: 5) {
-						Image(systemName: "xmark")
-							.font(
-								.system(
-									size: isiPad ? 11 : 10,
-									weight: .bold
+				if hasAnyDeviceBinding {
+					Button(action: { showDevicesClearAlert = true }) {
+						HStack(alignment: .center, spacing: 5) {
+							Image(systemName: "xmark")
+								.font(
+									.system(
+										size: isiPad ? 11 : 10,
+										weight: .bold
+									)
 								)
-							)
 
+							CText(
+								text: "Clear",
+								size: isiPad ? 11 : 10,
+								color: AppColors.WHITE
+							)
+						}
+					}
+					.buttonStyle(.plain)
+					.alert("Clear all device bindings?", isPresented: $showDevicesClearAlert) {
+						Button("Cancel", role: .cancel) { }
+						Button("Clear Devices", role: .destructive) {
+							MIDIControlMap.shared.removeDeviceBindings()
+						}
+					} message: {
 						CText(
-							text: "Clear",
-							size: isiPad ? 11 : 10,
-							color: AppColors.WHITE
+							text: "This will remove all MIDI note bindings for device switching.",
+							size: isiPad ? 10 : 9,
+							color: AppColors.GRAY_LIGHTER
 						)
 					}
-				}
-				.buttonStyle(.plain)
-				.alert("Clear all device bindings?", isPresented: $showDevicesClearAlert) {
-					Button("Cancel", role: .cancel) { }
-					Button("Clear Devices", role: .destructive) {
-						MIDIControlMap.shared.removeDeviceBindings()
-					}
-				} message: {
-					CText(
-						text: "This will remove all MIDI note bindings for device switching.",
-						size: isiPad ? 10 : 9,
-						color: AppColors.GRAY_LIGHTER
-					)
 				}
 			}
 			.padding(.bottom, 5)
@@ -99,6 +101,14 @@ struct MidiMapDevices: View {
 					)
 				}
 			}
+		}
+	}
+
+	/// Whether any device-switching note is mapped (drives Clear visibility).
+	private var hasAnyDeviceBinding: Bool {
+		controlMap.bindings.contains { binding in
+			if case .switchDevice = binding.action { return true }
+			return false
 		}
 	}
 

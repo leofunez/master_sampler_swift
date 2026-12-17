@@ -49,35 +49,37 @@ struct MidiMapPads: View {
 
 				Spacer()
 
-				Button(action: { showPadsClearAlert = true }) {
-					HStack(spacing: 4) {
-						Image(systemName: "xmark")
-							.font(
-								.system(
-									size: isiPad ? 11 : 10,
-									weight: .bold
+				if hasAnyPadBinding {
+					Button(action: { showPadsClearAlert = true }) {
+						HStack(spacing: 4) {
+							Image(systemName: "xmark")
+								.font(
+									.system(
+										size: isiPad ? 11 : 10,
+										weight: .bold
+									)
 								)
-							)
 
+							CText(
+								text: "Clear",
+								size: isiPad ? 11 : 10,
+								color: AppColors.WHITE
+							)
+						}
+					}
+					.buttonStyle(.plain)
+					.alert("Clear all pad bindings?", isPresented: $showPadsClearAlert) {
+						Button("Cancel", role: .cancel) { }
+						Button("Clear Pads", role: .destructive) {
+							MIDIControlMap.shared.removePadBindings()
+						}
+					} message: {
 						CText(
-							text: "Clear",
-							size: isiPad ? 11 : 10,
-							color: AppColors.WHITE
+							text: "This will remove all MIDI note bindings for pad positions.",
+							size: isiPad ? 10 : 9,
+							color: AppColors.GRAY_LIGHTER
 						)
 					}
-				}
-				.buttonStyle(.plain)
-				.alert("Clear all pad bindings?", isPresented: $showPadsClearAlert) {
-					Button("Cancel", role: .cancel) { }
-					Button("Clear Pads", role: .destructive) {
-						MIDIControlMap.shared.removePadBindings()
-					}
-				} message: {
-					CText(
-						text: "This will remove all MIDI note bindings for pad positions.",
-						size: isiPad ? 10 : 9,
-						color: AppColors.GRAY_LIGHTER
-					)
 				}
 			}
 			.padding(.vertical, 4)
@@ -100,7 +102,10 @@ struct MidiMapPads: View {
 							deviceColor: isLearnMode ? AppColors.GREEN : AppColors.GRAY,
 							isiPad: isiPad,
 							onTap: {
-								guard isLearnMode else { return }
+								guard isLearnMode else {
+									return
+								}
+
 								if learnState.pendingPadPosition == position {
 									learnState.pendingPadPosition = nil
 								} else {
@@ -108,7 +113,10 @@ struct MidiMapPads: View {
 								}
 							},
 							onDelete: {
-								if learnState.pendingPadPosition == position { learnState.pendingPadPosition = nil }
+								if learnState.pendingPadPosition == position {
+									learnState.pendingPadPosition = nil
+								}
+
 								MIDIControlMap.shared.removePadBinding(position: position)
 							}
 						)
@@ -117,6 +125,14 @@ struct MidiMapPads: View {
 				.frame(width: gridWidth)
 			}
 			.padding(.vertical, 4)
+		}
+	}
+
+	/// Whether any pad note is mapped (drives Clear visibility).
+	private var hasAnyPadBinding: Bool {
+		controlMap.bindings.contains { binding in
+			if case .playPad = binding.action { return true }
+			return false
 		}
 	}
 
