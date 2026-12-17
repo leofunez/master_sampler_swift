@@ -34,6 +34,9 @@ struct ContentView: View {
 	// App background image, persisted via BackgroundImageEnt.
 	@ObservedObject private var backgroundImageState = BackgroundImageState.shared
 
+	// App background pattern overlay (independent layer), persisted via BackgroundPatternEnt.
+	@ObservedObject private var backgroundPatternState = BackgroundPatternState.shared
+
 
 	// Keeps the audio engine alive when connected via USB-C — without this,
 	// iOS drops the audio session after ~3s of silence.
@@ -96,25 +99,39 @@ struct ContentView: View {
 		.padding(.horizontal, isiPad ? 20 : 0)
 		.defersSystemGestures(on: .bottom)
 		.background {
-			if let wallpaper = backgroundImageState.imageName {
-				GeometryReader { geo in
-					let fullWidth = geo.size.width
-						+ geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing
-					let fullHeight = geo.size.height
-						+ geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
+			ZStack {
+				if let wallpaper = backgroundImageState.imageName {
+					GeometryReader { geo in
+						let fullWidth = geo.size.width
+							+ geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing
+						let fullHeight = geo.size.height
+							+ geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
 
-					Image(wallpaper)
-						.resizable()
-						.scaledToFill()
-						.frame(width: fullWidth, height: fullHeight)
-						.clipped()
-						.offset(x: -geo.safeAreaInsets.leading,
-							y: -geo.safeAreaInsets.top)
+						Image(wallpaper)
+							.resizable()
+							.scaledToFill()
+							.frame(width: fullWidth, height: fullHeight)
+							.clipped()
+							.offset(x: -geo.safeAreaInsets.leading,
+								y: -geo.safeAreaInsets.top)
+					}
+				} else {
+					Rectangle()
+						.fill(resolveBackgroundColor(backgroundState.background))
+						.ignoresSafeArea()
 				}
-			} else {
-				Rectangle()
-					.fill(resolveBackgroundColor(backgroundState.background))
-					.ignoresSafeArea()
+
+				// Pattern overlay: independent layer tiled (CSS
+				// background-repeat style) over wallpaper/solid/neon.
+				// ImagePaint repeats the asset at its natural size.
+				if let pattern = backgroundPatternState.patternName {
+					Rectangle()
+						.fill(
+							ImagePaint(image: Image(pattern))
+						)
+						.ignoresSafeArea()
+						.allowsHitTesting(false)
+				}
 			}
 		}
 		.onAppear {
@@ -127,6 +144,7 @@ struct ContentView: View {
 			PadColorStyleState.shared.loadFromStore()
 			BackgroundColorState.shared.loadFromStore()
 			BackgroundImageState.shared.loadFromStore()
+			BackgroundPatternState.shared.loadFromStore()
 			// .Load GlobalStates
 
 			/// MIDI
