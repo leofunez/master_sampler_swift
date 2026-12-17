@@ -19,6 +19,10 @@ final class PadColorStyleState: ObservableObject {
 
 	@Published var colorStyle: PadColorStyleEnum = defaultColorStyle
 
+	/// Guards `loadFromStore` against redundant re-publishes on repeat
+	/// tab appearances when the stored value is unchanged.
+	private var hasLoadedFromStore = false
+
 	private init() {}
 
 	// MARK: - Persistence
@@ -51,6 +55,11 @@ final class PadColorStyleState: ObservableObject {
 				loaded = parsed
 			}
 		}
+
+		// Skip redundant publish when the stored value matches what is
+		// already loaded (repeat tab appearances).
+		guard !hasLoadedFromStore || loaded != colorStyle else { return }
+		hasLoadedFromStore = true
 
 		publishColorStyle(loaded)
 	}
