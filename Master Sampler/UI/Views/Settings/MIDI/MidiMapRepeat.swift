@@ -17,6 +17,25 @@ struct MidiMapRepeat: View {
 	@ObservedObject private var learnState = MIDILearnState.shared
 	@State private var showRepeatClearAlert = false
 
+	private var borderStyle: StrokeStyle {
+		StrokeStyle(
+			lineWidth: !isBound ? 1 : 0.5,
+			dash: !isBound ? [4, 4] : []
+		)
+	}
+
+	private var ledState: LED_STATUS_ENUM {
+		if (!isBound && isLearnMode && !learnState.isLearningRepeat) {
+			return .empty
+		} else if (isBound) {
+			return .binded
+		} else if (learnState.isLearningRepeat) {
+			return .waiting
+		} else {
+			return .off
+		}
+	}
+
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
 			HStack {
@@ -30,7 +49,7 @@ struct MidiMapRepeat: View {
 
 				Button(action: { showRepeatClearAlert = true }) {
 					HStack(spacing: 4) {
-						Image(systemName: "trash")
+						Image(systemName: "xmark")
 							.font(
 								.system(
 									size: isiPad ? 11 : 10,
@@ -63,11 +82,21 @@ struct MidiMapRepeat: View {
 
 			Button(action: { guard isLearnMode else { return }; learnState.toggleRepeatLearning() }) {
 				HStack(spacing: 6) {
-					CText(
-						text: learnState.isLearningRepeat ? "LISTENING…" : "LOOP",
-						size: isiPad ? 10 : 9,
-						color: learnState.isLearningRepeat ? AppColors.MINI_GREEN_ON : AppColors.WHITE
-					)
+					LedPill(state: ledState)
+					
+					if !isBound && isLearnMode && !learnState.isLearningRepeat {
+						CText(
+							text: "tap to add",
+							size: isiPad ? 10 : 9,
+							color: AppColors.WHITE
+						)
+					} else {
+						CText(
+							text: learnState.isLearningRepeat ? "LISTENING…" : "LOOP",
+							size: isiPad ? 10 : 9,
+							color: AppColors.WHITE
+						)
+					}
 
 					if let note = boundNote {
 						CText(
@@ -75,39 +104,22 @@ struct MidiMapRepeat: View {
 							size: 8,
 							color: AppColors.WHITE.opacity(0.3)
 						)
-					} else if !learnState.isLearningRepeat {
-						CText(
-							text: "tap to add",
-							size: 7,
-							color: AppColors.GRAY_LIGHTER.opacity(0.6)
-						)
 					}
 				}
 				.frame(maxWidth: .infinity)
 				.padding(.vertical, 14)
 				.background(
-					learnState.isLearningRepeat
-					? AppColors.GREEN.opacity(0.5)
-					: (
-						isBound
-						? AppColors.GRAY.opacity(0.15)
-						: Color.black.opacity(0.4)
-					)
+					AppColors.GRAY.opacity(0.15)
 				)
 				.cornerRadius(6)
 				.overlay(
-					RoundedRectangle(cornerRadius: 6).stroke(
-						learnState.isLearningRepeat
-						? AppColors.GREEN
-						: (
-							isBound
-							? AppColors.GRAY.opacity(0.4)
-							: Color.clear
-						),
-						lineWidth: learnState.isLearningRepeat
-						? 1.5
-						: (isBound ? 0.5 : 0)
-					)
+					RoundedRectangle(cornerRadius: 4)
+						.stroke(
+							AppColors.GRAY.opacity(
+								(!isBound && isLearnMode && !learnState.isLearningRepeat) ? 0.8 : 0.4
+							),
+							style: borderStyle
+						)
 				)
 			}
 			.buttonStyle(.plain)
