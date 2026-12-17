@@ -22,6 +22,10 @@ final class BackgroundPatternState: ObservableObject {
 
 	@Published var patternName: String? = nil
 
+	/// Guards `loadFromStore` against redundant re-publishes on repeat
+	/// tab appearances when the stored value is unchanged.
+	private var hasLoadedFromStore = false
+
 	private init() {}
 
 	// MARK: - Persistence
@@ -61,6 +65,11 @@ final class BackgroundPatternState: ObservableObject {
 				loaded = nil
 			}
 		}
+
+		// Skip redundant publish when the stored value matches what is
+		// already loaded (repeat tab appearances).
+		guard !hasLoadedFromStore || loaded != patternName else { return }
+		hasLoadedFromStore = true
 
 		publishPattern(loaded)
 	}
