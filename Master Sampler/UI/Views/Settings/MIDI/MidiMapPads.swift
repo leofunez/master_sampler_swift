@@ -1,5 +1,5 @@
 //
-//  MidiMapNotesView.swift
+//  MidiMapPads.swift
 //  Master Sampler
 //
 //  Created by Leonardo Funez on 13/12/26.
@@ -14,28 +14,20 @@ struct MidiMapPads: View {
 	let isConnected: Bool
 	let activeDevice: DeviceModel
 	let isiPad: Bool
+	let isLearnMode: Bool
 
 	@ObservedObject private var controlMap = MIDIControlMap.shared
+	@ObservedObject private var learnState = MIDILearnState.shared
 
-	/// When Map Notes is ON, tapping a pad sets this to that position,
-	/// then the next MIDI Note On binds that note to .playPad(position:).
-	@State private var mapNotesEnabled = false
-	@State private var learnPendingPosition: Int? = nil
-
-	/// Whether the Clear All confirmation alert is showing.
 	@State private var showPadsClearAlert = false
 
-	/// Shared bank state with PadsView so the grid shows the selected bank.
 	@AppStorage("selectedMIDISet") var selectedSet: String = "Set 1"
-
-	// MARK: - Grid Layout
 
 	private var gridCols: Int { isiPad ? 4 : 3 }
 	private var gridRows: Int { isiPad ? 5 : 5 }
 	private var gridTotalPads: Int { gridCols * gridRows }
 	private var gridSpacing: CGFloat = 8
 
-	/// Cell size — larger to make pads easier to tap.
 	private var cellSize: CGFloat { isiPad ? 100 : 90 }
 
 	private var gridWidth: CGFloat {
@@ -48,8 +40,7 @@ struct MidiMapPads: View {
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 16) {
-			// MARK: - Map Notes toggle
-			HStack(alignment: .center, spacing: 12) {
+			HStack(alignment: .center) {
 				CText(
 					text: "MIDI → Pads",
 					size: isiPad ? 12 : 11,
@@ -57,11 +48,17 @@ struct MidiMapPads: View {
 				)
 
 				Spacer()
-				
+
 				Button(action: { showPadsClearAlert = true }) {
 					HStack(spacing: 4) {
 						Image(systemName: "trash")
-							.font(.system(size: isiPad ? 11 : 10, weight: .bold))
+							.font(
+								.system(
+									size: isiPad ? 11 : 10,
+									weight: .bold
+								)
+							)
+
 						CText(
 							text: "Clear",
 							size: isiPad ? 11 : 10,
@@ -82,52 +79,12 @@ struct MidiMapPads: View {
 						color: AppColors.GRAY_LIGHTER
 					)
 				}
-				.onAppear {
-					// Route incoming MIDI notes for learn mode binding.
-					MIDIManager.shared.onMIDIMessage = { status, note, velocity in
-						// If in learn mode, capture the note for binding instead of routing to MIDIMapper.
-						if let pendingPosition = learnPendingPosition {
-							let command = status & 0xF0
-							if command == 0x90, velocity > 0 { // Note On
-								let binding = MIDIBinding(
-									midiNote: note,
-									action: .playPad(position: pendingPosition)
-								)
-								MIDIControlMap.shared.set(binding)
-								print("🎹 MIDI Learn: note \(note) → Position \(pendingPosition)")
-								learnPendingPosition = nil
-							} else {
-								MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
-							}
-						} else {
-							MIDIMapper.shared.handle(status: status, note: note, velocity: velocity)
-						}
-					}
-				}
-				
-				/*
-				Toggle("", isOn: $mapNotesEnabled)
-				.tint(AppColors.GRAY_LIGHTER)
-				.labelsHidden()
-				 */
 			}
 			.padding(.vertical, 4)
 
-			// MARK: - Flat Mini Pads Grid
 			VStack(alignment: .leading, spacing: 8) {
-				/*
-				CText(
-					text: mapNotesEnabled ? "MAP NOTES" : "PAD GRID",
-					size: isiPad ? 12 : 11,
-					color: AppColors.GRAY_LIGHTER
-				)
-				*/
-
 				LazyVGrid(
-					columns: Array(
-						repeating: GridItem(.flexible(), spacing: gridSpacing),
-						count: gridCols
-					),
+					columns: Array(repeating: GridItem(.flexible(), spacing: gridSpacing), count: gridCols),
 					spacing: gridSpacing
 				) {
 					ForEach(1...gridTotalPads, id: \.self) { position in
@@ -137,15 +94,22 @@ struct MidiMapPads: View {
 							text: String(format: "%02d", position),
 							isBound: boundNote != nil,
 							boundNote: boundNote,
-							isLearning: learnPendingPosition == position,
+							isMapMode: true,
+							isLearning: learnState.pendingPadPosition == position && isLearnMode,
+							isLearnMode: isLearnMode,
+							deviceColor: isLearnMode ? AppColors.GREEN : AppColors.GRAY,
+							isiPad: isiPad,
 							onTap: {
-								guard mapNotesEnabled else { return }
-
-								if learnPendingPosition == position {
-									learnPendingPosition = nil // cancel learn
+								guard isLearnMode else { return }
+								if learnState.pendingPadPosition == position {
+									learnState.pendingPadPosition = nil
 								} else {
-									learnPendingPosition = position // start learn
+									learnState.beginLearningPad(position: position)
 								}
+							},
+							onDelete: {
+								if learnState.pendingPadPosition == position { learnState.pendingPadPosition = nil }
+								MIDIControlMap.shared.removePadBinding(position: position)
 							}
 						)
 					}
@@ -156,15 +120,8 @@ struct MidiMapPads: View {
 		}
 	}
 
-	/// Formats a set name (e.g. "Set 1" → "set_1") for dictionary lookup.
-	private func formatSet(setName: String) -> String {
-		let lowercased = setName.lowercased()
-		return lowercased.replacingOccurrences(of: " ", with: "_")
-	}
-
-	/// Returns the bound MIDI note number for a grid position, or nil if none.
 	private func midiNoteForPosition(_ position: Int) -> UInt8? {
-		return MIDIControlMap.shared.bindings
+		MIDIControlMap.shared.bindings
 			.compactMap { binding -> (note: UInt8, pos: Int)? in
 				if case .playPad(let pos) = binding.action {
 					return (binding.midiNote, pos)
@@ -173,8 +130,5 @@ struct MidiMapPads: View {
 			}
 			.first { $0.pos == position }?
 			.note
+		}
 	}
-
-}
-
-
