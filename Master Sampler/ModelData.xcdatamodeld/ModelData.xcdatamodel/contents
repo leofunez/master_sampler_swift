@@ -6,6 +6,9 @@
     <entity name="BackgroundImageEnt" representedClassName="BackgroundImageEnt" syncable="YES">
         <attribute name="value" optional="YES" attributeType="String"/>
     </entity>
+    <entity name="BackgroundPatternEnt" representedClassName="BackgroundPatternEnt" syncable="YES" codeGenerationType="class">
+        <attribute name="value" optional="YES" attributeType="String"/>
+    </entity>
     <entity name="DeviceEnt" representedClassName="DeviceEnt" syncable="YES">
         <attribute name="name" optional="YES" attributeType="String"/>
     </entity>
