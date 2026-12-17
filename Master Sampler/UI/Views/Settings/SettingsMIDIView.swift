@@ -165,6 +165,20 @@ struct SettingsMIDIView: View {
 						}
 
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+						
+						MidiMapVolume(
+							isiPad: isiPad,
+							isLearnMode: isLearnMode
+						)
+						
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
+						
+						MidiMapRepeat(
+							isiPad: isiPad,
+							isLearnMode: isLearnMode
+						)
+						
+						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 
 						MidiMapDevices(
 							activeDevice: activeDevice,
@@ -176,13 +190,6 @@ struct SettingsMIDIView: View {
 
 						MidiMapBanks(
 							activeDevice: activeDevice,
-							isiPad: isiPad,
-							isLearnMode: isLearnMode
-						)
-
-						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
-
-						MidiMapRepeat(
 							isiPad: isiPad,
 							isLearnMode: isLearnMode
 						)
@@ -249,6 +256,20 @@ struct SettingsMIDIView: View {
 							print("🎹 MIDI Learn: note \(note) → Repeat")
 
 							learnState.isLearningRepeat = false
+						} else if learnState.pendingLevel {
+							let binding = MIDIBinding(midiNote: note, action: .cycleRepeatLevel)
+
+							MIDIControlMap.shared.set(binding)
+							print("🎹 MIDI Learn: note \(note) → Repeat Level")
+
+							learnState.pendingLevel = false
+						} else if learnState.pendingVolume {
+							let binding = MIDIBinding(midiNote: note, action: .cycleVolumeLevel)
+
+							MIDIControlMap.shared.set(binding)
+							print("🎹 MIDI Learn: note \(note) → Master Volume")
+
+							learnState.pendingVolume = false
 						} else if let pendingPosition = learnState.pendingPadPosition {
 							let binding = MIDIBinding(midiNote: note, action: .playPad(position: pendingPosition))
 
