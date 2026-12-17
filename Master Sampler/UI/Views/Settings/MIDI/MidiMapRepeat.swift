@@ -36,11 +36,32 @@ struct MidiMapRepeat: View {
 		}
 	}
 
+	// Loop Level mirrors the Loop Pad LED/border logic against its own
+	// binding and pending-learn target.
+	private var levelBorderStyle: StrokeStyle {
+		StrokeStyle(
+			lineWidth: !isLevelBound ? 1 : 0.5,
+			dash: !isLevelBound ? [4, 4] : []
+		)
+	}
+
+	private var levelLedState: LED_STATUS_ENUM {
+		if (!isLevelBound && isLearnMode && !learnState.pendingLevel) {
+			return .empty
+		} else if (isLevelBound) {
+			return .binded
+		} else if (learnState.pendingLevel) {
+			return .waiting
+		} else {
+			return .off
+		}
+	}
+
 	var body: some View {
 		VStack(alignment: .leading, spacing: 8) {
 			HStack {
 				CText(
-					text: "MIDI → Repeat Note",
+					text: "→ Repeat Note",
 					size: isiPad ? 12 : 11,
 					color: AppColors.WHITE
 				)
@@ -69,10 +90,11 @@ struct MidiMapRepeat: View {
 					Button("Cancel", role: .cancel) { }
 					Button("Clear Repeat", role: .destructive) {
 						MIDIControlMap.shared.removeRepeatBindings()
+						MIDIControlMap.shared.removeRepeatLevelBindings()
 					}
 				} message: {
 					CText(
-						text: "This will remove the MIDI note binding for repeat toggle.",
+						text: "This will remove the MIDI note bindings for repeat toggle and repeat level.",
 						size: isiPad ? 10 : 9,
 						color: AppColors.GRAY_LIGHTER
 					)
@@ -142,13 +164,13 @@ struct MidiMapRepeat: View {
 							return
 						};
 
-						learnState.toggleRepeatLearning()
+						learnState.toggleLevelLearning()
 					}
 				) {
 					HStack(spacing: 6) {
-						LedPill(state: ledState)
-						
-						if !isBound && isLearnMode && !learnState.isLearningRepeat {
+						LedPill(state: levelLedState)
+
+						if !isLevelBound && isLearnMode && !learnState.pendingLevel {
 							CText(
 								text: "tap to add",
 								size: isiPad ? 10 : 9,
@@ -156,13 +178,13 @@ struct MidiMapRepeat: View {
 							)
 						} else {
 							CText(
-								text: learnState.isLearningRepeat ? "Listening…" : "Loop Level",
+								text: learnState.pendingLevel ? "Listening…" : "Loop Level",
 								size: isiPad ? 10 : 9,
 								color: AppColors.WHITE
 							)
 						}
-						
-						if let note = boundNote {
+
+						if let note = levelBoundNote {
 							CText(
 								text: "[\(note)]",
 								size: 8,
@@ -180,9 +202,9 @@ struct MidiMapRepeat: View {
 						RoundedRectangle(cornerRadius: 4)
 							.stroke(
 								AppColors.GRAY.opacity(
-									(!isBound && isLearnMode && !learnState.isLearningRepeat) ? 0.8 : 0.4
+									(!isLevelBound && isLearnMode && !learnState.pendingLevel) ? 0.8 : 0.4
 								),
-								style: borderStyle
+								style: levelBorderStyle
 							)
 					)
 				}
@@ -199,6 +221,19 @@ struct MidiMapRepeat: View {
 		}.first
 	}
 
-	private var isBound: Bool { boundNote != nil }
+	private var isBound: Bool {
+		boundNote != nil
+	}
+
+	private var levelBoundNote: UInt8? {
+		MIDIControlMap.shared.bindings.compactMap { binding -> UInt8? in
+			if case .cycleRepeatLevel = binding.action { return binding.midiNote }
+			return nil
+		}.first
+	}
+
+	private var isLevelBound: Bool {
+		levelBoundNote != nil
+	}
 
 }
