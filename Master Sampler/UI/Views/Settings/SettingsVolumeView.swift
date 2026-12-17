@@ -48,6 +48,14 @@ struct VolumeSlider: View {
 						self.initValue = volumeState.dbValue
 						self.lastProcessedStep = Int(volumeState.dbValue)
 					}
+					// Keep the thumb in sync when the volume changes from
+					// elsewhere (e.g. the learned MIDI cycle binding).
+					// lastProcessedStep is updated first so the resulting
+					// initValue change is treated as already-persisted.
+					.onChange(of: volumeState.dbValue) { newValue in
+						initValue = newValue
+						lastProcessedStep = Int(newValue)
+					}
 				
 				// Progress Track
 				Group {
