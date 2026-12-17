@@ -79,50 +79,116 @@ struct MidiMapRepeat: View {
 				}
 			}
 			.padding(.bottom, 5)
+			
+			HStack(alignment: .center, spacing: 10) {
+				// Loop
+				Button(
+					action: {
+						guard isLearnMode else {
+							return
+						};
 
-			Button(action: { guard isLearnMode else { return }; learnState.toggleRepeatLearning() }) {
-				HStack(spacing: 6) {
-					LedPill(state: ledState)
-					
-					if !isBound && isLearnMode && !learnState.isLearningRepeat {
-						CText(
-							text: "tap to add",
-							size: isiPad ? 10 : 9,
-							color: AppColors.WHITE
-						)
-					} else {
-						CText(
-							text: learnState.isLearningRepeat ? "Listening…" : "Loop Pad",
-							size: isiPad ? 10 : 9,
-							color: AppColors.WHITE
-						)
+						learnState.toggleRepeatLearning()
 					}
-
-					if let note = boundNote {
-						CText(
-							text: "[\(note)]",
-							size: 8,
-							color: AppColors.WHITE.opacity(0.3)
-						)
+				) {
+					HStack(spacing: 6) {
+						LedPill(state: ledState)
+						
+						if !isBound && isLearnMode && !learnState.isLearningRepeat {
+							CText(
+								text: "tap to add",
+								size: isiPad ? 10 : 9,
+								color: AppColors.WHITE
+							)
+						} else {
+							CText(
+								text: learnState.isLearningRepeat ? "Listening…" : "Loop Pad",
+								size: isiPad ? 10 : 9,
+								color: AppColors.WHITE
+							)
+						}
+						
+						if let note = boundNote {
+							CText(
+								text: "[\(note)]",
+								size: 8,
+								color: AppColors.WHITE.opacity(0.3)
+							)
+						}
 					}
+					.frame(maxWidth: .infinity)
+					.padding(.vertical, 14)
+					.background(
+						AppColors.GRAY.opacity(0.15)
+					)
+					.cornerRadius(6)
+					.overlay(
+						RoundedRectangle(cornerRadius: 4)
+							.stroke(
+								AppColors.GRAY.opacity(
+									(!isBound && isLearnMode && !learnState.isLearningRepeat) ? 0.8 : 0.4
+								),
+								style: borderStyle
+							)
+					)
 				}
-				.frame(maxWidth: .infinity)
-				.padding(.vertical, 14)
-				.background(
-					AppColors.GRAY.opacity(0.15)
-				)
-				.cornerRadius(6)
-				.overlay(
-					RoundedRectangle(cornerRadius: 4)
-						.stroke(
-							AppColors.GRAY.opacity(
-								(!isBound && isLearnMode && !learnState.isLearningRepeat) ? 0.8 : 0.4
-							),
-							style: borderStyle
-						)
-				)
+				.buttonStyle(.plain)
+				// .Loop
+				
+				// Level
+				Button(
+					action: {
+						guard isLearnMode else {
+							return
+						};
+
+						learnState.toggleRepeatLearning()
+					}
+				) {
+					HStack(spacing: 6) {
+						LedPill(state: ledState)
+						
+						if !isBound && isLearnMode && !learnState.isLearningRepeat {
+							CText(
+								text: "tap to add",
+								size: isiPad ? 10 : 9,
+								color: AppColors.WHITE
+							)
+						} else {
+							CText(
+								text: learnState.isLearningRepeat ? "Listening…" : "Loop Level",
+								size: isiPad ? 10 : 9,
+								color: AppColors.WHITE
+							)
+						}
+						
+						if let note = boundNote {
+							CText(
+								text: "[\(note)]",
+								size: 8,
+								color: AppColors.WHITE.opacity(0.3)
+							)
+						}
+					}
+					.frame(maxWidth: .infinity)
+					.padding(.vertical, 14)
+					.background(
+						AppColors.GRAY.opacity(0.15)
+					)
+					.cornerRadius(6)
+					.overlay(
+						RoundedRectangle(cornerRadius: 4)
+							.stroke(
+								AppColors.GRAY.opacity(
+									(!isBound && isLearnMode && !learnState.isLearningRepeat) ? 0.8 : 0.4
+								),
+								style: borderStyle
+							)
+					)
+				}
+				.buttonStyle(.plain)
+				// .Level
 			}
-			.buttonStyle(.plain)
 		}
 	}
 
