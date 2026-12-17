@@ -67,8 +67,12 @@ struct ModalSettingsView: View {
 
 					// Tab Buttons
 					HStack(spacing: 0) {
-						ForEach(Array(SettingsTab.allCases.enumerated()), id: \.element) { index, tab in
-							let lastIndex = index == SettingsTab.allCases.count - 1
+						// MIDI tab hidden until a later release — its case and
+						// SettingsMIDIView wiring stay intact below.
+						let visibleTabs = SettingsTab.allCases.filter { $0 != .midi }
+
+						ForEach(Array(visibleTabs.enumerated()), id: \.element) { index, tab in
+							let lastIndex = index == visibleTabs.count - 1
 
 							Button(action: {
 								selectedSettingsTab = tab
@@ -112,7 +116,9 @@ struct ModalSettingsView: View {
 						switch selectedSettingsTab {
 						case .themeWallpaper:
 							SettingsPadThemeView()
-							Divider()
+
+							Divider(paddingTop: 15, paddingBottom: 15)
+
 							SettingsBackgroundView()
 							SettingsBackgroundImageView()
 						case .volumeRepeat:
