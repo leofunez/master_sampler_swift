@@ -153,6 +153,10 @@ struct ContentView: View {
 		.onChange(of: scenePhase) { phase in
 			if phase == .background {
 				stopKeepAlive()
+				// Cancel any in-flight MIDI learn — the settings screen
+				// that would capture the note is no longer visible.
+				MIDILearnState.shared.clearAllPending()
+
 				AudioKitPlayerPool.shared.stopAllNoteRepeats()
 			} else if phase == .active {
 				startKeepAlive()
