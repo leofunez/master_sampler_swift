@@ -104,4 +104,12 @@ final class VolumeState: ObservableObject {
 	func setDb(_ newDb: Int, context: NSManagedObjectContext? = nil) {
 		setDb(Float(newDb), context: context)
 	}
+
+	/// Advance master volume by one step, wrapping 11 → 1. Used by the
+	/// learned MIDI `.cycleVolumeLevel` binding; persists via `setDb`.
+	func cycleVolumeLevel(context: NSManagedObjectContext? = nil) {
+		let current = Int(dbValue.rounded())
+		let next = current >= Int(Self.dbRange.upperBound) ? Int(Self.dbRange.lowerBound) : current + 1
+		setDb(Float(next), context: context)
+	}
 }

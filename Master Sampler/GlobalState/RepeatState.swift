@@ -124,6 +124,14 @@ final class RepeatState: ObservableObject {
 	func setLevel(_ newLevel: Int, context: NSManagedObjectContext? = nil) {
 		setLevel(Float(newLevel), context: context)
 	}
+
+	/// Advance the repeat level by one step, wrapping 10 → 0. Used by the
+	/// learned MIDI `.cycleRepeatLevel` binding; persists via `setLevel`.
+	func cycleRepeatLevel(context: NSManagedObjectContext? = nil) {
+		let current = Int(level.rounded())
+		let next = current >= Int(Self.levelRange.upperBound) ? Int(Self.levelRange.lowerBound) : current + 1
+		setLevel(Float(next), context: context)
+	}
 }
 
 // HeldPadsState tracks which pads currently have a finger holding them,
