@@ -95,6 +95,7 @@ struct ModalSettingsView: View {
 										.foregroundColor(AppColors.DARK),
 									alignment: .trailing
 								)
+								.contentShape(Rectangle())
 							}
 							.buttonStyle(.plain)
 						}
@@ -121,9 +122,10 @@ struct ModalSettingsView: View {
 						case .midi:
 							SettingsMIDIView()
 						case .info:
-							SettingsDonateView()
+							SettingsInfoView()
 						}
 					}
+					.padding(.bottom, 20)
 					// .Tab Content
 				}
 			}
