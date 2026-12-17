@@ -45,6 +45,14 @@ struct SettingsMIDIView: View {
 	
 	private var clearAll: some View {
 		HStack(spacing: 6) {
+			Image(systemName: "trash")
+				.font(
+					.system(
+						size: isiPad ? 11 : 10,
+						weight: .bold
+					)
+				)
+
 			CText(
 				text: "CLEAR ALL",
 				size: isiPad ? 11 : 10,
