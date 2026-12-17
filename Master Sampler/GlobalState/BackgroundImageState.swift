@@ -22,6 +22,10 @@ final class BackgroundImageState: ObservableObject {
 
 	@Published var imageName: String? = defaultImage
 
+	/// Guards `loadFromStore` against redundant re-publishes on repeat
+	/// tab appearances when the stored value is unchanged.
+	private var hasLoadedFromStore = false
+
 	private init() {}
 
 	// MARK: - Persistence
@@ -62,6 +66,11 @@ final class BackgroundImageState: ObservableObject {
 				loaded = Self.defaultImage
 			}
 		}
+
+		// Skip redundant publish when the stored value matches what is
+		// already loaded (repeat tab appearances).
+		guard !hasLoadedFromStore || loaded != imageName else { return }
+		hasLoadedFromStore = true
 
 		publishImage(loaded)
 	}
