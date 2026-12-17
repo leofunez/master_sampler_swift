@@ -31,6 +31,11 @@ final class MIDIManager: ObservableObject {
 	/// re-bind every time refreshSources() is called.
 	private var autoBoundControllers: Set<String> = []
 
+	/// Endpoints already connected to the input port, so repeat
+	/// refreshSources() calls (e.g. every Settings tab appearance) don't
+	/// re-connect the same sources or re-publish an unchanged list.
+	private var connectedEndpoints: Set<MIDIEndpointRef> = []
+
 	private init() {}
 
 	/// CoreMIDI notification callback — fires when MIDI devices are added/removed.
@@ -105,17 +110,28 @@ final class MIDIManager: ObservableObject {
 		for i in 0..<count {
 			let ep = MIDIGetSource(i)
 			newSources.append(ep)
-			MIDIPortConnectSource(inputPort, ep, nil)
 
-			// Auto-bind when a new controller appears
-			let name = endpointName(ep)
-			if !autoBoundControllers.contains(name) {
-				autoBindController(name: name, endpoint: ep)
-				autoBoundControllers.insert(name)
+			// Only connect/auto-bind endpoints not already connected.
+			if !connectedEndpoints.contains(ep) {
+				MIDIPortConnectSource(inputPort, ep, nil)
+				connectedEndpoints.insert(ep)
+
+				// Auto-bind when a new controller appears
+				let name = endpointName(ep)
+				if !autoBoundControllers.contains(name) {
+					autoBindController(name: name, endpoint: ep)
+					autoBoundControllers.insert(name)
+				}
 			}
 		}
-		sources = newSources
-		print("🎹 MIDIManager: \(sources.count) source(s) connected")
+
+		// Prune endpoints that disappeared, and only publish when the
+		// source list actually changed.
+		connectedEndpoints.formIntersection(newSources)
+		if newSources != sources {
+			sources = newSources
+			print("🎹 MIDIManager: \(sources.count) source(s) connected")
+		}
 	}
 
 	/// Close the input port and client. Call on app termination.
@@ -130,6 +146,7 @@ final class MIDIManager: ObservableObject {
 		}
 		sources.removeAll()
 		autoBoundControllers.removeAll()
+		connectedEndpoints.removeAll()
 	}
 
 	// MARK: - Auto-bind
