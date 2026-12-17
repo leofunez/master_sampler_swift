@@ -68,7 +68,7 @@ struct MidiMapBanks: View {
 			}
 			.padding(.bottom, 5)
 
-			HStack(spacing: 6) {
+			HStack(spacing: 8) {
 				ForEach(Array(bankLetters.enumerated()), id: \.element) { index, bankletter in
 					let boundNote = boundNote(for: bankletter)
 
