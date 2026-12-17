@@ -9,8 +9,7 @@ import SwiftUI
 import CoreData
 
 struct SettingsPatterns: View {
-
-	// MARK: CORE DATA - BackgroundPatternEnt via BackgroundPatternState (single source of truth)
+	// CORE DATA - BackgroundPatternEnt via BackgroundPatternState (single source of truth)
 	@Environment(\.managedObjectContext) private var viewContext
 	@ObservedObject private var patternState = BackgroundPatternState.shared
 	// .CORE DATA
