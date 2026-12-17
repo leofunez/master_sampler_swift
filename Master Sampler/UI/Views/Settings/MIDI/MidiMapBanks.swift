@@ -38,7 +38,7 @@ struct MidiMapBanks: View {
 					}
 				) {
 					HStack(spacing: 4) {
-						Image(systemName: "trash")
+						Image(systemName: "xmark")
 							.font(
 								.system(
 									size: isiPad ? 11 : 10,

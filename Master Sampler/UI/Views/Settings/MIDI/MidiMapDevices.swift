@@ -40,7 +40,7 @@ struct MidiMapDevices: View {
 
 				Button(action: { showDevicesClearAlert = true }) {
 					HStack(alignment: .center, spacing: 5) {
-						Image(systemName: "trash")
+						Image(systemName: "xmark")
 							.font(
 								.system(
 									size: isiPad ? 11 : 10,
