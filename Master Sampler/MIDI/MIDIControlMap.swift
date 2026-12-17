@@ -22,6 +22,10 @@ enum MIDIAction: Codable, Hashable {
 	case nextSet                        // Switch to next bank/set (future)
 	case previousSet                    // Switch to previous bank/set (future)
 	case makerEdit                      // Toggle maker edit mode (future)
+	case switchDevice(device: DeviceModel)   // Switch to specific device
+	case switchBank(bank: String)            // Switch to specific bank/set
+	case cycleRepeatLevel                    // Cycle repeat level (0→1→2…→10→0)
+	case cycleVolumeLevel                    // Cycle master volume (1→2…→11→1)
 }
 
 /// Physical controller pad → app grid position mapping (from reference images).
@@ -117,10 +121,118 @@ final class MIDIControlMap: ObservableObject {
 		print("🎹 MIDI: removed binding for Position \(position)")
 	}
 
-	/// Returns all bindings sorted by MIDI note for display.
-	var sortedBindings: [MIDIBinding] {
-		bindings.sorted { $0.midiNote < $1.midiNote }
+	/// Removes all device-switching bindings (.switchDevice).
+	func removeDeviceBindings() {
+		bindings.removeAll { binding in
+			if case .switchDevice = binding.action {
+				return true
+			}
+			return false
+		}
+		save()
+		print("🎹 MIDI: cleared all device bindings")
 	}
+
+	/// Removes all bank-switching bindings (.switchBank).
+	func removeBankBindings() {
+		bindings.removeAll { binding in
+			if case .switchBank = binding.action {
+				return true
+			}
+			return false
+		}
+		save()
+		print("🎹 MIDI: cleared all bank bindings")
+	}
+
+	/// Removes all pad bindings (.playPad).
+	func removePadBindings() {
+		bindings.removeAll { binding in
+			if case .playPad = binding.action {
+				return true
+			}
+			return false
+		}
+		save()
+		print("🎹 MIDI: cleared all pad bindings")
+	}
+
+	/// Removes all repeat-level bindings (.cycleRepeatLevel).
+	func removeRepeatLevelBindings() {
+		bindings.removeAll { binding in
+			if case .cycleRepeatLevel = binding.action {
+				return true
+			}
+			return false
+		}
+		save()
+		print("🎹 MIDI: cleared all repeat level bindings")
+	}
+
+	/// Removes all master-volume bindings (.cycleVolumeLevel).
+	func removeVolumeLevelBindings() {
+		bindings.removeAll { binding in
+			if case .cycleVolumeLevel = binding.action {
+				return true
+			}
+			return false
+		}
+		save()
+		print("🎹 MIDI: cleared all volume level bindings")
+	}
+
+	/// Removes all toggle-repeat bindings (.toggleRepeat).
+	func removeRepeatBindings() {
+		bindings.removeAll { binding in
+			if case .toggleRepeat = binding.action {
+				return true
+			}
+			return false
+		}
+		save()
+		print("🎹 MIDI: cleared all repeat bindings")
+	}
+
+/// Removes the device-switching binding for a specific device.
+func removeDeviceBinding(device: DeviceModel) {
+	bindings.removeAll { binding in
+		if case .switchDevice(let dev) = binding.action {
+			return dev == device
+		}
+		return false
+	}
+	save()
+	print("🎹 MIDI: removed device binding for \(device.rawValue)")
+}
+
+/// Removes the bank-switching binding for a specific bank letter.
+func removeBankBinding(bank: String) {
+	bindings.removeAll { binding in
+		if case .switchBank(let b) = binding.action {
+			return b == bank
+		}
+		return false
+	}
+	save()
+	print("🎹 MIDI: removed bank binding for \(bank)")
+}
+
+/// Removes the pad-binding for a specific position.
+func removePadBinding(position: Int) {
+	bindings.removeAll { binding in
+		if case .playPad(let pos) = binding.action {
+			return pos == position
+		}
+		return false
+	}
+	save()
+	print("🎹 MIDI: removed pad binding for position \(position)")
+}
+
+/// Returns all bindings sorted by MIDI note for display.
+var sortedBindings: [MIDIBinding] {
+	bindings.sorted { $0.midiNote < $1.midiNote }
+}
 
 	/// Auto-bind all 16 controller pads to app grid positions using the
 	/// default note map for the given controller. Overwrites any existing
