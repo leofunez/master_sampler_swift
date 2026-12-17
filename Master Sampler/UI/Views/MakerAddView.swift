@@ -139,13 +139,13 @@ struct MakerAddView: View {
 				HStack(spacing: 5) {
 					CText(
 						text: "Add New Sound →",
-						size: isiPad ? 16 : 14,
+						size: 13,
 						color: .white,
 						weight: .bold
 					)
 					CText(
 						text: "[Bank \(selectedBankOptions[selectedBank] ?? "A") - Pad \(selectedPad + 1)]",
-						size: isiPad ? 16 : 14,
+						size: 13,
 						color: AppColors.DARK_TEXT,
 						weight: .regular
 					)
@@ -170,8 +170,8 @@ struct MakerAddView: View {
 				ZStack(alignment: .leading) {
 					if searchText.isEmpty {
 						CText(
-							text: "_Search: snare, kick, tom, laser...",
-							size: isiPad ? 14 : 12,
+							text: "snare, kick, tom, vocal...",
+							size: isiPad ? 12 : 12,
 							color: AppColors.DARK_TEXT,
 							weight: .regular
 						)
@@ -190,7 +190,7 @@ struct MakerAddView: View {
 						}
 				}
 				.padding(.horizontal, 15)
-				.padding(.vertical, 14)
+				.padding(.vertical, 12)
 				.background(AppColors.DARKER)
 				.cornerRadius(4)
 
@@ -280,7 +280,7 @@ struct MakerAddView: View {
 									VStack {
 										CText(
 											text: deviceAlias[String(deviceName)] ?? "\(deviceName)",
-											size: isiPad ? 14 : 12,
+											size: isiPad ? 12 : 12,
 											color: isTabActive ? AppColors.WHITE : AppColors.DARK_TEXT,
 											weight: .regular
 										)
