@@ -34,6 +34,8 @@ final class MIDIMapper {
 	var onPreviousDevice: (() -> Void)?
 	var onNextSet: (() -> Void)?
 	var onPreviousSet: (() -> Void)?
+	var onSwitchDevice: ((DeviceModel) -> Void)?
+	var onSwitchBank: ((String) -> Void)?
 
 	/// Maximum number of grid positions available for auto-binding.
 	/// iPad layout has 20 positions (12 Dynamics + 4 Base + 4 Aux).
@@ -86,6 +88,10 @@ final class MIDIMapper {
 			playPad(position: position, noteNumber: note, velocity: velocity)
 		case .toggleRepeat:
 			RepeatState.shared.isRepeating.toggle()
+		case .cycleRepeatLevel:
+			RepeatState.shared.cycleRepeatLevel()
+		case .cycleVolumeLevel:
+			VolumeState.shared.cycleVolumeLevel()
 		case .nextDevice:
 			onNextDevice?()
 		case .previousDevice:
@@ -94,6 +100,10 @@ final class MIDIMapper {
 			onNextSet?()
 		case .previousSet:
 			onPreviousSet?()
+		case .switchDevice(let device):
+			onSwitchDevice?(device)
+		case .switchBank(let bank):
+			onSwitchBank?(bank)
 		case .masterVolume:
 			break // CC volume nudge — not implemented yet
 		case .makerEdit:
