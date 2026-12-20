@@ -67,9 +67,7 @@ struct ModalSettingsView: View {
 
 					// Tab Buttons
 					HStack(spacing: 0) {
-						// MIDI tab hidden until a later release — its case and
-						// SettingsMIDIView wiring stay intact below.
-						let visibleTabs = SettingsTab.allCases.filter { $0 != .midi }
+						let visibleTabs = SettingsTab.allCases
 
 						ForEach(Array(visibleTabs.enumerated()), id: \.element) { index, tab in
 							let lastIndex = index == visibleTabs.count - 1

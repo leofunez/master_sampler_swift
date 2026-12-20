@@ -32,7 +32,7 @@ struct SettingsBackgroundImageView: View {
 	var body: some View {
 		VStack(alignment: .leading, spacing: 10) {
 			CText(
-				text: "Covers",
+				text: "Wallpapers",
 				size: 11,
 				color: AppColors.WHITE
 			)

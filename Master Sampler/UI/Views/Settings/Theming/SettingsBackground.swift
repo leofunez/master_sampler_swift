@@ -28,7 +28,7 @@ struct SettingsBackgroundView: View {
 	}
 	
 	var body: some View {
-		VStack(alignment: .leading, spacing: 20) {
+		VStack(alignment: .leading, spacing: 30) {
 			HStack (alignment: .center) {
 				Image(systemName: "paint.bucket.classic")
 					.foregroundColor(.white)

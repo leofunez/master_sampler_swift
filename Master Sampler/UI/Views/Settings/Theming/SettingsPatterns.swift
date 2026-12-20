@@ -16,7 +16,7 @@ struct SettingsPatterns: View {
 
 	private let columns = Array(
 		repeating: GridItem(.flexible(), spacing: 12),
-		count: 4
+		count: 6
 	)
 
 	private func handleSelectedPattern(_ name: String) {
@@ -48,6 +48,7 @@ struct SettingsPatterns: View {
 									.resizable()
 									.scaledToFill()
 							)
+							.background(AppColors.BG_GRAY)
 							.clipShape(RoundedRectangle(cornerRadius: 12))
 
 						// Inner border
