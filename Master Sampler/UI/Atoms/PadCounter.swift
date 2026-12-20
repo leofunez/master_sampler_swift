@@ -19,6 +19,11 @@ struct PadCounter: View {
 	
 	@State private var counter: Int = 1
 	@State private var isPressed: Bool = false
+
+	// MIDI presses land here via MIDIPadPressState (set by MIDIMapper on
+	// Note On, cleared on Note Off) so a bound note advances the counter
+	// exactly like a finger tap.
+	@ObservedObject private var midiPressState = MIDIPadPressState.shared
 	
 	// Resets `counter` back to 1 after 5 seconds with no press, so a
 	// cycle left mid-way (e.g. stopped on "Two!") doesn't stay stuck
@@ -50,6 +55,21 @@ struct PadCounter: View {
 		)
 		
 		player.play()
+	}
+
+	/// One counter step: play the current count sound, advance 1...4 (wrapping
+	/// to 1), and restart the inactivity reset. Shared by touch and MIDI.
+	private func pressCounter() {
+		guard !isPressed else {
+			return
+		}
+		
+		playCurrentTrack()
+
+		isPressed = true
+		counter = counter == 4 ? 1 : counter + 1
+
+		rescheduleInactivityReset()
 	}
 	
 	private func prewarmAllCounts() {
@@ -99,16 +119,19 @@ struct PadCounter: View {
 		)
 		.instantTouch(
 			onBegan: {
-				guard !isPressed else { return }
-				playCurrentTrack()
-				isPressed = true
-				counter = counter == 4 ? 1 : counter + 1
-				rescheduleInactivityReset()
+				pressCounter()
 			},
 			onEnded: {
 				isPressed = false
 			}
 		)
+		.onChange(of: midiPressState.pressedPadIndex) { newValue in
+			if newValue == padIndex {
+				pressCounter()
+			} else {
+				isPressed = false
+			}
+		}
 		.onAppear {
 			prewarmAllCounts()
 		}

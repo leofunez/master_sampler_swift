@@ -193,6 +193,12 @@ final class MIDIMapper {
 			return
 		}
 
+		// Counter pads (e.g. "dv14_counter") are driven by PadCounter itself
+		// via MIDIPadPressState (already pressed by the caller), which plays
+		// count_1...count_4 incrementally like a finger tap. Playing the
+		// literal track here would sound the static "_counter" sample.
+		guard !trackName.hasSuffix("_counter") else { return }
+
 		let player = AudioKitPlayerPool.shared.player(for: trackName, volume: 1.0)
 
 		// Convert MIDI velocity (0–127) to a 0…1 volume multiplier.
