@@ -27,10 +27,6 @@ final class MIDIManager: ObservableObject {
 	/// Callback invoked on the main queue with (status, note, velocity).
 	var onMIDIMessage: ((UInt8, UInt8, UInt8) -> Void)?
 
-	/// Track which controllers have already been auto-bound, so we don't
-	/// re-bind every time refreshSources() is called.
-	private var autoBoundControllers: Set<String> = []
-
 	/// Endpoints already connected to the input port, so repeat
 	/// refreshSources() calls (e.g. every Settings tab appearance) don't
 	/// re-connect the same sources or re-publish an unchanged list.
@@ -101,7 +97,6 @@ final class MIDIManager: ObservableObject {
 
 	/// Re-scan for MIDI sources and connect each one to our input port.
 	/// Call this when devices connect/disconnect or on app foreground.
-	/// Automatically binds known controllers to grid positions.
 	func refreshSources() {
 		guard client != 0 else { return }
 
@@ -111,17 +106,11 @@ final class MIDIManager: ObservableObject {
 			let ep = MIDIGetSource(i)
 			newSources.append(ep)
 
-			// Only connect/auto-bind endpoints not already connected.
+			// Only connect endpoints not already connected. Bindings are
+			// never auto-created here — mappings come only from Learn mode.
 			if !connectedEndpoints.contains(ep) {
 				MIDIPortConnectSource(inputPort, ep, nil)
 				connectedEndpoints.insert(ep)
-
-				// Auto-bind when a new controller appears
-				let name = endpointName(ep)
-				if !autoBoundControllers.contains(name) {
-					autoBindController(name: name, endpoint: ep)
-					autoBoundControllers.insert(name)
-				}
 			}
 		}
 
@@ -145,51 +134,7 @@ final class MIDIManager: ObservableObject {
 			client = 0
 		}
 		sources.removeAll()
-		autoBoundControllers.removeAll()
 		connectedEndpoints.removeAll()
-	}
-
-	// MARK: - Auto-bind
-
-	/// Automatically create MIDI → position bindings for known controllers.
-	private func autoBindController(name: String, endpoint: MIDIEndpointRef) {
-		let lowercased = name.lowercased()
-
-		if lowercased.contains("mpd") || lowercased.contains("akai") {
-			MIDIControlMap.shared.autoBind(
-				controller: "AKAI MPD218",
-				noteMap: MIDIDefaultNoteMap.mpd218
-			)
-		} else if lowercased.contains("smc") || lowercased.contains("m-wave") || lowercased.contains("mvave") {
-			MIDIControlMap.shared.autoBind(
-				controller: "M-VAVE SMC-PAD",
-				noteMap: MIDIDefaultNoteMap.smcPad
-			)
-		} else if lowercased.contains("keystation") || lowercased.contains("m-audio") || lowercased.contains("maudio") {
-			MIDIControlMap.shared.autoBind(
-				controller: "M-Audio Keystation",
-				noteMap: MIDIDefaultNoteMap.smcPad
-			)
-		} else if lowercased.contains("jamjum") || lowercased.contains("jp-1") || lowercased.contains("jp1") {
-			MIDIControlMap.shared.autoBind(
-				controller: "JAMJUM JP-1",
-				noteMap: MIDIDefaultNoteMap.jamjum
-			)
-		} else if lowercased.contains("session") || lowercased.contains("network") || lowercased.contains("rtp") {
-			MIDIControlMap.shared.autoBind(
-				controller: "Network MIDI Session",
-				noteMap: MIDIDefaultNoteMap.smcPad
-			)
-		} else {
-			// Unknown controller: distribute all grid positions to sequential
-			// notes so every sound is playable immediately — no Learn mode needed.
-			MIDIMapper.shared.distributeAllPositions()
-			print("🎹 MIDI: unknown controller '\(name)' — distributed all positions sequentially.")
-		}
-
-		// Fill any grid positions not covered by the default note map
-		// (e.g. iPad's 20 positions vs. the 16-pad default maps).
-		MIDIMapper.shared.distributeAllPositions()
 	}
 
 	// MARK: - CoreMIDI read callback (runs on a background thread)

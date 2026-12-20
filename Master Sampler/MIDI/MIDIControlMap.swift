@@ -28,56 +28,6 @@ enum MIDIAction: Codable, Hashable {
 	case cycleVolumeLevel                    // Cycle master volume (1→2…→11→1)
 }
 
-/// Physical controller pad → app grid position mapping (from reference images).
-/// Pattern: top-to-bottom, left-to-right row order.
-/// PAD13 (top-left) → Position 1, PAD04 (bottom-right) → Position 16.
-enum MIDIPadPositionMap {
-	/// physical PAD number → app grid position (1-16)
-	static let padToPosition: [Int: Int] = [
-		13: 1, 14: 2, 15: 3, 16: 4,
-		9:  5,  10: 6, 11: 7, 12: 8,
-		5:  9,  6: 10, 7: 11, 8: 12,
-		1:  13, 2: 14, 3: 15, 4: 16,
-	]
-
-	/// app grid position → physical PAD number (reverse lookup)
-	static let positionToPad: [Int: Int] = {
-		var dict: [Int: Int] = [:]
-		for (pad, position) in padToPosition {
-			dict[position] = pad
-		}
-		return dict
-	}()
-}
-
-/// Default MIDI note numbers for each controller's physical pads.
-/// These are starting points; the user can override via Learn mode.
-enum MIDIDefaultNoteMap {
-	/// AKAI MPD218: pads typically send notes 36-51 (channel 10)
-	static let mpd218: [Int: UInt8] = [
-		1: 49, 2: 50, 3: 51, 4: 52,   // bottom row PAD1-4 → notes 49-52
-		5: 45, 6: 46, 7: 47, 8: 48,   // row 3 PAD5-8 → notes 45-48
-		9: 41, 10: 42, 11: 43, 12: 44, // row 2 PAD9-12 → notes 41-44
-		13: 36, 14: 37, 15: 38, 16: 39, // top row PAD13-16 → notes 36-39
-	]
-
-	/// M-VAVE SMC-PAD: pads typically send notes starting from 36
-	static let smcPad: [Int: UInt8] = [
-		1: 36, 2: 37, 3: 38, 4: 39,
-		5: 40, 6: 41, 7: 42, 8: 43,
-		9: 44, 10: 45, 11: 46, 12: 47,
-		13: 48, 14: 49, 15: 50, 16: 51,
-	]
-
-	/// JAMJUM JP-1: default assumption (sequential from 36)
-	static let jamjum: [Int: UInt8] = [
-		1: 36, 2: 37, 3: 38, 4: 39,
-		5: 40, 6: 41, 7: 42, 8: 43,
-		9: 44, 10: 45, 11: 46, 12: 47,
-		13: 48, 14: 49, 15: 50, 16: 51,
-	]
-}
-
 /// Persistable, user-editable mapping table. Stored in UserDefaults.
 final class MIDIControlMap: ObservableObject {
 	static let shared = MIDIControlMap()
@@ -234,31 +184,7 @@ var sortedBindings: [MIDIBinding] {
 	bindings.sorted { $0.midiNote < $1.midiNote }
 }
 
-	/// Auto-bind all 16 controller pads to app grid positions using the
-	/// default note map for the given controller. Overwrites any existing
-	/// bindings for those notes.
-	func autoBind(controller: String, noteMap: [Int: UInt8]) {
-		var newBindings: [MIDIBinding] = []
-
-		for (padNumber, midiNote) in noteMap {
-			guard let position = MIDIPadPositionMap.padToPosition[padNumber] else { continue }
-			newBindings.append(MIDIBinding(
-				midiNote: midiNote,
-				action: .playPad(position: position)
-			))
-		}
-
-		// Keep existing bindings that are NOT being auto-bound (user overrides)
-		let autoBoundNotes = Set(noteMap.values)
-		let existing = bindings.filter { !autoBoundNotes.contains($0.midiNote) }
-		bindings = existing + newBindings
-
-		save()
-		print("🎹 MIDI: auto-bound \(newBindings.count) pads for \(controller)")
-	}
-
-	/// Clear all auto-bound bindings, keeping only user-learned ones.
-	/// Not currently used — auto-bind merges with existing.
+	/// Clear all MIDI bindings.
 	func clearAll() {
 		bindings.removeAll()
 		save()

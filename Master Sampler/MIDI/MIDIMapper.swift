@@ -37,16 +37,6 @@ final class MIDIMapper {
 	var onSwitchDevice: ((DeviceModel) -> Void)?
 	var onSwitchBank: ((String) -> Void)?
 
-	/// Maximum number of grid positions available for auto-binding.
-	/// iPad layout has 20 positions (12 Dynamics + 4 Base + 4 Aux).
-	/// iPhone layout has 16 positions (8 Dynamics + 4 Base + 4 Aux).
-	/// Defaults to 16 for controllers with 16 pads (MPX 16, M-VAVE, JAMJUM, etc.).
-	var maxPositions: Int = 16
-
-	/// Base MIDI note used when sequentially distributing all positions to
-	/// a controller that has no default note map (unknown controller).
-	private let distributeBaseNote: UInt8 = 36
-
 	private init() {}
 
 	/// Entry point from MIDIManager's onMIDIMessage callback.
@@ -73,9 +63,8 @@ final class MIDIMapper {
 
 	private func handleNoteOn(note: UInt8, velocity: UInt8) {
 		guard let binding = MIDIControlMap.shared.binding(for: note) else {
-			// No binding yet — auto-bind this note to the next available
-			// grid position so the device "just works" on connect.
-			autoBindNoteIfNeeded(note, velocity: velocity)
+			// Unbound note — ignore. Mappings are only created via Learn
+			// mode in Settings → MIDI, never auto-created.
 			return
 		}
 
@@ -108,76 +97,6 @@ final class MIDIMapper {
 			break // CC volume nudge — not implemented yet
 		case .makerEdit:
 			break // handled by the UI layer
-		}
-	}
-
-	/// Auto-binds a MIDI note to the next available grid position.
-	/// Called when a note arrives with no existing binding, so any USB-C /
-	/// Bluetooth MIDI device works immediately without manual setup.
-	/// On iPad, up to `maxPositions` (20) positions are available;
-	/// on iPhone, 16.
-	private func autoBindNoteIfNeeded(_ note: UInt8, velocity: UInt8) {
-		// Don't rebind if a binding appeared between the check above and now.
-		if MIDIControlMap.shared.binding(for: note) != nil {
-			return
-		}
-
-		// Collect positions already bound.
-		let boundPositions = Set(
-			MIDIControlMap.shared.bindings.compactMap { binding -> Int? in
-				if case .playPad(let position) = binding.action {
-					return position
-				}
-				return nil
-			}
-		)
-
-		// Find the first free position (1..maxPositions).
-		for position in 1...maxPositions where !boundPositions.contains(position) {
-			let binding = MIDIBinding(
-				midiNote: note,
-				action: .playPad(position: position)
-			)
-			MIDIControlMap.shared.set(binding)
-			print("🎹 MIDI: auto-bound note \(note) → Position \(position)")
-
-			// Trigger the press visual + sound immediately.
-			let padIndex = String(format: "%02d", position)
-			MIDIPadPressState.shared.press(padIndex)
-			playPad(position: position, noteNumber: note, velocity: velocity)
-			return
-		}
-
-		print("🎹 MIDI: all \(maxPositions) positions bound — note \(note) ignored")
-	}
-
-	/// Distribute all grid positions (1…maxPositions) to sequential MIDI notes
-	/// starting at `distributeBaseNote`. Used for controllers without a known
-	/// default note map so every sound is playable immediately on connect.
-	func distributeAllPositions() {
-		let boundNotes = Set(MIDIControlMap.shared.bindings.map { $0.midiNote })
-		let boundPositions = Set(
-			MIDIControlMap.shared.bindings.compactMap { binding -> Int? in
-				if case .playPad(let position) = binding.action {
-					return position
-				}
-				return nil
-			}
-		)
-
-		var note = distributeBaseNote
-		for position in 1...maxPositions where !boundPositions.contains(position) {
-			// Skip notes already bound to something else.
-			while boundNotes.contains(note) {
-				note += 1
-			}
-			let binding = MIDIBinding(
-				midiNote: note,
-				action: .playPad(position: position)
-			)
-			MIDIControlMap.shared.set(binding)
-			print("🎹 MIDI: distributed note \(note) → Position \(position)")
-			note += 1
 		}
 	}
 

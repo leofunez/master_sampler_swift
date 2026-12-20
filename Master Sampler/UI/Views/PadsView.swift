@@ -122,9 +122,6 @@ struct PadsView: View {
 		MIDIMapper.shared.trackNameForPosition = { position in
 			midiPositionMap[position]
 		}
-		// iPad has 20 grid positions (12 Dynamics + 4 Base + 4 Aux),
-		// iPhone has 16 (8 Dynamics + 4 Base + 4 Aux).
-		MIDIMapper.shared.maxPositions = isiPad ? 20 : 16
 	}
 
 	/// Builds a complete position → track name map for all grid positions.

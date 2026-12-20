@@ -202,8 +202,6 @@ struct MakerView: View {
 				  position <= sounds.count else { return nil }
 			return sounds[position - 1].name
 		}
-		// iPad has 20 grid positions, iPhone has 16.
-		MIDIMapper.shared.maxPositions = isiPad ? 20 : 16
 	}
 
 	func cleanEntity(_ entityName: String, context: NSManagedObjectContext) {
