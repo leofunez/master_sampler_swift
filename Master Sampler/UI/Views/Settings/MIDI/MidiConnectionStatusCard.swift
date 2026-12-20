@@ -19,7 +19,7 @@ struct MidiConnectionStatusCard: View {
 				Circle()
 					.fill(isConnected ? AppColors.MINI_GREEN_ON : AppColors.MINI_TEXT_OFF)
 					.frame(width: 6, height: 6)
-					.shadow(color: AppColors.MINI_GREEN_ON, radius: 4)
+					.shadow(color: AppColors.MINI_GREEN_ON, radius: isConnected ? 4 : 0)
 
 				CText(
 					text: isConnected ? "Connected" : "No MIDI Device Connected",
