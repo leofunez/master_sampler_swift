@@ -393,15 +393,62 @@ struct PadsView: View {
 		// drive selectedSet (its .onChange reloads sounds); Maker banks
 		// drive selectedMakerSet, which is bound into MakerView.
 		MIDIMapper.shared.onSwitchBank = { bank in
-			let banks = selectedDevice == .maker ? makerBanks : deviceBanks
-			guard let index = banks.firstIndex(of: bank) else { return }
-
 			if selectedDevice == .maker {
-				selectedMakerSet = "Set \(index + 1)"
+				// Maker banks display as BankDoubleButtons ("A-E", "B-F", ...),
+				// whose canonical letter→Set map (BankDoubleButton.mapBanks)
+				// differs from MidiMapBanks' display order
+				// ["A","E","B","F","C","G","D","H"]. An index lookup would map
+				// e.g. "E" to Set 2 instead of Set 5, so map explicitly.
+				let makerBankSets: [String: String] = [
+					"A": "Set 1",
+					"B": "Set 2",
+					"C": "Set 3",
+					"D": "Set 4",
+					"E": "Set 5",
+					"F": "Set 6",
+					"G": "Set 7",
+					"H": "Set 8"
+				]
+				// Maker double banks pair letters (A-E, B-F, C-G, D-H): a note
+				// bound to a letter toggles within its pair when the current
+				// bank is already in that pair, and selects its own letter
+				// otherwise. E.g. a note bound to "A": C -> A -> E -> A...
+				// (mirrors BankDoubleButton.toggleActive() touch behaviour).
+				let makerBankPairs: [[String]] = [
+					["A", "E"],
+					["B", "F"],
+					["C", "G"],
+					["D", "H"]
+				]
+
+				guard let pair = makerBankPairs.first(
+					where: { $0.contains(bank) }
+				) else {
+					return
+				}
+
+				let makerSetLetters: [String: String] = Dictionary(
+					uniqueKeysWithValues: makerBankSets.map { ($1, $0) }
+				)
+
+				let resolvedBank: String
+
+				if let currentBank = makerSetLetters[selectedMakerSet], pair.contains(currentBank) {
+					resolvedBank = currentBank == pair[0] ? pair[1] : pair[0]
+				} else {
+					resolvedBank = bank
+				}
+
+				guard let setName = makerBankSets[resolvedBank] else { return }
+
+				selectedMakerSet = setName
+				print("🎹 MIDI: Switched bank to \(resolvedBank) (\(setName))")
 			} else {
+				guard let index = deviceBanks.firstIndex(of: bank) else { return }
+
 				selectedSet = "Set \(index + 1)"
+				print("🎹 MIDI: Switched bank to \(bank) (Set \(index + 1))")
 			}
-			print("🎹 MIDI: Switched bank to \(bank) (Set \(index + 1))")
 		}
 	}
 }
