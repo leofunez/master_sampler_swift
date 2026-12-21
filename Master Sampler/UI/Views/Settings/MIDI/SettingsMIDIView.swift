@@ -23,13 +23,18 @@ struct SettingsMIDIView: View {
 	@State private var showClearAllAlert = false
 	@State private var isLearnMode = false
 
+	@ObservedObject private var bluetooth = MIDIBluetoothConnector.shared
+
 	var isiPad: Bool {
 		DeviceState.shared.isiPad
 	}
 	
-	private func updateConnectionStatus() {
-		isConnected = !MIDIManager.shared.sources.isEmpty
-		if let first = MIDIManager.shared.sources.first {
+	// Takes the sources array explicitly: @Published emits in willSet, so
+	// re-reading MIDIManager.shared.sources inside onReceive would return
+	// the stale (pre-assignment) list and the card would never update live.
+	private func updateConnectionStatus(sources: [MIDIEndpointRef]) {
+		isConnected = !sources.isEmpty
+		if let first = sources.first {
 			connectedDeviceName = MIDIManager.shared.endpointName(first)
 		} else {
 			connectedDeviceName = "Disconnected"
@@ -86,6 +91,109 @@ struct SettingsMIDIView: View {
 		}
 	}
 
+	// Bluetooth MIDI: scan/connect devices on demand. After activation
+	// CoreMIDI owns the link, so the connection card above reflects BLE
+	// devices exactly like USB ones.
+	private var bluetoothSection: some View {
+		VStack(alignment: .leading, spacing: 10) {
+			HStack(spacing: 10) {
+				CText(
+					text: "Bluetooth MIDI",
+					size: isiPad ? 12 : 11,
+					color: AppColors.WHITE,
+					weight: .bold
+				)
+
+				Spacer()
+
+				Button(action: {
+					if bluetooth.isScanning {
+						bluetooth.stopScanning()
+					} else {
+						bluetooth.startScanning()
+					}
+				}) {
+					CText(
+						text: bluetooth.isScanning ? "STOP" : "SCAN",
+						size: isiPad ? 11 : 10,
+						color: AppColors.DARKEST
+					)
+					.padding(.horizontal, 12)
+					.padding(.vertical, 8)
+					.background(AppColors.WHITE)
+					.cornerRadius(6)
+				}
+				.buttonStyle(.plain)
+			}
+
+			if bluetooth.managerState == .unauthorized {
+				CText(
+					text: "Bluetooth permission denied. Enable Master Sampler in Settings → Privacy & Security → Bluetooth.",
+					size: isiPad ? 10 : 9,
+					color: AppColors.GRAY_LIGHTER,
+					lineLimit: nil
+				)
+			} else if bluetooth.managerState == .poweredOff {
+				CText(
+					text: "Bluetooth is off. Turn it on in Settings → Bluetooth, then tap SCAN.",
+					size: isiPad ? 10 : 9,
+					color: AppColors.GRAY_LIGHTER,
+					lineLimit: nil
+				)
+			} else if bluetooth.isScanning && bluetooth.discovered.isEmpty {
+				CText(
+					text: "Scanning… put your Bluetooth MIDI device in pairing mode.",
+					size: isiPad ? 10 : 9,
+					color: AppColors.GRAY_LIGHTER,
+					lineLimit: nil
+				)
+			} else if !bluetooth.isScanning && bluetooth.discovered.isEmpty && bluetooth.activatedUUIDs.isEmpty {
+				CText(
+					text: "Tap SCAN, then connect your Bluetooth MIDI device.",
+					size: isiPad ? 10 : 9,
+					color: AppColors.GRAY_LIGHTER,
+					lineLimit: nil
+				)
+			}
+
+			ForEach(bluetooth.discovered) { device in
+				let isActive = bluetooth.activatedUUIDs.contains(device.id)
+
+				HStack(spacing: 10) {
+					CText(
+						text: device.name,
+						size: isiPad ? 11 : 10,
+						color: AppColors.WHITE
+					)
+
+					Spacer()
+
+					Button(action: {
+						if isActive {
+							bluetooth.disconnect(uuid: device.id)
+						} else {
+							bluetooth.connect(device.peripheral)
+						}
+					}) {
+						CText(
+							text: isActive ? "Disconnect" : "Connect",
+							size: isiPad ? 11 : 10,
+							color: isActive ? AppColors.WHITE : AppColors.DARKEST
+						)
+						.padding(.horizontal, 12)
+						.padding(.vertical, 8)
+						.background(isActive ? AppColors.RED_DARK : AppColors.WHITE)
+						.cornerRadius(6)
+					}
+					.buttonStyle(.plain)
+				}
+			}
+		}
+		.padding(16)
+		.background(AppColors.DARKER)
+		.cornerRadius(8)
+	}
+
 	var body: some View {
 		NavigationStack {
 			ScrollView {
@@ -95,6 +203,8 @@ struct SettingsMIDIView: View {
 						isiPad: isiPad,
 						deviceName: connectedDeviceName
 					)
+
+					bluetoothSection
 
 					// Mapping Sections (only when device is connected)
 					if isConnected {
@@ -215,7 +325,7 @@ struct SettingsMIDIView: View {
 				// Auto-connect: enumerate and open MIDI sources when this view appears.
 				MIDIManager.shared.start()
 				MIDIManager.shared.refreshSources()
-				updateConnectionStatus()
+				updateConnectionStatus(sources: MIDIManager.shared.sources)
 
 				// Device/bank switching closures (onSwitchDevice/onSwitchBank)
 				// are installed once by PadsView.setupMIDIDeviceSwitching(),
@@ -284,6 +394,8 @@ struct SettingsMIDIView: View {
 				}
 			}
 			.onDisappear {
+				bluetooth.stopScanning()
+
 				// Cancel any in-flight learn and restore normal pad routing
 				// (the handler installed above would otherwise swallow notes).
 				MIDILearnState.shared.clearAllPending()
@@ -292,7 +404,7 @@ struct SettingsMIDIView: View {
 				}
 			}
 			// React to MIDI device connect/disconnect so the connection status stays accurate even when the user plugs/unplugs a device without revisiting this view.
-			.onReceive(MIDIManager.shared.$sources) { _ in updateConnectionStatus() }
+			.onReceive(MIDIManager.shared.$sources) { sources in updateConnectionStatus(sources: sources) }
 		}
 	}
 }

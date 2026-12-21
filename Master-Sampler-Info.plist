@@ -8,6 +8,8 @@
 		<string>KodeMono-Medium.ttf</string>
 		<string>KodeMono-Bold.ttf</string>
 	</array>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Master Sampler uses Bluetooth to connect wireless MIDI controllers and play sounds from them.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

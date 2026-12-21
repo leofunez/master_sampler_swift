@@ -42,7 +42,9 @@ final class MIDIManager: ObservableObject {
 		let manager = Unmanaged<MIDIManager>.fromOpaque(refCon).takeUnretainedValue()
 
 		let msgID = notification.pointee.messageID
-		if msgID == MIDINotificationMessageID(rawValue: 1) || msgID == MIDINotificationMessageID(rawValue: 2) { // kMIDIObjectAdded, kMIDIObjectRemoved
+		// Raw values: 1 = kMIDIMsgSetupChanged, 2 = kMIDIMsgObjectAdded,
+		// 3 = kMIDIMsgObjectRemoved (CoreMIDI exposes no Swift names for these).
+		if msgID == MIDINotificationMessageID(rawValue: 1) || msgID == MIDINotificationMessageID(rawValue: 2) || msgID == MIDINotificationMessageID(rawValue: 3) {
 			DispatchQueue.main.async {
 				manager.refreshSources()
 			}
