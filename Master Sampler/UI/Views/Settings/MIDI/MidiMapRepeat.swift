@@ -94,11 +94,9 @@ struct MidiMapRepeat: View {
 							MIDIControlMap.shared.removeRepeatLevelBindings()
 						}
 					} message: {
-						CText(
-							text: "This will remove the MIDI note bindings for repeat toggle and repeat level.",
-							size: isiPad ? 10 : 9,
-							color: AppColors.GRAY_LIGHTER
-						)
+						Text("This will remove the MIDI note bindings for repeat toggle and repeat level.")
+							.font(.custom("KodeMono-Bold", size: isiPad ? 10 : 9))
+							.foregroundColor(AppColors.GRAY_LIGHTER)
 					}
 				}
 			}

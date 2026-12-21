@@ -74,11 +74,9 @@ struct MidiMapPads: View {
 							MIDIControlMap.shared.removePadBindings()
 						}
 					} message: {
-						CText(
-							text: "This will remove all MIDI note bindings for pad positions.",
-							size: isiPad ? 10 : 9,
-							color: AppColors.GRAY_LIGHTER
-						)
+						Text("This will remove all MIDI note bindings for pad positions.")
+							.font(.custom("KodeMono-Bold", size: isiPad ? 10 : 9))
+							.foregroundColor(AppColors.GRAY_LIGHTER)
 					}
 				}
 			}

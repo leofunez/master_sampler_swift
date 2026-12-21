@@ -77,17 +77,9 @@ struct SettingsMIDIView: View {
 				MIDIControlMap.shared.clearAll()
 			}
 		} message: {
-			CText(
-				text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
-				size: isiPad ? 10 : 9,
-				color: AppColors.GRAY_LIGHTER
-			)
-
-			CText(
-				text: "This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.",
-				size: isiPad ? 11 : 10,
-				color: AppColors.GRAY_LIGHTER, lineLimit: nil
-			)
+			Text("This will remove all MIDI note bindings for devices, banks, pads, and repeat toggle.")
+				.font(.custom("KodeMono-Bold", size: isiPad ? 11 : 10))
+				.foregroundColor(AppColors.GRAY_LIGHTER)
 		}
 	}
 

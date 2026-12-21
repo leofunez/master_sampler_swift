@@ -70,11 +70,9 @@ struct MidiMapVolume: View {
 							MIDIControlMap.shared.removeVolumeLevelBindings()
 						}
 					} message: {
-						CText(
-							text: "This will remove the MIDI note binding for master volume.",
-							size: isiPad ? 10 : 9,
-							color: AppColors.GRAY_LIGHTER
-						)
+						Text("This will remove the MIDI note binding for master volume.")
+							.font(.custom("KodeMono-Bold", size: isiPad ? 10 : 9))
+							.foregroundColor(AppColors.GRAY_LIGHTER)
 					}
 				}
 			}

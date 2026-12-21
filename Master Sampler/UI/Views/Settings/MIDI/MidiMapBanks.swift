@@ -60,11 +60,9 @@ struct MidiMapBanks: View {
 							MIDIControlMap.shared.removeBankBindings()
 						}
 					} message: {
-						CText(
-							text: "This will remove all MIDI note bindings for bank switching.",
-							size: isiPad ? 10 : 9,
-							color: AppColors.GRAY_LIGHTER
-						)
+						Text("This will remove all MIDI note bindings for bank switching.")
+							.font(.custom("KodeMono-Bold", size: isiPad ? 10 : 9))
+							.foregroundColor(AppColors.GRAY_LIGHTER)
 					}
 				}
 			}

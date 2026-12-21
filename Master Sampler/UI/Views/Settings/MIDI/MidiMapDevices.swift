@@ -63,11 +63,9 @@ struct MidiMapDevices: View {
 							MIDIControlMap.shared.removeDeviceBindings()
 						}
 					} message: {
-						CText(
-							text: "This will remove all MIDI note bindings for device switching.",
-							size: isiPad ? 10 : 9,
-							color: AppColors.GRAY_LIGHTER
-						)
+						Text("This will remove all MIDI note bindings for device switching.")
+							.font(.custom("KodeMono-Bold", size: isiPad ? 10 : 9))
+							.foregroundColor(AppColors.GRAY_LIGHTER)
 					}
 				}
 			}
