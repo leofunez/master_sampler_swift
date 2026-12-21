@@ -101,7 +101,7 @@ struct MidiMapVolume: View {
 						)
 					} else {
 						CText(
-							text: learnState.pendingVolume ? "Listening…" : "Volume Level",
+							text: learnState.pendingVolume ? "Listening…" : "Vol. Level",
 							size: isiPad ? 10 : 9,
 							color: AppColors.WHITE
 						)
@@ -118,14 +118,14 @@ struct MidiMapVolume: View {
 				.frame(maxWidth: .infinity)
 				.padding(.vertical, 14)
 				.background(
-					AppColors.GRAY.opacity(0.15)
+					AppColors.GRAY.opacity(learnState.pendingVolume ? 0.35 : 0.25)
 				)
 				.cornerRadius(6)
 				.overlay(
 					RoundedRectangle(cornerRadius: 4)
 						.stroke(
 							AppColors.GRAY.opacity(
-								(!isBound && isLearnMode && !learnState.pendingVolume) ? 0.8 : 0.4
+								(!isBound && isLearnMode && !learnState.pendingVolume) ? 0.9 : 0.5
 							),
 							style: borderStyle
 						)

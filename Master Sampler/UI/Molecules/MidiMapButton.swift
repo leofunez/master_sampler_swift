@@ -125,14 +125,14 @@ struct MidiMapButton: View {
 				)
 			 */
 			
-			AppColors.GRAY.opacity(0.15)
+			AppColors.GRAY.opacity(isLearning ? 0.35 : 0.25)
 		)
 		.cornerRadius(4)
 		.overlay(
 			RoundedRectangle(cornerRadius: 4)
 				.stroke(
 					AppColors.GRAY.opacity(
-						(!isBound && isLearnMode && !isLearning) ? 0.8 : 0.4
+						(!isBound && isLearnMode && !isLearning) ? 0.9 : 0.5
 					),
 					style: borderStyle
 				)

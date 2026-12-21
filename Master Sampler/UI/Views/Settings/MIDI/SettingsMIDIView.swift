@@ -308,18 +308,23 @@ struct SettingsMIDIView: View {
 						}
 
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
-						
-						MidiMapVolume(
-							isiPad: isiPad,
-							isLearnMode: isLearnMode
-						)
-						
-						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
-						
-						MidiMapRepeat(
-							isiPad: isiPad,
-							isLearnMode: isLearnMode
-						)
+
+						Grid(horizontalSpacing: 12) {
+							GridRow {
+								MidiMapVolume(
+									isiPad: isiPad,
+									isLearnMode: isLearnMode
+								)
+								.frame(maxWidth: .infinity)
+								
+								MidiMapRepeat(
+									isiPad: isiPad,
+									isLearnMode: isLearnMode
+								)
+								.frame(maxWidth: .infinity)
+								.gridCellColumns(2)
+							}
+						}
 						
 						Divider(height: 1, paddingTop: 5, paddingBottom: 5)
 

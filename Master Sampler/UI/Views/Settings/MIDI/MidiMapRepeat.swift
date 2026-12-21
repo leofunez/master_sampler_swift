@@ -143,14 +143,14 @@ struct MidiMapRepeat: View {
 					.frame(maxWidth: .infinity)
 					.padding(.vertical, 14)
 					.background(
-						AppColors.GRAY.opacity(0.15)
+						AppColors.GRAY.opacity(learnState.isLearningRepeat ? 0.35 : 0.25)
 					)
 					.cornerRadius(6)
 					.overlay(
 						RoundedRectangle(cornerRadius: 4)
 							.stroke(
 								AppColors.GRAY.opacity(
-									(!isBound && isLearnMode && !learnState.isLearningRepeat) ? 0.8 : 0.4
+									(!isBound && isLearnMode && !learnState.isLearningRepeat) ? 0.9 : 0.5
 								),
 								style: borderStyle
 							)
@@ -197,14 +197,14 @@ struct MidiMapRepeat: View {
 					.frame(maxWidth: .infinity)
 					.padding(.vertical, 14)
 					.background(
-						AppColors.GRAY.opacity(0.15)
+						AppColors.GRAY.opacity(learnState.isLearningRepeat ? 0.35 : 0.25)
 					)
 					.cornerRadius(6)
 					.overlay(
 						RoundedRectangle(cornerRadius: 4)
 							.stroke(
 								AppColors.GRAY.opacity(
-									(!isLevelBound && isLearnMode && !learnState.pendingLevel) ? 0.8 : 0.4
+									(!isLevelBound && isLearnMode && !learnState.pendingLevel) ? 0.9 : 0.5
 								),
 								style: levelBorderStyle
 							)
