@@ -194,10 +194,43 @@ struct SettingsMIDIView: View {
 		.cornerRadius(8)
 	}
 
+	// Beta notice shown at the top of the MIDI tab while the feature matures.
+	// Delete this property and its insertion in body when MIDI leaves beta.
+	private var betaBanner: some View {
+		HStack(alignment: .top, spacing: 10) {
+			Image(systemName: "flask.fill")
+				.foregroundColor(AppColors.YELLOW)
+				.font(.system(size: isiPad ? 14 : 12))
+
+			VStack(alignment: .leading, spacing: 4) {
+				CText(
+					text: "Beta version",
+					size: isiPad ? 12 : 11,
+					color: AppColors.WHITE,
+					weight: .bold
+				)
+
+				CText(
+					text: "Esta función es nueva y está en pruebas: puede fallar con algunos dispositivos o cambiar sin previo aviso. Si algo no funciona, reconecta el dispositivo e inténtalo de nuevo. ¡Gracias por probarla!",
+					size: isiPad ? 10 : 9,
+					color: AppColors.GRAY_LIGHTER,
+					lineLimit: nil
+				)
+			}
+		}
+		.padding(16)
+		.frame(maxWidth: .infinity, alignment: .leading)
+		.background(AppColors.DARKER)
+		.cornerRadius(8)
+		.overlay(RoundedRectangle(cornerRadius: 8).stroke(AppColors.YELLOW, lineWidth: 1))
+	}
+
 	var body: some View {
 		NavigationStack {
 			ScrollView {
 				VStack(alignment: .leading, spacing: 16) {
+					betaBanner
+
 					MidiConnectionStatusCard(
 						isConnected: isConnected,
 						isiPad: isiPad,
