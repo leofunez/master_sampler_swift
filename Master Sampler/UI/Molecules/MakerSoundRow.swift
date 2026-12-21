@@ -105,5 +105,9 @@ struct MakerSoundRow: View {
 		}
 		.background(AppColors.DARKER)
 		.cornerRadius(4)
+		.onAppear {
+			// Warm the preview pool so the first tap on this row plays instantly.
+			AudioKitPreviewPool.shared.preload(trackName: sound.name, volume: sound.volume)
+		}
 	}
 }

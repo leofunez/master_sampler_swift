@@ -46,6 +46,7 @@ Master Sampler/
 - Session (`AudioKitSessionManager`): `.playback` + `.mixWithOthers`, 48 kHz, 5 ms IO buffer. No Bluetooth category option.
 - Pool is round-robin polyphonic: `player(for:volume:)`, `prewarm(tracks:)` before showing a bank (first tap must never do file I/O), `clearAll()`, `stopAllNoteRepeats()`, global volume/repeat interval.
 - **Switching device or bank must `clearAll()` the pool** (stale voices/dropouts otherwise) — see `PadsView` onChange handlers.
+- Sound-list previews (`MakerAddView`) use separate `AudioKitPreviewPool` (LRU cap 10 tracks, async load-then-play, monophonic) — never preview through the pad pool, or long lists evict pad voices and first taps go silent.
 - Pads always play note 60 at original pitch; MIDI velocity (0–127) only scales volume. Repeat mode: immediate play + `startNoteRepeat()`.
 - `ContentView` runs a keep-alive tick (1.5 s silent-ish `dv14_hihat_closed_3`) because iOS drops USB-C audio sessions after ~3 s of silence. Don’t “optimize” it away without a device test.
 

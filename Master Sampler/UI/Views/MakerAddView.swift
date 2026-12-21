@@ -67,11 +67,9 @@ struct MakerAddView: View {
 	}
 
 	func playSound(sound: SoundModel) {
-		let player = AudioKitPlayerPool.shared.player(
-			for: sound.name,
-			volume: sound.volume
-		)
-		player.play()
+		// Dedicated bounded preview pool: first tap on a cold row loads async
+		// and plays on completion instead of needing a second tap.
+		AudioKitPreviewPool.shared.play(trackName: sound.name, volume: sound.volume)
 	}
 
 	// Explicitly submit the search: dismiss the keyboard and show results
